@@ -9,61 +9,121 @@
           "number": 1,
           "sourcePage": 31,
           "question": "What is the main goal of HCI?",
-          "choices": ["Increase system complexity", "Replace humans", "Make systems user-friendly", "Improve hardware only"]
+          "choices": [
+            "Increase system complexity",
+            "Replace humans",
+            "Make systems user-friendly",
+            "Improve hardware only"
+          ],
+          "answer": "C"
         },
         {
           "number": 2,
           "sourcePage": 31,
           "question": "Which interaction type uses voice commands?",
-          "choices": ["Gesture-based", "Voice interaction", "Menu-driven", "Form fill"]
+          "choices": [
+            "Gesture-based",
+            "Voice interaction",
+            "Menu-driven",
+            "Form fill"
+          ],
+          "answer": "B"
         },
         {
           "number": 3,
           "sourcePage": 31,
           "question": "Which element of UI design includes buttons, menus, and layouts?",
-          "choices": ["Environment", "Interface Design", "Task Flow", "Feedback"]
+          "choices": [
+            "Environment",
+            "Interface Design",
+            "Task Flow",
+            "Feedback"
+          ],
+          "answer": "B"
         },
         {
           "number": 4,
           "sourcePage": 31,
           "question": "What is wireframing used for?",
-          "choices": ["Final coding", "Testing hardware", "Designing layout", "Storing data"]
+          "choices": [
+            "Final coding",
+            "Testing hardware",
+            "Designing layout",
+            "Storing data"
+          ],
+          "answer": "C"
         },
         {
           "number": 5,
           "sourcePage": 31,
           "question": "What is the role of a prototype in HCI design?",
-          "choices": ["Final product release", "Early interactive model for testing ideas", "Marketing tool only", "Error prevention checklist"]
+          "choices": [
+            "Final product release",
+            "Early interactive model for testing ideas",
+            "Marketing tool only",
+            "Error prevention checklist"
+          ],
+          "answer": "B"
         },
         {
           "number": 6,
           "sourcePage": 31,
           "question": "What happens when feedback in an interface is weak?",
-          "choices": ["Users get clear guidance", "Users feel confused and uncertain", "Systems become more consistent", "Accessibility improves"]
+          "choices": [
+            "Users get clear guidance",
+            "Users feel confused and uncertain",
+            "Systems become more consistent",
+            "Accessibility improves"
+          ],
+          "answer": "B"
         },
         {
           "number": 7,
           "sourcePage": 31,
           "question": "Which factor makes systems harder to use?",
-          "choices": ["Consistency in design", "Clear navigation", "Inconsistent design", "Strong feedback"]
+          "choices": [
+            "Consistency in design",
+            "Clear navigation",
+            "Inconsistent design",
+            "Strong feedback"
+          ],
+          "answer": "C"
         },
         {
           "number": 8,
           "sourcePage": 32,
           "question": "What is the effect of high cognitive load in HCI?",
-          "choices": ["Users perform tasks faster", "Users become frustrated and make errors", "Systems become more adaptable", "Accessibility improves"]
+          "choices": [
+            "Users perform tasks faster",
+            "Users become frustrated and make errors",
+            "Systems become more adaptable",
+            "Accessibility improves"
+          ],
+          "answer": "B"
         },
         {
           "number": 9,
           "sourcePage": 32,
           "question": "What is the main goal of accessibility testing?",
-          "choices": ["To check system speed", "To ensure compatibility with devices", "To verify usability for people with disabilities", "To test network performance"]
+          "choices": [
+            "To check system speed",
+            "To ensure compatibility with devices",
+            "To verify usability for people with disabilities",
+            "To test network performance"
+          ],
+          "answer": "C"
         },
         {
           "number": 10,
           "sourcePage": 32,
           "question": "Why is usability testing important in HCI?",
-          "choices": ["To confuse users", "To identify problems before release", "To increase system errors", "To reduce accessibility"]
+          "choices": [
+            "To confuse users",
+            "To identify problems before release",
+            "To increase system errors",
+            "To reduce accessibility"
+          ],
+          "answer": "B"
         }
       ]
     },
@@ -76,61 +136,121 @@
           "number": 1,
           "sourcePage": 27,
           "question": "Which technique involves a \"paper execution\" of an algorithm to monitor how variable values change?",
-          "choices": ["Stepwise reasoning", "Big O Notation", "Trace table", "Modularization"]
+          "choices": [
+            "Stepwise reasoning",
+            "Big O Notation",
+            "Trace table",
+            "Modularization"
+          ],
+          "answer": "C"
         },
         {
           "number": 2,
           "sourcePage": 27,
           "question": "Stepwise reasoning is also known as:",
-          "choices": ["Syntax checking", "Logic verification", "Modular reasoning", "Recursive analysis"]
+          "choices": [
+            "Syntax checking",
+            "Logic verification",
+            "Modular reasoning",
+            "Recursive analysis"
+          ],
+          "answer": "B"
         },
         {
           "number": 3,
           "sourcePage": 27,
           "question": "Breaking an algorithm into smaller, independent parts like functions or classes is known as:",
-          "choices": ["Readability", "Efficiency", "Modularity", "Sorting"]
+          "choices": [
+            "Readability",
+            "Efficiency",
+            "Modularity",
+            "Sorting"
+          ],
+          "answer": "C"
         },
         {
           "number": 4,
           "sourcePage": 27,
           "question": "Which principle suggests that each module should focus on only one specific task?",
-          "choices": ["Single Responsibility Principle", "Short-Circuiting Principle", "Loose Coupling Principle", "Linear Logic Principle"]
+          "choices": [
+            "Single Responsibility Principle",
+            "Short-Circuiting Principle",
+            "Loose Coupling Principle",
+            "Linear Logic Principle"
+          ],
+          "answer": "A"
         },
         {
           "number": 5,
           "sourcePage": 27,
           "question": "\"velocity = distance / time\" is an example of good readability because of:",
-          "choices": ["Control flow simplicity", "Naming conventions", "Self-documentation", "Consistency"]
+          "choices": [
+            "Control flow simplicity",
+            "Naming conventions",
+            "Self-documentation",
+            "Consistency"
+          ],
+          "answer": "C"
         },
         {
           "number": 6,
           "sourcePage": 27,
           "question": "Algorithm efficiency is primarily measured in terms of:",
-          "choices": ["Clarity and Modularity", "Time and Space", "Number of comments and Indentation", "Programming language and Syntax"]
+          "choices": [
+            "Clarity and Modularity",
+            "Time and Space",
+            "Number of comments and Indentation",
+            "Programming language and Syntax"
+          ],
+          "answer": "B"
         },
         {
           "number": 7,
           "sourcePage": 27,
           "question": "The objective of \"Short-Circuiting\" in algorithm design is to:",
-          "choices": ["Add more conditions for better accuracy", "Terminate evaluation as soon as the required result is obtained", "Ensure every branch of code is executed", "Increase the complexity of the decision-making process"]
+          "choices": [
+            "Add more conditions for better accuracy",
+            "Terminate evaluation as soon as the required result is obtained",
+            "Ensure every branch of code is executed",
+            "Increase the complexity of the decision-making process"
+          ],
+          "answer": "B"
         },
         {
           "number": 8,
           "sourcePage": 28,
           "question": "In a linked list, each element is called a:",
-          "choices": ["Link", "Index", "Node", "Edge"]
+          "choices": [
+            "Link",
+            "Index",
+            "Node",
+            "Edge"
+          ],
+          "answer": "C"
         },
         {
           "number": 9,
           "sourcePage": 28,
           "question": "In a Graph data structure, what do the \"edges\" represent?",
-          "choices": ["The individual data items", "The starting point of the structure", "The connections between nodes", "The hierarchical levels"]
+          "choices": [
+            "The individual data items",
+            "The starting point of the structure",
+            "The connections between nodes",
+            "The hierarchical levels"
+          ],
+          "answer": "C"
         },
         {
           "number": 10,
           "sourcePage": 28,
           "question": "In a Queue data structure, what is the specific term for the process of adding an element to the \"rear\"?",
-          "choices": ["Push", "Pop", "Enqueue", "Dequeue"]
+          "choices": [
+            "Push",
+            "Pop",
+            "Enqueue",
+            "Dequeue"
+          ],
+          "answer": "C"
         }
       ]
     },
@@ -143,61 +263,121 @@
           "number": 1,
           "sourcePage": 30,
           "question": "The key characteristic of List in Python?",
-          "choices": ["Immutable", "Unordered", "Mutable", "Hashable"]
+          "choices": [
+            "Immutable",
+            "Unordered",
+            "Mutable",
+            "Hashable"
+          ],
+          "answer": "C"
         },
         {
           "number": 2,
           "sourcePage": 30,
           "question": "List with mixed datatype",
-          "choices": ["[\"apple\", 42, 3.142, True]", "(\"apple\", 42, 3.142, True)", "{\"apple\", 42, 3.142, True}", "Set([\"apple\", 42, 3.142, True])"]
+          "choices": [
+            "[\"apple\", 42, 3.142, True]",
+            "(\"apple\", 42, 3.142, True)",
+            "{\"apple\", 42, 3.142, True}",
+            "Set([\"apple\", 42, 3.142, True])"
+          ],
+          "answer": "A"
         },
         {
           "number": 3,
           "sourcePage": 30,
           "question": "Output of fruits=[\"apple\", \"banana\", \"cherry\"] Print( fruits[-1])?",
-          "choices": ["Apple", "Banana", "Cherry", "TypeError"]
+          "choices": [
+            "Apple",
+            "Banana",
+            "Cherry",
+            "TypeError"
+          ],
+          "answer": "C"
         },
         {
           "number": 4,
           "sourcePage": 30,
           "question": "data={\"geek\":10, \"for\":45, \"geeks\":90} print (\"geek\" in data) Output of the program is?",
-          "choices": ["10", "False", "True", "Error"]
+          "choices": [
+            "10",
+            "False",
+            "True",
+            "Error"
+          ],
+          "answer": "C"
         },
         {
           "number": 5,
           "sourcePage": 31,
           "question": "Correct way to create a set in python",
-          "choices": ["S={1, 2, 3}", "S=[1, 2, 3]", "S=(1, 2, 3)", "S={1:\"One\", 2:\"Two\", 3:\"Three\"}"]
+          "choices": [
+            "S={1, 2, 3}",
+            "S=[1, 2, 3]",
+            "S=(1, 2, 3)",
+            "S={1:\"One\", 2:\"Two\", 3:\"Three\"}"
+          ],
+          "answer": "A"
         },
         {
           "number": 6,
           "sourcePage": 31,
           "question": "Which exception occurs when accessing a missing dictionary key directly?",
-          "choices": ["TypeError", "IndexError", "KeyError", "ValueError"]
+          "choices": [
+            "TypeError",
+            "IndexError",
+            "KeyError",
+            "ValueError"
+          ],
+          "answer": "C"
         },
         {
           "number": 7,
           "sourcePage": 31,
           "question": "Which Data Structure is unordered and unindexed?",
-          "choices": ["List", "Tuple", "Dictionary", "Set"]
+          "choices": [
+            "List",
+            "Tuple",
+            "Dictionary",
+            "Set"
+          ],
+          "answer": "D"
         },
         {
           "number": 8,
           "sourcePage": 31,
           "question": "Which Built-in function returns the largest element?",
-          "choices": ["Max()", "High()", "Top()", "Large()"]
+          "choices": [
+            "max()",
+            "High()",
+            "Top()",
+            "Large()"
+          ],
+          "answer": "A"
         },
         {
           "number": 9,
           "sourcePage": 31,
           "question": "Which statement automatically closes files?",
-          "choices": ["Max()", "High()", "Top()", "Large()"]
+          "choices": [
+            "with open(...) as file:",
+            "file.close()",
+            "open()",
+            "read()"
+          ],
+          "answer": "A"
         },
         {
           "number": 10,
           "sourcePage": 31,
           "question": "Which method removes all elements from list?",
-          "choices": ["Delete()", "Clear()", "Remove()", "Pop()"]
+          "choices": [
+            "Delete()",
+            "Clear()",
+            "Remove()",
+            "Pop()"
+          ],
+          "answer": "B"
         }
       ]
     },
@@ -210,61 +390,121 @@
           "number": 1,
           "sourcePage": 21,
           "question": "Data Analysis is used to",
-          "choices": ["Delete Data", "Interpret Data", "Encrypt Data", "Compress Data"]
+          "choices": [
+            "Delete Data",
+            "Interpret Data",
+            "Encrypt Data",
+            "Compress Data"
+          ],
+          "answer": "B"
         },
         {
           "number": 2,
           "sourcePage": 21,
           "question": "Which library is commonly used for data analysis in Python?",
-          "choices": ["Numpy", "TensorFlow", "Flask", "Pandas"]
+          "choices": [
+            "Numpy",
+            "TensorFlow",
+            "Flask",
+            "Pandas"
+          ],
+          "answer": "D"
         },
         {
           "number": 3,
           "sourcePage": 21,
           "question": "Which among the following is not a data source?",
-          "choices": ["CSV", "Database", "Compiler", "API"]
+          "choices": [
+            "CSV",
+            "Database",
+            "Compiler",
+            "API"
+          ],
+          "answer": "C"
         },
         {
           "number": 4,
           "sourcePage": 21,
           "question": "The connector acts as a",
-          "choices": ["Storage", "Interface", "Output device", "Processor"]
+          "choices": [
+            "Storage",
+            "Interface",
+            "Output device",
+            "Processor"
+          ],
+          "answer": "B"
         },
         {
           "number": 5,
           "sourcePage": 21,
           "question": "Which comes first in the database connection?",
-          "choices": ["Execute Query", "Fetch results", "Import library", "Close Connection"]
+          "choices": [
+            "Execute Query",
+            "Fetch results",
+            "Import library",
+            "Close Connection"
+          ],
+          "answer": "C"
         },
         {
           "number": 6,
           "sourcePage": 22,
           "question": "What does a data frame represent in Pandas?",
-          "choices": ["A single value", "A one-dimensional array", "A two-dimensional table-like structure", "A graph"]
+          "choices": [
+            "A single value",
+            "A one-dimensional array",
+            "A two-dimensional table-like structure",
+            "A graph"
+          ],
+          "answer": "C"
         },
         {
           "number": 7,
           "sourcePage": 22,
           "question": "Which command is used to create a new graph figure in Matplotlib?",
-          "choices": ["plt.show()", "plt.plot()", "plt.figure()", "plt.draw()"]
+          "choices": [
+            "plt.show()",
+            "plt.plot()",
+            "plt.figure()",
+            "plt.draw()"
+          ],
+          "answer": "C"
         },
         {
           "number": 8,
           "sourcePage": 22,
           "question": "Which visualization is best for showing trends over time?",
-          "choices": ["Bar graph", "Pie chart", "Line graph", "Histogram"]
+          "choices": [
+            "Bar graph",
+            "Pie chart",
+            "Line graph",
+            "Histogram"
+          ],
+          "answer": "C"
         },
         {
           "number": 9,
           "sourcePage": 22,
           "question": "What does histogram mainly show?",
-          "choices": ["Categories comparison", "Relationship between variables", "Distribution of continuous data", "Percentage of whole"]
+          "choices": [
+            "Categories comparison",
+            "Relationship between variables",
+            "Distribution of continuous data",
+            "Percentage of whole"
+          ],
+          "answer": "C"
         },
         {
           "number": 10,
           "sourcePage": 22,
           "question": "Which measure of central tendency is most affected by extreme values?",
-          "choices": ["Median", "Mode", "Mean", "Range"]
+          "choices": [
+            "Median",
+            "Mode",
+            "Mean",
+            "Range"
+          ],
+          "answer": "C"
         }
       ]
     },
@@ -277,61 +517,121 @@
           "number": 1,
           "sourcePage": 19,
           "question": "Neural networks are inspired by the:",
-          "choices": ["Microprocessor", "Database", "IC (Integrated Circuit)", "Human Brain"]
+          "choices": [
+            "Microprocessor",
+            "Database",
+            "IC (Integrated Circuit)",
+            "Human Brain"
+          ],
+          "answer": "D"
         },
         {
           "number": 2,
           "sourcePage": 19,
           "question": "Deep learning is an advanced learning method related to:",
-          "choices": ["Neural networks", "Machine Learning", "Learning for hours", "Both a and b"]
+          "choices": [
+            "Neural networks",
+            "Machine Learning",
+            "Learning for hours",
+            "Both a and b"
+          ],
+          "answer": "D"
         },
         {
           "number": 3,
           "sourcePage": 19,
           "question": "Which layer receives data from outside the system?",
-          "choices": ["Output layer", "Hidden layer", "Input layer", "Bias layer"]
+          "choices": [
+            "Output layer",
+            "Hidden layer",
+            "Input layer",
+            "Bias layer"
+          ],
+          "answer": "C"
         },
         {
           "number": 4,
           "sourcePage": 19,
           "question": "Before a user can access a system, which process verifies the user's identity?",
-          "choices": ["Data theft", "Authentication", "Human error", "Translation"]
+          "choices": [
+            "Data theft",
+            "Authentication",
+            "Human error",
+            "Translation"
+          ],
+          "answer": "B"
         },
         {
           "number": 5,
           "sourcePage": 19,
           "question": "After a user is authenticated, which feature decides what actions the user is allowed to perform?",
-          "choices": ["Access control", "Malware", "Phishing", "Decryption"]
+          "choices": [
+            "Access control",
+            "Malware",
+            "Phishing",
+            "Decryption"
+          ],
+          "answer": "A"
         },
         {
           "number": 6,
           "sourcePage": 19,
           "question": "Which of the following is a collaboration tool?",
-          "choices": ["Google Docs", "Virus", "Firewall", "Malware"]
+          "choices": [
+            "Google Docs",
+            "Virus",
+            "Firewall",
+            "Malware"
+          ],
+          "answer": "A"
         },
         {
           "number": 7,
           "sourcePage": 19,
           "question": "Which AI-based technology is commonly used in smartphone face unlock systems?",
-          "choices": ["Mitigation", "Face recognition", "Firewall", "Recovery system"]
+          "choices": [
+            "Mitigation",
+            "Face recognition",
+            "Firewall",
+            "Recovery system"
+          ],
+          "answer": "B"
         },
         {
           "number": 8,
           "sourcePage": 19,
           "question": "Which technique can be used in banking to detect suspicious activities?",
-          "choices": ["Natural Language Processing", "Screen reader", "Fraud detection", "None of these"]
+          "choices": [
+            "Natural Language Processing",
+            "Screen reader",
+            "Fraud detection",
+            "None of these"
+          ],
+          "answer": "C"
         },
         {
           "number": 9,
           "sourcePage": 19,
           "question": "What type of attack tricks users into sharing their personal information?",
-          "choices": ["Phishing", "Encryption", "Backup and recovery", "Decryption"]
+          "choices": [
+            "Phishing",
+            "Encryption",
+            "Backup and recovery",
+            "Decryption"
+          ],
+          "answer": "A"
         },
         {
           "number": 10,
           "sourcePage": 20,
           "question": "What helps restore lost data after a system failure?",
-          "choices": ["Human error", "DoS", "Regular backups", "Data theft"]
+          "choices": [
+            "Human error",
+            "DoS",
+            "Regular backups",
+            "Data theft"
+          ],
+          "answer": "C"
         }
       ]
     },
@@ -344,61 +644,121 @@
           "number": 1,
           "sourcePage": 15,
           "question": "An entrepreneur is a person who:",
-          "choices": ["Avoids all risks", "Identifies problems and creates solutions", "Only works in an office", "Copies others blindly"]
+          "choices": [
+            "Avoids all risks",
+            "Identifies problems and creates solutions",
+            "Only works in an office",
+            "Copies others blindly"
+          ],
+          "answer": "B"
         },
         {
           "number": 2,
           "sourcePage": 15,
           "question": "Digital entrepreneurship mainly uses:",
-          "choices": ["Digital tools and platforms", "Only handwritten notices", "Only physical shops", "No technology"]
+          "choices": [
+            "Digital tools and platforms",
+            "Only handwritten notices",
+            "Only physical shops",
+            "No technology"
+          ],
+          "answer": "A"
         },
         {
           "number": 3,
           "sourcePage": 15,
           "question": "A prototype is created to:",
-          "choices": ["Hide the idea", "Test and improve the idea", "Finish the final product immediately", "Avoid feedback"]
+          "choices": [
+            "Hide the idea",
+            "Test and improve the idea",
+            "Finish the final product immediately",
+            "Avoid feedback"
+          ],
+          "answer": "B"
         },
         {
           "number": 4,
           "sourcePage": 16,
           "question": "A paper sketch of app screens is usually a:",
-          "choices": ["Low-fidelity prototype", "High-fidelity prototype", "Full MVP", "Final product"]
+          "choices": [
+            "Low-fidelity prototype",
+            "High-fidelity prototype",
+            "Full MVP",
+            "Final product"
+          ],
+          "answer": "A"
         },
         {
           "number": 5,
           "sourcePage": 16,
           "question": "The correct prototype cycle is:",
-          "choices": ["Build - Design - Test - Iterate", "Design - Build - Test - Iterate", "Test - Build - Design - Iterate", "Design - Iterate - Build - Stop"]
+          "choices": [
+            "Build - Design - Test - Iterate",
+            "Design - Build - Test - Iterate",
+            "Test - Build - Design - Iterate",
+            "Design - Iterate - Build - Stop"
+          ],
+          "answer": "B"
         },
         {
           "number": 6,
           "sourcePage": 16,
           "question": "An MVP should include:",
-          "choices": ["All possible features", "Only essential working features", "No working feature", "Only a logo"]
+          "choices": [
+            "All possible features",
+            "Only essential working features",
+            "No working feature",
+            "Only a logo"
+          ],
+          "answer": "B"
         },
         {
           "number": 7,
           "sourcePage": 16,
           "question": "The riskiest assumption should be tested:",
-          "choices": ["After spending all money", "At the end only", "As early as possible", "Never"]
+          "choices": [
+            "After spending all money",
+            "At the end only",
+            "As early as possible",
+            "Never"
+          ],
+          "answer": "C"
         },
         {
           "number": 8,
           "sourcePage": 16,
           "question": "A beachhead market is:",
-          "choices": ["All customers in the world", "A small focused group of first users", "Only competitors", "A final product design"]
+          "choices": [
+            "All customers in the world",
+            "A small focused group of first users",
+            "Only competitors",
+            "A final product design"
+          ],
+          "answer": "B"
         },
         {
           "number": 9,
           "sourcePage": 16,
           "question": "Feedback is useful because it:",
-          "choices": ["Shows what needs improvement", "Must always be ignored", "Makes testing unnecessary", "Removes all risk completely"]
+          "choices": [
+            "Shows what needs improvement",
+            "Must always be ignored",
+            "Makes testing unnecessary",
+            "Removes all risk completely"
+          ],
+          "answer": "A"
         },
         {
           "number": 10,
           "sourcePage": 16,
           "question": "Which tool can be used for a low-resource prototype?",
-          "choices": ["Paper and pencil", "Only expensive software", "Only final app store", "None"]
+          "choices": [
+            "Paper and pencil",
+            "Only expensive software",
+            "Only final app store",
+            "None"
+          ],
+          "answer": "A"
         }
       ]
     }

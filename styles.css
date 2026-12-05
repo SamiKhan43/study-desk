@@ -1130,3 +1130,29 @@ button:focus-visible, input:focus-visible, select:focus-visible, a:focus-visible
   .sidebar { background: #0d0f0e; }
   .reader-layout.reader-focus-mode { grid-template-columns: minmax(0, 1fr); }
 }
+
+/* Chapter MCQ practice UX refinements */
+.practice-heading { align-items: center; gap: 18px; }
+.practice-heading h1 { line-height: 1.2; }
+.question-progress { min-width: 112px; }
+.question-progress-label { display: block; margin-bottom: 5px; color: var(--muted); font-size: 10px; letter-spacing: .08em; text-transform: uppercase; }
+.question-map-item { min-width: 0; transition: background .15s ease, border-color .15s ease; }
+.question-map-item.was-wrong { border-color: #a66a62; color: #e1aaa1; background: #2a1c1a; }
+.answer-option { min-height: 52px; gap: 12px; padding: 12px 14px; border-radius: 8px; text-align: left; line-height: 1.5; }
+.answer-option .option-key { display: grid; width: 30px; height: 30px; flex: 0 0 30px; place-items: center; border-radius: 6px; font-weight: 700; }
+.mcq-card { border-radius: 12px; }
+.mcq-footer > div { flex-wrap: wrap; }
+@media (max-width: 620px) {
+  .practice-heading { align-items: center; }
+  .practice-heading h1 { font-size: 23px; }
+  .question-progress { min-width: 88px; font-size: 12px; }
+  .practice-grid { flex-direction: column; }
+  .question-map { display: flex; flex-wrap: nowrap; overflow-x: auto; overflow-y: hidden; gap: 6px; max-height: 58px; padding: 6px 2px; scrollbar-width: thin; }
+  .question-map-item { width: 36px; min-width: 36px; height: 36px; flex: 0 0 36px; aspect-ratio: auto; }
+  .mcq-card { padding: 18px 14px; border-radius: 12px; }
+  .mcq-card h2 { margin-bottom: 18px; line-height: 1.45; }
+  .mcq-footer { gap: 12px; }
+  .mcq-footer > div { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .mcq-footer > div .button { min-height: 42px; }
+  #check-answer, #practice-next { grid-column: 1 / -1; }
+}
