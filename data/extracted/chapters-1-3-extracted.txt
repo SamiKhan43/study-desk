@@ -5,10 +5,7 @@ Computer Science II – Exam Preparation
 BIEK Intermediate, Science General Group – prepared from the new textbook and the 2027
 model paper
 
-  Important: The questions below are informed predictions based on the model paper
-  and the textbook. They are not official questions and nothing is guaranteed to
-  appear. Units 4 onward will be added when uploaded. Answers use the textbook's
-  own terms. Where the textbook has no separate heading for a topic, this is stated.
+  Important: These are practice notes for the Class 12 Computer Science syllabus. The questions are selected for revision and are not guaranteed examination questions. Answers explain the relevant concepts in clear, board-appropriate language. Use the prescribed textbook and your teacher's instructions alongside these notes.
 
 
 
@@ -930,12 +927,12 @@ L6. Compare stepwise reasoning and pseudocode. Explain algorithm decomposition.
 
 **Example pseudocode:**
 
-\`\`\`text
+```text
 INPUT marks1, marks2, marks3
 SET total = marks1 + marks2 + marks3
 SET average = total / 3
 OUTPUT total, average
-\`\`\`
+```
 
 **Conclusion.** Pseudocode describes the steps of a solution, stepwise reasoning checks their logic, and decomposition makes a large problem easier to manage. Together they support clear algorithm design.
 
@@ -1410,14 +1407,14 @@ These functions can also be used with dictionaries. By default, min(), max() and
 
 **Example program:**
 
-\`\`\`python
+```python
 marks = [45, 22, 89, 34, 60]
 print("Number of students:", len(marks))
 print("Highest mark:", max(marks))
 print("Lowest mark:", min(marks))
 print("Total marks:", sum(marks))
 print("Sorted marks:", sorted(marks))
-\`\`\`
+```
 
 **Common list methods.** append() adds an item at the end, insert() adds an item at a position, remove() deletes a matching item, clear() empties the list, count() counts a value, index() finds its position, sort() arranges the list and reverse() reverses its order.
 
@@ -1429,40 +1426,40 @@ L4. Explain the Python data structures: list, tuple, set and dictionary.
 
 **1. List.** A list is an ordered and mutable collection. It is written inside square brackets and allows duplicate values and different data types.
 
-\`\`\`python
+```python
 subjects = ["English", "Physics", "English"]
 subjects.append("Computer Science")
 print(subjects[0])
-\`\`\`
+```
 
 A list is suitable when items may need to be added, removed or updated. It supports indexing and slicing.
 
 **2. Tuple.** A tuple is an ordered but immutable collection, usually written inside parentheses. Its values cannot be changed after creation, although it can contain duplicate values.
 
-\`\`\`python
+```python
 coordinates = (24.9, 67.0)
 print(coordinates[0])
-\`\`\`
+```
 
 Tuples are useful for values that should remain fixed, such as a pair of coordinates.
 
 **3. Set.** A set is a mutable collection of unique items. It is written using curly braces and does not support indexing because it is unordered.
 
-\`\`\`python
+```python
 colours = {"red", "blue", "red"}
 colours.add("green")
 print(colours)
-\`\`\`
+```
 
 The repeated value red is stored only once. Sets are useful for removing duplicates and performing union, intersection and difference operations.
 
 **4. Dictionary.** A dictionary stores data as key-value pairs. It is mutable and preserves insertion order. Keys must be unique and are used to retrieve their associated values.
 
-\`\`\`python
+```python
 student = {"name": "Sara", "marks": 85}
 student["grade"] = "A"
 print(student["name"])
-\`\`\`
+```
 
 Dictionaries are useful when each value needs a meaningful label, such as storing a student's name, roll number and marks.
 
@@ -1486,27 +1483,27 @@ L5. Describe functions with return values using suitable examples.
 
 **Example 1: Addition**
 
-\`\`\`python
+```python
 def add(a, b):
     result = a + b
     return result
 
 total = add(10, 5)
 print(total)
-\`\`\`
+```
 
 Here, a and b are parameters. When add(10, 5) is called, the function calculates 15 and returns it. The returned value is stored in total and displayed. The function can be called again with different arguments without rewriting the calculation.
 
 **Example 2: Finding an average**
 
-\`\`\`python
+```python
 def calculate_average(marks):
     total = sum(marks)
     return total / len(marks)
 
 average = calculate_average([70, 80, 90])
 print(average)
-\`\`\`
+```
 
 The function receives a list of marks, calculates their sum, divides it by the number of marks and returns the average. The caller does not need to know the internal steps to use the result.
 
@@ -1518,7 +1515,7 @@ L6. Write a Python program that stores student names in a list, records attendan
 
 **Explanation.** The program stores student names in a list and asks for each student's attendance status. It counts the students marked as present and then displays the total.
 
-\`\`\`python
+```python
 students = ["Ali", "Sara", "Ahmed", "Ayesha"]
 present_count = 0
 
@@ -1531,7 +1528,7 @@ absent_count = len(students) - present_count
 print("Total students:", len(students))
 print("Present:", present_count)
 print("Absent:", absent_count)
-\`\`\`
+```
 
 **Working.** The for loop visits each name in the list. The input() function receives the attendance status. If the answer is yes, the counter increases by one. After the loop, the number of absent students is calculated by subtracting the present count from the total number of students.
 
@@ -1543,22 +1540,22 @@ L7. Describe a grade-tracker project using file handling in Python.
 
 **1. Create the file.** Write mode (w) creates a file if it does not exist and replaces its previous content if it already exists.
 
-\`\`\`python
+```python
 with open("grades.txt", "w") as file:
     file.write("Ali: 75\n")
     file.write("Sara: 88\n")
-\`\`\`
+```
 
 **2. Add another student.** Append mode (a) adds new information at the end without removing existing records.
 
-\`\`\`python
+```python
 with open("grades.txt", "a") as file:
     file.write("Ahmed: 80\n")
-\`\`\`
+```
 
 **3. Read and calculate results.** Read mode (r) opens the file for reading. Each line is split at the colon to separate the student's name from the marks.
 
-\`\`\`python
+```python
 total = 0
 count = 0
 
@@ -1573,7 +1570,7 @@ if count > 0:
     average = total / count
     print("Total marks:", total)
     print("Average marks:", average)
-\`\`\`
+```
 
 **Working.** The with statement closes the file automatically after each operation. The strip() method removes the newline, split(":") separates the name and mark, and int() converts the mark from text into a number. A counter is used to calculate the average correctly.
 
@@ -1680,9 +1677,7 @@ slicing, exceptions.
 Third: career opportunities, Figma steps, definitions of GUI/CLI/VUI/NUI, set
 mathematical operations, dictionary views, infographic note.
 
-Still to come from the model paper (Units 4 onward): central tendency (mean, median,
-mode), missing values in pandas, database connection steps, neural networks and deep
-learning, and security threats and mitigation (Q7 long). Upload those units when ready.
+Units 4 and 5 are included in the Study Desk chapter collection. Their notes cover data analysis, database connectivity, Pandas, statistics, machine learning, neural networks, secure collaboration and computer security.
 
 
 
