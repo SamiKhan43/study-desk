@@ -313,6 +313,11 @@ function pdfTextToHtml(text) {
     const nodes = linkedListMatch[0].split(/\s*->\s*/).map((node) => node.trim());
     return `${pdfTextToHtml(before)}${linkedListDiagramMarkup(nodes)}${pdfTextToHtml(after)}`;
   }
+  // Some expanded exam answers use Markdown for code, tables and emphasis.
+  // Render those blocks with the same safe Markdown formatter used by Chapter 5.
+  if (/\x60\x60\x60|\*\*|^\s*\|.*\|\s*$/m.test(text)) {
+    return markdownToHtml(text);
+  }
   const headingNames = "(?:Introduction|Conclusion|Main characteristics|Types and applications|Stages of the cycle(?:\\s*\\([^)]*\\))?|1\\.\\s*Evaluation|2\\.\\s*Testing|Definition and role|Common growth rates|Repetitions and conditions|Scalability|Trace tables|Stepwise reasoning|Refinement for clarity|Refinement for efficiency|Types of files|Opening a file|Modes of file handling|Methods of the file object|Error handling|Components of a function|Types of functions|Functions with return values|Scope|Importance(?: of [A-Za-z ]+)?|Evaluation methods|Testing methods|Example)";
   const preparedText = text.replace(new RegExp(`^([ \\t]*)(${headingNames})[.:][ \\t]*(.*)$`, "gim"), (_match, indent, heading, rest) => `${indent}${heading}\n\n${rest}`);
   const cleanLines = preparedText.replace(/\f/g, "\n").split("\n").filter((line) => !/^\s*Page\s+\d+\s+of\s+\d+/i.test(line));
