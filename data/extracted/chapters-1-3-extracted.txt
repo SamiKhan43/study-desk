@@ -656,8 +656,7 @@ Q10. What is the Single Responsibility Principle (SRP)?
 
 
                                                                                            Page 47 of 66
-SRP says that each module should focus on one specific task. A function that handles
-several tasks mixes different pieces of logic and violates modularity.
+The Single Responsibility Principle states that each module or function should have one clear responsibility. For example, a function that calculates a student's average should perform the calculation, while another function can display the result. Keeping responsibilities separate makes a program easier to test, debug and update. A function that performs unrelated tasks becomes difficult to understand and maintain.
 
 Q11. How is readability of an algorithm evaluated?
 
@@ -686,9 +685,9 @@ Q13. Differentiate between linear and non-linear data structures.
  Array, linked list, stack, queue               Tree, graph
 
 
-Q14. Name the basic operations on data structures.
+Q14. Name and explain the basic operations on data structures.
 
-Insertion, deletion, traversal, searching and sorting.
+The basic operations are **insertion**, adding a new item; **deletion**, removing an item; **traversal**, visiting each item in a structure; **searching**, finding a required item; and **sorting**, arranging items in a particular order. These operations are used to manage data efficiently.
 
 Q15. What is short-circuiting?
 
@@ -718,17 +717,21 @@ branching from one starting point, the root (e.g. family tree, college organisat
 Graph: nodes connected by edges with no strict hierarchy (social network, road map,
 GPS).
 
-Q19. Name the three questions of the efficiency evaluation framework: Does it scale?
-What is the bottleneck? Is the cost worth it?
+Q19. State the three questions used to evaluate algorithm efficiency.
 
-Q20. State the efficiency grade of the three repetition types: linear loop O(n) good;
-logarithmic repetition O(log n) excellent; nested loops O(n²) poor.
+The three questions are: **Does it scale?** This checks how performance changes when the input becomes larger. **What is the bottleneck?** This identifies the part of the algorithm that takes the most time or uses the most resources. **Is the cost worth it?** This considers whether the improvement in speed justifies extra complexity, development effort or memory use.
 
-Q21. How do you retrieve data from an array? By index (0 to n−1); the index goes straight
-to the memory location, so no searching is needed, e.g. Array[2] = 20 .
+Q20. Compare the efficiency of linear, logarithmic and nested-loop repetition.
 
-Q22. Give two ways to retrieve data from a linked list: access by position and search by
-value (key). Both start at the head and move node by node.
+A **linear loop O(n)** performs work proportional to the number of input items, so doubling the input roughly doubles the work. **Logarithmic repetition O(log n)** reduces the remaining problem at each step, as in binary search, and grows very slowly. **Nested loops O(n²)** may compare each item with many others; doubling the input can make the work about four times greater. The best choice depends on the problem and input size.
+
+Q21. How is data retrieved from an array?
+
+Data is retrieved from an array by using its index, which identifies the position of an element. In a zero-based index, the first item is at index 0 and the last item is at index n−1. The required element can be accessed directly without checking all earlier elements. For example, if `Array = [10, 20, 30]`, then `Array[2]` returns 30.
+
+Q22. Explain two ways to retrieve data from a linked list.
+
+Data can be retrieved by **position** or by **value (key)**. In both cases, traversal normally starts at the head node and follows each node's link until the required position or value is reached. Unlike an array, a linked list does not normally provide direct access by index, so earlier nodes must be visited first.
 
 Q23. Why is binary search not always best? It works well only on sorted data and usually
 large lists; linear search is simpler and can be better for small or unsorted data.
@@ -1126,15 +1129,16 @@ anywhere in the program.
         return result
 
 
-Q4. Differentiate between local and global variables. (textbook exercise)
+Q4. Differentiate between local and global variables.
 
+| Local variable | Global variable |
+|---|---|
+| Declared inside a function. | Declared outside all functions. |
+| Normally accessible only within the function where it is created. | Can be accessed by functions and statements throughout the module, subject to scope rules. |
+| Usually exists while the function is running. | Remains available while the module is running. |
+| Example: `result` created inside `add()`. | Example: `taxRate` declared at the top of a program. |
 
- Local                                              Global
-
- Defined inside a function                          Defined outside all functions
-
- Usable only within that function (e.g. result ,    Usable anywhere in the program (e.g. x =
- a , b in add() )                                   10 )
+Local variables keep function data separate and reduce accidental changes. Global variables can be useful for shared values, but excessive use makes programs harder to test and maintain.
 
 
 Q5. What are the different modes in file handling? (textbook exercise)
@@ -1236,11 +1240,9 @@ possibly ending the program abnormally (e.g. opening a nonexistent file). It is 
 enclosing file operations in a try block and catching errors such as FileNotFoundError ,
 PermissionError or IOError in except blocks with a friendly message.
 
-Q15. List the common list methods.
+Q15. Name and explain common list methods in Python.
 
-len() , append() (add at end), insert(index, value) , remove(value) (ValueError if
-absent), clear() (removes all), count(value) , index(value) , sort() (ascending;
-reverse=True for descending), reverse() .
+`append(value)` adds an item at the end; `insert(index, value)` adds an item at a chosen position; `remove(value)` removes the first matching value; `clear()` removes all items; `count(value)` counts occurrences; `index(value)` returns the position of the first match; `sort()` arranges the list in order; and `reverse()` reverses the current order. The `len()` function returns the number of items. These operations help programmers manage list data.
 
 Q16. Give the advantages of lists, tuples and sets.
 
@@ -1264,17 +1266,21 @@ intersection {3,4} , difference {1,2} , symmetric difference {1,2,5,6} .
 line), readlines() (all lines at once), write("text") (add \n for new lines), close()
 (flushes the buffer and frees resources).
 
-Q19. Differentiate text and binary files. Text: human-readable characters, e.g. .txt , .csv ,
-.py . Binary: bytes, non-readable, for images, videos, programs, e.g. .jpg , .mp3 , .dat .
+Q19. Differentiate between text files and binary files.
 
-Q20. What are dictionary views? keys() , values() and items() (key-value pairs as
-tuples) return live view objects that update automatically when the dictionary changes.
+A **text file** stores information as readable characters and can usually be opened in a text editor. Examples include `.txt`, `.csv` and `.py` files. A **binary file** stores information as bytes in a format intended to be interpreted by a particular program. Examples include images, audio and executable files such as `.jpg` and `.mp3`. Text files are suitable for readable records, while binary files are used for data such as pictures and sound.
 
-Q21. Why is read() not efficient for large files? It loads the whole file into memory;
-reading line by line is better.
+Q20. What are dictionary views in Python?
 
-Q22. What is the use of end="" in print() ? It stops print from adding a new line after
-each output.
+Dictionary views are objects returned by the `keys()`, `values()` and `items()` methods. They provide a dynamic view of a dictionary's keys, values or key-value pairs. The `items()` method returns key-value pairs as tuples. A view reflects changes made to the dictionary, so it can be used to examine its current contents without creating a separate list.
+
+Q21. Why is the `read()` method not efficient for very large files?
+
+The `read()` method loads the entire file content into memory at once. If the file is very large, it may use a large amount of memory and slow down the program. Reading the file line by line processes a smaller portion at a time and is usually more suitable for large files.
+
+Q22. What is the use of `end=""` in the `print()` function?
+
+By default, `print()` moves the cursor to a new line after displaying a value. The `end` parameter changes what is printed at the end. When `end=""` is used, no extra character or new line is added, so the next output appears on the same line. It is useful when displaying file lines without adding unwanted blank lines.
 
 
 3B. Long questions with answers (10 marks each)
