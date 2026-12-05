@@ -317,31 +317,27 @@ Conclusion. Prototyping finds design problems early, saves time and cost, and en
 the final product meets users' needs.
 
 
-L3. Explain the components of HCI. (extension of model paper Q2-ii; can be
-asked as long)
-Write the introduction (HCI is the design of technology to serve people; also known as
-CHI or MMI), then explain the seven components as in Q1, adding for each its textbook
-example:
+L3. Explain the components of Human-Computer Interaction (HCI).
 
-   User: end users and stakeholders.
-   Computer system: hardware and software platform linking human actions to machine
-   responses.
-   User interaction: direct manipulation (dragging files), command-based (command
-   line), menu-driven (exam portal), form fill (online admission), conversational
-   (chatbots), gesture-based (swiping, VR), voice, context-aware (smart lights),
-   biometric (fingerprint), haptic (vibration), multimodal (voice plus touch).
-   Task: characteristics are task complexity, user knowledge and skills, and time
-   requirement.
-   User interface: GUI, CLI, touch, VUI and NUI.
-   Environment: e.g. an ATM; shaped by user, hardware, software, interface and
-   surroundings.
-   Feedback: system feedback ("Error: Incorrect password") and user feedback.
+**Introduction.** Human-Computer Interaction (HCI) is the study and design of the way people interact with computer systems. Its purpose is to make technology useful, understandable, efficient and comfortable for users. HCI involves seven main components.
 
+**1. User.** The user is the person who operates a computer system to complete a task. Users may have different levels of knowledge, experience and abilities. Stakeholders, such as clients or managers, are also concerned with the system and its results.
 
+**2. Computer system.** It includes the hardware and software that receive user input, process it and produce output. For example, an ATM uses a screen, keypad, card reader and banking software to provide services.
 
+**3. User interaction.** It is the method through which a person communicates with a computer. Examples include typing commands, selecting menu options, dragging files, touching a screen, speaking to a voice assistant and using gestures.
 
-                                                                                        Page 41 of 66
-Priority B
+**4. Task.** A task is the work a user wants to complete, such as booking a ticket, checking examination results or transferring money. The design should consider the task's complexity, the user's skills and the time required.
+
+**5. User interface.** The interface is the medium between the user and the computer. Common types include GUI, CLI, touch interface, VUI and NUI. A clear interface helps users understand available actions.
+
+**6. Environment.** The environment is the physical and social setting in which the system is used. Lighting, noise, available space, internet access and the presence of other people can affect interaction. An ATM, for example, should be usable in different lighting and weather conditions.
+
+**7. Feedback.** Feedback is the response that tells users what has happened after an action. A message such as 'Payment successful' confirms a transaction, while an error message explains that an action needs correction. Good feedback reduces confusion.
+
+**Conclusion.** These seven components work together. Understanding them helps designers develop computer systems that meet users' needs and provide a safe, accessible and effective experience.
+
+Priority B
 
 L4. Explain the accessibility principles in HCI.
 Introduction. Accessibility principles are HCI design guidelines that ensure digital
@@ -375,15 +371,37 @@ success), ethical responsibility (privacy, reduced bias, human well-being).
 
 
 Priority C
-L6. Differentiate between UI and UX with examples (use the table in Q4 and add the UI
-components list and the food-delivery app example). L7. Describe the role of prototypes
-in interface design (use L2).
 
+L6. Differentiate between User Interface (UI) and User Experience (UX) with examples.
 
+**Introduction.** UI and UX are related parts of interface design, but they describe different things. UI focuses on the elements through which a person interacts with a product, while UX focuses on the overall experience of using it.
 
+| User Interface (UI) | User Experience (UX) |
+|---|---|
+| Refers to the visual and interactive elements of a system. | Refers to the complete experience a person has while using the system. |
+| Includes buttons, menus, icons, colours, text fields and layout. | Includes ease of use, speed, accessibility, satisfaction and task completion. |
+| Focuses on how the product is presented and controlled. | Focuses on how well the product meets the user's needs. |
+| Example: the position, colour and label of a 'Place Order' button. | Example: whether a food-delivery app is easy to browse, order, pay and track delivery. |
 
-                                                                                        Page 42 of 66
-1C. Important MCQs
+**Conclusion.** A good UI supports a good UX, but UX also depends on factors such as performance, reliability and the complete task flow. Both are necessary for a successful product.
+
+L7. Describe the role of prototypes in interface design.
+
+**Introduction.** A prototype is an early model of a user interface. It is prepared before the final product so that the design can be examined and tested without building the complete system.
+
+**Main roles of a prototype.**
+1. **Shows the proposed design:** It demonstrates the arrangement of screens, buttons, menus and other interface elements.
+2. **Tests user interaction:** Users can try common tasks and show whether the navigation and controls are understandable.
+3. **Collects feedback:** Designers can ask users and stakeholders what works well and what causes difficulty.
+4. **Finds problems early:** Confusing layouts, missing steps and unsuitable controls can be corrected before development is completed.
+5. **Saves time and cost:** Fixing a design problem in an early prototype is usually easier than changing a finished application.
+6. **Supports communication:** A prototype gives designers, developers and clients a shared example of how the product is expected to work.
+
+**Example.** Before developing a student attendance application, a team may create screens for login, class selection, attendance marking and reports. Teachers and students test the screens and suggest improvements.
+
+**Conclusion.** Prototypes reduce uncertainty and help ensure that the final interface is practical and suitable for its intended users.
+
+1C. Important MCQs
 
 #    Question                             Options                              Answer
 
