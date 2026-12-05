@@ -193,27 +193,32 @@ for a digital product.
 
 
 Priority C – Additional preparation
-Q16. Write the five implications (importance) of HCI: enhance productivity, promotes
-inclusivity, drives innovation, economic impact, ethical responsibility.
+Q16. Explain five important implications of HCI.
 
-Q17. Name any four UI components: buttons, menus, icons, text fields, images and
-graphics, navigation bars, check boxes and radio buttons, sliders.
+Human-Computer Interaction has several important effects on the design and use of technology:
+1. **Productivity:** A clear interface helps users complete tasks quickly and reduces mistakes.
+2. **Inclusivity:** Accessible features such as screen readers and captions allow more people to use technology.
+3. **Innovation:** Better interaction encourages useful technologies such as voice assistants and touch interfaces.
+4. **Economic impact:** Easy-to-use products attract users, improve customer satisfaction and can increase business success.
+5. **Ethical responsibility:** Designers should consider privacy, fairness, safety and the effect of technology on people.
 
-Q18. What is Figma? A web-based tool used to design and collaborate on UI and
-prototypes; it works in a browser and helps create and test interactive designs.
+Q17. Name and explain any four user-interface components.
 
-Q19. Name the sensory channels of interaction: sight, touch, hearing, voice, spatial.
+Common UI components include **buttons**, which perform an action when selected; **menus**, which display available commands; **icons**, which represent functions or objects through symbols; and **text fields**, which allow users to enter information. Other components include navigation bars, check boxes, radio buttons, sliders, images and graphics. These components help users understand and operate a system.
 
-Q20. Define GUI, CLI, VUI, NUI and touch interface. GUI: uses windows, icons, menus. CLI:
-text commands typed by the user. Touch: tapping, swiping, pinching. VUI: spoken
-commands. NUI: gestures, body movement or immersive environments (VR headsets,
-Kinect).
+Q18. What is Figma? State its uses.
 
+Figma is a web-based interface design and prototyping tool. It allows designers to create screen layouts, add text and images, and connect screens to demonstrate how an application may work. Team members can collaborate on the same design and share it for feedback. It is useful for planning and testing an interface before the final application is developed.
 
+Q19. Name and explain the sensory channels used in interaction.
 
+The main sensory channels include **sight**, through which users read text and view images; **hearing**, through which they receive sounds and spoken messages; and **touch**, through which they use touchscreens or receive vibration feedback. Voice is also used as an input method, while spatial interaction involves body movement and gestures. Using more than one channel can make an interface easier to use.
 
-                                                                                          Page 38 of 66
-1B. Long questions with answers (10 marks each)
+Q20. Define GUI, CLI, VUI, NUI and touch interface.
+
+A **Graphical User Interface (GUI)** allows users to interact through windows, icons, menus and buttons. A **Command-Line Interface (CLI)** accepts typed text commands. A **Voice User Interface (VUI)** responds to spoken commands. A **Natural User Interface (NUI)** uses natural actions such as gestures or body movements. A **touch interface** allows users to tap, swipe or pinch a touchscreen. Each interface provides a different way for people to communicate with a computer.
+
+1B. Long questions with answers (10 marks each)
 
 Priority A
 
