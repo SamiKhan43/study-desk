@@ -278,7 +278,7 @@ These tools are widely used in education, offices and businesses.
 
 ---
 
-# PART 2: LONG QUESTIONS (8–10 MARKS)
+# PART 2: LONG QUESTIONS (10 MARKS)
 
 ## Q1. Explain the applications of Neural Networks and Deep Learning in different fields.
 
@@ -446,177 +446,173 @@ Secure collaboration creates a safe digital learning environment. It protects pe
 
 ### Introduction
 
-A security threat is any activity or situation that can damage a computer system, expose confidential information or interrupt normal operations. Understanding common security threats helps users protect their devices and information.
+A security threat is any activity or situation that can damage a computer system, expose confidential information or interrupt normal operations. Threats may come from harmful software, dishonest online activities, unauthorized users or careless actions. Understanding these threats helps individuals and organizations protect their devices and information.
 
 ### 1. Malware
 
-Malware is harmful software designed to damage computer systems, steal information or gain unauthorized access. Viruses, worms, spyware and ransomware are common types of malware.
+Malware is harmful software designed to damage computer systems, steal information or gain unauthorized access. Common types include viruses, worms, spyware, ransomware and Trojan horses. Malware may cause data loss, slow system performance or expose private information.
 
 ### 2. Phishing
 
-Phishing is a technique in which attackers use fake emails, messages or websites to trick users into sharing confidential information such as passwords and banking details.
+Phishing is a technique in which attackers use fake emails, messages or websites to trick people into sharing confidential information such as passwords, banking details and OTP codes. These messages often appear to come from a trusted organization and may create a false sense of urgency.
 
 ### 3. Unauthorized Access
 
-Unauthorized access occurs when someone enters a computer system, account or file without proper permission.
+Unauthorized access occurs when a person enters a computer system, account or file without proper permission. It may happen when passwords are weak, accounts are shared carelessly or security controls are not properly maintained. For example, accessing another person's email account without permission is unauthorized access.
 
-For example, accessing another person's email account without their permission is unauthorized access.
+### 4. Data Theft
 
-### 4. Data Theft and Identity Theft
+Data theft means copying, taking or transferring information without the owner's permission. Stolen information may include personal details, examination records, business documents or financial information. It can cause financial loss and damage the privacy of individuals.
 
-Data theft means stealing or copying information without permission. Identity theft occurs when someone uses another person's personal information to pretend to be that person.
+### 5. Identity Theft
 
-For example, stolen personal information may be misused to create fake accounts.
+Identity theft occurs when someone uses another person's personal information to pretend to be that person. For example, stolen identity details may be used to create a fake account or attempt an unauthorized transaction. Identity theft can harm a person's reputation and financial security.
 
-### 5. Denial of Service Attack
+### 6. Denial of Service (DoS) Attack
 
-A Denial of Service attack occurs when a computer system or website receives excessive unwanted requests and becomes unavailable to legitimate users.
+A Denial of Service attack attempts to make a website or computer service unavailable to genuine users by overwhelming it with excessive requests or traffic. The service may become very slow or stop responding. This can interrupt online classes, banking services or business websites.
 
-It can interrupt online services and prevent users from accessing important information.
+### 7. Human Error
 
-### 6. Human Error
+Human error refers to mistakes made by users that create security problems. Examples include using weak passwords, opening suspicious attachments, sharing confidential information with the wrong person or deleting important files accidentally. Even a well-protected system can be put at risk by careless use.
 
-Human error refers to mistakes made by users that may create security problems. Examples include using weak passwords, deleting important files or sending confidential information to the wrong person.
+### Effects of Security Threats
+
+Security threats can lead to loss of important data, financial damage, privacy violations, interruption of services and reduced trust in digital systems. Organizations may also need time and money to restore affected systems.
 
 ### Conclusion
 
-Security threats can cause financial loss, data damage and privacy problems. Users and organizations should follow proper security practices to protect their computer systems.
-
----
+Computer security threats take different forms, but they can all affect the confidentiality, integrity and availability of information. Users should understand these threats and follow safe practices to reduce the risk of damage.
 
 ## Q5. Explain the methods used to identify security threats.
 
 ### Introduction
 
-Identifying security threats means recognizing signs that a computer system, network or stored information may be at risk. Early identification helps users and organizations take appropriate action before serious damage occurs.
-
-Important signs of security threats include:
+Identifying security threats means recognizing signs that a computer system, network or stored information may be at risk. Early identification helps users and organizations investigate a problem and take suitable action before serious damage occurs.
 
 ### 1. Unusual Computer Behaviour
 
-Unexpected slow performance, frequent errors, unknown programs and missing files may indicate malware or other security problems.
+Unexpected slow performance, frequent errors, unknown programs, repeated crashes or missing files may indicate malware or another security problem. Users should compare current behaviour with the normal operation of the computer.
 
-### 2. Failed Login Attempts
+### 2. Failed or Unusual Login Attempts
 
-Repeated failed login attempts or unfamiliar account activity may indicate attempts to access an account without permission.
+Repeated failed login attempts, login alerts from unfamiliar devices or access at unusual times may indicate attempts to enter an account without permission. Account activity records can help users recognize suspicious access.
 
 ### 3. Suspicious Messages
 
-Unexpected emails and messages containing unknown links, suspicious attachments or unusual requests may be signs of phishing.
+Unexpected emails and messages containing unfamiliar links, suspicious attachments or unusual requests may be signs of phishing. Spelling mistakes, misleading sender names and requests for passwords or OTP codes should be treated carefully.
 
 ### 4. Unexpected Data Changes
 
-Unexplained changes, deletion or movement of important files may indicate unauthorized access or data misuse.
+Unexplained changes, deletion, renaming or movement of important files may indicate unauthorized access, malware or accidental misuse. Comparing files with earlier copies and checking version history can help identify changes.
 
-### 5. Unusual Network Traffic
+### 5. Unusual Network Activity
 
-A sudden increase in network activity or unexpected data transfers may indicate a security problem.
+A sudden increase in network traffic, unexpected connections or unusual data transfers may indicate a security issue. Network monitoring tools can help administrators examine such activity.
 
-### 6. Unsafe Downloads
+### 6. Security Software Warnings
 
-Downloading programs from unknown websites or using unverified files can introduce malware into a computer system.
+Warnings from antivirus software or a firewall may indicate a harmful file, suspicious connection or unsafe activity. Users should read the warning and follow the organization's security procedure rather than ignoring it.
 
-### 7. Weak User Practices
+### 7. Unsafe Downloads and Unknown Programs
 
-Weak passwords, careless file sharing and sharing confidential information can increase security risks.
+New programs from untrusted sources, unexpected browser extensions or unfamiliar applications may introduce security risks. Users should check where software comes from and whether it is approved before installing it.
+
+### 8. Weak User Practices
+
+Weak passwords, sharing login details, leaving accounts open on shared computers and careless file sharing increase security risks. Reviewing user practices can reveal weaknesses before they are misused.
+
+### Importance of Early Identification
+
+Early identification allows a user or administrator to report the issue, protect important files, review account activity and reduce further damage. It is easier to manage a small problem when it is noticed promptly.
 
 ### Conclusion
 
-Regular monitoring, careful examination of messages and responsible computer usage help identify security threats at an early stage.
-
----
+Security threats can be identified by monitoring computer behaviour, account activity, messages, files and network traffic. Careful observation and regular checks help protect systems and information.
 
 ## Q6. Explain different mitigation techniques used to protect computer systems.
 
 ### Introduction
 
-Mitigation techniques are security measures used to prevent cyberattacks, reduce security risks and protect computer systems and information from damage.
-
-The following techniques are commonly used.
+Mitigation techniques are security measures used to prevent cyberattacks, reduce security risks and protect computer systems and information from damage. No single measure provides complete protection, so users should combine several methods.
 
 ### 1. Antivirus Software
 
-Antivirus software detects, blocks and removes harmful programs such as viruses, worms and spyware. It should be updated regularly to protect against new threats.
+Antivirus software detects, blocks and removes harmful programs such as viruses, worms and spyware. It should be kept updated so that it can recognize newer threats. Users should also run regular scans when required.
 
 ### 2. Strong Passwords
 
-Strong passwords help prevent unauthorized access to accounts and computer systems. A strong password should contain a suitable combination of letters, numbers and special characters.
+Strong passwords help prevent unauthorized access to accounts and computer systems. A password should be difficult to guess and should not be reused across important accounts. Users should avoid sharing passwords with others.
 
-### 3. Two-Factor Authentication
+### 3. Two-Factor Authentication (2FA)
 
-Two-Factor Authentication adds an extra layer of security by requiring two different forms of verification. For example, a user may enter a password and then provide an OTP received on a registered device.
+Two-Factor Authentication adds an extra layer of security by requiring two different forms of verification. For example, a user may enter a password and then confirm the login using a code or approval on a registered device. This makes account access harder for an unauthorized person.
 
 ### 4. Firewalls
 
-Firewalls monitor and control incoming and outgoing network traffic. They help block suspicious connections and prevent unauthorized access to computer networks.
+Firewalls monitor and control incoming and outgoing network traffic according to security rules. They help block suspicious connections and reduce unauthorized access to a computer or network. A firewall should be configured appropriately for the system in which it is used.
 
-### 5. User Awareness
+### 5. User Awareness and Safe Practices
 
-Users should be educated about safe online practices. They should avoid suspicious links, unsafe downloads and sharing confidential information with unknown people.
+Users should learn how to recognize phishing messages, avoid suspicious links and attachments, use trusted software sources and protect their login details. Awareness is important because many security incidents begin with a careless action.
 
 ### 6. Data Encryption
 
-Encryption converts readable information into coded form so that unauthorized people cannot easily understand it. It helps protect sensitive data during storage and transmission.
+Encryption converts readable information into coded form so that unauthorized people cannot easily understand it. It helps protect sensitive information while it is stored or transferred. The information can be read again by an authorized person with the required key.
 
 ### 7. Regular Backups
 
-Regular backups create additional copies of important information. If the original data is lost, damaged or deleted, it can be restored using these backup copies.
+Regular backups create additional copies of important information and store them separately from the original data. If files are lost, damaged or deleted, they can be restored from a backup. Backups should be checked periodically to make sure they can be used.
+
+### 8. Software and System Updates
+
+Updates fix known weaknesses, correct errors and improve security. Users should install updates from trusted sources and avoid using unsupported software whenever possible.
+
+### 9. Access Control
+
+Access control gives users only the permissions needed for their responsibilities. For example, students may be allowed to view a shared document while teachers can edit it. Limiting permissions reduces accidental changes and unauthorized access.
 
 ### Conclusion
 
-Using antivirus software, strong passwords, firewalls, encryption and regular backups helps reduce security risks and maintain the safety of computer systems.
-
----
+Antivirus software, strong passwords, 2FA, firewalls, encryption, backups, updates and user awareness work together to reduce security risks. Regular use of these measures helps keep computer systems and information safer.
 
 ## Q7. Explain Equity and Equal Access in Digital Collaboration Tools. Why are they important?
 
 ### Introduction
 
-Equity and Equal Access are important principles in digital collaboration. They ensure that people can use digital tools, communicate and participate in online activities without facing unfair barriers.
+Equity and Equal Access are important principles in digital collaboration. They help ensure that people can use digital tools, communicate and participate in online activities without facing unfair barriers. Equal access provides the same opportunity to use resources, while equity provides additional support when different users need it.
 
 ### 1. Equal Access
 
-Equal access means providing everyone with the same opportunity to use digital tools, resources and services.
+Equal access means providing everyone with the same opportunity to use digital tools, resources and services. In education, this may mean giving all students access to the same online learning platform, course material and class announcements.
 
-For example, a college provides all students with access to the same online learning platform and study materials.
+For example, a college may provide every student with an account for its learning management system so that all students can view lessons and submit assignments.
 
 ### 2. Equity
 
-Equity means providing additional support according to individual needs so that everyone gets a fair opportunity to participate.
+Equity means providing support according to individual needs so that everyone has a fair opportunity to participate. Different users may face different barriers, so the same arrangement may not be suitable for everyone.
 
-For example, a student with hearing difficulties may need captions during online lectures, while a student with a weak internet connection may need downloadable study materials.
+For example, a student with hearing difficulties may need captions during online lectures, while a student with a weak internet connection may need downloadable notes or recorded lessons.
 
 ### Importance of Equity and Equal Access
 
-**1. Providing Need-Based Support**
+**1. Provides fair learning opportunities.** Students should be able to reach learning materials and take part in class activities regardless of their personal circumstances. Equal access helps make the same basic resources available to everyone.
 
-Equity ensures that users receive suitable assistance according to their individual needs.
+**2. Removes barriers to participation.** Accessibility features, language support and alternative formats help users who may otherwise have difficulty using a digital platform.
 
-**2. Removing Barriers to Participation**
+**3. Supports different abilities.** Captions, screen readers, keyboard navigation and adjustable text help people with different physical and sensory needs participate in online work.
 
-It reduces difficulties caused by disabilities, language differences, location and lack of digital resources.
+**4. Helps students with limited internet access.** Downloadable documents, compressed resources and recorded lessons can help students who cannot remain connected to a live class for the entire session.
 
-**3. Enabling Active Participation**
+**5. Encourages teamwork.** When all members can access shared documents and communication tools, they can contribute to group assignments and discussions more effectively.
 
-It allows people to participate in online discussions, group assignments and other collaborative activities.
+**6. Builds an inclusive environment.** Respecting different needs helps users feel that their participation matters. It also encourages cooperation and reduces the risk of excluding people from digital activities.
 
-**4. Supporting Different Learning Needs**
-
-Digital platforms should provide flexible learning methods, including videos, written notes and audio materials.
-
-**5. Promoting Fair Use of Technology**
-
-Equal access ensures that users are not unfairly prevented from using digital tools and educational resources.
-
-**6. Creating a Balanced Learning Environment**
-
-Equity and equal access help create an environment in which everyone receives fair opportunities and appropriate support.
+**7. Improves the usefulness of digital tools.** Platforms designed for different users are more practical and easier to use in a wider range of situations.
 
 ### Conclusion
 
-Equity and equal access are necessary for inclusive digital education. They ensure that all students can benefit from technology according to their needs and abilities.
-
----
+Equity and equal access are necessary for inclusive digital education and collaboration. Equal access makes resources available to everyone, while equity provides suitable support to overcome individual barriers. Together, they help all users participate fairly and benefit from technology.
 
 # PART 3: IMPORTANT DIFFERENCES
 

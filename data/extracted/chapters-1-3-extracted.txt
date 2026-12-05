@@ -5,10 +5,7 @@ Computer Science II – Exam Preparation
 BIEK Intermediate, Science General Group – prepared from the new textbook and the 2027
 model paper
 
-  Important: The questions below are informed predictions based on the model paper
-  and the textbook. They are not official questions and nothing is guaranteed to
-  appear. Units 4 onward will be added when uploaded. Answers use the textbook's
-  own terms. Where the textbook has no separate heading for a topic, this is stated.
+  Important: These are practice notes for the Class 12 Computer Science syllabus. The questions are selected for revision and are not guaranteed examination questions. Answers explain the relevant concepts in clear, board-appropriate language. Use the prescribed textbook and your teacher's instructions alongside these notes.
 
 
 
@@ -193,27 +190,32 @@ for a digital product.
 
 
 Priority C – Additional preparation
-Q16. Write the five implications (importance) of HCI: enhance productivity, promotes
-inclusivity, drives innovation, economic impact, ethical responsibility.
+Q16. Explain five important implications of HCI.
 
-Q17. Name any four UI components: buttons, menus, icons, text fields, images and
-graphics, navigation bars, check boxes and radio buttons, sliders.
+Human-Computer Interaction has several important effects on the design and use of technology:
+1. **Productivity:** A clear interface helps users complete tasks quickly and reduces mistakes.
+2. **Inclusivity:** Accessible features such as screen readers and captions allow more people to use technology.
+3. **Innovation:** Better interaction encourages useful technologies such as voice assistants and touch interfaces.
+4. **Economic impact:** Easy-to-use products attract users, improve customer satisfaction and can increase business success.
+5. **Ethical responsibility:** Designers should consider privacy, fairness, safety and the effect of technology on people.
 
-Q18. What is Figma? A web-based tool used to design and collaborate on UI and
-prototypes; it works in a browser and helps create and test interactive designs.
+Q17. Name and explain any four user-interface components.
 
-Q19. Name the sensory channels of interaction: sight, touch, hearing, voice, spatial.
+Common UI components include **buttons**, which perform an action when selected; **menus**, which display available commands; **icons**, which represent functions or objects through symbols; and **text fields**, which allow users to enter information. Other components include navigation bars, check boxes, radio buttons, sliders, images and graphics. These components help users understand and operate a system.
 
-Q20. Define GUI, CLI, VUI, NUI and touch interface. GUI: uses windows, icons, menus. CLI:
-text commands typed by the user. Touch: tapping, swiping, pinching. VUI: spoken
-commands. NUI: gestures, body movement or immersive environments (VR headsets,
-Kinect).
+Q18. What is Figma? State its uses.
 
+Figma is a web-based interface design and prototyping tool. It allows designers to create screen layouts, add text and images, and connect screens to demonstrate how an application may work. Team members can collaborate on the same design and share it for feedback. It is useful for planning and testing an interface before the final application is developed.
 
+Q19. Name and explain the sensory channels used in interaction.
 
+The main sensory channels include **sight**, through which users read text and view images; **hearing**, through which they receive sounds and spoken messages; and **touch**, through which they use touchscreens or receive vibration feedback. Voice is also used as an input method, while spatial interaction involves body movement and gestures. Using more than one channel can make an interface easier to use.
 
-                                                                                          Page 38 of 66
-1B. Long questions with answers (10 marks each)
+Q20. Define GUI, CLI, VUI, NUI and touch interface.
+
+A **Graphical User Interface (GUI)** allows users to interact through windows, icons, menus and buttons. A **Command-Line Interface (CLI)** accepts typed text commands. A **Voice User Interface (VUI)** responds to spoken commands. A **Natural User Interface (NUI)** uses natural actions such as gestures or body movements. A **touch interface** allows users to tap, swipe or pinch a touchscreen. Each interface provides a different way for people to communicate with a computer.
+
+1B. Long questions with answers (10 marks each)
 
 Priority A
 
@@ -317,73 +319,100 @@ Conclusion. Prototyping finds design problems early, saves time and cost, and en
 the final product meets users' needs.
 
 
-L3. Explain the components of HCI. (extension of model paper Q2-ii; can be
-asked as long)
-Write the introduction (HCI is the design of technology to serve people; also known as
-CHI or MMI), then explain the seven components as in Q1, adding for each its textbook
-example:
+L3. Explain the components of Human-Computer Interaction (HCI).
 
-   User: end users and stakeholders.
-   Computer system: hardware and software platform linking human actions to machine
-   responses.
-   User interaction: direct manipulation (dragging files), command-based (command
-   line), menu-driven (exam portal), form fill (online admission), conversational
-   (chatbots), gesture-based (swiping, VR), voice, context-aware (smart lights),
-   biometric (fingerprint), haptic (vibration), multimodal (voice plus touch).
-   Task: characteristics are task complexity, user knowledge and skills, and time
-   requirement.
-   User interface: GUI, CLI, touch, VUI and NUI.
-   Environment: e.g. an ATM; shaped by user, hardware, software, interface and
-   surroundings.
-   Feedback: system feedback ("Error: Incorrect password") and user feedback.
+**Introduction.** Human-Computer Interaction (HCI) is the study and design of the way people interact with computer systems. Its purpose is to make technology useful, understandable, efficient and comfortable for users. HCI involves seven main components.
 
+**1. User.** The user is the person who operates a computer system to complete a task. Users may have different levels of knowledge, experience and abilities. Stakeholders, such as clients or managers, are also concerned with the system and its results.
 
+**2. Computer system.** It includes the hardware and software that receive user input, process it and produce output. For example, an ATM uses a screen, keypad, card reader and banking software to provide services.
 
+**3. User interaction.** It is the method through which a person communicates with a computer. Examples include typing commands, selecting menu options, dragging files, touching a screen, speaking to a voice assistant and using gestures.
 
-                                                                                        Page 41 of 66
-Priority B
+**4. Task.** A task is the work a user wants to complete, such as booking a ticket, checking examination results or transferring money. The design should consider the task's complexity, the user's skills and the time required.
+
+**5. User interface.** The interface is the medium between the user and the computer. Common types include GUI, CLI, touch interface, VUI and NUI. A clear interface helps users understand available actions.
+
+**6. Environment.** The environment is the physical and social setting in which the system is used. Lighting, noise, available space, internet access and the presence of other people can affect interaction. An ATM, for example, should be usable in different lighting and weather conditions.
+
+**7. Feedback.** Feedback is the response that tells users what has happened after an action. A message such as 'Payment successful' confirms a transaction, while an error message explains that an action needs correction. Good feedback reduces confusion.
+
+**Conclusion.** These seven components work together. Understanding them helps designers develop computer systems that meet users' needs and provide a safe, accessible and effective experience.
+
+Priority B
 
 L4. Explain the accessibility principles in HCI.
-Introduction. Accessibility principles are HCI design guidelines that ensure digital
-systems can be used by people with diverse physical, sensory and cognitive abilities. They
-belong to inclusive design.
 
- 1. High contrast: text and pictures stand out against the background. Example: black
-    text on a white background in a railway app helps passengers read in bright sunlight.
- 2. Readable fonts: clear, simple fonts with proper size and spacing. Example: a school
-    website using large, clean Calibri for homework instructions.
- 3. Colour-blind friendly design: do not rely on colour alone; add symbols or labels.
-    Example: a traffic app showing coloured routes with text labels.
- 4. Inclusive navigation: more than one way to move around. Example: using the Tab key
-    to move between options for those who cannot use a mouse; screen-reader support.
- 5. Multimodal detection (sight, sound, touch): information presented in different
-    formats. Example: video with captions for hearing-impaired students; phone vibration
-    alerts.
+**Introduction.** Accessibility in Human-Computer Interaction means designing computer systems and digital services so that people with different physical, sensory and cognitive abilities can use them. An accessible interface removes unnecessary barriers and allows more users to take part in digital activities.
 
-Conclusion. Together these principles remove barriers and promote equal use of
-technology.
+**1. High contrast.** Text and important interface elements should be easy to distinguish from the background. Good contrast helps users read information in different lighting conditions and supports people with limited vision. For example, dark text on a light background is generally easier to read than two similar shades.
 
+**2. Readable fonts.** Text should use clear fonts, suitable sizes, proper spacing and understandable language. Very small or decorative text can make instructions difficult to read. A school website should present notices and assignment details in a clear and readable style.
 
-L5. Explain the importance of HCI. (textbook exercise)
-HCI makes machines approachable and usable and turns complex technology into
-everyday tools. Good design (touchscreens, clear learning apps) makes technology
-simple and enjoyable; poor design (unclear buttons on medical devices, websites
-crowded with ads) causes confusion and risk. Implications: enhance productivity (faster
-work, fewer mistakes), promote inclusivity (screen readers, voice commands), drive
-innovation (AR/VR, AI, IoT depend on HCI), economic impact (adoption, loyalty, market
-success), ethical responsibility (privacy, reduced bias, human well-being).
+**3. Colour-blind friendly design.** Information should not depend on colour alone. Designers can use labels, shapes, patterns or symbols along with colour. For example, a traffic application can mark routes with both colours and written labels so that users can distinguish them.
 
+**4. Inclusive navigation.** Users should be able to move through an interface using suitable methods. Keyboard navigation, clear headings, descriptive links and screen-reader support help people who cannot use a mouse or who rely on assistive technology.
+
+**5. Multimodal interaction.** Important information can be provided through more than one channel, such as sight, sound and touch. Captions support users who cannot hear audio, while spoken instructions or vibration alerts can help users who may not notice a visual message.
+
+**6. Clear feedback and error messages.** The system should explain whether an action has succeeded and how to correct a problem. Messages should use simple language and should not rely only on colour to indicate an error.
+
+**Importance of accessibility.** Accessible design increases participation, improves usability for a wider range of people and makes digital services more inclusive. It can also make systems easier for everyone to use, including people using a device in a noisy or low-light environment.
+
+**Conclusion.** Accessibility should be considered throughout interface design and testing. High contrast, readable text, inclusive navigation and multiple forms of feedback help create systems that more people can use independently.
+
+L5. Explain the importance of Human-Computer Interaction (HCI).
+
+**Introduction.** Human-Computer Interaction is important because computer systems are designed for people to use. HCI studies users, their tasks and the way they communicate with technology. Good HCI makes systems easier to learn, more efficient and more suitable for real needs.
+
+**1. Improves usability.** A well-designed interface is simple to understand and allows users to complete tasks without unnecessary effort. Clear menus, readable text and familiar controls make a system easier to use.
+
+**2. Increases productivity.** When common actions are easy to find and the system gives clear feedback, users can complete work more quickly and make fewer mistakes. For example, a well-organized examination portal helps students find their results without confusion.
+
+**3. Promotes accessibility and inclusion.** HCI encourages designers to consider users with different abilities. Features such as screen readers, captions, keyboard navigation and voice commands help more people access digital services.
+
+**4. Reduces errors and frustration.** Clear instructions, consistent controls and helpful error messages guide users and prevent avoidable mistakes. A confirmation message before deleting an important record can prevent accidental loss.
+
+**5. Encourages innovation.** HCI supports the design of new ways to interact with technology, including touchscreens, voice assistants, gesture controls and virtual-reality systems. These methods can make tasks more natural and convenient.
+
+**6. Supports business success.** Users are more likely to continue using a product when it is reliable and easy to operate. Good user experience can improve customer satisfaction, trust and the reputation of an organization.
+
+**7. Encourages ethical design.** Designers must consider privacy, safety, fairness and the effect of technology on people. A system should explain important actions and avoid misleading users.
+
+**Conclusion.** HCI connects the capabilities of computers with human needs. By improving usability, accessibility, productivity and trust, it helps create technology that is useful and responsible.
 
 Priority C
-L6. Differentiate between UI and UX with examples (use the table in Q4 and add the UI
-components list and the food-delivery app example). L7. Describe the role of prototypes
-in interface design (use L2).
 
+L6. Differentiate between User Interface (UI) and User Experience (UX) with examples.
 
+**Introduction.** UI and UX are related parts of interface design, but they describe different things. UI focuses on the elements through which a person interacts with a product, while UX focuses on the overall experience of using it.
 
+| User Interface (UI) | User Experience (UX) |
+|---|---|
+| Refers to the visual and interactive elements of a system. | Refers to the complete experience a person has while using the system. |
+| Includes buttons, menus, icons, colours, text fields and layout. | Includes ease of use, speed, accessibility, satisfaction and task completion. |
+| Focuses on how the product is presented and controlled. | Focuses on how well the product meets the user's needs. |
+| Example: the position, colour and label of a 'Place Order' button. | Example: whether a food-delivery app is easy to browse, order, pay and track delivery. |
 
-                                                                                        Page 42 of 66
-1C. Important MCQs
+**Conclusion.** A good UI supports a good UX, but UX also depends on factors such as performance, reliability and the complete task flow. Both are necessary for a successful product.
+
+L7. Describe the role of prototypes in interface design.
+
+**Introduction.** A prototype is an early model of a user interface. It is prepared before the final product so that the design can be examined and tested without building the complete system.
+
+**Main roles of a prototype.**
+1. **Shows the proposed design:** It demonstrates the arrangement of screens, buttons, menus and other interface elements.
+2. **Tests user interaction:** Users can try common tasks and show whether the navigation and controls are understandable.
+3. **Collects feedback:** Designers can ask users and stakeholders what works well and what causes difficulty.
+4. **Finds problems early:** Confusing layouts, missing steps and unsuitable controls can be corrected before development is completed.
+5. **Saves time and cost:** Fixing a design problem in an early prototype is usually easier than changing a finished application.
+6. **Supports communication:** A prototype gives designers, developers and clients a shared example of how the product is expected to work.
+
+**Example.** Before developing a student attendance application, a team may create screens for login, class selection, attendance marking and reports. Teachers and students test the screens and suggest improvements.
+
+**Conclusion.** Prototypes reduce uncertainty and help ensure that the final interface is practical and suitable for its intended users.
+
+1C. Important MCQs
 
 #    Question                             Options                              Answer
 
@@ -627,8 +656,7 @@ Q10. What is the Single Responsibility Principle (SRP)?
 
 
                                                                                            Page 47 of 66
-SRP says that each module should focus on one specific task. A function that handles
-several tasks mixes different pieces of logic and violates modularity.
+The Single Responsibility Principle states that each module or function should have one clear responsibility. For example, a function that calculates a student's average should perform the calculation, while another function can display the result. Keeping responsibilities separate makes a program easier to test, debug and update. A function that performs unrelated tasks becomes difficult to understand and maintain.
 
 Q11. How is readability of an algorithm evaluated?
 
@@ -639,9 +667,7 @@ and naming style).
 
 Q12. What is a data structure? Name its two classes.
 
-A data structure is a systematic way of organising, storing and managing data so that it
-can be accessed, modified and processed efficiently. Classes: linear (arrays, linked lists,
-stacks, queues) and non-linear (trees, graphs).
+A data structure is a systematic way of organizing and storing data so that it can be accessed, modified and processed efficiently. It helps arrange information according to the operations a program needs to perform. Data structures are broadly classified as **linear** and **non-linear**. Linear structures arrange items in a sequence, such as arrays, linked lists, stacks and queues. Non-linear structures organize data in relationships or hierarchies, such as trees and graphs.
 
 Q13. Differentiate between linear and non-linear data structures.
 
@@ -657,20 +683,17 @@ Q13. Differentiate between linear and non-linear data structures.
  Array, linked list, stack, queue               Tree, graph
 
 
-Q14. Name the basic operations on data structures.
+Q14. Name and explain the basic operations on data structures.
 
-Insertion, deletion, traversal, searching and sorting.
+The basic operations are **insertion**, adding a new item; **deletion**, removing an item; **traversal**, visiting each item in a structure; **searching**, finding a required item; and **sorting**, arranging items in a particular order. These operations are used to manage data efficiently.
 
 Q15. What is short-circuiting?
 
-An efficiency goal in which evaluation stops as soon as the required result is obtained,
-instead of checking every condition or branch. It saves unnecessary computation.
+Short-circuiting is a method of evaluating logical expressions in which evaluation stops as soon as the final result is known. For example, in an AND expression, if the first condition is false, the remaining condition does not need to be checked. Similarly, in an OR expression, a true first condition makes further checking unnecessary. It saves time and avoids unnecessary operations.
 
 Q16. What are the key considerations for assessing algorithm efficiency?
 
-Efficiency is measured in terms of time and space (how fast it runs and how much
-memory it uses). Key considerations: number of steps, number of conditions, number of
-repetitions.
+Algorithm efficiency is mainly measured in terms of **time complexity** and **space complexity**. Time complexity describes how the number of operations grows as the input size increases, while space complexity describes the memory required. Other useful considerations include the number of steps, conditions and repetitions. An efficient algorithm should use reasonable time and memory while still producing the correct result.
 
 Q17. Define a linked list. What is a node?
 
@@ -684,26 +707,29 @@ holding the address of the next node. The first node is the head; the last point
 
 
 Priority C – Additional preparation
-Q18. Define tree, root and graph (nodes/vertices and edges). Tree: data in a hierarchy
-branching from one starting point, the root (e.g. family tree, college organisation chart).
-Graph: nodes connected by edges with no strict hierarchy (social network, road map,
-GPS).
+Q18. Define tree, root and graph with examples.
 
-Q19. Name the three questions of the efficiency evaluation framework: Does it scale?
-What is the bottleneck? Is the cost worth it?
+A **tree** is a non-linear data structure that organizes elements in a hierarchy. The **root** is the topmost node from which the other nodes branch. For example, a college organization chart may show the principal, departments and staff in a tree structure. A **graph** is a collection of vertices (nodes) connected by edges. It does not need to follow a hierarchy; a road map and a social network are common examples.
 
-Q20. State the efficiency grade of the three repetition types: linear loop O(n) good;
-logarithmic repetition O(log n) excellent; nested loops O(n²) poor.
+Q19. State the three questions used to evaluate algorithm efficiency.
 
-Q21. How do you retrieve data from an array? By index (0 to n−1); the index goes straight
-to the memory location, so no searching is needed, e.g. Array[2] = 20 .
+The three questions are: **Does it scale?** This checks how performance changes when the input becomes larger. **What is the bottleneck?** This identifies the part of the algorithm that takes the most time or uses the most resources. **Is the cost worth it?** This considers whether the improvement in speed justifies extra complexity, development effort or memory use.
 
-Q22. Give two ways to retrieve data from a linked list: access by position and search by
-value (key). Both start at the head and move node by node.
+Q20. Compare the efficiency of linear, logarithmic and nested-loop repetition.
 
-Q23. Why is binary search not always best? It works well only on sorted data and usually
-large lists; linear search is simpler and can be better for small or unsorted data.
+A **linear loop O(n)** performs work proportional to the number of input items, so doubling the input roughly doubles the work. **Logarithmic repetition O(log n)** reduces the remaining problem at each step, as in binary search, and grows very slowly. **Nested loops O(n²)** may compare each item with many others; doubling the input can make the work about four times greater. The best choice depends on the problem and input size.
 
+Q21. How is data retrieved from an array?
+
+Data is retrieved from an array by using its index, which identifies the position of an element. In a zero-based index, the first item is at index 0 and the last item is at index n−1. The required element can be accessed directly without checking all earlier elements. For example, if `Array = [10, 20, 30]`, then `Array[2]` returns 30.
+
+Q22. Explain two ways to retrieve data from a linked list.
+
+Data can be retrieved by **position** or by **value (key)**. In both cases, traversal normally starts at the head node and follows each node's link until the required position or value is reached. Unlike an array, a linked list does not normally provide direct access by index, so earlier nodes must be visited first.
+
+Q23. Why is binary search not always the best searching method?
+
+Binary search requires the data to be sorted before searching, so arranging an unsorted list may require extra time. It is useful for large sorted collections because it repeatedly divides the search area in half. For a small or unsorted list, linear search is often simpler because it checks items one by one and does not require sorting. The suitable method depends on the data and the task.
 
 2B. Long questions with answers (10 marks each)
 
@@ -844,65 +870,106 @@ large data.
 
 Priority B
 
-L4. Explain how algorithms are analysed for correctness (trace tables and
-stepwise reasoning).
-An algorithm is correct if its output matches the expected results for a given input, and
-analysing correctness means showing that it gives the intended output for all valid inputs.
+L4. Explain how algorithms are analysed for correctness using trace tables and stepwise reasoning.
 
-Trace tables. Explain the definition, purpose (dry running, debugging, validation) and
-components, then give a worked trace: the textbook counts soldiers with height between
-1.57 and 1.91 m using AllHeights = [1.91, 2.01, 1.87, 1.57, 1.48] . Result: 1.91 True
-(Total 1), 2.01 False, 1.87 True (2), 1.57 True (3), 1.48 False; final Total = 3.
+**Introduction.** An algorithm is correct when it produces the expected result for every valid input. Correctness can be checked by manually tracing the steps and by reasoning about the logic of the algorithm.
 
-Stepwise reasoning. Break the algorithm into logical sections and verify its state at each
-stage. Check: does it start in a valid state? Does it handle all cases? Are the conditions
-correct? If the loop is correct at the start of an iteration, does it stay correct at the end?
-Example: sum of 1 to N: Sum starts at 0, the loop adds each number, so after the loop Sum
-holds the total. Normal case N = 5 gives 15; edge case N = 0 gives 0.
+**1. Trace table.** A trace table records the values of variables as an algorithm runs. It is useful for dry running, finding logical errors and confirming the output. A trace table normally contains columns for variables, input values, conditions and output.
 
+**Worked example.** Consider the list [1.91, 2.01, 1.87, 1.57, 1.48]. The algorithm counts values between 1.57 m and 1.91 m, including both limits.
 
+| Height | Condition (1.57 <= height <= 1.91) | Total |
+|---:|---|---:|
+| 1.91 | True | 1 |
+| 2.01 | False | 1 |
+| 1.87 | True | 2 |
+| 1.57 | True | 3 |
+| 1.48 | False | 3 |
 
+The final total is **3**, so three values satisfy the condition.
 
-                                                                                                  Page 52 of 66
-Add the comparison table from Q2.
+**2. Stepwise reasoning.** Stepwise reasoning divides an algorithm into logical stages and checks whether each stage produces the correct state. The programmer checks the initial values, conditions, loop behaviour and final result. It is especially useful when an algorithm has several connected steps.
 
+**Example: sum of numbers from 1 to N.** Set Total = 0, then add each number from 1 to N. For N = 5, the total becomes 1 + 2 + 3 + 4 + 5 = 15. For N = 0, the loop does not run and the result remains 0. These checks show that the algorithm handles both a normal case and an edge case.
 
-L5. Explain how clarity and efficiency of an algorithm can be refined.
-Refinement for clarity: use meaningful names ( average = totalSum / totalItems , not
-c = t / n ); break into modules (e.g. a Factorial(A) function, or FindAverage calling
-CalculateSum ); improve structure and indentation; add short, meaningful comments
-only where needed.
+**Difference.** A trace table records variable values in columns during execution, while stepwise reasoning explains why each stage is logically correct. Both methods help detect errors before a program is used.
 
-Refinement for efficiency: (i) reduce unnecessary steps, e.g. in bubble sort the largest
-value settles at the end after each pass, so the inner loop can shrink; (ii) use better
-algorithms that fit the situation (binary search for sorted data, linear search for small or
-unsorted data); (iii) avoid re-computing values by storing and reusing results (variables,
-memoization, caching); (iv) use appropriate data structures (arrays for direct access,
-hash tables for key lookup, trees and graphs for relationships).
+**Conclusion.** Trace tables provide a visible record of execution, and stepwise reasoning checks the logic behind it. Using both gives stronger confidence in an algorithm's correctness.
 
+L5. Explain how the clarity and efficiency of an algorithm can be refined.
 
-L6. Compare stepwise reasoning and pseudocode; explain algorithm
-decomposition. (textbook exercise 4-i, 4-ii)
+**Introduction.** Algorithm refinement means improving a solution so that it is easier to understand, maintain and execute. Refinement should preserve the correct result while improving the way the steps are written or performed.
 
-  The supplied pages do not define pseudocode or have a section on "algorithm
-  decomposition" under that name. The closest textbook content is stepwise reasoning
-  (2.1.2) and modularity (2.2.1, breaking an algorithm into smaller independent parts
-  such as functions). Prepare this question from those sections only; ask your teacher
-  whether a separate part of the book covers it.
+**A. Refinement for clarity**
+1. **Use meaningful names:** Choose names such as totalMarks and average instead of unclear names such as x and y.
+2. **Divide the solution into modules:** Separate a large task into smaller functions, each with one responsibility. For example, one function can calculate a total and another can calculate an average.
+3. **Keep the structure simple:** Use clear indentation and avoid unnecessary nesting of conditions and loops.
+4. **Use helpful comments:** Add short comments where the purpose of a step is not obvious. Comments should explain the reason, not repeat the code.
 
+**B. Refinement for efficiency**
+1. **Remove unnecessary operations:** Avoid repeating calculations or checking values that do not need to be checked again.
+2. **Choose a suitable algorithm:** Binary search is suitable for sorted data, while linear search can be simpler for small or unsorted lists.
+3. **Reuse calculated results:** Store a value when it will be needed again instead of calculating it repeatedly.
+4. **Choose a suitable data structure:** Arrays allow direct access by index, while linked lists can be useful when frequent insertion and deletion are required.
+5. **Reduce repeated work in loops:** For example, a bubble-sort implementation can shorten the inner loop after each pass because the largest remaining value has moved to its final position.
 
-Priority C
-L7. Explain how to identify data structures in problem scenarios (linear: grades array,
-playlist linked list, undo stack, printer queue; non-linear: college hierarchy tree, GPS
-graph) and use the table: "next/previous" → array or linked list; "parent/child" → tree; first-
-come, first-served → queue; connections/relationships → graph; reverse order of entry →
-stack.
+**Conclusion.** Clear algorithms are easier to read and maintain, while efficient algorithms use time and memory sensibly. Good refinement aims to achieve both without changing the required result.
 
+L6. Compare stepwise reasoning and pseudocode. Explain algorithm decomposition.
 
+**Introduction.** Algorithms can be planned and checked in different ways before they are converted into a program. Stepwise reasoning, pseudocode and decomposition help organize the solution and make its logic clear.
 
+**Stepwise reasoning** is the process of dividing a solution into logical stages and checking the state and result at each stage. It focuses on why the steps are correct.
 
-                                                                                         Page 53 of 66
-2C. Important MCQs
+**Pseudocode** is an informal, language-independent way of writing an algorithm using simple statements that resemble programming instructions. It shows the order of operations without requiring the exact syntax of Python or another language.
+
+| Stepwise reasoning | Pseudocode |
+|---|---|
+| Explains and verifies the logic stage by stage. | Represents the algorithm as an ordered set of instructions. |
+| Focuses on checking conditions, states and correctness. | Focuses on describing what the computer should do. |
+| May be written as explanations or logical checks. | Commonly uses words such as INPUT, SET, IF, ELSE, WHILE and OUTPUT. |
+
+**Algorithm decomposition** means dividing a complex problem into smaller, manageable sub-problems. Each part can be designed and tested separately, then combined to form the complete solution. For example, a student-result program can be divided into input marks, calculate total, calculate average, assign grade and display result.
+
+**Example pseudocode:**
+
+```text
+INPUT marks1, marks2, marks3
+SET total = marks1 + marks2 + marks3
+SET average = total / 3
+OUTPUT total, average
+```
+
+**Conclusion.** Pseudocode describes the steps of a solution, stepwise reasoning checks their logic, and decomposition makes a large problem easier to manage. Together they support clear algorithm design.
+
+L7. Explain how suitable data structures are identified in different problem scenarios.
+
+**Introduction.** A data structure is a way of organizing data so that it can be stored, accessed and modified efficiently. The correct structure is selected by considering how the data is related and which operations are performed most often.
+
+**1. Array.** An array is suitable when items are stored in an ordered sequence and are often accessed by position. For example, a class's examination marks can be stored in an array, where each student's mark is accessed by an index.
+
+**2. Linked list.** A linked list is useful when items form a sequence and insertion or deletion is frequent. A music playlist can be represented as linked nodes, where each node stores a song and a link to the next item.
+
+**3. Stack.** A stack follows Last-In, First-Out (LIFO). The most recently added item is removed first. It is suitable for undo operations, browser history and reversing a sequence of actions.
+
+**4. Queue.** A queue follows First-In, First-Out (FIFO). The first item added is the first item removed. It is suitable for printer jobs, ticket lines and tasks waiting for processing.
+
+**5. Tree.** A tree represents hierarchical relationships using parent and child nodes. Examples include a college organization chart and folders arranged in directories.
+
+**6. Graph.** A graph represents relationships or connections between nodes. It is useful for road maps, social networks and routes between locations.
+
+| Clue in the problem | Suitable structure |
+|---|---|
+| Direct access by position | Array |
+| Frequent insertion or deletion in a sequence | Linked list |
+| Most recent item must be processed first | Stack |
+| First-come, first-served processing | Queue |
+| Parent-child hierarchy | Tree |
+| Many-to-many connections or routes | Graph |
+
+**Conclusion.** The choice depends on the arrangement of data and the operations required. Selecting a suitable structure can make a solution simpler and more efficient.
+
+2C. Important MCQs
 
 #    Question                                    Answer
 
@@ -1056,15 +1123,16 @@ anywhere in the program.
         return result
 
 
-Q4. Differentiate between local and global variables. (textbook exercise)
+Q4. Differentiate between local and global variables.
 
+| Local variable | Global variable |
+|---|---|
+| Declared inside a function. | Declared outside all functions. |
+| Normally accessible only within the function where it is created. | Can be accessed by functions and statements throughout the module, subject to scope rules. |
+| Usually exists while the function is running. | Remains available while the module is running. |
+| Example: `result` created inside `add()`. | Example: `taxRate` declared at the top of a program. |
 
- Local                                              Global
-
- Defined inside a function                          Defined outside all functions
-
- Usable only within that function (e.g. result ,    Usable anywhere in the program (e.g. x =
- a , b in add() )                                   10 )
+Local variables keep function data separate and reduce accidental changes. Global variables can be useful for shared values, but excessive use makes programs harder to test and maintain.
 
 
 Q5. What are the different modes in file handling? (textbook exercise)
@@ -1111,9 +1179,7 @@ dictionaries).
 Priority B – Important
 Q8. What is a function? Why are functions used?
 
-A function is a reusable block of code that performs a specific task and is created with
-the def keyword. Functions are used for code reusability, modularity, readability and
-maintainability; they avoid duplicate code.
+A function is a named, reusable block of code that performs a particular task. In Python, a user-defined function is created with the def keyword and runs when it is called. Functions help avoid repeating the same instructions in different parts of a program. They improve code reusability, modularity, readability and maintenance. For example, a function can calculate a student's average whenever it is needed.
 
 Q9. Write the key components of a function.
 
@@ -1128,9 +1194,7 @@ to the caller.
 
 Q10. Differentiate between built-in and user-defined functions.
 
-Built-in functions are predefined in Python, e.g. len() , range() , sum() . User-defined
-functions are written by the programmer, e.g. check_even_odd(num) , which prints Even
-or Odd and can be called repeatedly instead of rewriting the code.
+**Built-in functions** are already provided by Python and can be used directly, such as len(), range() and sum(). **User-defined functions** are created by programmers with the def keyword to perform tasks needed by a program. For example, a programmer may define check_even_odd(number) to check whether a value is even or odd. Built-in functions save effort for common operations, while user-defined functions organize the program's own logic.
 
 Q11. Name the common built-in functions used with data structures.
 
@@ -1166,11 +1230,9 @@ possibly ending the program abnormally (e.g. opening a nonexistent file). It is 
 enclosing file operations in a try block and catching errors such as FileNotFoundError ,
 PermissionError or IOError in except blocks with a friendly message.
 
-Q15. List the common list methods.
+Q15. Name and explain common list methods in Python.
 
-len() , append() (add at end), insert(index, value) , remove(value) (ValueError if
-absent), clear() (removes all), count(value) , index(value) , sort() (ascending;
-reverse=True for descending), reverse() .
+`append(value)` adds an item at the end; `insert(index, value)` adds an item at a chosen position; `remove(value)` removes the first matching value; `clear()` removes all items; `count(value)` counts occurrences; `index(value)` returns the position of the first match; `sort()` arranges the list in order; and `reverse()` reverses the current order. The `len()` function returns the number of items. These operations help programmers manage list data.
 
 Q16. Give the advantages of lists, tuples and sets.
 
@@ -1194,17 +1256,21 @@ intersection {3,4} , difference {1,2} , symmetric difference {1,2,5,6} .
 line), readlines() (all lines at once), write("text") (add \n for new lines), close()
 (flushes the buffer and frees resources).
 
-Q19. Differentiate text and binary files. Text: human-readable characters, e.g. .txt , .csv ,
-.py . Binary: bytes, non-readable, for images, videos, programs, e.g. .jpg , .mp3 , .dat .
+Q19. Differentiate between text files and binary files.
 
-Q20. What are dictionary views? keys() , values() and items() (key-value pairs as
-tuples) return live view objects that update automatically when the dictionary changes.
+A **text file** stores information as readable characters and can usually be opened in a text editor. Examples include `.txt`, `.csv` and `.py` files. A **binary file** stores information as bytes in a format intended to be interpreted by a particular program. Examples include images, audio and executable files such as `.jpg` and `.mp3`. Text files are suitable for readable records, while binary files are used for data such as pictures and sound.
 
-Q21. Why is read() not efficient for large files? It loads the whole file into memory;
-reading line by line is better.
+Q20. What are dictionary views in Python?
 
-Q22. What is the use of end="" in print() ? It stops print from adding a new line after
-each output.
+Dictionary views are objects returned by the `keys()`, `values()` and `items()` methods. They provide a dynamic view of a dictionary's keys, values or key-value pairs. The `items()` method returns key-value pairs as tuples. A view reflects changes made to the dictionary, so it can be used to examine its current contents without creating a separate list.
+
+Q21. Why is the `read()` method not efficient for very large files?
+
+The `read()` method loads the entire file content into memory at once. If the file is very large, it may use a large amount of memory and slow down the program. Reading the file line by line processes a smaller portion at a time and is usually more suitable for large files.
+
+Q22. What is the use of `end=""` in the `print()` function?
+
+By default, `print()` moves the cursor to a new line after displaying a value. The `end` parameter changes what is printed at the end. When `end=""` is used, no extra character or new line is added, so the next output appears on the same line. It is useful when displaying file lines without adding unwanted blank lines.
 
 
 3B. Long questions with answers (10 marks each)
@@ -1331,81 +1397,189 @@ Conclusion. Functions form the basis of modular and clean program design.
 Priority B
 
 L3. Discuss common built-in functions used with Python data structures.
-(textbook exercise 4-i)
-Introduce them as functions that work on lists, tuples, sets and dictionaries to do common
-jobs. Present the table with a short example for each.
 
+**Introduction.** Python provides built-in functions that make it easier to examine and process collections such as lists, tuples and sets. They reduce the amount of code needed for common operations.
 
- Function     Purpose                                 Works on
+| Function | Purpose | Example |
+|---|---|---|
+| len() | Returns the number of items. | len([4, 7, 9]) gives 3. |
+| min() | Returns the smallest item. | min([4, 7, 9]) gives 4. |
+| max() | Returns the largest item. | max([4, 7, 9]) gives 9. |
+| sum() | Adds numeric items. | sum([4, 7, 9]) gives 20. |
+| sorted() | Returns a new sorted list. | sorted([9, 4, 7]) gives [4, 7, 9]. |
 
-  min()       Returns smallest element                List, tuple, set, dictionary
+These functions can also be used with dictionaries. By default, min(), max() and sorted() operate on dictionary keys; use dictionary.values() when the required operation is on values. sum() is normally applied to numeric values, for example sum(marks.values()).
 
-  max()       Returns largest element                 List, tuple, set, dictionary
+**Example program:**
 
-  len()       Counts elements                         List, tuple, set, dictionary
+```python
+marks = [45, 22, 89, 34, 60]
+print("Number of students:", len(marks))
+print("Highest mark:", max(marks))
+print("Lowest mark:", min(marks))
+print("Total marks:", sum(marks))
+print("Sorted marks:", sorted(marks))
+```
 
-  sum()       Adds numeric elements                   List, tuple, set, dictionary values
+**Common list methods.** append() adds an item at the end, insert() adds an item at a position, remove() deletes a matching item, clear() empties the list, count() counts a value, index() finds its position, sort() arranges the list and reverse() reverses its order.
 
-  sorted()    Returns sorted elements (as a list)     List, tuple, set, dictionary
+**Conclusion.** Built-in functions and list methods simplify collection handling and help programmers write shorter, clearer programs.
 
+L4. Explain the Python data structures: list, tuple, set and dictionary.
 
-Example: s = {5, 1, 9, 3, 7} gives len(s) = 5, min(s) = 1, max(s) = 9, sum(s) = 25,
-sorted(s) = [1, 3, 5, 7, 9] . Also mention the list methods ( append , insert ,
-remove , clear , count , index , sort , reverse ) and the activity of finding the largest
-number in [45, 22, 89, 34, 60] .
+**Introduction.** Python provides built-in data structures to store and organize collections of values. The four commonly used structures are lists, tuples, sets and dictionaries. They differ in ordering, mutability and the way items are accessed.
 
+**1. List.** A list is an ordered and mutable collection. It is written inside square brackets and allows duplicate values and different data types.
 
-L4. Explain the Python data structures: list, tuple, set and dictionary. (textbook
-3.1; covers exercise 4-iv)
-For each, write: definition, syntax, an example, key properties, a short program
-(indexing/slicing/traversal where applicable) and advantages.
+```python
+subjects = ["English", "Physics", "English"]
+subjects.append("Computer Science")
+print(subjects[0])
+```
 
+A list is suitable when items may need to be added, removed or updated. It supports indexing and slicing.
 
-              List                  Tuple           Set                       Dictionary
+**2. Tuple.** A tuple is an ordered but immutable collection, usually written inside parentheses. Its values cannot be changed after creation, although it can contain duplicate values.
 
- Brackets      [ ]                   ( )            { }                       {key: value}
+```python
+coordinates = (24.9, 67.0)
+print(coordinates[0])
+```
 
- Ordered      Yes                   Yes             No                        Yes (insertion
-                                                                              order)
+Tuples are useful for values that should remain fixed, such as a pair of coordinates.
 
- Mutable      Yes                   No              Yes                       Yes
+**3. Set.** A set is a mutable collection of unique items. It is written using curly braces and does not support indexing because it is unordered.
 
- Duplicates   Allowed               Allowed         Not allowed               Duplicate keys not
-                                                                              allowed
+```python
+colours = {"red", "blue", "red"}
+colours.add("green")
+print(colours)
+```
 
+The repeated value red is stored only once. Sets are useful for removing duplicates and performing union, intersection and difference operations.
 
+**4. Dictionary.** A dictionary stores data as key-value pairs. It is mutable and preserves insertion order. Keys must be unique and are used to retrieve their associated values.
 
+```python
+student = {"name": "Sara", "marks": 85}
+student["grade"] = "A"
+print(student["name"])
+```
 
-                                                                                               Page 63 of 66
-                 List                  Tuple    Set                     Dictionary
+Dictionaries are useful when each value needs a meaningful label, such as storing a student's name, roll number and marks.
 
- Indexed         Yes                   Yes      No                      By key
+**Comparison of the four structures**
 
- Typical         Collections that      Fixed    Unique items, set       Mapping keys to
- use             change                data     operations              values
+| Property | List | Tuple | Set | Dictionary |
+|---|---|---|---|---|
+| Brackets | [ ] | ( ) | { } | {key: value} |
+| Ordered | Yes | Yes | No | Yes, insertion order |
+| Mutable | Yes | No | Yes | Yes |
+| Duplicates | Allowed | Allowed | Not stored | Keys must be unique |
+| Access | By index | By index | Membership/iteration | By key |
 
+**Traversing collections.** Lists and tuples can be traversed with a for loop. Sets can also be traversed, but their order should not be relied upon. Dictionaries can be traversed using keys(), values() or items() to access keys, values or key-value pairs.
 
-List traversal: for num in nums: , for i in range(len(nums)): , or a while loop with
-an index. Dictionary traversal: keys, values, or key-value pairs with items() .
+**Conclusion.** Lists are useful for changeable sequences, tuples for fixed collections, sets for unique values and dictionaries for labelled data. The choice depends on how the information must be stored and used.
 
-Small program (word frequency, textbook 3.1.7): word_freq[word] =
-word_freq.get(word, 0) + 1 counts each word; max(word_freq, key=word_freq.get)
-finds the most frequent word.
+L5. Describe functions with return values using suitable examples.
 
+**Introduction.** A function with a return value performs a task and sends its result back to the part of the program that called it. In Python, the return statement is used to send this result. The returned value can be stored in a variable, displayed or used in another calculation.
 
-L5. Describe functions with return values using suitable examples. (textbook
-exercise 4-iii)
-Use the add(a, b) and calculator examples from L2: a function receives arguments,
-computes a result and sends it back with return ; the caller stores or prints it.
+**Example 1: Addition**
 
+```python
+def add(a, b):
+    result = a + b
+    return result
 
-Priority C
-L6. Write a program that stores student names in a list, asks whether each is present,
-counts present students and displays the summary (textbook 3.1.6, attendance program).
-L7. Describe the mini file-handling project (grade tracker): write initial grades with 'w' ,
-append a student with 'a' , read all lines with 'r' , split name: grade , total the grades
-and compute the average.
+total = add(10, 5)
+print(total)
+```
 
+Here, a and b are parameters. When add(10, 5) is called, the function calculates 15 and returns it. The returned value is stored in total and displayed. The function can be called again with different arguments without rewriting the calculation.
+
+**Example 2: Finding an average**
+
+```python
+def calculate_average(marks):
+    total = sum(marks)
+    return total / len(marks)
+
+average = calculate_average([70, 80, 90])
+print(average)
+```
+
+The function receives a list of marks, calculates their sum, divides it by the number of marks and returns the average. The caller does not need to know the internal steps to use the result.
+
+**Importance of return values.** They allow functions to be reused, make programs modular, separate calculation from display and make testing easier. A function that only uses print() displays information, while a function that uses return gives a value back for further processing.
+
+**Conclusion.** Return values make functions more flexible because their results can be stored, reused and combined with other operations.
+
+L6. Write a Python program that stores student names in a list, records attendance, counts present students and displays a summary.
+
+**Explanation.** The program stores student names in a list and asks for each student's attendance status. It counts the students marked as present and then displays the total.
+
+```python
+students = ["Ali", "Sara", "Ahmed", "Ayesha"]
+present_count = 0
+
+for name in students:
+    status = input("Is " + name + " present? (yes/no): ")
+    if status.lower() == "yes":
+        present_count = present_count + 1
+
+absent_count = len(students) - present_count
+print("Total students:", len(students))
+print("Present:", present_count)
+print("Absent:", absent_count)
+```
+
+**Working.** The for loop visits each name in the list. The input() function receives the attendance status. If the answer is yes, the counter increases by one. After the loop, the number of absent students is calculated by subtracting the present count from the total number of students.
+
+**Conclusion.** Lists and loops make it possible to process attendance records without writing separate instructions for every student.
+
+L7. Describe a grade-tracker project using file handling in Python.
+
+**Introduction.** A grade tracker is a simple program that stores student names and marks in a text file. It demonstrates how file handling can preserve information after a program ends. The project uses write, append and read modes.
+
+**1. Create the file.** Write mode (w) creates a file if it does not exist and replaces its previous content if it already exists.
+
+```python
+with open("grades.txt", "w") as file:
+    file.write("Ali: 75\n")
+    file.write("Sara: 88\n")
+```
+
+**2. Add another student.** Append mode (a) adds new information at the end without removing existing records.
+
+```python
+with open("grades.txt", "a") as file:
+    file.write("Ahmed: 80\n")
+```
+
+**3. Read and calculate results.** Read mode (r) opens the file for reading. Each line is split at the colon to separate the student's name from the marks.
+
+```python
+total = 0
+count = 0
+
+with open("grades.txt", "r") as file:
+    for line in file:
+        name, mark = line.strip().split(":")
+        total = total + int(mark)
+        count = count + 1
+        print(name, mark)
+
+if count > 0:
+    average = total / count
+    print("Total marks:", total)
+    print("Average marks:", average)
+```
+
+**Working.** The with statement closes the file automatically after each operation. The strip() method removes the newline, split(":") separates the name and mark, and int() converts the mark from text into a number. A counter is used to calculate the average correctly.
+
+**Conclusion.** This project demonstrates how a Python program can store, update and process student records using text files.
 
 3C. Important MCQs
 
@@ -1508,9 +1682,7 @@ slicing, exceptions.
 Third: career opportunities, Figma steps, definitions of GUI/CLI/VUI/NUI, set
 mathematical operations, dictionary views, infographic note.
 
-Still to come from the model paper (Units 4 onward): central tendency (mean, median,
-mode), missing values in pandas, database connection steps, neural networks and deep
-learning, and security threats and mitigation (Q7 long). Upload those units when ready.
+Units 4 and 5 are included in the Study Desk chapter collection. Their notes cover data analysis, database connectivity, Pandas, statistics, machine learning, neural networks, secure collaboration and computer security.
 
 
 
