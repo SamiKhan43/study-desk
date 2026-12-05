@@ -1,0 +1,723 @@
+import { loadStudyContent } from "./content.js";
+import { loadState, saveState } from "./storage.js";
+
+const root = document.querySelector("#view-content");
+const notice = document.querySelector("#notice");
+const breadcrumb = document.querySelector("#breadcrumb");
+const searchInput = document.querySelector("#global-search");
+const searchResults = document.querySelector("#search-results");
+const sidebar = document.querySelector("#sidebar");
+const scrim = document.querySelector("#sidebar-scrim");
+const navButtons = [...document.querySelectorAll(".nav-link")];
+const stateResult = loadState();
+let state = stateResult.state;
+let data = { chapters: [], mcqs: [], mcqFacts: [], aptitudeMcqs: [] };
+let currentView = "dashboard";
+let currentChapterId = null;
+let currentEntryId = null;
+let practice = null;
+let activeTest = null;
+let testTimer = null;
+let noticeTimer = null;
+
+const escapeHtml = (value = "") => String(value).replace(/[&<>"']/g, (character) => ({
+  "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+})[character]);
+const allEntries = () => data.chapters.flatMap((chapter) => chapter.entries.map((entry) => ({ ...entry, chapter })));
+const findEntry = (id) => allEntries().find((item) => item.id === id);
+const findChapter = (id) => data.chapters.find((chapter) => chapter.id === id);
+const keyedMcqs = () => data.mcqs.filter((question) => question.answer);
+const allMcqs = () => [...data.mcqs, ...data.aptitudeMcqs];
+const findMcq = (id) => allMcqs().find((question) => question.id === id);
+const poolQuestions = (pool) => pool === "aptitude" ? data.aptitudeMcqs : keyedMcqs();
+
+function persist() {
+  if (!saveState(state)) showNotice("Progress could not be saved in this browser. Check storage settings.", true);
+  updateBookmarkCount();
+}
+
+function showNotice(message, error = false) {
+  notice.textContent = message;
+  notice.classList.toggle("notice-error", error);
+  notice.hidden = false;
+  clearTimeout(noticeTimer);
+  noticeTimer = setTimeout(() => { notice.hidden = true; }, 5000);
+}
+
+function updateBookmarkCount() {
+  document.querySelector("#bookmark-count").textContent = String(state.bookmarks.length);
+}
+
+function updateNav(view) {
+  currentView = view;
+  navButtons.forEach((button) => button.classList.toggle("active", button.dataset.view === view));
+  const labels = {
+    dashboard: ["Overview", "Dashboard"],
+    chapters: ["Study library", "Computer Science"],
+    mcqs: ["Practice", "Chapter MCQs"],
+    aptitude: ["Practice", "Aptitude"],
+    tests: ["Practice", "Practice Tests"],
+    bookmarks: ["Your study", "Bookmarks"],
+    progress: ["Your study", "Progress"]
+  };
+  const crumb = labels[view] || ["Study library", "Chapter notes"];
+  breadcrumb.innerHTML = `${escapeHtml(crumb[0])} <span>/</span> ${escapeHtml(crumb[1])}`;
+  closeSidebar();
+}
+
+function chapterPercent(chapter) {
+  if (!chapter?.entries.length) return 0;
+  return Math.round(chapter.entries.filter((entry) => state.completed.includes(entry.id)).length / chapter.entries.length * 100);
+}
+
+function completedChapters() {
+  return data.chapters.filter((chapter) => chapter.entries.length && chapterPercent(chapter) === 100).length;
+}
+
+function mcqStats() {
+  const attempts = state.attempts;
+  return {
+    total: attempts.length,
+    correct: attempts.filter((attempt) => attempt.correct === true).length,
+    incorrect: attempts.filter((attempt) => attempt.correct === false).length
+  };
+}
+
+function renderDashboard() {
+  updateNav("dashboard");
+  const stats = mcqStats();
+  const recent = state.lastStudy ? findEntry(state.lastStudy.entryId) : null;
+  const chapterCards = data.chapters.map((chapter) => {
+    const percent = chapterPercent(chapter);
+    return `<button class="chapter-card" data-open-chapter="${chapter.id}">
+      <span class="chapter-number">CHAPTER ${String(chapter.number).padStart(2, "0")}</span>
+      <strong>${escapeHtml(chapter.title)}</strong>
+      <span class="chapter-subtitle">${escapeHtml(chapter.subtitle)}</span>
+      <span class="chapter-card-bottom"><span>${chapter.entries.length} topics</span><span>${percent}%</span></span>
+      <span class="progress-track"><span style="width:${percent}%"></span></span>
+    </button>`;
+  }).join("");
+  root.innerHTML = `
+    <div class="page-heading">
+      <div><p class="eyebrow">YOUR STUDY SPACE</p><h1>Welcome back.</h1><p class="muted">Pick up where you left off, or choose a chapter to begin.</p></div>
+      <span class="date-stamp">CLASS XII <span>·</span> SINDH BOARD</span>
+    </div>
+    <section class="stats-grid">
+      <article class="stat-card"><span>CHAPTERS COMPLETED</span><strong>${completedChapters()}<small> / 5</small></strong><div class="stat-foot"><span class="stat-marker"></span>Across your study notes</div></article>
+      <article class="stat-card"><span>MCQs ATTEMPTED</span><strong>${stats.total}</strong><div class="stat-foot">Practice answers recorded</div></article>
+      <article class="stat-card"><span>CORRECT ANSWERS</span><strong>${stats.correct}</strong><div class="stat-foot">${stats.incorrect} incorrect attempts</div></article>
+      <article class="stat-card"><span>OVERALL PROGRESS</span><strong>${overallProgress()}<small>%</small></strong><div class="mini-progress"><span style="width:${overallProgress()}%"></span></div></article>
+    </section>
+    <div class="dashboard-grid">
+      <section class="section-block">
+        <div class="section-heading"><div><p class="eyebrow">STUDY LIBRARY</p><h2>Computer Science</h2></div><button class="text-button" data-view="chapters">All chapters <span>↗</span></button></div>
+        <div class="chapter-grid">${chapterCards}</div>
+      </section>
+      <aside class="dashboard-rail">
+        <section class="continue-card">
+          <p class="eyebrow">CONTINUE LEARNING</p>
+          ${recent ? `<h3>${escapeHtml(recent.title)}</h3><p>${escapeHtml(recent.chapter.title)} · ${escapeHtml(recent.section)}</p><button class="button button-primary" data-continue="${recent.chapter.id}" data-entry="${recent.id}">Continue reading <span>→</span></button>` : `<h3>Start with a chapter</h3><p>Your recently studied topic will appear here.</p><button class="button button-primary" data-open-chapter="chapter-1">Open Chapter 1 <span>→</span></button>`}
+          <div class="continue-rule"></div>
+          <div class="recent-line"><span class="status-dot"></span><span>Progress stays on this device</span></div>
+        </section>
+        <section class="aptitude-card">
+          <span class="small-icon">◎</span><p class="eyebrow">APTITUDE PREPARATION</p><h3>${data.aptitudeMcqs.length} Class 12 entry-test MCQs</h3><p>Six unit sets and a mixed test, with answers from your supplied bank.</p><button class="text-button" data-view="aptitude">Open aptitude practice <span>→</span></button>
+        </section>
+      </aside>
+    </div>`;
+  bindNavigationActions();
+}
+
+function overallProgress() {
+  const entries = allEntries();
+  return entries.length ? Math.round(entries.filter((entry) => state.completed.includes(entry.id)).length / entries.length * 100) : 0;
+}
+
+function renderChapters() {
+  updateNav("chapters");
+  const cards = data.chapters.map((chapter) => {
+    const percent = chapterPercent(chapter);
+    return `<article class="library-card">
+      <div class="library-card-head"><span class="chapter-number">CHAPTER ${String(chapter.number).padStart(2, "0")}</span><span class="card-progress">${percent}%</span></div>
+      <h2>${escapeHtml(chapter.title)}</h2><p class="chapter-subtitle">${escapeHtml(chapter.subtitle)}</p>
+      <p class="muted">${escapeHtml(chapter.description)}</p>
+      <div class="library-card-bottom"><span>${chapter.entries.length} topics</span><span class="progress-track"><span style="width:${percent}%"></span></span><button class="button button-secondary" data-open-chapter="${chapter.id}">Open notes <span>→</span></button></div>
+    </article>`;
+  }).join("");
+  root.innerHTML = `<div class="page-heading"><div><p class="eyebrow">STUDY LIBRARY</p><h1>Computer Science</h1><p class="muted">Five chapters, organized from your supplied exam notes.</p></div></div><div class="library-grid">${cards}</div>`;
+  bindNavigationActions();
+}
+
+function renderChapter(chapterId, entryId = null) {
+  const chapter = findChapter(chapterId);
+  if (!chapter) return renderChapters();
+  currentChapterId = chapterId;
+  const entries = chapter.entries;
+  const initialEntry = entries.find((entry) => entry.id === entryId) || entries[0];
+  currentEntryId = initialEntry?.id || null;
+  updateNav("chapters");
+  if (!initialEntry) {
+    root.innerHTML = `<div class="empty-state"><p class="eyebrow">CHAPTER ${chapter.number}</p><h1>${escapeHtml(chapter.title)}</h1><p>The supplied source could not be indexed into topics.</p></div>`;
+    return;
+  }
+  const sections = [...new Set(entries.map((entry) => entry.section))];
+  const sidebarItems = sections.map((section) => `<div class="reader-group"><span>${escapeHtml(section)}</span>${entries.filter((entry) => entry.section === section).map((entry) => `<button class="reader-link ${entry.id === initialEntry.id ? "selected" : ""} ${state.completed.includes(entry.id) ? "is-done" : ""}" data-reader-entry="${entry.id}"><span class="reader-marker">${state.completed.includes(entry.id) ? "✓" : "○"}</span><span>${escapeHtml(entry.title)}</span></button>`).join("")}</div>`).join("");
+  const noteCards = entries.map((entry, index) => {
+    const completed = state.completed.includes(entry.id);
+    const bookmarked = state.bookmarks.includes(entry.id);
+    const isLongQuestion = /long question/i.test(entry.section) && !/— overview$/i.test(entry.title);
+    const answerLabel = /short question/i.test(entry.section) ? "SHORT QUESTION · 3 MARKS"
+      : isLongQuestion ? "LONG QUESTION · 8–10 MARKS"
+        : /definition/i.test(entry.section) ? "KEY DEFINITION" : "STUDY NOTES";
+    const content = entry.html
+      ? `<div class="rich-content">${entry.html}</div>`
+      : `<div class="plain-content">${escapeHtml(entry.text || "No answer text was found in the supplied source.")}</div>`;
+    return `<article class="note-entry ${isLongQuestion ? "note-entry-long" : ""}" id="${entry.id}" data-note-entry="${entry.id}" data-note-title="${escapeHtml(entry.title)}">
+      <header class="note-entry-header"><div><div class="note-entry-meta"><span>${escapeHtml(entry.section)}</span>${entry.reference ? `<span class="note-reference">${escapeHtml(entry.reference)}</span>` : ""}</div><h2>${escapeHtml(entry.title)}</h2></div><button class="icon-button bookmark-button ${bookmarked ? "bookmarked" : ""}" data-toggle-bookmark="${entry.id}" aria-label="${bookmarked ? "Remove bookmark" : "Bookmark topic"}">${bookmarked ? "◆" : "◇"}</button></header>
+      <div class="note-answer-label ${isLongQuestion ? "note-answer-label-long" : ""}">${answerLabel}</div>${content}
+      <footer class="note-entry-footer"><span>Topic ${index + 1} of ${entries.length}</span><button class="button ${completed ? "button-complete" : "button-secondary"}" data-complete="${entry.id}">${completed ? "✓ Completed" : "Mark complete"}</button></footer>
+    </article>`;
+  }).join("");
+  root.innerHTML = `
+    <div class="reader-layout">
+      <aside class="reader-sidebar"><button class="back-link" data-view="chapters">← All chapters</button><div class="reader-chapter-label">CHAPTER ${String(chapter.number).padStart(2, "0")}</div><h2>${escapeHtml(chapter.title)}</h2><div class="reader-progress-label"><span>Topics completed</span><strong data-chapter-percent>${chapterPercent(chapter)}%</strong></div><div class="progress-track"><span data-chapter-progress style="width:${chapterPercent(chapter)}%"></span></div><label class="reader-search"><span aria-hidden="true">⌕</span><input id="chapter-search" type="search" placeholder="Search in chapter" aria-label="Search within this chapter"></label><div class="reader-topic-list">${sidebarItems}</div></aside>
+      <div class="reader-main">
+        <header class="reader-main-header"><p class="eyebrow">CHAPTER ${String(chapter.number).padStart(2, "0")} · ${escapeHtml(chapter.subtitle)}</p><h1>${escapeHtml(chapter.title)}</h1><p>${escapeHtml(chapter.description)}</p><div class="reader-source">From ${escapeHtml(chapter.source)} <a class="source-link" href="${escapeHtml(chapter.sourceHref)}" target="_blank" rel="noreferrer">Open original source ↗</a></div><div class="reader-progress-bar"><span id="reader-progress-fill"></span></div><div class="reader-topline"><span>Continuous notes</span><span id="reader-topic-position">1 <span class="muted">/ ${entries.length}</span></span></div></header>
+        <div class="reader-notes">${noteCards}</div>
+      </div>
+    </div>`;
+  state.lastStudy = { chapterId, entryId: initialEntry.id, time: Date.now() };
+  persist();
+  bindReaderActions();
+  updateReaderScrollProgress();
+  if (entryId) {
+    requestAnimationFrame(() => document.getElementById(entryId)?.scrollIntoView({ block: "start" }));
+  }
+}
+
+function updateReaderScrollProgress() {
+  if (currentView !== "chapters" || !currentChapterId) return;
+  const cards = [...root.querySelectorAll(".note-entry")];
+  if (!cards.length) return;
+  const threshold = Math.min(180, window.innerHeight * 0.32);
+  let visible = cards[0];
+  for (const card of cards) {
+    if (card.getBoundingClientRect().top <= threshold) visible = card;
+    else break;
+  }
+  const entryId = visible.dataset.noteEntry;
+  if (entryId !== currentEntryId) {
+    currentEntryId = entryId;
+    root.querySelectorAll(".reader-link").forEach((link) => link.classList.toggle("selected", link.dataset.readerEntry === entryId));
+    const entryIndex = findChapter(currentChapterId).entries.findIndex((entry) => entry.id === entryId);
+    const position = root.querySelector("#reader-topic-position");
+    if (position) position.innerHTML = `${entryIndex + 1} <span class="muted">/ ${cards.length}</span>`;
+    state.lastStudy = { chapterId: currentChapterId, entryId, time: Date.now() };
+    persist();
+  }
+  const pageLength = document.documentElement.scrollHeight - window.innerHeight;
+  const percent = pageLength > 0 ? Math.min(100, Math.max(0, window.scrollY / pageLength * 100)) : 0;
+  const fill = root.querySelector("#reader-progress-fill");
+  if (fill) fill.style.width = `${percent}%`;
+}
+
+function renderMcqs() {
+  updateNav("mcqs");
+  const practiceSets = data.chapters.map((chapter) => {
+    const questions = data.mcqs.filter((question) => question.chapterId === chapter.id);
+    if (!questions.length) return "";
+    return `<article class="mcq-library-card"><div class="library-card-head"><span class="chapter-number">CHAPTER ${String(chapter.number).padStart(2, "0")}</span><span class="card-progress">${questions.length} MCQs</span></div><h2>${escapeHtml(chapter.title)}</h2><p class="muted">${escapeHtml(chapter.subtitle)} · Four options and answer keys from the supplied notes.</p><button class="button button-secondary" data-mcq-practice="${chapter.id}">Practice this chapter <span>→</span></button></article>`;
+  }).join("");
+  const factGroups = data.chapters.map((chapter) => {
+    const facts = data.mcqFacts.filter((question) => question.chapterId === chapter.id);
+    if (!facts.length) return "";
+    return `<section class="mcq-fact-group"><div class="section-heading"><div><p class="eyebrow">CHAPTER ${String(chapter.number).padStart(2, "0")} · QUICK RECALL</p><h2>${escapeHtml(chapter.title)}</h2></div><span class="card-progress">${facts.length} items</span></div><p class="muted">The supplied notes list these as MCQ facts but do not include answer options. Open a card to check its answer; no options have been added.</p><div class="mcq-fact-list">${facts.map((item) => `<details class="mcq-fact" id="${item.id}"><summary><span>Q${item.number}</span><strong>${escapeHtml(item.question)}</strong><span class="fact-chevron">+</span></summary><div><span>ANSWER FROM YOUR NOTES</span><p>${escapeHtml(item.answerText)}</p></div></details>`).join("")}</div></section>`;
+  }).join("");
+  root.innerHTML = `<div class="page-heading"><div><p class="eyebrow">COMPUTER SCIENCE · PRACTICE</p><h1>Chapter MCQs</h1><p class="muted">Practice the questions that include answer choices, or review source-provided recall facts separately.</p></div><span class="date-stamp">${data.mcqs.length} MCQs <span>·</span> ${data.mcqFacts.length} RECALL FACTS</span></div><div class="mcq-library-grid">${practiceSets || '<div class="empty-state">No keyed chapter MCQs were found in the supplied notes.</div>'}</div>${factGroups}`;
+  root.querySelectorAll("[data-mcq-practice]").forEach((button) => button.addEventListener("click", () => {
+    startPractice("all", null, "mcqs", button.dataset.mcqPractice);
+  }));
+}
+
+function renderAptitude() {
+  updateNav("aptitude");
+  const categories = [...new Set(data.aptitudeMcqs.map((question) => question.category))];
+  const cards = categories.map((category) => {
+    const questions = data.aptitudeMcqs.filter((question) => question.category === category);
+    const isMixed = category === "Mixed Test";
+    return `<article class="aptitude-category-card">
+      <div class="library-card-head"><span class="chapter-number">${isMixed ? "FULL LENGTH" : escapeHtml(category.split(":")[0].toUpperCase())}</span><span class="card-progress">${questions.length} MCQs</span></div>
+      <h2>${escapeHtml(category.replace(/^Unit \d+:\s*/, ""))}</h2><p class="muted">${isMixed ? "A 40-question mixed test covering Units 1–6." : "Class 12 entry-test questions from this unit."}</p>
+      <div class="aptitude-card-actions"><button class="button button-secondary" data-aptitude-practice="${escapeHtml(category)}">Practice</button><button class="text-button" data-aptitude-test="${escapeHtml(category)}">Timed test →</button></div>
+    </article>`;
+  }).join("");
+  root.innerHTML = `<div class="page-heading"><div><p class="eyebrow">CLASS 12 ENTRY TEST</p><h1>Aptitude preparation</h1><p class="muted">Entry-test questions organized from the supplied Class 12 bank.</p></div><span class="date-stamp">${data.aptitudeMcqs.length} QUESTIONS <span>·</span> ANSWER KEY INCLUDED</span></div>
+    <section class="aptitude-source-row"><div><p class="eyebrow">CLASS 12 · COMPUTER SCIENCE ENTRY TEST</p><h2>${data.aptitudeMcqs.length} questions available</h2><p>Six unit banks and the original 40-question mixed test. Questions, options and answers are taken from the supplied file. <a class="source-link" href="./data/source/aptitude-mcq-bank.md" target="_blank" rel="noreferrer">Open source bank ↗</a></p></div><label class="aptitude-duration-label" for="aptitude-duration">Test timer<select id="aptitude-duration" class="select-control"><option value="20">20 minutes</option><option value="40" selected>40 minutes</option><option value="60">60 minutes</option></select></label></section>
+    <div class="section-heading aptitude-heading"><div><p class="eyebrow">QUESTION CATEGORIES</p><h2>Choose a unit</h2></div><button class="button button-primary" data-aptitude-practice="all">Practice all ${data.aptitudeMcqs.length} <span>→</span></button></div>
+    <div class="aptitude-category-grid">${cards}</div>
+    <section class="class11-note"><span class="missing-icon">11</span><div><strong>Class 11 bank not found in the current files</strong><p>The available entry-test bank is labeled Class 12. Add the Class 11 MCQ file when ready and it can appear alongside these categories.</p></div></section>
+    <section class="aptitude-review"><div class="section-heading"><div><p class="eyebrow">REVIEW MODE</p><h2>Return to questions</h2></div></div><div class="mode-grid">
+      <button class="mode-card" data-aptitude-review="incorrect"><span>01</span><strong>Incorrect</strong><small>Retry questions answered incorrectly.</small><b>${incorrectQuestionIds("aptitude").length} to review →</b></button>
+      <button class="mode-card" data-aptitude-review="bookmarked"><span>02</span><strong>Bookmarked</strong><small>Return to saved entry-test questions.</small><b>${bookmarkMcqCount("aptitude")} saved →</b></button>
+      <button class="mode-card" data-aptitude-review="unanswered"><span>03</span><strong>Unanswered</strong><small>Try questions with no recorded attempt.</small><b>${unansweredQuestionCount("aptitude")} to try →</b></button>
+    </div></section>`;
+  document.querySelectorAll("[data-aptitude-practice]").forEach((button) => button.addEventListener("click", () => {
+    startPractice("all", null, "aptitude", button.dataset.aptitudePractice === "all" ? null : button.dataset.aptitudePractice);
+  }));
+  document.querySelectorAll("[data-aptitude-test]").forEach((button) => button.addEventListener("click", () => {
+    startTest("aptitude", button.dataset.aptitudeTest, Number(document.querySelector("#aptitude-duration").value));
+  }));
+  document.querySelectorAll("[data-aptitude-review]").forEach((button) => button.addEventListener("click", () => {
+    startPractice(button.dataset.aptitudeReview, null, "aptitude");
+  }));
+}
+
+function renderTests() {
+  updateNav("tests");
+  const questions = keyedMcqs();
+  const mixedQuestions = data.aptitudeMcqs.filter((question) => question.category === "Mixed Test");
+  const recentTests = [...state.tests].slice(-4).reverse();
+  root.innerHTML = `<div class="page-heading"><div><p class="eyebrow">PRACTICE</p><h1>Practice tests</h1><p class="muted">Choose a timed chapter MCQ test or the supplied Class 12 mixed entry test.</p></div></div>
+    <div class="test-dashboard-grid">
+      <section class="test-setup-card"><p class="eyebrow">TIMED MODE · CHAPTER MCQS</p><h2>Computer Science MCQs</h2><p class="muted">${questions.length} answer-keyed questions from your chapter notes.</p>
+        <label class="field-label" for="chapter-test-duration">Time limit</label><select id="chapter-test-duration" class="select-control"><option value="15">15 minutes</option><option value="20" selected>20 minutes</option><option value="30">30 minutes</option></select>
+        <div class="test-meta"><span>${questions.length} questions</span><span>1 point each</span></div><button class="button button-primary" data-start-test="chapter" ${questions.length ? "" : "disabled"}>Start test <span>→</span></button>
+      </section>
+      <section class="test-setup-card"><p class="eyebrow">TIMED MODE · CLASS 12 ENTRY TEST</p><h2>Mixed aptitude test</h2><p class="muted">The supplied six-unit bank includes this original mixed test.</p>
+        <label class="field-label" for="mixed-test-duration">Time limit</label><select id="mixed-test-duration" class="select-control"><option value="20">20 minutes</option><option value="40" selected>40 minutes</option><option value="60">60 minutes</option></select>
+        <div class="test-meta"><span>${mixedQuestions.length} questions</span><span>1 point each</span></div><button class="button button-primary" data-start-test="aptitude" data-test-category="Mixed Test" ${mixedQuestions.length ? "" : "disabled"}>Start test <span>→</span></button>
+      </section>
+      <section class="history-card"><p class="eyebrow">RECENT ATTEMPTS</p><h2>Test history</h2>${recentTests.length ? recentTests.map((test) => `<div class="history-row"><div><strong>${test.score}/${test.total}</strong><small>${escapeHtml(test.title || "Practice test")} · ${new Date(test.date).toLocaleDateString()}</small></div><span class="history-percent">${Math.round(test.score / test.total * 100)}%</span></div>`).join("") : `<p class="muted history-empty">Your completed tests will appear here.</p>`}</section>
+    </div>
+    <section class="practice-section"><div class="section-heading"><div><p class="eyebrow">UNTIMED MODE</p><h2>Review individual questions</h2></div></div><div class="mode-grid">
+      <button class="mode-card" data-start-practice="all"><span>01</span><strong>Practice</strong><small>Check each answer immediately.</small><b>${questions.length} questions →</b></button>
+      <button class="mode-card" data-start-practice="incorrect"><span>02</span><strong>Incorrect</strong><small>Retry questions answered incorrectly.</small><b>${incorrectQuestionIds().length} to review →</b></button>
+      <button class="mode-card" data-start-practice="bookmarked"><span>03</span><strong>Bookmarked</strong><small>Return to saved questions.</small><b>${bookmarkMcqCount()} saved →</b></button>
+      <button class="mode-card" data-start-practice="unanswered"><span>04</span><strong>Unanswered</strong><small>Try questions with no recorded attempt.</small><b>${unansweredQuestionCount()} to try →</b></button>
+    </div></section>`;
+  document.querySelectorAll("[data-start-test]").forEach((button) => button.addEventListener("click", () => {
+    const pool = button.dataset.startTest;
+    const durationId = pool === "aptitude" ? "#mixed-test-duration" : "#chapter-test-duration";
+    startTest(pool, button.dataset.testCategory || null, Number(document.querySelector(durationId).value));
+  }));
+  document.querySelectorAll("[data-start-practice]").forEach((button) => button.addEventListener("click", () => startPractice(button.dataset.startPractice)));
+}
+
+function getLatestAttempts() {
+  const latest = new Map();
+  for (const attempt of state.attempts) latest.set(attempt.questionId, attempt);
+  return latest;
+}
+function incorrectQuestionIds(pool = "chapter") {
+  const ids = new Set(poolQuestions(pool).map((question) => question.id));
+  return [...getLatestAttempts()].filter(([id, attempt]) => ids.has(id) && attempt.correct === false).map(([id]) => id);
+}
+function bookmarkMcqCount(pool = "chapter") {
+  const ids = new Set(poolQuestions(pool).map((question) => question.id));
+  return state.bookmarks.filter((id) => ids.has(id)).length;
+}
+function unansweredQuestionCount(pool = "chapter") {
+  const latest = getLatestAttempts();
+  return poolQuestions(pool).filter((question) => !latest.has(question.id)).length;
+}
+
+function startPractice(mode, questionId = null, pool = "chapter", category = null) {
+  const all = poolQuestions(pool).filter((question) => !category || (
+    pool === "aptitude" ? question.category === category : question.chapterId === category
+  ));
+  const latest = getLatestAttempts();
+  let questions = all;
+  if (mode === "incorrect") questions = all.filter((question) => incorrectQuestionIds(pool).includes(question.id));
+  if (mode === "bookmarked") questions = all.filter((question) => state.bookmarks.includes(question.id));
+  if (mode === "unanswered") questions = all.filter((question) => !latest.has(question.id));
+  if (!questions.length) {
+    showNotice(mode === "all" ? "No keyed MCQs are available yet." : "There are no questions in this review set yet.");
+    return;
+  }
+  const startIndex = questionId ? questions.findIndex((question) => question.id === questionId) : 0;
+  practice = { mode, pool, category, questions, index: Math.max(startIndex, 0), selected: null, checked: false };
+  renderPractice();
+}
+
+function renderPractice() {
+  if (!practice) return renderTests();
+  const question = practice.questions[practice.index];
+  updateNav(practice.pool === "aptitude" ? "aptitude" : practice.pool === "mcqs" ? "mcqs" : "tests");
+  const latest = getLatestAttempts().get(question.id);
+  const bookmarked = state.bookmarks.includes(question.id);
+  const correctLabel = question.choices.find((choice) => choice.label === question.answer)?.text || question.answer;
+  const options = question.choices.map((choice) => {
+    let classes = "answer-option";
+    if (practice.selected === choice.label) classes += " selected";
+    if (practice.checked && choice.label === question.answer) classes += " option-correct";
+    if (practice.checked && practice.selected === choice.label && choice.label !== question.answer) classes += " option-wrong";
+    return `<button class="${classes}" data-option="${choice.label}" ${practice.checked ? "disabled" : ""}><span class="option-key">${choice.label}</span><span>${escapeHtml(choice.text)}</span>${practice.checked && choice.label === question.answer ? '<span class="option-check">✓</span>' : ""}</button>`;
+  }).join("");
+  root.innerHTML = `<div class="practice-shell"><button class="back-link" id="practice-back">← Back to ${practice.pool === "aptitude" ? "aptitude" : practice.pool === "mcqs" ? "chapter MCQs" : "practice tests"}</button><div class="practice-heading"><div><p class="eyebrow">${escapeHtml(practice.pool === "aptitude" ? "CLASS 12 ENTRY-TEST " : practice.pool === "mcqs" ? "CHAPTER MCQ " : "")}${escapeHtml(practice.mode === "all" ? "PRACTICE MODE" : `${practice.mode.toUpperCase()} REVIEW`)}</p><h1>Question ${practice.index + 1}<span class="muted"> / ${practice.questions.length}</span></h1></div><div class="question-progress">${Math.round((practice.index + 1) / practice.questions.length * 100)}%<div class="progress-track"><span style="width:${Math.round((practice.index + 1) / practice.questions.length * 100)}%"></span></div></div></div>
+      <div class="practice-grid"><aside class="question-map">${practice.questions.map((item, index) => `<button class="question-map-item ${index === practice.index ? "current" : ""} ${getLatestAttempts().get(item.id)?.correct === true ? "was-correct" : ""}" data-practice-index="${index}">${String(index + 1).padStart(2, "0")}</button>`).join("")}</aside>
+      <article class="mcq-card"><div class="mcq-meta"><span>${escapeHtml(question.category)}</span><button class="bookmark-inline ${bookmarked ? "bookmarked" : ""}" data-toggle-bookmark="${question.id}">${bookmarked ? "◆ Saved" : "◇ Save question"}</button></div><h2>${escapeHtml(question.question)}</h2><div class="option-list">${options}</div>
+      ${practice.checked ? `<div class="feedback-box ${practice.selected === question.answer ? "feedback-correct" : "feedback-wrong"}"><strong>${practice.selected === question.answer ? "Correct" : "Not quite"}</strong><p>${practice.selected === question.answer ? "That matches the answer given in your notes." : `The supplied answer is: ${escapeHtml(correctLabel)}.`}</p></div>` : ""}
+      <div class="mcq-footer">${latest ? `<span class="muted">Previous attempt: ${latest.correct ? "correct" : "incorrect"}</span>` : "<span></span>"}<div><button class="button button-secondary" id="practice-prev" ${practice.index === 0 ? "disabled" : ""}>← Previous</button>${!practice.checked ? `<button class="button button-primary" id="practice-skip" ${practice.index === practice.questions.length - 1 ? "disabled" : ""}>Next question →</button><button class="button button-primary" id="check-answer" ${practice.selected ? "" : "disabled"}>Check answer</button>` : `<button class="button button-primary" id="practice-next">${practice.index === practice.questions.length - 1 ? "Finish review" : "Next question"} <span>→</span></button>`}</div></div></article></div></div>`;
+  document.querySelector("#practice-back").addEventListener("click", () => {
+    const pool = practice.pool;
+    practice = null;
+    if (pool === "aptitude") renderAptitude();
+    else if (pool === "mcqs") renderMcqs();
+    else renderTests();
+  });
+  document.querySelectorAll("[data-option]").forEach((button) => button.addEventListener("click", () => { practice.selected = button.dataset.option; renderPractice(); }));
+  document.querySelectorAll("[data-practice-index]").forEach((button) => button.addEventListener("click", () => { practice.index = Number(button.dataset.practiceIndex); practice.selected = null; practice.checked = false; renderPractice(); }));
+  document.querySelector("#practice-prev").addEventListener("click", () => {
+    if (practice.index > 0) {
+      practice.index -= 1;
+      practice.selected = null;
+      practice.checked = false;
+      renderPractice();
+    }
+  });
+  document.querySelector("#practice-skip")?.addEventListener("click", () => {
+    if (practice.index < practice.questions.length - 1) {
+      practice.index += 1;
+      practice.selected = null;
+      practice.checked = false;
+      renderPractice();
+    }
+  });
+  document.querySelector("[data-toggle-bookmark]")?.addEventListener("click", toggleBookmark);
+  document.querySelector("#check-answer")?.addEventListener("click", () => {
+    if (!practice.selected) return;
+    const correct = practice.selected === question.answer;
+    state.attempts.push({ questionId: question.id, selected: practice.selected, correct, date: Date.now(), mode: "practice" });
+    practice.checked = true;
+    persist();
+    renderPractice();
+  });
+  document.querySelector("#practice-next")?.addEventListener("click", () => {
+    if (practice.index < practice.questions.length - 1) {
+      practice.index += 1;
+      practice.selected = null;
+      practice.checked = false;
+      renderPractice();
+    } else {
+      const pool = practice.pool;
+      practice = null;
+      if (pool === "aptitude") renderAptitude();
+      else if (pool === "mcqs") renderMcqs();
+      else renderTests();
+    }
+  });
+}
+
+function startTest(pool = "chapter", category = null, durationMinutes = 20) {
+  const questions = poolQuestions(pool).filter((question) => !category || question.category === category);
+  if (!questions.length) {
+    showNotice("There are no keyed questions in this test set.");
+    return;
+  }
+  activeTest = {
+    pool,
+    category,
+    title: pool === "aptitude" ? (category || "Class 12 entry-test questions") : "Computer Science chapter MCQs",
+    questions,
+    answers: {},
+    marked: [],
+    index: 0,
+    endsAt: Date.now() + durationMinutes * 60 * 1000
+  };
+  practice = null;
+  renderTestQuestion();
+  testTimer = setInterval(() => {
+    if (!activeTest) return;
+    const remaining = Math.max(0, activeTest.endsAt - Date.now());
+    const timer = document.querySelector("#test-timer");
+    if (timer) timer.textContent = formatTime(remaining);
+    if (remaining <= 0) submitTest(true);
+  }, 1000);
+}
+
+function formatTime(milliseconds) {
+  const totalSeconds = Math.ceil(milliseconds / 1000);
+  return `${String(Math.floor(totalSeconds / 60)).padStart(2, "0")}:${String(totalSeconds % 60).padStart(2, "0")}`;
+}
+
+function renderTestQuestion() {
+  if (!activeTest) return;
+  updateNav(activeTest.pool === "aptitude" ? "aptitude" : "tests");
+  const question = activeTest.questions[activeTest.index];
+  const selected = activeTest.answers[question.id];
+  const percentage = Math.round(Object.keys(activeTest.answers).length / activeTest.questions.length * 100);
+  root.innerHTML = `<div class="test-shell"><div class="test-topline"><button class="back-link" id="exit-test">← Exit test</button><div class="test-clock"><span class="status-dot"></span><span id="test-timer">${formatTime(activeTest.endsAt - Date.now())}</span></div></div>
+    <div class="practice-heading"><div><p class="eyebrow">${escapeHtml(activeTest.pool === "aptitude" ? `CLASS 12 · ${activeTest.title.toUpperCase()}` : "CHAPTER MCQS · TIMED TEST")}</p><h1>Question ${activeTest.index + 1}<span class="muted"> / ${activeTest.questions.length}</span></h1></div><div class="question-progress">${percentage}% answered<div class="progress-track"><span style="width:${percentage}%"></span></div></div></div>
+    <div class="practice-grid"><aside class="question-map">${activeTest.questions.map((item, index) => `<button class="question-map-item ${index === activeTest.index ? "current" : ""} ${activeTest.answers[item.id] ? "was-correct" : ""} ${activeTest.marked.includes(item.id) ? "is-marked" : ""}" data-test-index="${index}">${String(index + 1).padStart(2, "0")}</button>`).join("")}</aside>
+    <article class="mcq-card"><div class="mcq-meta"><span>${escapeHtml(question.category)}</span><button class="bookmark-inline ${activeTest.marked.includes(question.id) ? "bookmarked" : ""}" id="mark-for-review">${activeTest.marked.includes(question.id) ? "◆ Marked for review" : "◇ Mark for review"}</button></div><h2>${escapeHtml(question.question)}</h2><div class="option-list">${question.choices.map((choice) => `<button class="answer-option ${selected === choice.label ? "selected" : ""}" data-test-option="${choice.label}"><span class="option-key">${choice.label}</span><span>${escapeHtml(choice.text)}</span></button>`).join("")}</div>
+    <div class="mcq-footer"><button class="button button-secondary" id="test-prev" ${activeTest.index === 0 ? "disabled" : ""}>← Previous</button><div><button class="button button-secondary" id="test-next" ${activeTest.index === activeTest.questions.length - 1 ? "disabled" : ""}>Next →</button><button class="button button-primary" id="submit-test">Submit test</button></div></div></article></div></div>`;
+  document.querySelector("#exit-test").addEventListener("click", () => {
+    if (window.confirm("Exit this test? Your current answers will not be saved.")) stopTest();
+  });
+  document.querySelectorAll("[data-test-option]").forEach((button) => button.addEventListener("click", () => {
+    activeTest.answers[question.id] = button.dataset.testOption;
+    renderTestQuestion();
+  }));
+  document.querySelectorAll("[data-test-index]").forEach((button) => button.addEventListener("click", () => { activeTest.index = Number(button.dataset.testIndex); renderTestQuestion(); }));
+  document.querySelector("#mark-for-review").addEventListener("click", () => {
+    const index = activeTest.marked.indexOf(question.id);
+    if (index >= 0) activeTest.marked.splice(index, 1);
+    else activeTest.marked.push(question.id);
+    renderTestQuestion();
+  });
+  document.querySelector("#test-prev").addEventListener("click", () => { activeTest.index -= 1; renderTestQuestion(); });
+  document.querySelector("#test-next").addEventListener("click", () => { activeTest.index += 1; renderTestQuestion(); });
+  document.querySelector("#submit-test").addEventListener("click", () => submitTest(false));
+}
+
+function stopTest() {
+  clearInterval(testTimer);
+  testTimer = null;
+  activeTest = null;
+  renderTests();
+}
+
+function submitTest(autoSubmitted) {
+  if (!activeTest) return;
+  if (!autoSubmitted && !window.confirm("Submit this test and see your result?")) return;
+  clearInterval(testTimer);
+  testTimer = null;
+  const total = activeTest.questions.length;
+  const attempted = Object.keys(activeTest.answers).length;
+  const score = activeTest.questions.reduce((sum, question) => sum + (activeTest.answers[question.id] === question.answer ? 1 : 0), 0);
+  const record = {
+    id: `test-${Date.now()}`,
+    score,
+    total,
+    attempted,
+    date: Date.now(),
+    title: activeTest.title,
+    pool: activeTest.pool,
+    questionIds: activeTest.questions.map((question) => question.id),
+    answers: { ...activeTest.answers }
+  };
+  state.tests.push(record);
+  state.attempts.push(...activeTest.questions.filter((question) => activeTest.answers[question.id]).map((question) => ({
+    questionId: question.id,
+    selected: activeTest.answers[question.id],
+    correct: activeTest.answers[question.id] === question.answer,
+    date: Date.now(),
+    mode: "test"
+  })));
+  activeTest = null;
+  persist();
+  renderTestResult(record, autoSubmitted);
+}
+
+function renderTestResult(record, autoSubmitted) {
+  updateNav("tests");
+  const accuracy = Math.round(record.score / record.total * 100);
+  const questions = (record.questionIds || []).map(findMcq).filter(Boolean);
+  root.innerHTML = `<div class="result-shell"><div class="result-badge">${accuracy}%</div><p class="eyebrow">${autoSubmitted ? "TIME EXPIRED" : "TEST SUBMITTED"}</p><h1>Test complete.</h1><p class="muted">${escapeHtml(record.title || "Test")}: your answers have been saved on this device.</p><div class="result-stats"><div><span>SCORE</span><strong>${record.score}<small> / ${record.total}</small></strong></div><div><span>ANSWERED</span><strong>${record.attempted}<small> / ${record.total}</small></strong></div><div><span>ACCURACY</span><strong>${accuracy}<small>%</small></strong></div></div><div class="result-actions"><button class="button button-primary" id="review-test">Review answers</button><button class="button button-secondary" id="back-tests">Back to tests</button></div><div class="result-review" id="result-review" hidden>${questions.map((question, index) => {
+    const selected = record.answers[question.id];
+    const answer = question.choices.find((choice) => choice.label === question.answer)?.text || question.answer;
+    return `<div class="result-review-row"><span>${String(index + 1).padStart(2, "0")}</span><div><strong>${escapeHtml(question.question)}</strong><small>${selected ? `Your answer: ${escapeHtml(selected)} · ` : "Not answered · "}Correct answer: ${escapeHtml(answer)}</small></div><b class="${selected === question.answer ? "correct-text" : "wrong-text"}">${selected === question.answer ? "Correct" : "Review"}</b></div>`;
+  }).join("")}</div></div>`;
+  document.querySelector("#review-test").addEventListener("click", () => {
+    const review = document.querySelector("#result-review");
+    review.hidden = !review.hidden;
+    document.querySelector("#review-test").textContent = review.hidden ? "Review answers" : "Hide answers";
+  });
+  document.querySelector("#back-tests").addEventListener("click", renderTests);
+}
+
+function toggleBookmark(event) {
+  const id = event.currentTarget.dataset.toggleBookmark;
+  const index = state.bookmarks.indexOf(id);
+  if (index >= 0) state.bookmarks.splice(index, 1);
+  else state.bookmarks.push(id);
+  persist();
+  if (currentView === "chapters" && currentChapterId) {
+    const bookmarked = state.bookmarks.includes(id);
+    root.querySelectorAll(`[data-toggle-bookmark="${id}"]`).forEach((button) => {
+      button.classList.toggle("bookmarked", bookmarked);
+      button.textContent = bookmarked ? "◆" : "◇";
+      button.setAttribute("aria-label", bookmarked ? "Remove bookmark" : "Bookmark topic");
+    });
+  }
+  else if (practice) renderPractice();
+  else if (currentView === "bookmarks") renderBookmarks();
+}
+
+function renderBookmarks() {
+  updateNav("bookmarks");
+  const notes = state.bookmarks.map(findEntry).filter(Boolean);
+  const mcqs = allMcqs().filter((question) => state.bookmarks.includes(question.id));
+  root.innerHTML = `<div class="page-heading"><div><p class="eyebrow">YOUR STUDY</p><h1>Bookmarks</h1><p class="muted">Notes and questions you saved for another pass.</p></div></div>
+    ${notes.length + mcqs.length ? `<div class="bookmark-list">${notes.map((item) => `<button class="bookmark-row" data-bookmark-entry="${item.chapter.id}" data-entry="${item.id}"><span class="bookmark-tag">CH ${item.chapter.number}</span><span><strong>${escapeHtml(item.title)}</strong><small>${escapeHtml(item.chapter.title)} · ${escapeHtml(item.section)}</small></span><span>→</span></button>`).join("")}${mcqs.map((question) => `<button class="bookmark-row" data-bookmark-mcq="${question.id}"><span class="bookmark-tag">MCQ</span><span><strong>${escapeHtml(question.question)}</strong><small>${escapeHtml(question.category)} · ${question.pool === "aptitude" ? "Class 12 entry test" : findChapter(question.chapterId)?.title || "Chapter MCQs"}</small></span><span>→</span></button>`).join("")}</div>` : `<div class="empty-state"><span class="missing-icon">◇</span><h2>No bookmarks yet</h2><p>Save a note or practice question to find it here.</p></div>`}`;
+  document.querySelectorAll("[data-bookmark-entry]").forEach((button) => button.addEventListener("click", () => renderChapter(button.dataset.bookmarkEntry, button.dataset.entry)));
+  document.querySelectorAll("[data-bookmark-mcq]").forEach((button) => button.addEventListener("click", () => {
+    const question = findMcq(button.dataset.bookmarkMcq);
+    const pool = question?.pool === "aptitude" ? "aptitude" : "mcqs";
+    startPractice("bookmarked", button.dataset.bookmarkMcq, pool, pool === "mcqs" ? question?.chapterId : null);
+  }));
+}
+
+function renderProgress() {
+  updateNav("progress");
+  const stats = mcqStats();
+  const tests = [...state.tests].reverse();
+  const chapterRows = data.chapters.map((chapter) => {
+    const percent = chapterPercent(chapter);
+    const completed = chapter.entries.filter((entry) => state.completed.includes(entry.id)).length;
+    return `<div class="progress-row"><div><span class="chapter-number">CHAPTER ${String(chapter.number).padStart(2, "0")}</span><strong>${escapeHtml(chapter.title)}</strong></div><span class="progress-fraction">${completed} / ${chapter.entries.length}</span><div class="progress-track"><span style="width:${percent}%"></span></div><b>${percent}%</b></div>`;
+  }).join("");
+  const categoryStats = [...new Set(allMcqs().map((question) => question.category))].map((category) => {
+    const questions = allMcqs().filter((question) => question.category === category);
+    const correct = questions.reduce((count, question) => count + (getLatestAttempts().get(question.id)?.correct ? 1 : 0), 0);
+    return `<div class="category-progress"><span>${escapeHtml(category)}</span><strong>${correct}/${questions.length}</strong><div class="progress-track"><span style="width:${questions.length ? correct / questions.length * 100 : 0}%"></span></div></div>`;
+  }).join("");
+  root.innerHTML = `<div class="page-heading"><div><p class="eyebrow">YOUR STUDY</p><h1>Progress</h1><p class="muted">A clear view of what you have covered and practised.</p></div></div>
+    <div class="progress-summary"><article><span>NOTES COMPLETED</span><strong>${overallProgress()}<small>%</small></strong></article><article><span>MCQ ACCURACY</span><strong>${stats.total ? Math.round(stats.correct / stats.total * 100) : 0}<small>%</small></strong></article><article><span>TEST ATTEMPTS</span><strong>${state.tests.length}</strong></article></div>
+    <section class="progress-panel"><div class="section-heading"><div><p class="eyebrow">CHAPTERS</p><h2>Reading progress</h2></div></div><div class="progress-rows">${chapterRows}</div></section>
+    <div class="progress-detail-grid"><section class="progress-panel"><p class="eyebrow">PRACTICE</p><h2>Category performance</h2>${categoryStats || '<p class="muted">No MCQ categories loaded.</p>'}</section><section class="progress-panel"><p class="eyebrow">TEST HISTORY</p><h2>Previous attempts</h2>${tests.length ? tests.slice(0, 5).map((test) => `<div class="history-row"><div><strong>${test.score}/${test.total}</strong><small>${new Date(test.date).toLocaleString()}</small></div><span class="history-percent">${Math.round(test.score / test.total * 100)}%</span></div>`).join("") : '<p class="muted">No tests completed yet.</p>'}</section></div>
+    <div class="progress-data-warning"><span>ⓘ</span><p>Study records are stored in this browser only. Clearing browser data will remove saved progress.</p></div>`;
+}
+
+function bindNavigationActions() {
+  root.querySelectorAll("[data-view]").forEach((button) => button.addEventListener("click", () => navigate(button.dataset.view)));
+  root.querySelectorAll("[data-open-chapter]").forEach((button) => button.addEventListener("click", () => renderChapter(button.dataset.openChapter)));
+  root.querySelector("[data-continue]")?.addEventListener("click", (event) => {
+    renderChapter(event.currentTarget.dataset.continue, event.currentTarget.dataset.entry);
+  });
+}
+
+function bindReaderActions() {
+  root.querySelectorAll("[data-reader-entry]").forEach((button) => button.addEventListener("click", () => {
+    const target = document.getElementById(button.dataset.readerEntry);
+    root.querySelectorAll(".reader-link").forEach((link) => link.classList.toggle("selected", link === button));
+    target?.scrollIntoView({ behavior: "smooth", block: "start" });
+  }));
+  root.querySelectorAll("[data-view]").forEach((button) => button.addEventListener("click", () => navigate(button.dataset.view)));
+  root.querySelector("#chapter-search")?.addEventListener("input", (event) => {
+    const query = event.currentTarget.value.trim().toLowerCase();
+    root.querySelectorAll(".reader-group").forEach((group) => {
+      let visible = 0;
+      group.querySelectorAll(".reader-link").forEach((button) => {
+        const entry = currentChapterId && findChapter(currentChapterId).entries.find((item) => item.id === button.dataset.readerEntry);
+        const matches = !query || `${entry?.title || ""} ${entry?.text || ""}`.toLowerCase().includes(query);
+        button.hidden = !matches;
+        const note = document.getElementById(button.dataset.readerEntry);
+        if (note) note.hidden = !matches;
+        if (matches) visible += 1;
+      });
+      group.hidden = visible === 0;
+    });
+  });
+  root.querySelectorAll("[data-toggle-bookmark]").forEach((button) => button.addEventListener("click", toggleBookmark));
+  root.querySelectorAll("[data-complete]").forEach((button) => button.addEventListener("click", (event) => {
+    const id = event.currentTarget.dataset.complete;
+    const index = state.completed.indexOf(id);
+    if (index >= 0) state.completed.splice(index, 1);
+    else state.completed.push(id);
+    persist();
+    const isComplete = state.completed.includes(id);
+    event.currentTarget.classList.toggle("button-complete", isComplete);
+    event.currentTarget.classList.toggle("button-secondary", !isComplete);
+    event.currentTarget.textContent = isComplete ? "✓ Completed" : "Mark complete";
+    const link = [...root.querySelectorAll(".reader-link")].find((item) => item.dataset.readerEntry === id);
+    if (link) {
+      link.classList.toggle("is-done", isComplete);
+      link.querySelector(".reader-marker").textContent = isComplete ? "✓" : "○";
+    }
+    const chapter = findChapter(currentChapterId);
+    const percent = chapterPercent(chapter);
+    root.querySelector("[data-chapter-percent]").textContent = `${percent}%`;
+    root.querySelector("[data-chapter-progress]").style.width = `${percent}%`;
+  }));
+}
+
+function navigate(view) {
+  practice = null;
+  if (view === "dashboard") renderDashboard();
+  else if (view === "chapters") renderChapters();
+  else if (view === "mcqs") renderMcqs();
+  else if (view === "aptitude") renderAptitude();
+  else if (view === "tests") renderTests();
+  else if (view === "bookmarks") renderBookmarks();
+  else if (view === "progress") renderProgress();
+}
+
+function renderSearchMatches(query) {
+  const normalized = query.trim().toLowerCase();
+  if (!normalized) {
+    searchResults.hidden = true;
+    searchResults.innerHTML = "";
+    return [];
+  }
+  const matches = allEntries().filter((entry) => `${entry.chapter.title} ${entry.chapter.subtitle} ${entry.title} ${entry.section} ${entry.text}`.toLowerCase().includes(normalized)).slice(0, 8);
+  const mcqMatches = allMcqs().filter((question) => `${question.level || "Class 12"} ${question.question} ${question.category} ${question.choices.map((choice) => choice.text).join(" ")}`.toLowerCase().includes(normalized)).slice(0, 4);
+  const factMatches = data.mcqFacts.filter((question) => `${question.question} ${question.answerText} ${question.category}`.toLowerCase().includes(normalized)).slice(0, 4);
+  searchResults.innerHTML = matches.length || mcqMatches.length || factMatches.length
+    ? `${matches.map((entry) => `<button class="search-result" data-result-chapter="${entry.chapter.id}" data-result-entry="${entry.id}"><span class="result-kind">CH ${entry.chapter.number}</span><span><strong>${escapeHtml(entry.title)}</strong><small>${escapeHtml(entry.chapter.title)}</small></span></button>`).join("")}${mcqMatches.map((question) => `<button class="search-result" data-result-mcq="${question.id}"><span class="result-kind">MCQ</span><span><strong>${escapeHtml(question.question)}</strong><small>${escapeHtml(question.category)}</small></span></button>`).join("")}${factMatches.map((question) => `<button class="search-result" data-result-fact="${question.id}"><span class="result-kind">MCQ</span><span><strong>${escapeHtml(question.question)}</strong><small>${escapeHtml(question.category)} · quick recall</small></span></button>`).join("")}`
+    : `<div class="search-empty">No notes or questions match “${escapeHtml(query)}”.</div>`;
+  searchResults.hidden = false;
+  searchResults.querySelectorAll("[data-result-chapter]").forEach((button) => button.addEventListener("click", () => {
+    searchResults.hidden = true;
+    searchInput.value = "";
+    renderChapter(button.dataset.resultChapter, button.dataset.resultEntry);
+  }));
+  searchResults.querySelectorAll("[data-result-mcq]").forEach((button) => button.addEventListener("click", () => {
+    searchResults.hidden = true;
+    searchInput.value = "";
+    const question = findMcq(button.dataset.resultMcq);
+    const pool = question?.pool === "aptitude" ? "aptitude" : "mcqs";
+    startPractice("all", button.dataset.resultMcq, pool, pool === "mcqs" ? question?.chapterId : null);
+  }));
+  searchResults.querySelectorAll("[data-result-fact]").forEach((button) => button.addEventListener("click", () => {
+    searchResults.hidden = true;
+    searchInput.value = "";
+    renderMcqs();
+    requestAnimationFrame(() => {
+      const fact = document.getElementById(button.dataset.resultFact);
+      if (fact) {
+        fact.open = true;
+        fact.scrollIntoView({ behavior: "smooth", block: "center" });
+      }
+    });
+  }));
+  return matches;
+}
+
+searchInput.addEventListener("input", () => renderSearchMatches(searchInput.value));
+searchInput.addEventListener("keydown", (event) => {
+  if (event.key === "Enter") {
+    const first = searchResults.querySelector("[data-result-chapter], [data-result-mcq]");
+    if (first) first.click();
+  }
+  if (event.key === "Escape") searchResults.hidden = true;
+});
+document.addEventListener("click", (event) => {
+  if (!event.target.closest(".topbar-actions")) searchResults.hidden = true;
+});
+
+document.querySelectorAll(".nav-link").forEach((button) => button.addEventListener("click", () => navigate(button.dataset.view)));
+document.querySelector("#menu-button").addEventListener("click", () => {
+  sidebar.classList.add("sidebar-open");
+  scrim.classList.add("scrim-visible");
+});
+scrim.addEventListener("click", closeSidebar);
+window.addEventListener("scroll", updateReaderScrollProgress, { passive: true });
+function closeSidebar() {
+  sidebar.classList.remove("sidebar-open");
+  scrim.classList.remove("scrim-visible");
+}
+
+async function boot() {
+  if (stateResult.error) showNotice(stateResult.error, true);
+  try {
+    data = await loadStudyContent();
+    updateBookmarkCount();
+    renderDashboard();
+  } catch (error) {
+    console.error("Could not initialize study content.", error);
+    root.innerHTML = `<div class="empty-state"><p class="eyebrow">CONTENT ERROR</p><h1>Study notes could not be loaded.</h1><p>${escapeHtml(error.message)}</p><p>Open this project through a local web server so the browser can read the supplied study files.</p></div>`;
+  }
+}
+
+boot();

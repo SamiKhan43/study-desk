@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#0d0f0e">
+    <title>Study Desk — Computer Science XII</title>
+    <link rel="stylesheet" href="./styles.css">
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" id="sidebar" aria-label="Main navigation">
+        <a class="brand" href="#dashboard" aria-label="Study Desk dashboard">
+          <span class="brand-mark">S</span>
+          <span><strong>Study Desk</strong><small>COMPUTER SCIENCE XII</small></span>
+        </a>
+
+        <div class="nav-group">
+          <span class="nav-label">Workspace</span>
+          <button class="nav-link active" data-view="dashboard"><span class="nav-icon">⌂</span>Dashboard</button>
+          <button class="nav-link" data-view="chapters"><span class="nav-icon">▤</span>Computer Science</button>
+          <button class="nav-link" data-view="mcqs"><span class="nav-icon">▦</span>Chapter MCQs</button>
+          <button class="nav-link" data-view="aptitude"><span class="nav-icon">◎</span>Aptitude</button>
+          <button class="nav-link" data-view="tests"><span class="nav-icon">◷</span>Practice Tests</button>
+        </div>
+
+        <div class="nav-group">
+          <span class="nav-label">Your study</span>
+          <button class="nav-link" data-view="bookmarks"><span class="nav-icon">◇</span>Bookmarks <span class="nav-count" id="bookmark-count">0</span></button>
+          <button class="nav-link" data-view="progress"><span class="nav-icon">▥</span>Progress</button>
+        </div>
+
+        <div class="sidebar-bottom">
+          <span class="status-dot"></span>
+          <span><strong>Study mode</strong><small>Progress saved on this device</small></span>
+        </div>
+      </aside>
+
+      <div class="sidebar-scrim" id="sidebar-scrim"></div>
+      <main class="main-shell">
+        <header class="topbar">
+          <button class="icon-button mobile-menu" id="menu-button" aria-label="Open navigation">☰</button>
+          <div class="crumb" id="breadcrumb">Overview <span>/</span> Dashboard</div>
+          <div class="topbar-actions">
+            <label class="search-box" for="global-search">
+              <span aria-hidden="true">⌕</span>
+              <input id="global-search" type="search" placeholder="Search notes and questions…" autocomplete="off">
+              <kbd>Enter</kbd>
+            </label>
+            <div class="search-results" id="search-results" hidden></div>
+            <span class="board-chip">SINDH BOARD</span>
+          </div>
+        </header>
+        <div class="notice" id="notice" role="status" hidden></div>
+        <section class="view-content" id="view-content" aria-live="polite"></section>
+      </main>
+    </div>
+    <script type="module" src="./src/app.js"></script>
+  </body>
+</html>
