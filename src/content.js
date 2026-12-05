@@ -2,7 +2,8 @@ const SOURCES = {
   units: "./data/extracted/chapters-1-3-extracted.txt",
   chapter4: "./data/source/chapter-notes/chapter-4-notes.html",
   chapter5: "./data/source/chapter-notes/chapter-5-notes.md",
-  aptitude: "./data/source/aptitude-mcq-bank.md"
+  aptitude: "./data/source/aptitude-mcq-bank.md",
+  textbookMcqs: "./data/extracted/textbook-mcqs.json"
 };
 
 const CHAPTERS = [
@@ -57,6 +58,41 @@ async function fetchText(path) {
   const response = await fetch(path);
   if (!response.ok) throw new Error(`Could not load study material (${response.status}): ${path}`);
   return response.text();
+}
+
+async function fetchJson(path) {
+  const response = await fetch(path);
+  if (!response.ok) throw new Error(`Could not load study material (${response.status}): ${path}`);
+  return response.json();
+}
+
+function parseTextbookMcqs(bank) {
+  if (!Array.isArray(bank?.units)) throw new Error("The textbook MCQ bank must contain a units list.");
+  return bank.units.flatMap((unit) => {
+    if (!Array.isArray(unit.questions)) {
+      throw new Error(`The textbook MCQ bank has no question list for Unit ${unit.unitNumber}.`);
+    }
+    return unit.questions.map((question) => {
+      if (!question.question || !Array.isArray(question.choices) || question.choices.length !== 4 ||
+        question.choices.some((choice) => typeof choice !== "string" || !choice.trim())) {
+        throw new Error(`Textbook MCQ ${unit.unitNumber}.${question.number} must have a question and four options.`);
+      }
+      return {
+        id: `textbook-unit-${unit.unitNumber}-${question.number}`,
+        pool: "book",
+        unitId: `textbook-unit-${unit.unitNumber}`,
+        unitNumber: unit.unitNumber,
+        category: `Unit ${unit.unitNumber}: ${unit.title}`,
+        question: question.question,
+        choices: question.choices.map((text, index) => ({ label: "ABCD"[index], text })),
+        answer: null,
+        explanation: null,
+        source: "Textbook exercise",
+        sourceHref: `${unit.source}#page=${question.sourcePage}`,
+        sourcePage: question.sourcePage
+      };
+    });
+  });
 }
 
 function cleanPdfText(value) {
@@ -729,14 +765,16 @@ function parseAptitudeMcqs(markdown) {
 }
 
 export async function loadStudyContent() {
-  const [unitText, chapter4Html, chapter5Markdown, aptitudeMarkdown] = await Promise.all([
+  const [unitText, chapter4Html, chapter5Markdown, aptitudeMarkdown, textbookMcqBank] = await Promise.all([
     fetchText(SOURCES.units),
     fetchText(SOURCES.chapter4),
     fetchText(SOURCES.chapter5),
-    fetchText(SOURCES.aptitude)
+    fetchText(SOURCES.aptitude),
+    fetchJson(SOURCES.textbookMcqs)
   ]);
   const { units, mcqs: unitMcqs, mcqFacts } = parseUnits(unitText);
   const chapter5Mcqs = parseChapter5Mcqs(chapter5Markdown);
+  const textbookMcqs = parseTextbookMcqs(textbookMcqBank);
   const chapters = [
     units.get(1),
     units.get(2),
@@ -748,6 +786,7 @@ export async function loadStudyContent() {
     chapters,
     mcqs: [...unitMcqs, ...chapter5Mcqs],
     mcqFacts,
+    textbookMcqs,
     aptitudeMcqs: parseAptitudeMcqs(aptitudeMarkdown)
   };
 }
