@@ -85,7 +85,7 @@ function parseTextbookMcqs(bank) {
         category: `Unit ${unit.unitNumber}: ${unit.title}`,
         question: question.question,
         choices: question.choices.map((text, index) => ({ label: "ABCD"[index], text })),
-        answer: null,
+        answer: question.answer || null,
         explanation: null,
         source: "Textbook exercise",
         sourceHref: `${unit.source}#page=${question.sourcePage}`,

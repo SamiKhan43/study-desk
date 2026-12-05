@@ -231,24 +231,19 @@ function renderMcqs() {
     const first = questions[0];
     const saved = questions.filter((question) => state.bookmarks.includes(question.id)).length;
     return `<article class="chapter-mcq-card">
-      <div class="chapter-mcq-card-top"><span class="chapter-number">TEXTBOOK · UNIT ${String(unitNumber).padStart(2, "0")}</span><span class="card-progress">${questions.length} questions</span></div>
+      <div class="chapter-mcq-card-top"><span class="chapter-number">UNIT ${String(unitNumber).padStart(2, "0")}</span><span class="card-progress">${questions.length} questions</span></div>
       <h2>${escapeHtml(first.category.replace(/^Unit \d+:\s*/, ""))}</h2>
-      <p class="chapter-mcq-source"><a href="${escapeHtml(first.sourceHref.replace(/#page=\d+$/, ""))}" target="_blank" rel="noreferrer">Open textbook PDF ↗</a><span>Pages ${[...new Set(questions.map((question) => question.sourcePage))].join(", ")}</span></p>
-      <div class="chapter-mcq-card-bottom"><span>${saved ? `${saved} saved` : "Answer key not included in source"}</span><button class="button button-secondary" data-book-mcq-practice="${first.unitId}">Practice unit <span>→</span></button></div>
+      <p class="chapter-mcq-source"><a href="${escapeHtml(first.sourceHref.replace(/#page=\d+$/, ""))}" target="_blank" rel="noreferrer">Open source PDF ↗</a><span>Pages ${[...new Set(questions.map((question) => question.sourcePage))].join(", ")}</span></p>
+      <div class="chapter-mcq-card-bottom"><span>${saved ? `${saved} saved` : "Answers included"}</span><button class="button button-secondary" data-book-mcq-practice="${first.unitId}">Start practice <span>→</span></button></div>
     </article>`;
-  }).join("");
-  const practiceSets = data.chapters.map((chapter) => {
-    const questions = data.mcqs.filter((question) => question.chapterId === chapter.id);
-    if (!questions.length) return "";
-    return `<article class="chapter-mcq-card notes-mcq-card"><div class="chapter-mcq-card-top"><span class="chapter-number">CHAPTER ${String(chapter.number).padStart(2, "0")} · NOTES</span><span class="card-progress">${questions.length} questions</span></div><h2>${escapeHtml(chapter.title)}</h2><p class="chapter-mcq-source">${escapeHtml(chapter.subtitle)} · Answer keys are included in the supplied notes.</p><div class="chapter-mcq-card-bottom"><span>${questions.filter((question) => state.bookmarks.includes(question.id)).length} saved</span><button class="button button-secondary" data-mcq-practice="${chapter.id}">Practice notes <span>→</span></button></div></article>`;
   }).join("");
   const factGroups = data.chapters.map((chapter) => {
     const facts = data.mcqFacts.filter((question) => question.chapterId === chapter.id);
     if (!facts.length) return "";
     return `<section class="mcq-fact-group"><div class="section-heading"><div><p class="eyebrow">CHAPTER ${String(chapter.number).padStart(2, "0")} · QUICK RECALL</p><h2>${escapeHtml(chapter.title)}</h2></div><span class="card-progress">${facts.length} items</span></div><p class="muted">The supplied notes list these as MCQ facts but do not include answer options. Open a card to check its answer; no options have been added.</p><div class="mcq-fact-list">${facts.map((item) => `<details class="mcq-fact" id="${item.id}"><summary><span>Q${item.number}</span><strong>${escapeHtml(item.question)}</strong><span class="fact-chevron">+</span></summary><div><span>ANSWER FROM YOUR NOTES</span><p>${escapeHtml(item.answerText)}</p></div></details>`).join("")}</div></section>`;
   }).join("");
-  root.innerHTML = `<div class="page-heading"><div><p class="eyebrow">COMPUTER SCIENCE · PRACTICE</p><h1>Chapter MCQs</h1><p class="muted">Textbook exercise questions and answer-keyed questions from your notes, kept in separate practice sets.</p></div><span class="date-stamp">${data.textbookMcqs.length + data.mcqs.length} QUESTIONS <span>·</span> ${textbookUnits.length} TEXTBOOK UNITS</span></div>
-    <section class="chapter-mcq-section"><div class="chapter-mcq-intro"><div><p class="eyebrow">TEXTBOOK EXERCISES · UNITS 1–6</p><h2>Practice from the book</h2><p>Questions and four options are transcribed from the supplied textbook exercise pages. Those pages do not provide an answer key, so these questions are for self-practice and are not scored.</p></div><span class="chapter-mcq-total">${data.textbookMcqs.length}<small>book questions</small></span></div><div class="chapter-mcq-grid">${textbookSets || '<div class="empty-state">No textbook MCQs were found in the supplied material.</div>'}</div></section>
+  root.innerHTML = `<div class="page-heading"><div><p class="eyebrow">COMPUTER SCIENCE · PRACTICE</p><h1>Chapter MCQs</h1><p class="muted">Practice 60 multiple-choice questions across six units. Check your answer as you go.</p></div><span class="date-stamp">${data.textbookMcqs.length + data.mcqs.length} QUESTIONS <span>·</span> ${textbookUnits.length} TEXTBOOK UNITS</span></div>
+    <section class="chapter-mcq-section"><div class="chapter-mcq-intro"><div><p class="eyebrow">UNITS 1–6</p><h2>Chapter practice</h2><p>Choose a unit to practice. Every question includes an answer for instant feedback.</p></div><span class="chapter-mcq-total">${data.textbookMcqs.length}<small>MCQs</small></span></div><div class="chapter-mcq-grid">${textbookSets || '<div class="empty-state">No textbook MCQs were found in the supplied material.</div>'}</div></section>
     ${practiceSets ? `<section class="chapter-mcq-section notes-mcq-section"><div class="section-heading"><div><p class="eyebrow">SUPPLIED NOTES · ANSWERS INCLUDED</p><h2>Answer-keyed questions</h2></div></div><div class="chapter-mcq-grid">${practiceSets}</div></section>` : ""}
     ${factGroups}`;
   root.querySelectorAll("[data-book-mcq-practice]").forEach((button) => button.addEventListener("click", () => {
