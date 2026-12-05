@@ -867,65 +867,106 @@ large data.
 
 Priority B
 
-L4. Explain how algorithms are analysed for correctness (trace tables and
-stepwise reasoning).
-An algorithm is correct if its output matches the expected results for a given input, and
-analysing correctness means showing that it gives the intended output for all valid inputs.
+L4. Explain how algorithms are analysed for correctness using trace tables and stepwise reasoning.
 
-Trace tables. Explain the definition, purpose (dry running, debugging, validation) and
-components, then give a worked trace: the textbook counts soldiers with height between
-1.57 and 1.91 m using AllHeights = [1.91, 2.01, 1.87, 1.57, 1.48] . Result: 1.91 True
-(Total 1), 2.01 False, 1.87 True (2), 1.57 True (3), 1.48 False; final Total = 3.
+**Introduction.** An algorithm is correct when it produces the expected result for every valid input. Correctness can be checked by manually tracing the steps and by reasoning about the logic of the algorithm.
 
-Stepwise reasoning. Break the algorithm into logical sections and verify its state at each
-stage. Check: does it start in a valid state? Does it handle all cases? Are the conditions
-correct? If the loop is correct at the start of an iteration, does it stay correct at the end?
-Example: sum of 1 to N: Sum starts at 0, the loop adds each number, so after the loop Sum
-holds the total. Normal case N = 5 gives 15; edge case N = 0 gives 0.
+**1. Trace table.** A trace table records the values of variables as an algorithm runs. It is useful for dry running, finding logical errors and confirming the output. A trace table normally contains columns for variables, input values, conditions and output.
 
+**Worked example.** Consider the list [1.91, 2.01, 1.87, 1.57, 1.48]. The algorithm counts values between 1.57 m and 1.91 m, including both limits.
 
+| Height | Condition (1.57 <= height <= 1.91) | Total |
+|---:|---|---:|
+| 1.91 | True | 1 |
+| 2.01 | False | 1 |
+| 1.87 | True | 2 |
+| 1.57 | True | 3 |
+| 1.48 | False | 3 |
 
+The final total is **3**, so three values satisfy the condition.
 
-                                                                                                  Page 52 of 66
-Add the comparison table from Q2.
+**2. Stepwise reasoning.** Stepwise reasoning divides an algorithm into logical stages and checks whether each stage produces the correct state. The programmer checks the initial values, conditions, loop behaviour and final result. It is especially useful when an algorithm has several connected steps.
 
+**Example: sum of numbers from 1 to N.** Set Total = 0, then add each number from 1 to N. For N = 5, the total becomes 1 + 2 + 3 + 4 + 5 = 15. For N = 0, the loop does not run and the result remains 0. These checks show that the algorithm handles both a normal case and an edge case.
 
-L5. Explain how clarity and efficiency of an algorithm can be refined.
-Refinement for clarity: use meaningful names ( average = totalSum / totalItems , not
-c = t / n ); break into modules (e.g. a Factorial(A) function, or FindAverage calling
-CalculateSum ); improve structure and indentation; add short, meaningful comments
-only where needed.
+**Difference.** A trace table records variable values in columns during execution, while stepwise reasoning explains why each stage is logically correct. Both methods help detect errors before a program is used.
 
-Refinement for efficiency: (i) reduce unnecessary steps, e.g. in bubble sort the largest
-value settles at the end after each pass, so the inner loop can shrink; (ii) use better
-algorithms that fit the situation (binary search for sorted data, linear search for small or
-unsorted data); (iii) avoid re-computing values by storing and reusing results (variables,
-memoization, caching); (iv) use appropriate data structures (arrays for direct access,
-hash tables for key lookup, trees and graphs for relationships).
+**Conclusion.** Trace tables provide a visible record of execution, and stepwise reasoning checks the logic behind it. Using both gives stronger confidence in an algorithm's correctness.
 
+L5. Explain how the clarity and efficiency of an algorithm can be refined.
 
-L6. Compare stepwise reasoning and pseudocode; explain algorithm
-decomposition. (textbook exercise 4-i, 4-ii)
+**Introduction.** Algorithm refinement means improving a solution so that it is easier to understand, maintain and execute. Refinement should preserve the correct result while improving the way the steps are written or performed.
 
-  The supplied pages do not define pseudocode or have a section on "algorithm
-  decomposition" under that name. The closest textbook content is stepwise reasoning
-  (2.1.2) and modularity (2.2.1, breaking an algorithm into smaller independent parts
-  such as functions). Prepare this question from those sections only; ask your teacher
-  whether a separate part of the book covers it.
+**A. Refinement for clarity**
+1. **Use meaningful names:** Choose names such as totalMarks and average instead of unclear names such as x and y.
+2. **Divide the solution into modules:** Separate a large task into smaller functions, each with one responsibility. For example, one function can calculate a total and another can calculate an average.
+3. **Keep the structure simple:** Use clear indentation and avoid unnecessary nesting of conditions and loops.
+4. **Use helpful comments:** Add short comments where the purpose of a step is not obvious. Comments should explain the reason, not repeat the code.
 
+**B. Refinement for efficiency**
+1. **Remove unnecessary operations:** Avoid repeating calculations or checking values that do not need to be checked again.
+2. **Choose a suitable algorithm:** Binary search is suitable for sorted data, while linear search can be simpler for small or unsorted lists.
+3. **Reuse calculated results:** Store a value when it will be needed again instead of calculating it repeatedly.
+4. **Choose a suitable data structure:** Arrays allow direct access by index, while linked lists can be useful when frequent insertion and deletion are required.
+5. **Reduce repeated work in loops:** For example, a bubble-sort implementation can shorten the inner loop after each pass because the largest remaining value has moved to its final position.
 
-Priority C
-L7. Explain how to identify data structures in problem scenarios (linear: grades array,
-playlist linked list, undo stack, printer queue; non-linear: college hierarchy tree, GPS
-graph) and use the table: "next/previous" → array or linked list; "parent/child" → tree; first-
-come, first-served → queue; connections/relationships → graph; reverse order of entry →
-stack.
+**Conclusion.** Clear algorithms are easier to read and maintain, while efficient algorithms use time and memory sensibly. Good refinement aims to achieve both without changing the required result.
 
+L6. Compare stepwise reasoning and pseudocode. Explain algorithm decomposition.
 
+**Introduction.** Algorithms can be planned and checked in different ways before they are converted into a program. Stepwise reasoning, pseudocode and decomposition help organize the solution and make its logic clear.
 
+**Stepwise reasoning** is the process of dividing a solution into logical stages and checking the state and result at each stage. It focuses on why the steps are correct.
 
-                                                                                         Page 53 of 66
-2C. Important MCQs
+**Pseudocode** is an informal, language-independent way of writing an algorithm using simple statements that resemble programming instructions. It shows the order of operations without requiring the exact syntax of Python or another language.
+
+| Stepwise reasoning | Pseudocode |
+|---|---|
+| Explains and verifies the logic stage by stage. | Represents the algorithm as an ordered set of instructions. |
+| Focuses on checking conditions, states and correctness. | Focuses on describing what the computer should do. |
+| May be written as explanations or logical checks. | Commonly uses words such as INPUT, SET, IF, ELSE, WHILE and OUTPUT. |
+
+**Algorithm decomposition** means dividing a complex problem into smaller, manageable sub-problems. Each part can be designed and tested separately, then combined to form the complete solution. For example, a student-result program can be divided into input marks, calculate total, calculate average, assign grade and display result.
+
+**Example pseudocode:**
+
+\`\`\`text
+INPUT marks1, marks2, marks3
+SET total = marks1 + marks2 + marks3
+SET average = total / 3
+OUTPUT total, average
+\`\`\`
+
+**Conclusion.** Pseudocode describes the steps of a solution, stepwise reasoning checks their logic, and decomposition makes a large problem easier to manage. Together they support clear algorithm design.
+
+L7. Explain how suitable data structures are identified in different problem scenarios.
+
+**Introduction.** A data structure is a way of organizing data so that it can be stored, accessed and modified efficiently. The correct structure is selected by considering how the data is related and which operations are performed most often.
+
+**1. Array.** An array is suitable when items are stored in an ordered sequence and are often accessed by position. For example, a class's examination marks can be stored in an array, where each student's mark is accessed by an index.
+
+**2. Linked list.** A linked list is useful when items form a sequence and insertion or deletion is frequent. A music playlist can be represented as linked nodes, where each node stores a song and a link to the next item.
+
+**3. Stack.** A stack follows Last-In, First-Out (LIFO). The most recently added item is removed first. It is suitable for undo operations, browser history and reversing a sequence of actions.
+
+**4. Queue.** A queue follows First-In, First-Out (FIFO). The first item added is the first item removed. It is suitable for printer jobs, ticket lines and tasks waiting for processing.
+
+**5. Tree.** A tree represents hierarchical relationships using parent and child nodes. Examples include a college organization chart and folders arranged in directories.
+
+**6. Graph.** A graph represents relationships or connections between nodes. It is useful for road maps, social networks and routes between locations.
+
+| Clue in the problem | Suitable structure |
+|---|---|
+| Direct access by position | Array |
+| Frequent insertion or deletion in a sequence | Linked list |
+| Most recent item must be processed first | Stack |
+| First-come, first-served processing | Queue |
+| Parent-child hierarchy | Tree |
+| Many-to-many connections or routes | Graph |
+
+**Conclusion.** The choice depends on the arrangement of data and the operations required. Selecting a suitable structure can make a solution simpler and more efficient.
+
+2C. Important MCQs
 
 #    Question                                    Answer
 
