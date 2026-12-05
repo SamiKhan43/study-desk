@@ -667,9 +667,7 @@ and naming style).
 
 Q12. What is a data structure? Name its two classes.
 
-A data structure is a systematic way of organising, storing and managing data so that it
-can be accessed, modified and processed efficiently. Classes: linear (arrays, linked lists,
-stacks, queues) and non-linear (trees, graphs).
+A data structure is a systematic way of organizing and storing data so that it can be accessed, modified and processed efficiently. It helps arrange information according to the operations a program needs to perform. Data structures are broadly classified as **linear** and **non-linear**. Linear structures arrange items in a sequence, such as arrays, linked lists, stacks and queues. Non-linear structures organize data in relationships or hierarchies, such as trees and graphs.
 
 Q13. Differentiate between linear and non-linear data structures.
 
@@ -691,14 +689,11 @@ The basic operations are **insertion**, adding a new item; **deletion**, removin
 
 Q15. What is short-circuiting?
 
-An efficiency goal in which evaluation stops as soon as the required result is obtained,
-instead of checking every condition or branch. It saves unnecessary computation.
+Short-circuiting is a method of evaluating logical expressions in which evaluation stops as soon as the final result is known. For example, in an AND expression, if the first condition is false, the remaining condition does not need to be checked. Similarly, in an OR expression, a true first condition makes further checking unnecessary. It saves time and avoids unnecessary operations.
 
 Q16. What are the key considerations for assessing algorithm efficiency?
 
-Efficiency is measured in terms of time and space (how fast it runs and how much
-memory it uses). Key considerations: number of steps, number of conditions, number of
-repetitions.
+Algorithm efficiency is mainly measured in terms of **time complexity** and **space complexity**. Time complexity describes how the number of operations grows as the input size increases, while space complexity describes the memory required. Other useful considerations include the number of steps, conditions and repetitions. An efficient algorithm should use reasonable time and memory while still producing the correct result.
 
 Q17. Define a linked list. What is a node?
 
