@@ -1,0 +1,1519 @@
+Tab 1
+
+Computer Science II – Exam Preparation
+(Units 1–3)
+BIEK Intermediate, Science General Group – prepared from the new textbook and the 2027
+model paper
+
+  Important: The questions below are informed predictions based on the model paper
+  and the textbook. They are not official questions and nothing is guaranteed to
+  appear. Units 4 onward will be added when uploaded. Answers use the textbook's
+  own terms. Where the textbook has no separate heading for a topic, this is stated.
+
+
+
+Exam pattern (from the model paper)
+
+ Section   Type                                      Marks         How to attempt
+
+ A         15 MCQs                                   15 (1 each)   All, on the OMR sheet, 20
+                                                                   minutes
+
+ B         Q2 (i)–(x): short answers, each with an   30 (3         All parts, one choice from
+           internal OR                               each)         each OR
+
+ C         Q3–Q7: detailed answers                   30 (10        Any three of five
+                                                     each)
+
+
+From this paper: Section B repeats the same topics across MCQ, short and long (trace
+table appears three times). Long questions Q4 (HCI testing and evaluation) and Q6
+(prototype life cycle) both come from Unit 1, so Unit 1 alone can supply up to 20 long-
+question marks.
+
+
+
+
+                                                                                         Page 34 of 66
+UNIT 1: Computer Systems (Human
+Computer Interaction)
+
+1A. Short questions with answers (3 marks each)
+
+Priority A – Very important
+Q1. What are the primary components of HCI? (appears in the model paper, Q2-ii)
+
+HCI is explained through seven primary components:
+
+ 1. User: any person or group who uses a system to achieve a goal. Users are of two
+    kinds: end users (beginners to experts who directly operate the system) and
+    stakeholders (clients, managers, administrators who have an interest in its results).
+ 2. Computer system: the platform where humans and computers communicate through
+    input, output and feedback using an interface.
+ 3. User interaction: the process by which a user communicates with the system by
+    clicking, tapping, typing, swiping or speaking.
+ 4. Task: the specific action a user performs, such as searching a product or booking a
+    ticket.
+ 5. User interface: the medium through which humans interact with a computer system
+    (GUI, CLI, touch, voice, natural interface).
+ 6. Environment: the real-world setting in which the system is used.
+ 7. Feedback: the signal the system gives to confirm or guide an action.
+
+Q2. What is accessibility in HCI? (model paper, Q2-v)
+
+Accessibility refers to a set of HCI design guidelines that make digital systems usable by
+everyone, including people with different physical, sensory and cognitive abilities. It
+removes barriers so that all users get equal access to technology. The textbook's
+principles are: high contrast, readable fonts, colour-blind friendly design, inclusive
+navigation and multimodal detection (sight, sound, touch).
+
+Q3. Differentiate between low-fidelity and high-fidelity wireframes. (textbook exercise)
+
+
+
+
+                                                                                          Page 35 of 66
+ Low-fidelity                                   High-fidelity
+
+ Simple black-and-white sketch of the basic     Detailed version that looks very close to the
+ layout                                         final product
+
+ Shows buttons, menus and text boxes only       Has real colours, images, fonts, buttons
+
+ Used in the early design stage                 Used later, often with interactive features
+
+ Quick to create, test and share ideas;         Shows how the final system will actually
+ focuses on structure                           work
+
+
+Q4. Differentiate between UI and UX. (textbook exercise)
+
+
+ UI (User Interface)                            UX (User Experience)
+
+ Visual elements: buttons, menus, icons, text   Overall experience while using the system:
+ fields, colours, typography                    ease, smoothness, comfort
+
+ Concerned with how the system looks and is     Concerned with how the user feels and how
+ organised                                      smoothly the task is completed
+
+ Example: a clear "Buy Now" button              Example: a food app that opens fast, is easy
+                                                to browse, has secure payment and live
+                                                order tracking
+
+
+Q5. Why is consistency important in HCI? (textbook exercise)
+
+Consistency means keeping layouts, icons and commands uniform across the system.
+Users can then predict what will happen and learn the system faster. Without it (for
+example, two different icons for "search") users get confused and make errors. Example:
+using the same "Save" button design everywhere.
+
+Q6. What is the main goal of improving HCI? (textbook exercise)
+
+To make technology match human needs and behaviour so that people can use it easily.
+Good systems simplify actions, reduce extra steps, give clear feedback and leave users
+satisfied and confident.
+
+Q7. What problem occurs when a system is not adaptable across devices? (textbook
+exercise)
+
+
+
+
+                                                                                           Page 36 of 66
+This is a compatibility issue: the interface does not work properly on all devices, browsers
+or operating systems. Example: a banking site that works on desktop but crashes on
+mobile browsers.
+
+Q8. Define the types of testing and evaluation (short form).
+
+Evaluation checks the quality of a system in terms of usability, accessibility and user
+satisfaction. Testing checks whether the developed product works correctly and meets
+users' needs. Together they improve the product before release.
+
+
+Priority B – Important
+Q9. Differentiate between traditional and natural interaction.
+
+
+ Traditional (Interaction I)                    Natural (Interaction II)
+
+ Basic way of using computers, laptops and      Advanced, smart technology; no mouse or
+ smartphones                                    keyboard needed
+
+ Standard input/output: keyboard, mouse,        Voice and body/gesture interaction,
+ touchscreen, monitor, speakers                 detected by microphones, cameras, sensors
+
+ Example: typing on a keyboard, swiping on a    Example: "Alexa, play music"; unlocking a
+ phone                                          phone by face; waving hands in a bowling
+                                                game
+
+
+Q10. Write the steps of need analysis.
+
+Need analysis finds the gap between the existing situation and the desired outcome
+before an interface is designed. Steps: (1) identify the users, (2) collect information
+through interviews, questionnaires, observations or surveys, (3) analyse user needs
+(problems, goals, requirements), (4) prioritise needs, (5) develop solutions. Example: a
+bank interviews customers before building a mobile banking app.
+
+Q11. List the common HCI problems.
+
+Interface complexity, poor feedback, inconsistency, accessibility gaps, compatibility
+issues, contextual neglect, high cognitive load, lack of testing, navigation barriers and
+trust deficiency. (Be ready to give one example of any three.)
+
+Q12. Write the methods for improving HCI.
+
+
+
+
+                                                                                          Page 37 of 66
+Enhance usability, strengthen accessibility, ensure consistency, provide clear feedback,
+improve adaptability, apply user-centred design, use multimodal interaction and
+continuous testing.
+
+Q13. What is a prototype? What is its purpose?
+
+A prototype is an early version of a UI design used to test layout, features and user
+interaction before the final product is built. It is given to target users to see whether it
+meets their needs; after feedback the final UI is refined and developed.
+
+Q14. Name the types of feedback in HCI.
+
+Two types: system feedback (computer messages such as "Loading..." or "Error") and user
+feedback (actions such as tapping, speaking or rating with stars).
+
+Q15. What is wireframing?
+
+Creating a basic visual outline of a user interface, without colours, graphics or detailed
+styling, to plan structure, layout and flow before the final design. It works like a blueprint
+for a digital product.
+
+
+Priority C – Additional preparation
+Q16. Write the five implications (importance) of HCI: enhance productivity, promotes
+inclusivity, drives innovation, economic impact, ethical responsibility.
+
+Q17. Name any four UI components: buttons, menus, icons, text fields, images and
+graphics, navigation bars, check boxes and radio buttons, sliders.
+
+Q18. What is Figma? A web-based tool used to design and collaborate on UI and
+prototypes; it works in a browser and helps create and test interactive designs.
+
+Q19. Name the sensory channels of interaction: sight, touch, hearing, voice, spatial.
+
+Q20. Define GUI, CLI, VUI, NUI and touch interface. GUI: uses windows, icons, menus. CLI:
+text commands typed by the user. Touch: tapping, swiping, pinching. VUI: spoken
+commands. NUI: gestures, body movement or immersive environments (VR headsets,
+Kinect).
+
+
+
+
+                                                                                          Page 38 of 66
+1B. Long questions with answers (10 marks each)
+
+Priority A
+
+L1. Explain different testing and evaluation methods in HCI. (model paper Q4)
+Introduction. Testing and evaluation are important steps in designing a product. Testing
+checks whether the product works properly, while evaluation decides whether it meets
+users' needs. Together they improve the product before release.
+
+1. Evaluation. Evaluation is the process of checking the quality of a system in terms of
+usability, accessibility and user satisfaction. It uses tests, analytics and feedback to find
+problems and suggest improvements. Tools such as the System Usability Scale (SUS), Net
+Promoter Score (NPS) and task success rates measure performance. It is done during
+development and after release.
+
+Evaluation methods:
+
+    User-centred methods: real users interact with the system to reveal usability issues,
+    preferences and behaviour.
+    Formative evaluation: early-stage evaluation during development; continuous
+    feedback improves the design step by step.
+    Summative evaluation: final-stage assessment of overall usability, effectiveness and
+    goal achievement after completion.
+    Expert reviews: usability specialists judge the system against established design
+    standards and best practices.
+    Surveys and interviews: collect feedback, opinions and satisfaction; standard metrics
+    like SUS and NPS measure usability and user loyalty.
+    Accessibility evaluation: checks whether people with diverse abilities, including
+    disabilities, can use the system.
+
+2. Testing. Testing checks whether the developed product works correctly and meets
+users' needs; it finds errors, improves performance and confirms readiness.
+
+Testing methods:
+
+    Usability testing: observe users doing realistic tasks to measure efficiency,
+    effectiveness and satisfaction.
+    Task-based testing: give users specific tasks and measure completion time, success
+    rate and errors.
+
+
+
+
+                                                                                         Page 39 of 66
+    Automated audits: software tools detect code errors, broken links, colour-contrast
+    and other accessibility problems.
+    Keyboard and screen-reader walkthroughs: navigate using only assistive technology
+    to check accessibility.
+    Prototype testing: observe users with mock-ups under controlled conditions to
+    validate early designs.
+    A/B testing: compare two versions of an interface using real user performance and
+    behaviour data.
+    Compatibility testing: verify the system works across browsers, devices and
+    operating systems.
+    Performance and load testing: simulate heavy user traffic to check speed, stability
+    and responsiveness.
+
+Conclusion. Evaluation measures quality and satisfaction, while testing finds faults; using
+both gives a usable, accessible and reliable product.
+
+
+L2. Elaborate the prototype development life cycle. (model paper Q6)
+
+  Note: the textbook has no heading with this exact name. This answer is built from
+  sections 1.9.3 to 1.9.5 (wireframing and prototype design, Fig. 1.18) and 1.10 (Figma).
+
+Introduction. A prototype is an early version of a UI design used to test its layout,
+features and user interaction before the final product is developed. It is shown to the
+intended users to check whether it meets their needs.
+
+Stages of the cycle (as in Fig. 1.18, Student Attendance App):
+
+ 1. Wireframing (planning the layout). A basic outline of the interface is drawn without
+    colours or graphics. A low-fidelity wireframe is a black-and-white sketch of buttons,
+    menus and text boxes for the early stage. A high-fidelity prototype is a detailed
+    version with real colours, images, fonts and interactive features.
+ 2. Design / build an interactive prototype. The design team creates the prototype,
+    usually in a tool such as Figma (a web-based design and collaboration tool). Frames
+    are created, text, shapes, images and buttons are added, and screens are connected
+    using the Prototype feature.
+ 3. User testing. Target users (in the example, teachers and students) try the prototype:
+    marking attendance, viewing records, checking reports. It can be previewed in
+    Presentation View.
+
+
+
+                                                                                            Page 40 of 66
+ 4. Feedback. Opinions and problems found by the users are collected.
+ 5. Improve / refine. Changes are made to the design according to the feedback; the
+    cycle can repeat.
+ 6. Final app. After successful testing the final product is developed for all users.
+
+Diagram (flow):
+
+ Wireframe -> Interactive Prototype -> User Testing -> Feedback -> Improve ->
+ Final App
+                          ^                                              |
+                          +----------------- repeat if needed -----------+
+
+
+Conclusion. Prototyping finds design problems early, saves time and cost, and ensures
+the final product meets users' needs.
+
+
+L3. Explain the components of HCI. (extension of model paper Q2-ii; can be
+asked as long)
+Write the introduction (HCI is the design of technology to serve people; also known as
+CHI or MMI), then explain the seven components as in Q1, adding for each its textbook
+example:
+
+   User: end users and stakeholders.
+   Computer system: hardware and software platform linking human actions to machine
+   responses.
+   User interaction: direct manipulation (dragging files), command-based (command
+   line), menu-driven (exam portal), form fill (online admission), conversational
+   (chatbots), gesture-based (swiping, VR), voice, context-aware (smart lights),
+   biometric (fingerprint), haptic (vibration), multimodal (voice plus touch).
+   Task: characteristics are task complexity, user knowledge and skills, and time
+   requirement.
+   User interface: GUI, CLI, touch, VUI and NUI.
+   Environment: e.g. an ATM; shaped by user, hardware, software, interface and
+   surroundings.
+   Feedback: system feedback ("Error: Incorrect password") and user feedback.
+
+
+
+
+                                                                                        Page 41 of 66
+Priority B
+
+L4. Explain the accessibility principles in HCI.
+Introduction. Accessibility principles are HCI design guidelines that ensure digital
+systems can be used by people with diverse physical, sensory and cognitive abilities. They
+belong to inclusive design.
+
+ 1. High contrast: text and pictures stand out against the background. Example: black
+    text on a white background in a railway app helps passengers read in bright sunlight.
+ 2. Readable fonts: clear, simple fonts with proper size and spacing. Example: a school
+    website using large, clean Calibri for homework instructions.
+ 3. Colour-blind friendly design: do not rely on colour alone; add symbols or labels.
+    Example: a traffic app showing coloured routes with text labels.
+ 4. Inclusive navigation: more than one way to move around. Example: using the Tab key
+    to move between options for those who cannot use a mouse; screen-reader support.
+ 5. Multimodal detection (sight, sound, touch): information presented in different
+    formats. Example: video with captions for hearing-impaired students; phone vibration
+    alerts.
+
+Conclusion. Together these principles remove barriers and promote equal use of
+technology.
+
+
+L5. Explain the importance of HCI. (textbook exercise)
+HCI makes machines approachable and usable and turns complex technology into
+everyday tools. Good design (touchscreens, clear learning apps) makes technology
+simple and enjoyable; poor design (unclear buttons on medical devices, websites
+crowded with ads) causes confusion and risk. Implications: enhance productivity (faster
+work, fewer mistakes), promote inclusivity (screen readers, voice commands), drive
+innovation (AR/VR, AI, IoT depend on HCI), economic impact (adoption, loyalty, market
+success), ethical responsibility (privacy, reduced bias, human well-being).
+
+
+Priority C
+L6. Differentiate between UI and UX with examples (use the table in Q4 and add the UI
+components list and the food-delivery app example). L7. Describe the role of prototypes
+in interface design (use L2).
+
+
+
+
+                                                                                        Page 42 of 66
+1C. Important MCQs
+
+#    Question                             Options                              Answer
+
+1    Main goal of HCI                     A) increase complexity B) replace    C
+                                          humans C) make systems user-
+                                          friendly D) improve hardware
+                                          only
+
+2    Interaction type using voice         A) gesture B) voice interaction C)   B
+     commands                             menu-driven D) form fill
+
+3    UI element including buttons,        A) environment B) interface          B
+     menus, layouts                       design C) task flow D) feedback
+
+4    Wireframing is used for              A) final coding B) testing           C
+                                          hardware C) designing layout D)
+                                          storing data
+
+5    Role of a prototype                  A) final release B) early            B
+                                          interactive model for testing
+                                          ideas C) marketing only D) error
+                                          checklist
+
+6    Weak feedback causes                 A) clear guidance B) users feel      B
+                                          confused and uncertain C)
+                                          consistency D) accessibility
+
+7    High cognitive load leads to         A) faster tasks B) frustration and   B
+                                          errors C) adaptability D)
+                                          accessibility
+
+8    Main goal of accessibility testing   A) system speed B) device            C
+                                          compatibility C) usability for
+                                          people with disabilities D)
+                                          network performance
+
+9    Usability testing is important to    A) confuse users B) identify         B
+                                          problems before release C)
+                                          increase errors D) reduce
+                                          accessibility
+
+10   HCI is also known as                 A) CHI B) CPU C) CLI D) GUI          A (CHI or
+                                                                               MMI)
+
+
+
+
+                                                                                     Page 43 of 66
+ #        Question                           Options                               Answer
+
+ 11       Fingerprint unlock is which        A) biometric B) haptic C) form fill   A
+          interaction type                   D) command-based
+
+ 12       Comparing two versions of an       A) A/B testing B) load testing C)     A
+          interface using real user data     compatibility D) audit
+
+
+
+
+1D. Important definitions
+      HCI: the fundamental design of technology to serve people; systems that are easy to
+      use, efficient and responsive to human needs.
+      User interface: the medium through which humans interact with computer systems.
+      Feedback: the signal given by the system to confirm or guide user actions.
+      Task: the specific action users perform with a computer system.
+      Need analysis: identifying the gap between the existing situation and the desired
+      outcome before designing a system.
+      Wireframing: creating a basic visual outline of a UI without colours, graphics or
+      detailed styling.
+      Prototype: an early version of a UI design used to test layout, features and interaction.
+      Evaluation: checking quality of a system in terms of usability, accessibility and user
+      satisfaction.
+      Testing: checking whether a developed product works correctly and meets users'
+      needs.
+      SUS / NPS: System Usability Scale / Net Promoter Score, standard metrics for usability
+      and user loyalty.
+
+
+
+UNIT 2: Computational Thinking and
+Algorithms
+
+2A. Short questions with answers (3 marks each)
+
+Priority A – Very important
+Q1. Define Big O notation and state its purpose. (model paper Q2-i, textbook exercise)
+
+
+                                                                                          Page 44 of 66
+Big O notation is a method used to describe the efficiency of an algorithm by measuring
+how its running time or memory usage grows as the input size increases.
+
+Purpose: (1) to compare algorithms, (2) to predict performance for large inputs, (3) to
+identify efficient and inefficient solutions.
+
+Q2. Compare trace table and stepwise reasoning. (model paper Q2-i, other option)
+
+
+ Feature       Trace table                             Stepwise reasoning
+
+ Meaning       A "paper execution" (manual             Breaking the algorithm into logical
+               walkthrough) that records how           sections and verifying its "state" at
+               variable values change                  each stage (logic verification)
+
+ Method        Uses a table with a column for each     Uses careful logical thinking, no table
+               variable, input/output and condition
+               checks
+
+ Best for      Small algorithm blocks, complex loops   Large systems, architectural logic and
+               and beginners                           abstract proofs
+
+ Effort        High (tedious for 1,000 iterations)     Moderate (needs logical deduction)
+
+ Goal          Catching syntax and arithmetic errors   Catching conceptual and structural
+                                                       flaws
+
+
+Q3. Construct a trace table for the following code. (model paper Q2-x)
+
+ numbers = [5, 10, 15, 20]
+ for i in range(4):
+        print(numbers[i])
+
+
+
+ Loop      List index (i)    number[i]
+
+ 1         0                 5
+
+ 2         1                 10
+
+ 3         2                 15
+
+ 4         3                 20
+
+
+Output printed: 5, 10, 15, 20 (each on a new line). The loop runs four times because
+range(4) gives i = 0, 1, 2, 3.
+
+
+
+                                                                                           Page 45 of 66
+Q4. Write an algorithm that counts the students who pass a class test (pass marks ≥ 40
+out of 100). (model paper Q2-ii, textbook activity 1)
+
+ Step 1:      Start
+ Step 2:      SET Total = 0
+ Step 3:      SET AllMarks = [35, 72, 40, 39, 88]
+ Step 4:      FOR EACH marks FROM AllMarks DO
+ Step 5:          IF marks >= 40 THEN
+ Step 6:              SET Total = Total + 1
+ Step 7:          END IF
+ Step 8:      END FOR EACH
+ Step 9: Print Total
+ Step 10: End
+
+
+Trace for the sample data (activity 2):
+
+
+ Step    marks    Condition (marks >= 40)   Total
+
+ 2                                          0
+
+ 4–5     35       False                     0
+
+ 4–6     72       True                      1
+
+ 4–6     40       True                      2
+
+ 4–5     39       False                     2
+
+ 4–6     88       True                      3
+
+
+Output: 3 students passed. (Follows the textbook's soldier-height example in style.)
+
+Q5. What is a trace table? State its purpose and components. (textbook exercise)
+
+A trace table is a technique used to monitor how the values of variables change during the
+execution of an algorithm; it is a manual walkthrough or "paper execution".
+
+Purpose: dry running (acting as the computer line by line), debugging (finding logical
+errors where the algorithm runs but gives wrong output) and validation (confirming it
+does what it should).
+
+Components: line number, a column for every variable, input/output columns, and a
+condition-check column (IF, WHILE, FOR).
+
+
+
+
+                                                                                       Page 46 of 66
+Q6. What are the two key aspects used to evaluate algorithm clarity? (textbook
+exercise)
+
+Modularity and readability. Clarity means an algorithm is easy to read, understand and
+modify; a clear algorithm is easier to maintain, debug and extend.
+
+Q7. Differentiate between O(1) and O(n) with examples. (textbook exercise)
+
+
+ O(1) – constant time                           O(n) – linear time
+
+ Time stays the same whatever the input         Time grows in proportion to input size;
+ size                                           doubling the input roughly doubles the time
+
+ Example: accessing the first element of an     Example: searching for a name in an unsorted
+ array                                          list, checking each element until found or the
+                                                end
+
+
+Q8. Compare the retrieval principles of a stack and a queue. (textbook exercise)
+
+
+ Stack                                        Queue
+
+ Last-In, First-Out (LIFO)                    First-In, First-Out (FIFO)
+
+ Add = PUSH, remove = POP, both at the        Add = ENQUEUE at the rear, remove =
+ top                                          DEQUEUE from the front
+
+ The last element added is removed first      The first element added is removed first
+
+ Example: plates; undo/redo in text           Example: ticket-counter line; printer task
+ editors                                      scheduling
+
+
+
+Priority B – Important
+Q9. Define modularity. Why does it matter?
+
+Modularity means breaking an algorithm into smaller, independent parts such as
+functions, classes or modules. It makes the algorithm easier to understand, simplifies
+debugging, encourages reuse and reduces overall complexity. It is evaluated by the Single
+Responsibility Principle, coupling and abstraction.
+
+Q10. What is the Single Responsibility Principle (SRP)?
+
+
+
+
+                                                                                           Page 47 of 66
+SRP says that each module should focus on one specific task. A function that handles
+several tasks mixes different pieces of logic and violates modularity.
+
+Q11. How is readability of an algorithm evaluated?
+
+By (i) naming conventions (e.g. velocity = distance / time instead of v = d / t ), (ii)
+self-documentation (clear enough to explain itself), (iii) control-flow simplicity (avoid
+deep nesting and too many IF/SWITCH), and (iv) consistency (same indentation, spacing
+and naming style).
+
+Q12. What is a data structure? Name its two classes.
+
+A data structure is a systematic way of organising, storing and managing data so that it
+can be accessed, modified and processed efficiently. Classes: linear (arrays, linked lists,
+stacks, queues) and non-linear (trees, graphs).
+
+Q13. Differentiate between linear and non-linear data structures.
+
+
+ Linear                                         Non-linear
+
+ Elements in a sequence, one after the other    Elements connected in hierarchical or
+                                                interconnected ways
+
+ Clear "before and after" (next/previous)       An item can link to many others, forming
+ relationship                                   layers, branches or networks
+
+ Array, linked list, stack, queue               Tree, graph
+
+
+Q14. Name the basic operations on data structures.
+
+Insertion, deletion, traversal, searching and sorting.
+
+Q15. What is short-circuiting?
+
+An efficiency goal in which evaluation stops as soon as the required result is obtained,
+instead of checking every condition or branch. It saves unnecessary computation.
+
+Q16. What are the key considerations for assessing algorithm efficiency?
+
+Efficiency is measured in terms of time and space (how fast it runs and how much
+memory it uses). Key considerations: number of steps, number of conditions, number of
+repetitions.
+
+Q17. Define a linked list. What is a node?
+
+
+
+
+                                                                                        Page 48 of 66
+A linked list stores data in a chain-like structure, not in one continuous block of memory. It
+is made of separate elements called nodes; each node has the data and a link (pointer)
+holding the address of the next node. The first node is the head; the last points to NULL.
+
+
+Priority C – Additional preparation
+Q18. Define tree, root and graph (nodes/vertices and edges). Tree: data in a hierarchy
+branching from one starting point, the root (e.g. family tree, college organisation chart).
+Graph: nodes connected by edges with no strict hierarchy (social network, road map,
+GPS).
+
+Q19. Name the three questions of the efficiency evaluation framework: Does it scale?
+What is the bottleneck? Is the cost worth it?
+
+Q20. State the efficiency grade of the three repetition types: linear loop O(n) good;
+logarithmic repetition O(log n) excellent; nested loops O(n²) poor.
+
+Q21. How do you retrieve data from an array? By index (0 to n−1); the index goes straight
+to the memory location, so no searching is needed, e.g. Array[2] = 20 .
+
+Q22. Give two ways to retrieve data from a linked list: access by position and search by
+value (key). Both start at the head and move node by node.
+
+Q23. Why is binary search not always best? It works well only on sorted data and usually
+large lists; linear search is simpler and can be better for small or unsorted data.
+
+
+2B. Long questions with answers (10 marks each)
+
+Priority A
+
+L1. Describe the main characteristics and applications of linear data structures.
+Compare arrays and linked lists with an example. (model paper Q3, first option)
+Introduction. A data structure is a systematic way of organising, storing and managing
+data for efficient access, modification and processing. In linear data structures, elements
+are arranged in a sequence, one after the other.
+
+Main characteristics.
+
+    Elements follow a clear sequential order with a "next" and "previous" relationship.
+    Each item has a definite before-and-after position, like a straight line.
+    Common operations are insertion, deletion, traversal, searching and sorting.
+
+
+
+                                                                                        Page 49 of 66
+    Types: array, linked list, stack, queue.
+
+Types and applications.
+
+ 1. Array: same-type items placed next to each other in memory, accessed by index
+    starting from 0. Application: storing student grades for a class (fixed size, quick
+    access and update by index).
+ 2. Linked list: nodes joined by pointers. Application: music playlists and browser history
+    (back/forward), where insertion and deletion are frequent.
+ 3. Stack (LIFO): push and pop at the top. Application: undo/redo in text editors, where
+    the latest action is reversed first.
+ 4. Queue (FIFO): enqueue at rear, dequeue from front. Application: printer task
+    scheduling, where documents print in the order received.
+
+Comparison of array and linked list.
+
+
+ Basis                Array                                Linked list
+
+ Storage              Items of the same data type          Separate nodes anywhere in
+                      placed together in one block of      memory, joined by links
+                      memory
+
+ Structure            Data only, with an index             Each node = data + pointer to the
+                                                           next node
+
+ Access               Direct access by index, very fast:   Sequential only: start at the head
+                       A[3]                                and follow links one node at a time
+
+ Insertion/deletion   Inefficient; existing elements       Suitable for frequent insertion
+                      must be shifted                      and deletion
+
+ Best use             When quick, direct access is         When data changes often and
+                      needed                               order is followed
+
+
+Example. Array A = [23, 76, 12, 90, 34, 68] has 23 at index 0, 76 at index 1, and so
+on, so A[2] = 12 immediately. The same data as a linked list is HEAD -> 23 -> 76 -> 12
+-> 90 -> 34 -> 68 -> NULL ; to reach 12 we must pass through 23 and 76.
+
+Conclusion. The structure should match the problem: arrays for fast direct access, linked
+lists for flexible changes, stacks for reverse-order access and queues for first-come, first-
+served tasks.
+
+
+
+
+                                                                                          Page 50 of 66
+L2. Explain the three fundamental questions used to evaluate an algorithm.
+(textbook exercise; also covers efficiency)
+Introduction. Algorithm efficiency is measured in terms of time and space, i.e. how fast it
+runs and how much memory it uses. At a conceptual level three questions are asked.
+
+ 1. Does it scale? If the input becomes about 10 times larger, does the running time grow
+    10 times (linear) or jump to about 100 times (quadratic)? Quadratic solutions often
+    become too slow for large-scale use.
+ 2. What is the bottleneck? Attention goes to the most time-consuming part, usually the
+    deepest loop or the most repeated operation. The aim is to find a way to get the same
+    result with fewer iterations or fewer passes over the data.
+ 3. Is the cost worth it? A theoretically better algorithm, e.g. O(log n), may not be
+    practical if it is harder to develop, understand or maintain. For a list of only 50 items, a
+    simple linear solution O(n) may be better because of its simplicity, readability and
+    ease of maintenance.
+
+Importance. Good algorithm design is about balancing performance with simplicity and
+practicality.
+
+
+ Problem type           Efficient approach     Work
+
+ Lookup                 Hash table             O(1)
+
+ Sorted search          Binary search          O(log n)
+
+ General processing     Single loop            O(n)
+
+ Sorting                Divide and conquer     O(n log n)
+
+
+
+L3. Analyse the role of Big O notation in measuring efficiency and scalability.
+Explain with examples. (textbook exercise)
+Definition and role. Big O describes how running time or memory grows as input size (n)
+increases. It helps compare algorithms, predict performance on large inputs and spot
+inefficient solutions. Rather than counting every instruction, we look at how often the
+main operation repeats.
+
+Common growth rates.
+
+
+
+
+                                                                                          Page 51 of 66
+ Notation     Name             Behaviour                             Example
+
+ O(1)         Constant         Same time for 10 or 10 million        Accessing the first array
+                               items                                 element
+
+ O(log n)     Logarithmic      Grows very slowly; problem            Binary search
+                               size is halved each step
+
+ O(n)         Linear           Time proportional to input size       Searching an unsorted list
+
+ O(n²)        Quadratic        Time proportional to the square       Checking duplicates by
+                               of the input; nested loops            comparing every item with
+                                                                     every other
+
+
+Repetitions and conditions. The number of repetitions (loops) is the most significant
+factor: a linear loop is good O(n), logarithmic repetition is excellent, nested loops are poor
+O(n²). Conditions cost little time but increase complexity; nested conditions suggest a
+brute-force approach, so short-circuiting is a design goal.
+
+Scalability. If n doubles, an O(n) algorithm takes about twice as long, but an O(n²)
+algorithm takes about four times as long, so quadratic algorithms become impractical for
+large data.
+
+
+Priority B
+
+L4. Explain how algorithms are analysed for correctness (trace tables and
+stepwise reasoning).
+An algorithm is correct if its output matches the expected results for a given input, and
+analysing correctness means showing that it gives the intended output for all valid inputs.
+
+Trace tables. Explain the definition, purpose (dry running, debugging, validation) and
+components, then give a worked trace: the textbook counts soldiers with height between
+1.57 and 1.91 m using AllHeights = [1.91, 2.01, 1.87, 1.57, 1.48] . Result: 1.91 True
+(Total 1), 2.01 False, 1.87 True (2), 1.57 True (3), 1.48 False; final Total = 3.
+
+Stepwise reasoning. Break the algorithm into logical sections and verify its state at each
+stage. Check: does it start in a valid state? Does it handle all cases? Are the conditions
+correct? If the loop is correct at the start of an iteration, does it stay correct at the end?
+Example: sum of 1 to N: Sum starts at 0, the loop adds each number, so after the loop Sum
+holds the total. Normal case N = 5 gives 15; edge case N = 0 gives 0.
+
+
+
+
+                                                                                                  Page 52 of 66
+Add the comparison table from Q2.
+
+
+L5. Explain how clarity and efficiency of an algorithm can be refined.
+Refinement for clarity: use meaningful names ( average = totalSum / totalItems , not
+c = t / n ); break into modules (e.g. a Factorial(A) function, or FindAverage calling
+CalculateSum ); improve structure and indentation; add short, meaningful comments
+only where needed.
+
+Refinement for efficiency: (i) reduce unnecessary steps, e.g. in bubble sort the largest
+value settles at the end after each pass, so the inner loop can shrink; (ii) use better
+algorithms that fit the situation (binary search for sorted data, linear search for small or
+unsorted data); (iii) avoid re-computing values by storing and reusing results (variables,
+memoization, caching); (iv) use appropriate data structures (arrays for direct access,
+hash tables for key lookup, trees and graphs for relationships).
+
+
+L6. Compare stepwise reasoning and pseudocode; explain algorithm
+decomposition. (textbook exercise 4-i, 4-ii)
+
+  The supplied pages do not define pseudocode or have a section on "algorithm
+  decomposition" under that name. The closest textbook content is stepwise reasoning
+  (2.1.2) and modularity (2.2.1, breaking an algorithm into smaller independent parts
+  such as functions). Prepare this question from those sections only; ask your teacher
+  whether a separate part of the book covers it.
+
+
+Priority C
+L7. Explain how to identify data structures in problem scenarios (linear: grades array,
+playlist linked list, undo stack, printer queue; non-linear: college hierarchy tree, GPS
+graph) and use the table: "next/previous" → array or linked list; "parent/child" → tree; first-
+come, first-served → queue; connections/relationships → graph; reverse order of entry →
+stack.
+
+
+
+
+                                                                                         Page 53 of 66
+2C. Important MCQs
+
+#    Question                                    Answer
+
+1    Technique that monitors how variable        Trace table
+     values change during execution
+
+2    Stepwise reasoning is also known as         Logic verification
+
+3    Breaking an algorithm into smaller          Modularity
+     independent parts
+
+4    Principle that each module does one task    Single Responsibility Principle
+
+5    velocity = distance / time shows            Naming conventions
+     good readability because of
+
+6    Algorithm efficiency is measured in         Time and space
+     terms of
+
+7    Objective of short-circuiting               Terminate evaluation as soon as the
+                                                 required result is obtained
+
+8    In a linked list each element is called a   Node
+
+9    Edges in a graph represent                  Connections between nodes
+
+10   Term for adding an element at the           Enqueue
+     queue's rear
+
+11   Stack operation that adds an element at     Push
+     the top
+
+12   Data structure following LIFO               Stack
+
+13   Best structure for undo/redo                Stack
+
+14   Efficiency of binary search                 O(log n)
+
+15   Nested loops give                           O(n²), poor efficiency
+
+16   Array index starts from                     0
+
+17   Which structure follows "parent/child"      Tree
+     logic
+
+
+
+
+                                                                                       Page 54 of 66
+(Options for each are as in the textbook exercise; the board paper repeats items 1, 3, 6, 8
+and 11.)
+
+
+2D. Important definitions
+    Algorithm: a step-by-step logical procedure used to solve a problem, independent of
+    any programming language.
+    Correct algorithm: one whose output matches the expected result for a given input.
+    Trace table: technique to monitor how variable values change during execution
+    (paper execution).
+    Stepwise reasoning: breaking an algorithm into logical sections and verifying its state
+    at each stage.
+    Modularity: breaking an algorithm into smaller independent parts.
+    Readability: how easily another person can understand the purpose and logic without
+    running it.
+    Big O notation: describes how running time or memory grows as input size grows.
+    Data structure: systematic way of organising, storing and managing data for efficient
+    access and processing.
+    Array / Linked list / Stack / Queue / Tree / Graph: as in the short answers above.
+    Traversal: going through each item one by one. Searching: finding a specific item.
+    Sorting: arranging items in order.
+
+
+
+UNIT 3: Programming Fundamentals
+(Python)
+
+3A. Short questions with answers (3 marks each)
+
+Priority A – Very important
+Q1. With the help of a program, show adding, updating and removing elements of a set.
+(model paper Q2-iii)
+
+A set is an unordered, unindexed, mutable collection of unique elements, written in curly
+braces.
+
+
+
+
+                                                                                         Page 55 of 66
+ s = {1, 2, 3}
+
+
+ # --- Adding ---
+ s.add(4)                    # adds one element         -> {1, 2, 3, 4}
+
+
+ # --- Updating (adding many) ---
+ s.update([5, 6, 7])     # adds multiple items -> {1, 2, 3, 4, 5, 6, 7}
+ s.update({8}, (9,))         # can mix any iterables
+
+
+ # --- Removing ---
+ s.remove(3)                 # removes 3; raises an error (KeyError) if not found
+ s.discard(99)               # removes 99 if present; NO error if missing
+ s.clear()                   # removes all elements -> set()
+
+
+Explanation: add() inserts a single value, update() adds several values at once,
+remove() deletes a value but raises an error if it is absent, discard() deletes only if it is
+a member and stays silent otherwise, and clear() empties the set.
+
+Q2. Differentiate between list and tuple in Python. (model paper Q2-iii, textbook
+exercise)
+
+
+ List                                           Tuple
+
+ Ordered collection, mutable (items can be      Ordered collection, immutable (cannot be
+ added, removed, changed)                       changed after creation); like a "read-only
+                                                list"
+
+ Created with square brackets [ ]               Created with parentheses ( )
+
+ Allows duplicates and mixed data types         Allows duplicates and mixed data types
+
+ Many methods: append, insert, remove,          Only two methods: count() and index()
+ clear, count, index, sort, reverse
+
+ Example: fruits = ["apple", "mango"]           Example: t = (10, 20, 30) ; t[0] = 99
+                                                gives a TypeError
+
+ Useful when data changes                       Protects data from accidental modification
+
+
+Q3. Define the scope of a variable. (model paper Q2-vi)
+
+
+
+
+                                                                                         Page 56 of 66
+Variable scope is the area of a program where a variable can be accessed or used. There
+are two types: a local variable is defined inside a function and can be used only within
+that function; a global variable is defined outside all functions and can be accessed
+anywhere in the program.
+
+ x = 10                 # global variable
+ def show():
+        print(x)        # accessible inside the function
+ def add(a, b):
+     result = a + b          # local variable
+        return result
+
+
+Q4. Differentiate between local and global variables. (textbook exercise)
+
+
+ Local                                              Global
+
+ Defined inside a function                          Defined outside all functions
+
+ Usable only within that function (e.g. result ,    Usable anywhere in the program (e.g. x =
+ a , b in add() )                                   10 )
+
+
+Q5. What are the different modes in file handling? (textbook exercise)
+
+
+ Mode      Name          Description                              Pointer      If file
+
+  'r'      Read          Opens for reading only; default mode     Beginning    Must exist
+
+  'w'      Write         Opens for writing; overwrites all        Beginning    Created if
+                         existing content                                      missing
+
+  'a'      Append        Opens for writing; adds at the end       End          Created if
+                                                                               missing
+
+  'rb'     Read          Reads in binary (images, executables)    Beginning    Must exist
+           binary
+
+  'wb'     Write         Writes in binary; overwrites             Beginning    Created if
+           binary                                                              missing
+
+
+Q6. What is the benefit of using the with statement while working with files?
+(textbook exercise)
+
+
+
+
+                                                                                            Page 57 of 66
+The with block acts as a context manager. It closes the file automatically when the work
+is done, even if an exception occurs, so the programmer need not remember close() .
+This prevents wasted memory and file corruption. Example: with open('myfile.txt',
+'w') as new_file: .
+
+Q7. Define data structure and its types. (textbook exercise)
+
+Data structures are fundamental components of programming languages that organise
+data. Python's built-in data structures are classified as: primitive (basic structures for
+single values: integers, floating-point numbers, characters, boolean) and abstract
+(higher-level structures built from primitive types: arrays, linked lists, tuples, sets,
+dictionaries).
+
+
+Priority B – Important
+Q8. What is a function? Why are functions used?
+
+A function is a reusable block of code that performs a specific task and is created with
+the def keyword. Functions are used for code reusability, modularity, readability and
+maintainability; they avoid duplicate code.
+
+Q9. Write the key components of a function.
+
+(a) Function name: identifier used to call it. (b) Parameter (input): values passed into it. (c)
+Function body: block that runs when it is called. (d) Return statement: sends a result back
+to the caller.
+
+ def add(a, b):               # name = add, parameters = a, b
+      return a + b            # body with return statement
+ print(add(10, 5))            # function call -> 15
+
+
+Q10. Differentiate between built-in and user-defined functions.
+
+Built-in functions are predefined in Python, e.g. len() , range() , sum() . User-defined
+functions are written by the programmer, e.g. check_even_odd(num) , which prints Even
+or Odd and can be called repeatedly instead of rewriting the code.
+
+Q11. Name the common built-in functions used with data structures.
+
+min() smallest element, max() largest element, len() number of elements, sum()
+total of numeric elements, sorted() returns a sorted list. They work on lists, tuples, sets
+and dictionaries ( sum() on dictionary values). For s = {5, 1, 9, 3, 7} : len 5, min 1,
+max 9, sum 25, sorted [1, 3, 5, 7, 9] .
+
+
+
+
+                                                                                           Page 58 of 66
+Q12. Define a dictionary. How is it different from .get() access?
+
+A dictionary stores data as key-value pairs inside curly braces, with the key and value
+separated by a colon. Keys are unique, it is mutable, ordered (insertion order preserved)
+and duplicate keys are not allowed (the last value wins). d["salary"] raises a KeyError if
+the key is missing, while d.get("salary") returns None (or a default value such as
+d.get("salary", 0) ) with no error.
+
+Q13. Define indexing and slicing in lists.
+
+Indexing: using square brackets with an index number to read or update an element; starts
+at 0, and negative indexes count from the right (-1 = last item). Slicing: extracting a portion
+of a list using list[start:stop:step] ; start is inclusive, stop is exclusive, step is how
+many to skip; it returns a new list without changing the original. E.g. nums[2:6] gives [2,
+3, 4, 5] ; nums[::-1] reverses.
+
+Q14. What is an exception? How are exceptions handled in file handling?
+
+An exception is an error that occurs during execution and interrupts the normal flow,
+possibly ending the program abnormally (e.g. opening a nonexistent file). It is handled by
+enclosing file operations in a try block and catching errors such as FileNotFoundError ,
+PermissionError or IOError in except blocks with a friendly message.
+
+Q15. List the common list methods.
+
+len() , append() (add at end), insert(index, value) , remove(value) (ValueError if
+absent), clear() (removes all), count(value) , index(value) , sort() (ascending;
+reverse=True for descending), reverse() .
+
+Q16. Give the advantages of lists, tuples and sets.
+
+Lists: mutable, one list stores many values with an index from 0, easier than many separate
+variables, can store different types. Tuples: immutable, protect data from accidental
+change, store multiple data types, allow duplicates, keep order. Sets: mutable, unordered,
+no indexing, remove duplicates automatically, support mathematical set operations.
+
+
+Priority C – Additional preparation
+Q17. Name the set operations: union | , intersection & , difference - , symmetric
+difference ^ (each also has a method: union() , intersection() , difference() ,
+symmetric_difference() ). For A = {1,2,3,4} , B = {3,4,5,6} : union {1,2,3,4,5,6} ,
+intersection {3,4} , difference {1,2} , symmetric difference {1,2,5,6} .
+
+
+
+
+                                                                                         Page 59 of 66
+Q18. Name the file object methods: read() (whole file as a string), readline() (one
+line), readlines() (all lines at once), write("text") (add \n for new lines), close()
+(flushes the buffer and frees resources).
+
+Q19. Differentiate text and binary files. Text: human-readable characters, e.g. .txt , .csv ,
+.py . Binary: bytes, non-readable, for images, videos, programs, e.g. .jpg , .mp3 , .dat .
+
+Q20. What are dictionary views? keys() , values() and items() (key-value pairs as
+tuples) return live view objects that update automatically when the dictionary changes.
+
+Q21. Why is read() not efficient for large files? It loads the whole file into memory;
+reading line by line is better.
+
+Q22. What is the use of end="" in print() ? It stops print from adding a new line after
+each output.
+
+
+3B. Long questions with answers (10 marks each)
+
+Priority A
+
+L1. What is file handling? What are the different modes available for file
+handling in Python? Explain each in detail. (model paper Q5)
+Introduction. File handling is the ability of a program to create, read, write, update and
+delete files stored on a computer's disk. Variables lose their values when the program
+ends, but files keep data permanent on storage. In Python it mainly means reading data
+from files and writing data to files.
+
+Types of files. Text file: data stored as readable characters (strings), openable in any text
+editor, e.g. xyz.txt , abc.csv , xyz.py . Binary file: data stored as bytes for complex data
+such as images, videos and compiled programs, e.g. xyz.jpg , abc.mp3 , xyz.dat .
+
+Opening a file. Syntax: file_object = open(filepath, mode) . The function takes two
+arguments, the file path (full name of the file) and the mode, and returns a file object.
+
+Modes of file handling.
+
+ 1. Read 'r' : opens a file for reading only; this is the default mode (text read, 'rt' ).
+    The pointer is at the beginning and the file must exist, otherwise an error occurs.
+ 2. Write 'w' : opens for writing and overwrites all existing content. The pointer is at
+    the beginning; the file is created if missing.
+
+
+
+
+                                                                                         Page 60 of 66
+ 3. Append 'a' : opens for writing and adds to the end of existing content without
+    deleting it. The pointer is at the end; the file is created if missing.
+ 4. Read binary 'rb' : reads in binary mode (images, executables); pointer at the
+    beginning; file must exist.
+ 5. Write binary 'wb' : writes in binary mode and overwrites content; pointer at the
+    beginning; file created if missing.
+
+Methods of the file object. read() returns the complete content as one string;
+readline() reads one line at a time; readlines() reads all lines at once; write("text")
+writes a string; close() closes the file, flushes the buffer to disk and frees resources.
+
+Example (write, then read with with ).
+
+ with open('myfile.txt', 'w') as new_file:
+     new_file.write("the quick brown fox jumps over the lazy dog !!!")
+ print("file has been created with text successfully")
+
+
+ with open('myfile.txt', 'r') as new_file:
+     for line in new_file:
+           print(line, end="")
+
+
+Line 1 opens myfile.txt in write mode (created if absent, old content erased); write()
+puts the text in; the with statement closes the file automatically.
+
+Error handling.
+
+ try:
+        with open('myfile.txt', 'r') as new_file:
+           for line in new_file:
+             print(line, end="")
+ except FileNotFoundError:
+        print("Error: The file does not exist.")
+ except IOError:
+        print("Error: An issue occurred while reading the file.")
+
+
+Conclusion. Choosing the right mode matters: 'r' to read safely, 'w' to create or
+replace, 'a' to add data, and 'rb' / 'wb' for binary data.
+
+
+
+
+                                                                                       Page 61 of 66
+L2. Explain functions in Python with components and types of functions. (model
+paper Q3, second option; textbook exercise)
+Introduction. When the same instructions are written again and again, it is called
+duplicate code, which makes programs long, hard to read and hard to update. A function
+solves this by letting us write code once and reuse it wherever needed. Functions are
+created with the def keyword and give code reusability, modularity, readability and
+maintainability.
+
+Components of a function.
+
+ 1. Function name: the identifier used to call it.
+ 2. Parameter (input): values passed into the function.
+ 3. Function body: the block of code that runs when the function is called.
+ 4. Return statement: sends a result back to the caller.
+
+ def greet(name):                      # keyword def, function name, parameter
+     print(f"Hello, {name}")           # body
+
+
+ def add(a, b):
+      return a + b                     # return statement
+
+ greet("Ali")                          # function call
+ print(add(10, 5))                     # call with arguments -> 15
+
+
+Types of functions.
+
+    Built-in functions: predefined in Python, e.g. len() , range() , sum() , min() ,
+    max() , sorted() .
+    User-defined functions: custom functions written by the programmer. Example:
+    instead of rewriting the even/odd check, define check_even_odd(num) and call it as
+    check_even_odd(10) (Even), check_even_odd(7) (Odd).
+
+Functions with return values. A function can send results back using return . result =
+add(5, 3) calls add with arguments 5 and 3, computes 5 + 3 and returns 8, so
+print(result) outputs 8. In the calculator example, add , subtract , multiply and
+divide each return a value (divide returns "Cannot divide by zero" when b is 0).
+
+Scope. Variables inside a function are local; those outside are global.
+
+Conclusion. Functions form the basis of modular and clean program design.
+
+
+
+
+                                                                                       Page 62 of 66
+Priority B
+
+L3. Discuss common built-in functions used with Python data structures.
+(textbook exercise 4-i)
+Introduce them as functions that work on lists, tuples, sets and dictionaries to do common
+jobs. Present the table with a short example for each.
+
+
+ Function     Purpose                                 Works on
+
+  min()       Returns smallest element                List, tuple, set, dictionary
+
+  max()       Returns largest element                 List, tuple, set, dictionary
+
+  len()       Counts elements                         List, tuple, set, dictionary
+
+  sum()       Adds numeric elements                   List, tuple, set, dictionary values
+
+  sorted()    Returns sorted elements (as a list)     List, tuple, set, dictionary
+
+
+Example: s = {5, 1, 9, 3, 7} gives len(s) = 5, min(s) = 1, max(s) = 9, sum(s) = 25,
+sorted(s) = [1, 3, 5, 7, 9] . Also mention the list methods ( append , insert ,
+remove , clear , count , index , sort , reverse ) and the activity of finding the largest
+number in [45, 22, 89, 34, 60] .
+
+
+L4. Explain the Python data structures: list, tuple, set and dictionary. (textbook
+3.1; covers exercise 4-iv)
+For each, write: definition, syntax, an example, key properties, a short program
+(indexing/slicing/traversal where applicable) and advantages.
+
+
+              List                  Tuple           Set                       Dictionary
+
+ Brackets      [ ]                   ( )            { }                       {key: value}
+
+ Ordered      Yes                   Yes             No                        Yes (insertion
+                                                                              order)
+
+ Mutable      Yes                   No              Yes                       Yes
+
+ Duplicates   Allowed               Allowed         Not allowed               Duplicate keys not
+                                                                              allowed
+
+
+
+
+                                                                                               Page 63 of 66
+                 List                  Tuple    Set                     Dictionary
+
+ Indexed         Yes                   Yes      No                      By key
+
+ Typical         Collections that      Fixed    Unique items, set       Mapping keys to
+ use             change                data     operations              values
+
+
+List traversal: for num in nums: , for i in range(len(nums)): , or a while loop with
+an index. Dictionary traversal: keys, values, or key-value pairs with items() .
+
+Small program (word frequency, textbook 3.1.7): word_freq[word] =
+word_freq.get(word, 0) + 1 counts each word; max(word_freq, key=word_freq.get)
+finds the most frequent word.
+
+
+L5. Describe functions with return values using suitable examples. (textbook
+exercise 4-iii)
+Use the add(a, b) and calculator examples from L2: a function receives arguments,
+computes a result and sends it back with return ; the caller stores or prints it.
+
+
+Priority C
+L6. Write a program that stores student names in a list, asks whether each is present,
+counts present students and displays the summary (textbook 3.1.6, attendance program).
+L7. Describe the mini file-handling project (grade tracker): write initial grades with 'w' ,
+append a student with 'a' , read all lines with 'r' , split name: grade , total the grades
+and compute the average.
+
+
+3C. Important MCQs
+
+ #      Question                                     Answer
+
+ 1      Key characteristic of a list                 Mutable
+
+ 2      List with mixed data types                    ["apple", 42, 3.142, True]
+
+ 3      Output of fruits[-1] for ["apple",           cherry
+        "banana", "cherry"]
+
+ 4         "geek" in data (dictionary has key        True
+        "geek")
+
+
+
+
+                                                                                        Page 64 of 66
+ #        Question                                     Answer
+
+ 5        Correct way to create a set                  S = {1, 2, 3}
+
+ 6        Exception for a missing dictionary key       KeyError
+          accessed directly
+
+ 7        Data structure that is unordered and         Set
+          unindexed
+
+ 8        Built-in function that returns the largest   max()
+          element
+
+ 9        Statement that automatically closes files    with (textbook's options are misprinted;
+                                                       the answer is the with statement)
+
+ 10       Method that removes all elements from a      clear()
+          list
+
+ 11       Python lists are created using               square brackets
+
+ 12       A tuple is an                                immutable data structure
+
+ 13       Dictionaries store data as                   key-value pairs
+
+ 14       The function that returns the number of      len()
+          elements
+
+ 15       Default file mode                            'r' (read)
+
+ 16       Mode that adds data at the end of a file     'a' (append)
+
+ 17       .discard() on a missing element              No error
+
+ 18       Method that adds many elements to a set      update()
+          at once
+
+
+
+
+3D. Important definitions
+      Data structure: a way of organising and storing data; Python's built-ins are lists,
+      tuples, sets and dictionaries.
+      List: ordered, mutable collection in square brackets that allows duplicates.
+      Tuple: ordered, immutable collection in parentheses.
+      Set: unordered, unindexed collection of unique elements.
+
+
+
+                                                                                            Page 65 of 66
+    Dictionary: collection of unique keys mapped to values.
+    Function: reusable block of code that performs a specific task.
+    Return statement: sends a result back to the caller.
+    Scope: area of a program where a variable can be used (local or global).
+    File handling: ability of a program to create, read, write, update and delete disk files.
+    Exception: an error during execution that interrupts normal program flow.
+    Context manager ( with ): automatically manages resources, closing the file even if
+    an error occurs.
+
+
+
+Interim priority list (Units 1–3)
+Prepare in this order. Everything under First matches a model-paper question directly.
+
+First (matches model paper wording):
+
+ 1. Unit 2: Big O (define and purpose); trace table vs stepwise reasoning; trace-table
+    practice (loop over a list); algorithm for counting passing students; linear structures
+    with array vs linked list (long).
+ 2. Unit 1: components of HCI; accessibility in HCI; testing and evaluation methods (long);
+    prototype life cycle (long).
+ 3. Unit 3: set program (add, update, remove); list vs tuple; scope of a variable; file
+    handling and modes (long); functions with components and types (long).
+ 4. MCQ facts: trace table, efficiency (time and space), node, set unordered, max() ,
+    clear() , push, modularity, mixed list, set creation.
+
+Second: SRP, readability, short-circuiting, O(1) vs O(n), stack vs queue, UI vs UX, low-fi vs
+high-fi, need analysis, HCI problems, local vs global, with statement, dictionary .get() ,
+slicing, exceptions.
+
+Third: career opportunities, Figma steps, definitions of GUI/CLI/VUI/NUI, set
+mathematical operations, dictionary views, infographic note.
+
+Still to come from the model paper (Units 4 onward): central tendency (mean, median,
+mode), missing values in pandas, database connection steps, neural networks and deep
+learning, and security threats and mitigation (Q7 long). Upload those units when ready.
+
+
+
+
+                                                                                          Page 66 of 66
+
