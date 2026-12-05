@@ -11,7 +11,7 @@ const scrim = document.querySelector("#sidebar-scrim");
 const navButtons = [...document.querySelectorAll(".nav-link")];
 const stateResult = loadState();
 let state = stateResult.state;
-let data = { chapters: [], mcqs: [], mcqFacts: [], aptitudeMcqs: [] };
+let data = { chapters: [], mcqs: [], mcqFacts: [], textbookMcqs: [], aptitudeMcqs: [] };
 let currentView = "dashboard";
 let currentChapterId = null;
 let currentEntryId = null;
@@ -27,9 +27,11 @@ const allEntries = () => data.chapters.flatMap((chapter) => chapter.entries.map(
 const findEntry = (id) => allEntries().find((item) => item.id === id);
 const findChapter = (id) => data.chapters.find((chapter) => chapter.id === id);
 const keyedMcqs = () => data.mcqs.filter((question) => question.answer);
-const allMcqs = () => [...data.mcqs, ...data.aptitudeMcqs];
+const allMcqs = () => [...data.mcqs, ...data.textbookMcqs, ...data.aptitudeMcqs];
 const findMcq = (id) => allMcqs().find((question) => question.id === id);
-const poolQuestions = (pool) => pool === "aptitude" ? data.aptitudeMcqs : keyedMcqs();
+const poolQuestions = (pool) => pool === "aptitude" ? data.aptitudeMcqs
+  : pool === "book" ? data.textbookMcqs
+    : keyedMcqs();
 
 function persist() {
   if (!saveState(state)) showNotice("Progress could not be saved in this browser. Check storage settings.", true);
@@ -223,17 +225,35 @@ function updateReaderScrollProgress() {
 
 function renderMcqs() {
   updateNav("mcqs");
+  const textbookUnits = [...new Set(data.textbookMcqs.map((question) => question.unitNumber))];
+  const textbookSets = textbookUnits.map((unitNumber) => {
+    const questions = data.textbookMcqs.filter((question) => question.unitNumber === unitNumber);
+    const first = questions[0];
+    const saved = questions.filter((question) => state.bookmarks.includes(question.id)).length;
+    return `<article class="chapter-mcq-card">
+      <div class="chapter-mcq-card-top"><span class="chapter-number">TEXTBOOK · UNIT ${String(unitNumber).padStart(2, "0")}</span><span class="card-progress">${questions.length} questions</span></div>
+      <h2>${escapeHtml(first.category.replace(/^Unit \d+:\s*/, ""))}</h2>
+      <p class="chapter-mcq-source"><a href="${escapeHtml(first.sourceHref.replace(/#page=\d+$/, ""))}" target="_blank" rel="noreferrer">Open textbook PDF ↗</a><span>Pages ${[...new Set(questions.map((question) => question.sourcePage))].join(", ")}</span></p>
+      <div class="chapter-mcq-card-bottom"><span>${saved ? `${saved} saved` : "Answer key not included in source"}</span><button class="button button-secondary" data-book-mcq-practice="${first.unitId}">Practice unit <span>→</span></button></div>
+    </article>`;
+  }).join("");
   const practiceSets = data.chapters.map((chapter) => {
     const questions = data.mcqs.filter((question) => question.chapterId === chapter.id);
     if (!questions.length) return "";
-    return `<article class="mcq-library-card"><div class="library-card-head"><span class="chapter-number">CHAPTER ${String(chapter.number).padStart(2, "0")}</span><span class="card-progress">${questions.length} MCQs</span></div><h2>${escapeHtml(chapter.title)}</h2><p class="muted">${escapeHtml(chapter.subtitle)} · Four options and answer keys from the supplied notes.</p><button class="button button-secondary" data-mcq-practice="${chapter.id}">Practice this chapter <span>→</span></button></article>`;
+    return `<article class="chapter-mcq-card notes-mcq-card"><div class="chapter-mcq-card-top"><span class="chapter-number">CHAPTER ${String(chapter.number).padStart(2, "0")} · NOTES</span><span class="card-progress">${questions.length} questions</span></div><h2>${escapeHtml(chapter.title)}</h2><p class="chapter-mcq-source">${escapeHtml(chapter.subtitle)} · Answer keys are included in the supplied notes.</p><div class="chapter-mcq-card-bottom"><span>${questions.filter((question) => state.bookmarks.includes(question.id)).length} saved</span><button class="button button-secondary" data-mcq-practice="${chapter.id}">Practice notes <span>→</span></button></div></article>`;
   }).join("");
   const factGroups = data.chapters.map((chapter) => {
     const facts = data.mcqFacts.filter((question) => question.chapterId === chapter.id);
     if (!facts.length) return "";
     return `<section class="mcq-fact-group"><div class="section-heading"><div><p class="eyebrow">CHAPTER ${String(chapter.number).padStart(2, "0")} · QUICK RECALL</p><h2>${escapeHtml(chapter.title)}</h2></div><span class="card-progress">${facts.length} items</span></div><p class="muted">The supplied notes list these as MCQ facts but do not include answer options. Open a card to check its answer; no options have been added.</p><div class="mcq-fact-list">${facts.map((item) => `<details class="mcq-fact" id="${item.id}"><summary><span>Q${item.number}</span><strong>${escapeHtml(item.question)}</strong><span class="fact-chevron">+</span></summary><div><span>ANSWER FROM YOUR NOTES</span><p>${escapeHtml(item.answerText)}</p></div></details>`).join("")}</div></section>`;
   }).join("");
-  root.innerHTML = `<div class="page-heading"><div><p class="eyebrow">COMPUTER SCIENCE · PRACTICE</p><h1>Chapter MCQs</h1><p class="muted">Practice the questions that include answer choices, or review source-provided recall facts separately.</p></div><span class="date-stamp">${data.mcqs.length} MCQs <span>·</span> ${data.mcqFacts.length} RECALL FACTS</span></div><div class="mcq-library-grid">${practiceSets || '<div class="empty-state">No keyed chapter MCQs were found in the supplied notes.</div>'}</div>${factGroups}`;
+  root.innerHTML = `<div class="page-heading"><div><p class="eyebrow">COMPUTER SCIENCE · PRACTICE</p><h1>Chapter MCQs</h1><p class="muted">Textbook exercise questions and answer-keyed questions from your notes, kept in separate practice sets.</p></div><span class="date-stamp">${data.textbookMcqs.length + data.mcqs.length} QUESTIONS <span>·</span> ${textbookUnits.length} TEXTBOOK UNITS</span></div>
+    <section class="chapter-mcq-section"><div class="chapter-mcq-intro"><div><p class="eyebrow">TEXTBOOK EXERCISES · UNITS 1–6</p><h2>Practice from the book</h2><p>Questions and four options are transcribed from the supplied textbook exercise pages. Those pages do not provide an answer key, so these questions are for self-practice and are not scored.</p></div><span class="chapter-mcq-total">${data.textbookMcqs.length}<small>book questions</small></span></div><div class="chapter-mcq-grid">${textbookSets || '<div class="empty-state">No textbook MCQs were found in the supplied material.</div>'}</div></section>
+    ${practiceSets ? `<section class="chapter-mcq-section notes-mcq-section"><div class="section-heading"><div><p class="eyebrow">SUPPLIED NOTES · ANSWERS INCLUDED</p><h2>Answer-keyed questions</h2></div></div><div class="chapter-mcq-grid">${practiceSets}</div></section>` : ""}
+    ${factGroups}`;
+  root.querySelectorAll("[data-book-mcq-practice]").forEach((button) => button.addEventListener("click", () => {
+    startPractice("all", null, "book", button.dataset.bookMcqPractice);
+  }));
   root.querySelectorAll("[data-mcq-practice]").forEach((button) => button.addEventListener("click", () => {
     startPractice("all", null, "mcqs", button.dataset.mcqPractice);
   }));
@@ -323,7 +343,9 @@ function unansweredQuestionCount(pool = "chapter") {
 
 function startPractice(mode, questionId = null, pool = "chapter", category = null) {
   const all = poolQuestions(pool).filter((question) => !category || (
-    pool === "aptitude" ? question.category === category : question.chapterId === category
+    pool === "aptitude" ? question.category === category
+      : pool === "book" ? question.unitId === category
+        : question.chapterId === category
   ));
   const latest = getLatestAttempts();
   let questions = all;
@@ -331,7 +353,9 @@ function startPractice(mode, questionId = null, pool = "chapter", category = nul
   if (mode === "bookmarked") questions = all.filter((question) => state.bookmarks.includes(question.id));
   if (mode === "unanswered") questions = all.filter((question) => !latest.has(question.id));
   if (!questions.length) {
-    showNotice(mode === "all" ? "No keyed MCQs are available yet." : "There are no questions in this review set yet.");
+    showNotice(mode === "all" && pool === "book" ? "No textbook MCQs are available yet."
+      : mode === "all" ? "No keyed MCQs are available yet."
+        : "There are no questions in this review set yet.");
     return;
   }
   const startIndex = questionId ? questions.findIndex((question) => question.id === questionId) : 0;
@@ -342,27 +366,30 @@ function startPractice(mode, questionId = null, pool = "chapter", category = nul
 function renderPractice() {
   if (!practice) return renderTests();
   const question = practice.questions[practice.index];
-  updateNav(practice.pool === "aptitude" ? "aptitude" : practice.pool === "mcqs" ? "mcqs" : "tests");
+  updateNav(practice.pool === "aptitude" ? "aptitude"
+    : practice.pool === "mcqs" || practice.pool === "book" ? "mcqs"
+      : "tests");
   const latest = getLatestAttempts().get(question.id);
   const bookmarked = state.bookmarks.includes(question.id);
   const correctLabel = question.choices.find((choice) => choice.label === question.answer)?.text || question.answer;
   const options = question.choices.map((choice) => {
     let classes = "answer-option";
     if (practice.selected === choice.label) classes += " selected";
-    if (practice.checked && choice.label === question.answer) classes += " option-correct";
-    if (practice.checked && practice.selected === choice.label && choice.label !== question.answer) classes += " option-wrong";
+    if (practice.checked && question.answer && choice.label === question.answer) classes += " option-correct";
+    if (practice.checked && question.answer && practice.selected === choice.label && choice.label !== question.answer) classes += " option-wrong";
     return `<button class="${classes}" data-option="${choice.label}" ${practice.checked ? "disabled" : ""}><span class="option-key">${choice.label}</span><span>${escapeHtml(choice.text)}</span>${practice.checked && choice.label === question.answer ? '<span class="option-check">✓</span>' : ""}</button>`;
   }).join("");
-  root.innerHTML = `<div class="practice-shell"><button class="back-link" id="practice-back">← Back to ${practice.pool === "aptitude" ? "aptitude" : practice.pool === "mcqs" ? "chapter MCQs" : "practice tests"}</button><div class="practice-heading"><div><p class="eyebrow">${escapeHtml(practice.pool === "aptitude" ? "CLASS 12 ENTRY-TEST " : practice.pool === "mcqs" ? "CHAPTER MCQ " : "")}${escapeHtml(practice.mode === "all" ? "PRACTICE MODE" : `${practice.mode.toUpperCase()} REVIEW`)}</p><h1>Question ${practice.index + 1}<span class="muted"> / ${practice.questions.length}</span></h1></div><div class="question-progress">${Math.round((practice.index + 1) / practice.questions.length * 100)}%<div class="progress-track"><span style="width:${Math.round((practice.index + 1) / practice.questions.length * 100)}%"></span></div></div></div>
+  root.innerHTML = `<div class="practice-shell"><button class="back-link" id="practice-back">← Back to ${practice.pool === "aptitude" ? "aptitude" : practice.pool === "mcqs" || practice.pool === "book" ? "chapter MCQs" : "practice tests"}</button><div class="practice-heading"><div><p class="eyebrow">${escapeHtml(practice.pool === "aptitude" ? "CLASS 12 ENTRY-TEST " : practice.pool === "book" ? "TEXTBOOK MCQ " : practice.pool === "mcqs" ? "CHAPTER MCQ " : "")}${escapeHtml(practice.mode === "all" ? "PRACTICE MODE" : `${practice.mode.toUpperCase()} REVIEW`)}</p><h1>Question ${practice.index + 1}<span class="muted"> / ${practice.questions.length}</span></h1></div><div class="question-progress">${Math.round((practice.index + 1) / practice.questions.length * 100)}%<div class="progress-track"><span style="width:${Math.round((practice.index + 1) / practice.questions.length * 100)}%"></span></div></div></div>
       <div class="practice-grid"><aside class="question-map">${practice.questions.map((item, index) => `<button class="question-map-item ${index === practice.index ? "current" : ""} ${getLatestAttempts().get(item.id)?.correct === true ? "was-correct" : ""}" data-practice-index="${index}">${String(index + 1).padStart(2, "0")}</button>`).join("")}</aside>
-      <article class="mcq-card"><div class="mcq-meta"><span>${escapeHtml(question.category)}</span><button class="bookmark-inline ${bookmarked ? "bookmarked" : ""}" data-toggle-bookmark="${question.id}">${bookmarked ? "◆ Saved" : "◇ Save question"}</button></div><h2>${escapeHtml(question.question)}</h2><div class="option-list">${options}</div>
-      ${practice.checked ? `<div class="feedback-box ${practice.selected === question.answer ? "feedback-correct" : "feedback-wrong"}"><strong>${practice.selected === question.answer ? "Correct" : "Not quite"}</strong><p>${practice.selected === question.answer ? "That matches the answer given in your notes." : `The supplied answer is: ${escapeHtml(correctLabel)}.`}</p></div>` : ""}
-      <div class="mcq-footer">${latest ? `<span class="muted">Previous attempt: ${latest.correct ? "correct" : "incorrect"}</span>` : "<span></span>"}<div><button class="button button-secondary" id="practice-prev" ${practice.index === 0 ? "disabled" : ""}>← Previous</button>${!practice.checked ? `<button class="button button-primary" id="practice-skip" ${practice.index === practice.questions.length - 1 ? "disabled" : ""}>Next question →</button><button class="button button-primary" id="check-answer" ${practice.selected ? "" : "disabled"}>Check answer</button>` : `<button class="button button-primary" id="practice-next">${practice.index === practice.questions.length - 1 ? "Finish review" : "Next question"} <span>→</span></button>`}</div></div></article></div></div>`;
+      <article class="mcq-card"><div class="mcq-meta"><span>${escapeHtml(question.category)}${question.sourcePage ? ` · PAGE ${question.sourcePage}` : ""}</span><button class="bookmark-inline ${bookmarked ? "bookmarked" : ""}" data-toggle-bookmark="${question.id}">${bookmarked ? "◆ Saved" : "◇ Save question"}</button></div><h2>${escapeHtml(question.question)}</h2><div class="option-list">${options}</div>
+      ${question.sourceHref ? `<p class="textbook-question-source"><a href="${escapeHtml(question.sourceHref)}" target="_blank" rel="noreferrer">Open this page in the textbook ↗</a></p>` : ""}
+      ${practice.checked ? `<div class="feedback-box ${question.answer ? (practice.selected === question.answer ? "feedback-correct" : "feedback-wrong") : ""}"><strong>${question.answer ? (practice.selected === question.answer ? "Correct" : "Not quite") : "Answer key not provided"}</strong><p>${question.answer ? (practice.selected === question.answer ? "That matches the answer given in your notes." : `The supplied answer is: ${escapeHtml(correctLabel)}.`) : "The supplied textbook pages do not include an answer key. This question has not been graded or added to your score."}</p></div>` : ""}
+      <div class="mcq-footer">${latest ? `<span class="muted">Previous attempt: ${latest.correct ? "correct" : "incorrect"}</span>` : "<span></span>"}<div><button class="button button-secondary" id="practice-prev" ${practice.index === 0 ? "disabled" : ""}>← Previous</button>${!practice.checked ? `<button class="button button-primary" id="practice-skip" ${practice.index === practice.questions.length - 1 ? "disabled" : ""}>Next question →</button><button class="button button-primary" id="check-answer" ${practice.selected ? "" : "disabled"}>${question.answer ? "Check answer" : "Check key availability"}</button>` : `<button class="button button-primary" id="practice-next">${practice.index === practice.questions.length - 1 ? "Finish review" : "Next question"} <span>→</span></button>`}</div></div></article></div></div>`;
   document.querySelector("#practice-back").addEventListener("click", () => {
     const pool = practice.pool;
     practice = null;
     if (pool === "aptitude") renderAptitude();
-    else if (pool === "mcqs") renderMcqs();
+    else if (pool === "mcqs" || pool === "book") renderMcqs();
     else renderTests();
   });
   document.querySelectorAll("[data-option]").forEach((button) => button.addEventListener("click", () => { practice.selected = button.dataset.option; renderPractice(); }));
@@ -386,10 +413,12 @@ function renderPractice() {
   document.querySelector("[data-toggle-bookmark]")?.addEventListener("click", toggleBookmark);
   document.querySelector("#check-answer")?.addEventListener("click", () => {
     if (!practice.selected) return;
-    const correct = practice.selected === question.answer;
-    state.attempts.push({ questionId: question.id, selected: practice.selected, correct, date: Date.now(), mode: "practice" });
+    if (question.answer) {
+      const correct = practice.selected === question.answer;
+      state.attempts.push({ questionId: question.id, selected: practice.selected, correct, date: Date.now(), mode: "practice" });
+      persist();
+    }
     practice.checked = true;
-    persist();
     renderPractice();
   });
   document.querySelector("#practice-next")?.addEventListener("click", () => {
@@ -402,7 +431,7 @@ function renderPractice() {
       const pool = practice.pool;
       practice = null;
       if (pool === "aptitude") renderAptitude();
-      else if (pool === "mcqs") renderMcqs();
+      else if (pool === "mcqs" || pool === "book") renderMcqs();
       else renderTests();
     }
   });
@@ -549,12 +578,13 @@ function renderBookmarks() {
   const notes = state.bookmarks.map(findEntry).filter(Boolean);
   const mcqs = allMcqs().filter((question) => state.bookmarks.includes(question.id));
   root.innerHTML = `<div class="page-heading"><div><p class="eyebrow">YOUR STUDY</p><h1>Bookmarks</h1><p class="muted">Notes and questions you saved for another pass.</p></div></div>
-    ${notes.length + mcqs.length ? `<div class="bookmark-list">${notes.map((item) => `<button class="bookmark-row" data-bookmark-entry="${item.chapter.id}" data-entry="${item.id}"><span class="bookmark-tag">CH ${item.chapter.number}</span><span><strong>${escapeHtml(item.title)}</strong><small>${escapeHtml(item.chapter.title)} · ${escapeHtml(item.section)}</small></span><span>→</span></button>`).join("")}${mcqs.map((question) => `<button class="bookmark-row" data-bookmark-mcq="${question.id}"><span class="bookmark-tag">MCQ</span><span><strong>${escapeHtml(question.question)}</strong><small>${escapeHtml(question.category)} · ${question.pool === "aptitude" ? "Class 12 entry test" : findChapter(question.chapterId)?.title || "Chapter MCQs"}</small></span><span>→</span></button>`).join("")}</div>` : `<div class="empty-state"><span class="missing-icon">◇</span><h2>No bookmarks yet</h2><p>Save a note or practice question to find it here.</p></div>`}`;
+    ${notes.length + mcqs.length ? `<div class="bookmark-list">${notes.map((item) => `<button class="bookmark-row" data-bookmark-entry="${item.chapter.id}" data-entry="${item.id}"><span class="bookmark-tag">CH ${item.chapter.number}</span><span><strong>${escapeHtml(item.title)}</strong><small>${escapeHtml(item.chapter.title)} · ${escapeHtml(item.section)}</small></span><span>→</span></button>`).join("")}${mcqs.map((question) => `<button class="bookmark-row" data-bookmark-mcq="${question.id}"><span class="bookmark-tag">MCQ</span><span><strong>${escapeHtml(question.question)}</strong><small>${escapeHtml(question.category)} · ${question.pool === "aptitude" ? "Class 12 entry test" : question.pool === "book" ? "Textbook MCQs" : findChapter(question.chapterId)?.title || "Chapter MCQs"}</small></span><span>→</span></button>`).join("")}</div>` : `<div class="empty-state"><span class="missing-icon">◇</span><h2>No bookmarks yet</h2><p>Save a note or practice question to find it here.</p></div>`}`;
   document.querySelectorAll("[data-bookmark-entry]").forEach((button) => button.addEventListener("click", () => renderChapter(button.dataset.bookmarkEntry, button.dataset.entry)));
   document.querySelectorAll("[data-bookmark-mcq]").forEach((button) => button.addEventListener("click", () => {
     const question = findMcq(button.dataset.bookmarkMcq);
-    const pool = question?.pool === "aptitude" ? "aptitude" : "mcqs";
-    startPractice("bookmarked", button.dataset.bookmarkMcq, pool, pool === "mcqs" ? question?.chapterId : null);
+    const pool = question?.pool === "aptitude" ? "aptitude" : question?.pool === "book" ? "book" : "mcqs";
+    const category = pool === "mcqs" ? question?.chapterId : pool === "book" ? question?.unitId : null;
+    startPractice("bookmarked", button.dataset.bookmarkMcq, pool, category);
   }));
 }
 
@@ -666,8 +696,9 @@ function renderSearchMatches(query) {
     searchResults.hidden = true;
     searchInput.value = "";
     const question = findMcq(button.dataset.resultMcq);
-    const pool = question?.pool === "aptitude" ? "aptitude" : "mcqs";
-    startPractice("all", button.dataset.resultMcq, pool, pool === "mcqs" ? question?.chapterId : null);
+    const pool = question?.pool === "aptitude" ? "aptitude" : question?.pool === "book" ? "book" : "mcqs";
+    const category = pool === "mcqs" ? question?.chapterId : pool === "book" ? question?.unitId : null;
+    startPractice("all", button.dataset.resultMcq, pool, category);
   }));
   searchResults.querySelectorAll("[data-result-fact]").forEach((button) => button.addEventListener("click", () => {
     searchResults.hidden = true;
