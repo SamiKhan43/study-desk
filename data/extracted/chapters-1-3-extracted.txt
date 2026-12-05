@@ -707,10 +707,9 @@ holding the address of the next node. The first node is the head; the last point
 
 
 Priority C – Additional preparation
-Q18. Define tree, root and graph (nodes/vertices and edges). Tree: data in a hierarchy
-branching from one starting point, the root (e.g. family tree, college organisation chart).
-Graph: nodes connected by edges with no strict hierarchy (social network, road map,
-GPS).
+Q18. Define tree, root and graph with examples.
+
+A **tree** is a non-linear data structure that organizes elements in a hierarchy. The **root** is the topmost node from which the other nodes branch. For example, a college organization chart may show the principal, departments and staff in a tree structure. A **graph** is a collection of vertices (nodes) connected by edges. It does not need to follow a hierarchy; a road map and a social network are common examples.
 
 Q19. State the three questions used to evaluate algorithm efficiency.
 
@@ -728,9 +727,9 @@ Q22. Explain two ways to retrieve data from a linked list.
 
 Data can be retrieved by **position** or by **value (key)**. In both cases, traversal normally starts at the head node and follows each node's link until the required position or value is reached. Unlike an array, a linked list does not normally provide direct access by index, so earlier nodes must be visited first.
 
-Q23. Why is binary search not always best? It works well only on sorted data and usually
-large lists; linear search is simpler and can be better for small or unsorted data.
+Q23. Why is binary search not always the best searching method?
 
+Binary search requires the data to be sorted before searching, so arranging an unsorted list may require extra time. It is useful for large sorted collections because it repeatedly divides the search area in half. For a small or unsorted list, linear search is often simpler because it checks items one by one and does not require sorting. The suitable method depends on the data and the task.
 
 2B. Long questions with answers (10 marks each)
 
@@ -1180,9 +1179,7 @@ dictionaries).
 Priority B – Important
 Q8. What is a function? Why are functions used?
 
-A function is a reusable block of code that performs a specific task and is created with
-the def keyword. Functions are used for code reusability, modularity, readability and
-maintainability; they avoid duplicate code.
+A function is a named, reusable block of code that performs a particular task. In Python, a user-defined function is created with the def keyword and runs when it is called. Functions help avoid repeating the same instructions in different parts of a program. They improve code reusability, modularity, readability and maintenance. For example, a function can calculate a student's average whenever it is needed.
 
 Q9. Write the key components of a function.
 
@@ -1197,9 +1194,7 @@ to the caller.
 
 Q10. Differentiate between built-in and user-defined functions.
 
-Built-in functions are predefined in Python, e.g. len() , range() , sum() . User-defined
-functions are written by the programmer, e.g. check_even_odd(num) , which prints Even
-or Odd and can be called repeatedly instead of rewriting the code.
+**Built-in functions** are already provided by Python and can be used directly, such as len(), range() and sum(). **User-defined functions** are created by programmers with the def keyword to perform tasks needed by a program. For example, a programmer may define check_even_odd(number) to check whether a value is even or odd. Built-in functions save effort for common operations, while user-defined functions organize the program's own logic.
 
 Q11. Name the common built-in functions used with data structures.
 
