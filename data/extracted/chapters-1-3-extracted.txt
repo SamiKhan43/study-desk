@@ -342,35 +342,44 @@ L3. Explain the components of Human-Computer Interaction (HCI).
 Priority B
 
 L4. Explain the accessibility principles in HCI.
-Introduction. Accessibility principles are HCI design guidelines that ensure digital
-systems can be used by people with diverse physical, sensory and cognitive abilities. They
-belong to inclusive design.
 
- 1. High contrast: text and pictures stand out against the background. Example: black
-    text on a white background in a railway app helps passengers read in bright sunlight.
- 2. Readable fonts: clear, simple fonts with proper size and spacing. Example: a school
-    website using large, clean Calibri for homework instructions.
- 3. Colour-blind friendly design: do not rely on colour alone; add symbols or labels.
-    Example: a traffic app showing coloured routes with text labels.
- 4. Inclusive navigation: more than one way to move around. Example: using the Tab key
-    to move between options for those who cannot use a mouse; screen-reader support.
- 5. Multimodal detection (sight, sound, touch): information presented in different
-    formats. Example: video with captions for hearing-impaired students; phone vibration
-    alerts.
+**Introduction.** Accessibility in Human-Computer Interaction means designing computer systems and digital services so that people with different physical, sensory and cognitive abilities can use them. An accessible interface removes unnecessary barriers and allows more users to take part in digital activities.
 
-Conclusion. Together these principles remove barriers and promote equal use of
-technology.
+**1. High contrast.** Text and important interface elements should be easy to distinguish from the background. Good contrast helps users read information in different lighting conditions and supports people with limited vision. For example, dark text on a light background is generally easier to read than two similar shades.
 
+**2. Readable fonts.** Text should use clear fonts, suitable sizes, proper spacing and understandable language. Very small or decorative text can make instructions difficult to read. A school website should present notices and assignment details in a clear and readable style.
 
-L5. Explain the importance of HCI. (textbook exercise)
-HCI makes machines approachable and usable and turns complex technology into
-everyday tools. Good design (touchscreens, clear learning apps) makes technology
-simple and enjoyable; poor design (unclear buttons on medical devices, websites
-crowded with ads) causes confusion and risk. Implications: enhance productivity (faster
-work, fewer mistakes), promote inclusivity (screen readers, voice commands), drive
-innovation (AR/VR, AI, IoT depend on HCI), economic impact (adoption, loyalty, market
-success), ethical responsibility (privacy, reduced bias, human well-being).
+**3. Colour-blind friendly design.** Information should not depend on colour alone. Designers can use labels, shapes, patterns or symbols along with colour. For example, a traffic application can mark routes with both colours and written labels so that users can distinguish them.
 
+**4. Inclusive navigation.** Users should be able to move through an interface using suitable methods. Keyboard navigation, clear headings, descriptive links and screen-reader support help people who cannot use a mouse or who rely on assistive technology.
+
+**5. Multimodal interaction.** Important information can be provided through more than one channel, such as sight, sound and touch. Captions support users who cannot hear audio, while spoken instructions or vibration alerts can help users who may not notice a visual message.
+
+**6. Clear feedback and error messages.** The system should explain whether an action has succeeded and how to correct a problem. Messages should use simple language and should not rely only on colour to indicate an error.
+
+**Importance of accessibility.** Accessible design increases participation, improves usability for a wider range of people and makes digital services more inclusive. It can also make systems easier for everyone to use, including people using a device in a noisy or low-light environment.
+
+**Conclusion.** Accessibility should be considered throughout interface design and testing. High contrast, readable text, inclusive navigation and multiple forms of feedback help create systems that more people can use independently.
+
+L5. Explain the importance of Human-Computer Interaction (HCI).
+
+**Introduction.** Human-Computer Interaction is important because computer systems are designed for people to use. HCI studies users, their tasks and the way they communicate with technology. Good HCI makes systems easier to learn, more efficient and more suitable for real needs.
+
+**1. Improves usability.** A well-designed interface is simple to understand and allows users to complete tasks without unnecessary effort. Clear menus, readable text and familiar controls make a system easier to use.
+
+**2. Increases productivity.** When common actions are easy to find and the system gives clear feedback, users can complete work more quickly and make fewer mistakes. For example, a well-organized examination portal helps students find their results without confusion.
+
+**3. Promotes accessibility and inclusion.** HCI encourages designers to consider users with different abilities. Features such as screen readers, captions, keyboard navigation and voice commands help more people access digital services.
+
+**4. Reduces errors and frustration.** Clear instructions, consistent controls and helpful error messages guide users and prevent avoidable mistakes. A confirmation message before deleting an important record can prevent accidental loss.
+
+**5. Encourages innovation.** HCI supports the design of new ways to interact with technology, including touchscreens, voice assistants, gesture controls and virtual-reality systems. These methods can make tasks more natural and convenient.
+
+**6. Supports business success.** Users are more likely to continue using a product when it is reliable and easy to operate. Good user experience can improve customer satisfaction, trust and the reputation of an organization.
+
+**7. Encourages ethical design.** Designers must consider privacy, safety, fairness and the effect of technology on people. A system should explain important actions and avoid misleading users.
+
+**Conclusion.** HCI connects the capabilities of computers with human needs. By improving usability, accessibility, productivity and trust, it helps create technology that is useful and responsible.
 
 Priority C
 
