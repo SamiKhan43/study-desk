@@ -184,7 +184,7 @@ function renderChapter(chapterId, entryId = null) {
     <div class="reader-layout">
       <aside class="reader-sidebar"><button class="back-link" data-view="chapters">← All chapters</button><div class="reader-chapter-label">CHAPTER ${String(chapter.number).padStart(2, "0")}</div><h2>${escapeHtml(chapter.title)}</h2><div class="reader-progress-label"><span>Topics completed</span><strong data-chapter-percent>${chapterPercent(chapter)}%</strong></div><div class="progress-track"><span data-chapter-progress style="width:${chapterPercent(chapter)}%"></span></div><label class="reader-search"><span aria-hidden="true">⌕</span><input id="chapter-search" type="search" placeholder="Search in chapter" aria-label="Search within this chapter"></label><div class="reader-topic-list">${sidebarItems}</div></aside>
       <div class="reader-main">
-        <header class="reader-main-header"><p class="eyebrow">CHAPTER ${String(chapter.number).padStart(2, "0")} · ${escapeHtml(chapter.subtitle)}</p><h1>${escapeHtml(chapter.title)}</h1><p>${escapeHtml(chapter.description)}</p><div class="reader-source">From ${escapeHtml(chapter.source)} <a class="source-link" href="${escapeHtml(chapter.sourceHref)}" target="_blank" rel="noreferrer">Open original source ↗</a></div><div class="reader-progress-bar"><span id="reader-progress-fill"></span></div><div class="reader-topline"><span>Continuous notes</span><span id="reader-topic-position">1 <span class="muted">/ ${entries.length}</span></span></div></header>
+        <header class="reader-main-header"><p class="eyebrow">CHAPTER ${String(chapter.number).padStart(2, "0")} · ${escapeHtml(chapter.subtitle)}</p><h1>${escapeHtml(chapter.title)}</h1><p>${escapeHtml(chapter.description)}</p><div class="reader-source">From ${escapeHtml(chapter.source)} <a class="source-link" href="${escapeHtml(chapter.sourceHref)}" target="_blank" rel="noreferrer">Open original source ↗</a></div><div class="reader-progress-bar"><span id="reader-progress-fill"></span></div><div class="reader-topline"><span>Continuous notes</span><span id="reader-topic-position">1 <span class="muted">/ ${entries.length}</span></span><button class="reader-focus-toggle" id="focus-reading" type="button" aria-pressed="false">Focus reading</button></div></header>
         <div class="reader-notes">${noteCards}</div>
       </div>
     </div>`;
@@ -618,6 +618,12 @@ function bindNavigationActions() {
 }
 
 function bindReaderActions() {
+  root.querySelector("#focus-reading")?.addEventListener("click", (event) => {
+    const button = event.currentTarget;
+    const focusMode = root.querySelector(".reader-layout").classList.toggle("reader-focus-mode");
+    button.textContent = focusMode ? "Exit focus" : "Focus reading";
+    button.setAttribute("aria-pressed", String(focusMode));
+  });
   root.querySelectorAll("[data-reader-entry]").forEach((button) => button.addEventListener("click", () => {
     const target = document.getElementById(button.dataset.readerEntry);
     root.querySelectorAll(".reader-link").forEach((link) => link.classList.toggle("selected", link === button));
