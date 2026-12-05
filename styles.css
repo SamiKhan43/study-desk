@@ -25,7 +25,8 @@ button:focus-visible, input:focus-visible, select:focus-visible, a:focus-visible
 
 .sidebar { width: 244px; position: fixed; inset: 0 auto 0 0; display: flex; flex-direction: column; padding: 28px 16px 18px; background: #101210; border-right: 1px solid var(--border); z-index: 20; }
 .brand { display: flex; align-items: center; gap: 11px; padding: 0 9px 36px; text-decoration: none; color: var(--text); }
-.brand-mark { width: 31px; height: 31px; border: 1px solid #576d37; border-radius: 9px; display: grid; place-items: center; color: var(--accent); font: 700 16px Manrope, sans-serif; background: #1a2115; }
+.brand-mark { width: 34px; height: 34px; flex: 0 0 34px; border: 1px solid #576d37; border-radius: 9px; display: grid; place-items: center; background: #1a2115; }
+.brand-mark img { width: 23px; height: 23px; display: block; }
 .brand strong { display: block; font: 700 15px Manrope, sans-serif; letter-spacing: -.3px; }
 .brand small { display: block; margin-top: 3px; color: var(--muted); font: 500 9px "DM Mono", monospace; letter-spacing: 1px; }
 .nav-group { margin: 0 0 30px; }

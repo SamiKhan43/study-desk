@@ -16,6 +16,8 @@ Then open <http://localhost:8000>. A local server is required because the app lo
 
 ```text
 study-desk/
+├── assets/
+│   └── study-desk-logo.svg
 ├── index.html
 ├── styles.css
 ├── src/
