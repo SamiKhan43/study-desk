@@ -580,51 +580,39 @@ Antivirus software, strong passwords, 2FA, firewalls, encryption, backups, updat
 
 ### Introduction
 
-Equity and Equal Access are important principles in digital collaboration. They ensure that people can use digital tools, communicate and participate in online activities without facing unfair barriers.
+Equity and Equal Access are important principles in digital collaboration. They help ensure that people can use digital tools, communicate and participate in online activities without facing unfair barriers. Equal access provides the same opportunity to use resources, while equity provides additional support when different users need it.
 
 ### 1. Equal Access
 
-Equal access means providing everyone with the same opportunity to use digital tools, resources and services.
+Equal access means providing everyone with the same opportunity to use digital tools, resources and services. In education, this may mean giving all students access to the same online learning platform, course material and class announcements.
 
-For example, a college provides all students with access to the same online learning platform and study materials.
+For example, a college may provide every student with an account for its learning management system so that all students can view lessons and submit assignments.
 
 ### 2. Equity
 
-Equity means providing additional support according to individual needs so that everyone gets a fair opportunity to participate.
+Equity means providing support according to individual needs so that everyone has a fair opportunity to participate. Different users may face different barriers, so the same arrangement may not be suitable for everyone.
 
-For example, a student with hearing difficulties may need captions during online lectures, while a student with a weak internet connection may need downloadable study materials.
+For example, a student with hearing difficulties may need captions during online lectures, while a student with a weak internet connection may need downloadable notes or recorded lessons.
 
 ### Importance of Equity and Equal Access
 
-**1. Providing Need-Based Support**
+**1. Provides fair learning opportunities.** Students should be able to reach learning materials and take part in class activities regardless of their personal circumstances. Equal access helps make the same basic resources available to everyone.
 
-Equity ensures that users receive suitable assistance according to their individual needs.
+**2. Removes barriers to participation.** Accessibility features, language support and alternative formats help users who may otherwise have difficulty using a digital platform.
 
-**2. Removing Barriers to Participation**
+**3. Supports different abilities.** Captions, screen readers, keyboard navigation and adjustable text help people with different physical and sensory needs participate in online work.
 
-It reduces difficulties caused by disabilities, language differences, location and lack of digital resources.
+**4. Helps students with limited internet access.** Downloadable documents, compressed resources and recorded lessons can help students who cannot remain connected to a live class for the entire session.
 
-**3. Enabling Active Participation**
+**5. Encourages teamwork.** When all members can access shared documents and communication tools, they can contribute to group assignments and discussions more effectively.
 
-It allows people to participate in online discussions, group assignments and other collaborative activities.
+**6. Builds an inclusive environment.** Respecting different needs helps users feel that their participation matters. It also encourages cooperation and reduces the risk of excluding people from digital activities.
 
-**4. Supporting Different Learning Needs**
-
-Digital platforms should provide flexible learning methods, including videos, written notes and audio materials.
-
-**5. Promoting Fair Use of Technology**
-
-Equal access ensures that users are not unfairly prevented from using digital tools and educational resources.
-
-**6. Creating a Balanced Learning Environment**
-
-Equity and equal access help create an environment in which everyone receives fair opportunities and appropriate support.
+**7. Improves the usefulness of digital tools.** Platforms designed for different users are more practical and easier to use in a wider range of situations.
 
 ### Conclusion
 
-Equity and equal access are necessary for inclusive digital education. They ensure that all students can benefit from technology according to their needs and abilities.
-
----
+Equity and equal access are necessary for inclusive digital education and collaboration. Equal access makes resources available to everyone, while equity provides suitable support to overcome individual barriers. Together, they help all users participate fairly and benefit from technology.
 
 # PART 3: IMPORTANT DIFFERENCES
 
