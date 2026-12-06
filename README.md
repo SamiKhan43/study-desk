@@ -1,16 +1,36 @@
 # Study Desk
 
-A static, browser-based Computer Science exam preparation portal for Class 12 (Sindh Board). It keeps the interface, application logic, extracted chapter notes, and supplied source material organized in one project folder.
+Study Desk is a static, browser-based study portal for Computer Science Class 12 students following the Sindh Board syllabus. It combines chapter notes, textbook practice questions, aptitude MCQs, timed tests, bookmarks, and saved progress in one responsive interface.
+
+**Live site:** <https://samikhan43.github.io/study-desk/>
+
+## Features
+
+- **Chapter notes** for Units 1-5, with topic navigation, in-chapter search, bookmarks, and completion tracking.
+- **Computer Science MCQs** for keyed chapter questions and textbook exercise sets for Units 1-6.
+- **Aptitude practice** using the supplied entry-test question bank.
+- **Timed practice tests** with answer selection and test-history summaries.
+- **Dashboard and progress tracking** for completed topics, recent study, answer accuracy, and test activity.
+- **Global search** across notes and available questions.
+- **Light and dark themes**, with responsive navigation for desktop and mobile.
+- **Browser persistence** through `localStorage`; no account or backend is required.
 
 ## Run locally
 
-From the `study-desk` directory, start a local static server:
+Study Desk has no build step or package dependencies. Because the app fetches local JSON and text files, run it through a local HTTP server rather than opening `index.html` directly.
 
 ```sh
+cd study-desk
 python3 -m http.server 8000
 ```
 
-Then open <http://localhost:8000>. A local server is required because the app loads notes and MCQ data from local files.
+Open <http://localhost:8000>.
+
+You can also use another static server, for example:
+
+```sh
+npx serve .
+```
 
 ## Project structure
 
@@ -18,34 +38,64 @@ Then open <http://localhost:8000>. A local server is required because the app lo
 study-desk/
 ├── assets/
 │   └── study-desk-logo.svg
-├── index.html
-├── styles.css
+├── data/
+│   ├── extracted/
+│   │   ├── chapters-1-3-extracted.txt
+│   │   └── textbook-mcqs.json
+│   └── source/
+│       ├── aptitude-mcq-bank.md
+│       ├── chapter-notes/
+│       │   ├── chapter-1-3-notes.pdf
+│       │   ├── chapter-4-notes.html
+│       │   ├── chapter-5-notes.md
+│       │   └── model-paper.pdf
+│       └── textbooks/
+│           ├── Unit-1-Computer-Systems.pdf
+│           ├── Unit-2-Computational-Thinking-and-Algorithms.pdf
+│           ├── Unit-3-Programming-Fundamentals.pdf
+│           ├── Unit-4-Data-and-Analysis.pdf
+│           ├── Unit-5-Application-and-Impacts-of-Computing.pdf
+│           └── Unit-6-Entrepreneurship-in-the-Digital-Age.pdf
 ├── src/
 │   ├── app.js
 │   ├── content.js
 │   └── storage.js
-└── data/
-    ├── extracted/
-    │   ├── chapters-1-3-extracted.txt
-    │   └── textbook-mcqs.json
-    └── source/
-        ├── aptitude-mcq-bank.md
-        ├── chapter-notes/
-        │   ├── chapter-1-3-notes.pdf
-        │   ├── chapter-4-notes.html
-        │   ├── chapter-5-notes.md
-        │   └── model-paper.pdf
-        └── textbooks/
+├── index.html
+├── styles.css
+└── styles-mcq.css
 ```
 
 ## Content coverage
 
-- Chapters 1–3: the supplied exam-notes PDF and its extracted text.
-- Chapter 4: `data/source/chapter-notes/chapter-4-notes.html`.
-- Chapter 5: `data/source/chapter-notes/chapter-5-notes.md`.
-- Chapter notes are continuous, scrollable reading pages with a searchable topic list. Long answers are clearly marked as 8–10 mark questions, with main and inner headings styled distinctly. Priority C long-question prompts from the supplied Chapter 1–3 notes are omitted from the reader; original source files are unchanged. Source-provided or directly listed processes are shown as board-drawable diagrams. PDF line wraps, comparison tables and code examples are formatted for easier reading, and source references are shown separately from question wording.
-- Chapter MCQs have their own practice page. The textbook exercise MCQs from Units 1–6 are organized into separate unit practice sets in `data/extracted/textbook-mcqs.json`, with source PDF page links. The exercise pages do not include answer keys, so textbook questions are self-practice only and are not graded or added to scores. Questions with answer keys from the supplied notes remain in separate scored sets; source MCQ facts without options are shown as answer-reveal cards.
-- Aptitude: `data/source/aptitude-mcq-bank.md` provides 363 Class 12 unit MCQs and a 40-question mixed test, all with answer keys. Class 11 aptitude material was not present in the current files.
-- Chapter MCQ practice and timed tests: keyed questions from Chapters 1 and 5, plus the supplied Class 12 entry-test bank.
+| Area | Source | App behavior |
+| --- | --- | --- |
+| Units 1-3 | Extracted notes and source PDF | Chapter reader, keyed MCQs, definitions, and short/long answers |
+| Unit 4 | `chapter-4-notes.html` | Chapter reader and topic search |
+| Unit 5 | `chapter-5-notes.md` | Chapter reader and topic search |
+| Textbook exercises | `textbook-mcqs.json` linked to Units 1-6 PDFs | 60 practice MCQs organized by unit; no grading is applied to these exercise sets |
+| Aptitude | `aptitude-mcq-bank.md` | Unit MCQs and mixed timed tests with answer keys |
 
-Study progress, bookmarks, MCQ attempts, and test results are stored in this browser's localStorage.
+Chapter and textbook content is presented as study material rather than a replacement for the official textbooks or board guidance.
+
+## Saved data
+
+Study Desk stores the following in browser `localStorage` under `study-desk-progress-v1`:
+
+- Completed note topics
+- Bookmarks
+- MCQ attempts
+- Timed-test results
+- Last-opened study topic
+- Theme preference
+
+Progress belongs to the current browser and origin. Clearing site data or switching to a private browser profile may remove or separate saved progress.
+
+## Technology
+
+- Semantic HTML
+- Modern CSS
+- Vanilla JavaScript ES modules
+- Static JSON, Markdown, HTML, and PDF source material
+- GitHub Pages for hosting
+
+No framework or backend setup is required.
