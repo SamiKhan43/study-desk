@@ -39,18 +39,26 @@ function persist() {
 }
 
 function showNotice(message, error = false) {
+  if (!error) message = `✓ ${message}`;
   notice.textContent = message;
   notice.classList.toggle("notice-error", error);
   notice.hidden = false;
   clearTimeout(noticeTimer);
-  noticeTimer = setTimeout(() => { notice.hidden = true; }, 5000);
+  noticeTimer = setTimeout(() => { notice.hidden = true; }, error ? 6000 : 2200);
 }
 
 function updateBookmarkCount() {
   document.querySelector("#bookmark-count").textContent = String(state.bookmarks.length);
 }
 
+let lastScreen = "";
 function updateNav(view) {
+  const screen = `${view}|${currentView === view && (practice || activeTest) ? "run" : ""}|${view === "chapters" ? currentChapterId : ""}`;
+  if (screen !== lastScreen) {
+    lastScreen = screen;
+    root.classList.remove("view-enter"); void root.offsetWidth; root.classList.add("view-enter");
+    window.scrollTo(0, 0);
+  }
   currentView = view;
   navButtons.forEach((button) => button.classList.toggle("active", button.dataset.view === view));
   const labels = {
@@ -85,48 +93,60 @@ function mcqStats() {
   };
 }
 
+function greeting() {
+  const hour = new Date().getHours();
+  return hour < 5 ? "Burning the midnight oil." : hour < 12 ? "Good morning." : hour < 18 ? "Good afternoon." : "Good evening.";
+}
+
+const ringSvg = (percent, size = 44) => `<svg class="ring" width="${size}" height="${size}" viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="15" pathLength="100"/><circle class="ring-fill" cx="18" cy="18" r="15" pathLength="100" stroke-dasharray="${percent} 100"/></svg>`;
+const tileIcon = (d) => `<svg viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`;
+
 function renderDashboard() {
   updateNav("dashboard");
   const stats = mcqStats();
   const recent = state.lastStudy ? findEntry(state.lastStudy.entryId) : null;
-  const chapterCards = data.chapters.map((chapter) => {
+  const overall = overallProgress();
+  const accuracy = stats.total ? Math.round(stats.correct / stats.total * 100) : null;
+  const rows = data.chapters.map((chapter) => {
     const percent = chapterPercent(chapter);
-    return `<button class="chapter-card" data-open-chapter="${chapter.id}">
-      <span class="chapter-number">CHAPTER ${String(chapter.number).padStart(2, "0")}</span>
-      <strong>${escapeHtml(chapter.title)}</strong>
-      <span class="chapter-subtitle">${escapeHtml(chapter.subtitle)}</span>
-      <span class="chapter-card-bottom"><span>${chapter.entries.length} topics</span><span>${percent}%</span></span>
-      <span class="progress-track"><span style="width:${percent}%"></span></span>
+    const done = chapter.entries.filter((entry) => state.completed.includes(entry.id)).length;
+    return `<button class="chapter-row" data-open-chapter="${chapter.id}">
+      <span class="ring-wrap">${ringSvg(percent)}<b>${chapter.number}</b></span>
+      <span class="chapter-row-text"><strong>${escapeHtml(chapter.title)}</strong><small>${escapeHtml(chapter.subtitle)}</small></span>
+      <span class="chapter-row-meta"><b>${percent}%</b><small>${done}/${chapter.entries.length} topics</small></span>
+      <span class="chapter-row-go" aria-hidden="true">›</span>
     </button>`;
   }).join("");
   root.innerHTML = `
     <div class="page-heading">
-      <div><p class="eyebrow">YOUR STUDY SPACE</p><h1>Welcome back.</h1><p class="muted">Pick up where you left off, or choose a chapter to begin.</p></div>
-      <span class="date-stamp">CLASS XII <span>·</span> SINDH BOARD</span>
+      <div><h1>${greeting()}</h1><p class="muted">${recent ? "Pick up where you left off." : "Choose a chapter to begin your revision."}</p></div>
+      <span class="date-stamp">${new Date().toLocaleDateString(undefined, { weekday: "long", day: "numeric", month: "long" })}</span>
     </div>
-    <section class="stats-grid">
-      <article class="stat-card"><span>CHAPTERS COMPLETED</span><strong>${completedChapters()}<small> / 5</small></strong><div class="stat-foot"><span class="stat-marker"></span>Across your study notes</div></article>
-      <article class="stat-card"><span>MCQs ATTEMPTED</span><strong>${stats.total}</strong><div class="stat-foot">Practice answers recorded</div></article>
-      <article class="stat-card"><span>CORRECT ANSWERS</span><strong>${stats.correct}</strong><div class="stat-foot">${stats.incorrect} incorrect attempts</div></article>
-      <article class="stat-card"><span>OVERALL PROGRESS</span><strong>${overallProgress()}<small>%</small></strong><div class="mini-progress"><span style="width:${overallProgress()}%"></span></div></article>
+    <section class="hero-card">
+      <div class="hero-copy">
+        <p class="eyebrow">${recent ? "Continue learning" : "Get started"}</p>
+        ${recent ? `<h2>${escapeHtml(recent.title)}</h2><p>${escapeHtml(recent.chapter.title)} · ${escapeHtml(recent.section)}</p><button class="button button-primary" data-continue="${recent.chapter.id}" data-entry="${recent.id}">Continue reading <span>→</span></button>`
+          : `<h2>Start with Chapter 1</h2><p>Your most recent topic will appear here so you can jump straight back in.</p><button class="button button-primary" data-open-chapter="chapter-1">Open Chapter 1 <span>→</span></button>`}
+      </div>
+      <div class="hero-ring">${ringSvg(overall, 132)}<div><strong>${overall}%</strong><small>notes covered</small></div></div>
     </section>
-    <div class="dashboard-grid">
-      <section class="section-block">
-        <div class="section-heading"><div><p class="eyebrow">STUDY LIBRARY</p><h2>Computer Science</h2></div><button class="text-button" data-view="chapters">All chapters <span>↗</span></button></div>
-        <div class="chapter-grid">${chapterCards}</div>
-      </section>
-      <aside class="dashboard-rail">
-        <section class="continue-card">
-          <p class="eyebrow">CONTINUE LEARNING</p>
-          ${recent ? `<h3>${escapeHtml(recent.title)}</h3><p>${escapeHtml(recent.chapter.title)} · ${escapeHtml(recent.section)}</p><button class="button button-primary" data-continue="${recent.chapter.id}" data-entry="${recent.id}">Continue reading <span>→</span></button>` : `<h3>Start with a chapter</h3><p>Your recently studied topic will appear here.</p><button class="button button-primary" data-open-chapter="chapter-1">Open Chapter 1 <span>→</span></button>`}
-          <div class="continue-rule"></div>
-          <div class="recent-line"><span class="status-dot"></span><span>Progress stays on this device</span></div>
-        </section>
-        <section class="aptitude-card">
-          <span class="small-icon">◎</span><p class="eyebrow">APTITUDE PREPARATION</p><h3>${data.aptitudeMcqs.length} Class 12 entry-test MCQs</h3><p>Six unit sets and a mixed test, with answers from your supplied bank.</p><button class="text-button" data-view="aptitude">Open aptitude practice <span>→</span></button>
-        </section>
-      </aside>
-    </div>`;
+    <section class="quick-grid" aria-label="Quick actions">
+      <button class="quick-tile" id="dash-quick">${tileIcon('<path d="M13 3L5 14h6l-1 7 8-11h-6z"/>')}<strong>Quick revision</strong><small>${data.textbookMcqs.length} MCQs, all units</small></button>
+      <button class="quick-tile" data-view="tests">${tileIcon('<circle cx="12" cy="13" r="7.5"/><path d="M12 9v4l2.5 2M9.5 3h5"/>')}<strong>Timed test</strong><small>Simulate the exam</small></button>
+      <button class="quick-tile" data-view="aptitude">${tileIcon('<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3.5"/>')}<strong>Aptitude</strong><small>${data.aptitudeMcqs.length} entry-test MCQs</small></button>
+      <button class="quick-tile" data-view="bookmarks">${tileIcon('<path d="M7 4h10v16l-5-3.5L7 20z"/>')}<strong>Bookmarks</strong><small>${state.bookmarks.length} saved</small></button>
+    </section>
+    <section class="dash-stats">
+      <div><span>Chapters completed</span><strong>${completedChapters()}<small> / ${data.chapters.length}</small></strong></div>
+      <div><span>Questions answered</span><strong>${stats.total}</strong></div>
+      <div><span>Accuracy</span><strong>${accuracy === null ? "—" : accuracy}<small>${accuracy === null ? "" : "%"}</small></strong></div>
+      <div><span>Tests taken</span><strong>${state.tests.length}</strong></div>
+    </section>
+    <section class="chapters-panel">
+      <div class="section-heading"><h2>Computer Science</h2><button class="text-button" data-view="chapters">All chapters <span>↗</span></button></div>
+      <div class="chapter-rows">${rows}</div>
+    </section>`;
+  root.querySelector("#dash-quick")?.addEventListener("click", () => startPractice("all", null, "book"));
   bindNavigationActions();
 }
 
@@ -345,7 +365,7 @@ function startPractice(mode, questionId = null, pool = "chapter", category = nul
     return;
   }
   const startIndex = questionId ? questions.findIndex((question) => question.id === questionId) : 0;
-  practice = { mode, pool, category, questions, index: Math.max(startIndex, 0), selected: null, checked: false };
+  practice = { mode, pool, category, questions, index: Math.max(startIndex, 0), selected: null, checked: false, results: {} };
   renderPractice();
 }
 
@@ -370,7 +390,7 @@ function renderPractice() {
       <article class="mcq-card"><div class="mcq-meta"><span>${escapeHtml(question.category)}</span><button class="bookmark-inline ${bookmarked ? "bookmarked" : ""}" data-toggle-bookmark="${question.id}">${bookmarked ? "◆ Saved" : "◇ Save question"}</button></div><h2>${escapeHtml(question.question)}</h2><div class="option-list">${options}</div>
       ${question.sourceHref ? `<p class="textbook-question-source"><a href="${escapeHtml(question.sourceHref)}" target="_blank" rel="noreferrer">Open this page in the textbook ↗</a></p>` : ""}
       ${practice.checked ? `<div class="feedback-box ${question.answer ? (practice.selected === question.answer ? "feedback-correct" : "feedback-wrong") : ""}"><strong>${question.answer ? (practice.selected === question.answer ? "Correct" : "Not quite") : "Answer unavailable"}</strong><p>${question.answer ? (practice.selected === question.answer ? "That matches the answer key." : `Correct answer: ${escapeHtml(correctLabel)}.`) : "An answer is not available for this question yet."}</p></div>` : ""}
-      <div class="mcq-footer">${latest ? `<span class="muted">Previous attempt: ${latest.correct ? "correct" : "incorrect"}</span>` : "<span></span>"}<div><button class="button button-secondary" id="practice-prev" ${practice.index === 0 ? "disabled" : ""}>← Previous</button>${!practice.checked ? `<button class="button button-primary" id="practice-skip" ${practice.index === practice.questions.length - 1 ? "disabled" : ""}>Next question →</button><button class="button button-primary" id="check-answer" ${practice.selected ? "" : "disabled"}>${question.answer ? "Check answer" : "Check key availability"}</button>` : `<button class="button button-primary" id="practice-next">${practice.index === practice.questions.length - 1 ? "Finish review" : "Next question"} <span>→</span></button>`}</div></div></article></div></div>`;
+      <div class="mcq-footer">${latest ? `<span class="muted">Previous attempt: ${latest.correct ? "correct" : "incorrect"}</span>` : "<span></span>"}<div><button class="button button-secondary" id="practice-prev" ${practice.index === 0 ? "disabled" : ""}>← Previous</button>${!practice.checked ? `<button class="button button-secondary" id="practice-skip">${practice.index === practice.questions.length - 1 ? "Finish &amp; see results" : "Skip →"}</button><button class="button button-primary" id="check-answer" ${practice.selected ? "" : "disabled"}>${question.answer ? "Check answer" : "Check key availability"}</button>` : `<button class="button button-primary" id="practice-next">${practice.index === practice.questions.length - 1 ? "Finish review" : "Next question"} <span>→</span></button>`}</div></div></article></div></div>`;
   document.querySelector("#practice-back").addEventListener("click", () => {
     const pool = practice.pool;
     practice = null;
@@ -389,6 +409,7 @@ function renderPractice() {
     }
   });
   document.querySelector("#practice-skip")?.addEventListener("click", () => {
+    if (practice.index === practice.questions.length - 1) return renderPracticeSummary();
     if (practice.index < practice.questions.length - 1) {
       practice.index += 1;
       practice.selected = null;
@@ -402,6 +423,7 @@ function renderPractice() {
     if (question.answer) {
       const correct = practice.selected === question.answer;
       state.attempts.push({ questionId: question.id, selected: practice.selected, correct, date: Date.now(), mode: "practice" });
+      practice.results[question.id] = { selected: practice.selected, correct };
       persist();
     }
     practice.checked = true;
@@ -414,12 +436,44 @@ function renderPractice() {
       practice.checked = false;
       renderPractice();
     } else {
-      const pool = practice.pool;
-      practice = null;
-      if (pool === "aptitude") renderAptitude();
-      else if (pool === "mcqs" || pool === "book") renderMcqs();
-      else renderTests();
+      renderPracticeSummary();
     }
+  });
+}
+
+function leavePractice() {
+  const pool = practice?.pool;
+  practice = null;
+  if (pool === "aptitude") renderAptitude();
+  else if (pool === "mcqs" || pool === "book") renderMcqs();
+  else renderTests();
+}
+
+function renderPracticeSummary() {
+  const session = practice;
+  const rows = session.questions.map((question) => ({ question, result: session.results[question.id] }));
+  const correct = rows.filter((row) => row.result?.correct).length;
+  const wrong = rows.filter((row) => row.result && !row.result.correct).length;
+  const skipped = rows.length - correct - wrong;
+  const percent = rows.length ? Math.round(correct / rows.length * 100) : 0;
+  const retryable = wrong + skipped > 0;
+  updateNav(session.pool === "aptitude" ? "aptitude" : session.pool === "tests" ? "tests" : "mcqs");
+  root.innerHTML = `<div class="result-shell"><div class="result-badge">${percent}%</div><p class="eyebrow">Set complete</p>
+    <h1>${correct === rows.length ? "Perfect score." : `You got ${correct} of ${rows.length} right.`}</h1>
+    <p class="muted">${wrong ? `${wrong} answer${wrong === 1 ? " was" : "s were"} wrong — review them below.` : skipped ? `${skipped} question${skipped === 1 ? " was" : "s were"} skipped.` : "Every answer was correct."}</p>
+    <div class="result-stats"><div><span>Correct</span><strong class="correct-text">${correct}</strong></div><div><span>Wrong</span><strong class="wrong-text">${wrong}</strong></div><div><span>Skipped</span><strong>${skipped}</strong></div></div>
+    <div class="result-actions">${retryable ? '<button class="button button-primary" id="retry-missed">Retry wrong &amp; skipped</button>' : ""}<button class="button button-secondary" id="summary-done">Back to ${session.pool === "aptitude" ? "aptitude" : "chapter MCQs"}</button></div>
+    <div class="result-review" id="summary-review">${rows.map(({ question, result }, index) => {
+      const answer = question.choices.find((choice) => choice.label === question.answer)?.text || question.answer;
+      const picked = result ? question.choices.find((choice) => choice.label === result.selected)?.text || result.selected : null;
+      const status = !result ? ["Skipped", "skipped-text"] : result.correct ? ["Correct", "correct-text"] : ["Wrong", "wrong-text"];
+      return `<div class="result-review-row row-${status[0].toLowerCase()}"><span>${String(index + 1).padStart(2, "0")}</span><div><strong>${escapeHtml(question.question)}</strong><small>${picked ? `Your answer: ${escapeHtml(picked)}` : "Not answered"}${result?.correct ? "" : ` · Correct answer: ${escapeHtml(answer)}`}</small></div><b class="${status[1]}">${status[0]}</b></div>`;
+    }).join("")}</div></div>`;
+  document.querySelector("#summary-done").addEventListener("click", leavePractice);
+  document.querySelector("#retry-missed")?.addEventListener("click", () => {
+    const ids = new Set(rows.filter((row) => !row.result?.correct).map((row) => row.question.id));
+    practice = { ...session, questions: session.questions.filter((question) => ids.has(question.id)), index: 0, selected: null, checked: false, results: {} };
+    renderPractice();
   });
 }
 
@@ -547,6 +601,7 @@ function toggleBookmark(event) {
   if (index >= 0) state.bookmarks.splice(index, 1);
   else state.bookmarks.push(id);
   persist();
+  showNotice(index >= 0 ? "Bookmark removed" : "Saved to bookmarks");
   if (currentView === "chapters" && currentChapterId) {
     const bookmarked = state.bookmarks.includes(id);
     root.querySelectorAll(`[data-toggle-bookmark="${id}"]`).forEach((button) => {
@@ -639,6 +694,7 @@ function bindReaderActions() {
     else state.completed.push(id);
     persist();
     const isComplete = state.completed.includes(id);
+    showNotice(isComplete ? "Marked complete" : "Marked incomplete");
     event.currentTarget.classList.toggle("button-complete", isComplete);
     event.currentTarget.classList.toggle("button-secondary", !isComplete);
     event.currentTarget.textContent = isComplete ? "✓ Completed" : "Mark complete";
@@ -731,7 +787,38 @@ function closeSidebar() {
   scrim.classList.remove("scrim-visible");
 }
 
+function applyTheme() {
+  const pref = state.preferences?.theme || "system";
+  const dark = pref === "dark" || (pref === "system" && matchMedia("(prefers-color-scheme: dark)").matches);
+  document.documentElement.dataset.theme = dark ? "dark" : "light";
+  const button = document.querySelector("#theme-toggle");
+  button.setAttribute("aria-label", dark ? "Switch to light theme" : "Switch to dark theme");
+  button.innerHTML = dark
+    ? '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6L7 7M17 17l1.4 1.4M5.6 18.4L7 17M17 7l1.4-1.4"/></svg>'
+    : '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 019.5 4 8 8 0 1020 14.5z"/></svg>';
+}
+document.querySelector("#theme-toggle").addEventListener("click", () => {
+  state.preferences = { ...state.preferences, theme: document.documentElement.dataset.theme === "dark" ? "light" : "dark" };
+  persist();
+  applyTheme();
+});
+document.querySelector("#search-kbd").textContent = /Mac|iPhone|iPad/.test(navigator.platform) ? "⌘ K" : "Ctrl K";
+document.addEventListener("keydown", (event) => {
+  const typing = /INPUT|SELECT|TEXTAREA/.test(document.activeElement?.tagName);
+  if ((event.key === "k" && (event.metaKey || event.ctrlKey)) || (event.key === "/" && !typing)) {
+    event.preventDefault();
+    searchInput.focus();
+    searchInput.select();
+  }
+  if (typing || event.metaKey || event.ctrlKey || event.altKey) return;
+  const letter = event.key.toUpperCase();
+  const option = root.querySelector(`[data-option="${letter}"], [data-test-option="${letter}"]`);
+  if (option && !option.disabled) option.click();
+  else if (event.key === "Enter") root.querySelector("#check-answer:not(:disabled), #practice-next")?.click();
+});
+
 async function boot() {
+  applyTheme();
   if (stateResult.error) showNotice(stateResult.error, true);
   try {
     data = await loadStudyContent();

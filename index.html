@@ -3,11 +3,13 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#0d0f0e">
+    <meta name="theme-color" content="#0b0c0f">
     <title>Study Desk — Computer Science XII</title>
     <link rel="icon" type="image/svg+xml" href="./assets/study-desk-logo.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap">
+    <script>try{var t=(JSON.parse(localStorage.getItem("study-desk-progress-v1"))||{}).preferences?.theme;document.documentElement.dataset.theme=(t==="light"||t==="dark")?t:(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")}catch(e){document.documentElement.dataset.theme="dark"}</script>
     <link rel="stylesheet" href="./styles.css">
-    <link rel="stylesheet" href="./styles-mcq.css">
   </head>
   <body>
     <div class="app-shell">
@@ -19,17 +21,17 @@
 
         <div class="nav-group">
           <span class="nav-label">Workspace</span>
-          <button class="nav-link active" data-view="dashboard"><span class="nav-icon">⌂</span>Dashboard</button>
-          <button class="nav-link" data-view="chapters"><span class="nav-icon">▤</span>Computer Science</button>
-          <button class="nav-link" data-view="mcqs"><span class="nav-icon">▦</span>Chapter MCQs</button>
-          <button class="nav-link" data-view="aptitude"><span class="nav-icon">◎</span>Aptitude</button>
-          <button class="nav-link" data-view="tests"><span class="nav-icon">◷</span>Practice Tests</button>
+          <button class="nav-link active" data-view="dashboard"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7M6 10v9h12v-9"/></svg></span>Dashboard</button>
+          <button class="nav-link" data-view="chapters"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h10a4 4 0 014 4v12H9a4 4 0 01-4-4zM9 20V8"/></svg></span>Computer Science</button>
+          <button class="nav-link" data-view="mcqs"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 9l2 2 3-3M8 16h8"/></svg></span>Chapter MCQs</button>
+          <button class="nav-link" data-view="aptitude"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3.5"/></svg></span>Aptitude</button>
+          <button class="nav-link" data-view="tests"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="7.5"/><path d="M12 9v4l2.5 2M9.5 3h5"/></svg></span>Practice Tests</button>
         </div>
 
         <div class="nav-group">
           <span class="nav-label">Your study</span>
-          <button class="nav-link" data-view="bookmarks"><span class="nav-icon">◇</span>Bookmarks <span class="nav-count" id="bookmark-count">0</span></button>
-          <button class="nav-link" data-view="progress"><span class="nav-icon">▥</span>Progress</button>
+          <button class="nav-link" data-view="bookmarks"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v16l-5-3.5L7 20z"/></svg></span>Bookmarks <span class="nav-count" id="bookmark-count">0</span></button>
+          <button class="nav-link" data-view="progress"><span class="nav-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20V11M12 20V5M19 20v-6"/></svg></span>Progress</button>
         </div>
 
         <div class="sidebar-bottom">
@@ -41,19 +43,20 @@
       <div class="sidebar-scrim" id="sidebar-scrim"></div>
       <main class="main-shell">
         <header class="topbar">
-          <button class="icon-button mobile-menu" id="menu-button" aria-label="Open navigation">☰</button>
+          <button class="icon-button mobile-menu" id="menu-button" aria-label="Open navigation"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
           <div class="crumb" id="breadcrumb">Overview <span>/</span> Dashboard</div>
           <div class="topbar-actions">
             <label class="search-box" for="global-search">
-              <span aria-hidden="true">⌕</span>
+              <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4-4"/></svg>
               <input id="global-search" type="search" placeholder="Search notes and questions…" autocomplete="off">
-              <kbd>Enter</kbd>
+              <kbd id="search-kbd">Ctrl K</kbd>
             </label>
             <div class="search-results" id="search-results" hidden></div>
+            <button class="icon-button" id="theme-toggle" type="button" aria-label="Switch theme"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 019.5 4 8 8 0 1020 14.5z"/></svg></button>
             <span class="board-chip">SINDH BOARD</span>
           </div>
         </header>
-        <div class="notice" id="notice" role="status" hidden></div>
+        <div class="notice" id="notice" role="status" aria-live="polite" hidden></div>
         <section class="view-content" id="view-content" aria-live="polite"></section>
       </main>
     </div>

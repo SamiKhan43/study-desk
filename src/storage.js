@@ -7,7 +7,7 @@ export function createInitialState() {
     attempts: [],
     tests: [],
     lastStudy: null,
-    preferences: { theme: "dark" }
+    preferences: { theme: "system" }
   };
 }
 
