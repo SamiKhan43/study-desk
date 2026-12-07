@@ -1,0 +1,3131 @@
+{
+  "subject": "Physics",
+  "level": "Class 12",
+  "source": "Sindh Textbook Board Physics XII",
+  "chapters": [
+    {
+      "unit": 15,
+      "title": "Molecular Theory of Gases",
+      "pages": "1-15",
+      "topics": [
+        {
+          "title": "Temperature and thermal equilibrium",
+          "explanation": [
+            "Temperature tells us the direction in which thermal energy would flow if two bodies were brought into contact. Heat is energy in transfer because of a temperature difference; it is not the same thing as temperature. When bodies in thermal contact reach the same temperature, they are in thermal equilibrium and there is no net heat flow between them.",
+            "The Celsius and Kelvin scales have equal-sized degree intervals, but different zero points: T(K) = t(C) + 273.15. A temperature difference has the same numerical size in kelvins and degrees Celsius. For Fahrenheit conversions, (t_F - 32)/9 = t_C/5. Gas-law calculations must use absolute temperature in kelvins because the proportionality laws are measured from absolute zero.",
+            "The triple point of water is the unique pressure and temperature at which ice, liquid water and water vapour coexist in equilibrium. It is a fixed reference state, not simply the ordinary melting or boiling point, since those depend on pressure."
+          ]
+        },
+        {
+          "title": "Gas laws and the ideal-gas model",
+          "explanation": [
+            "Kinetic theory models a gas as a very large number of tiny molecules in continuous, random motion. The molecules occupy a negligible fraction of the container volume, exert negligible long-range forces on one another, and collide elastically with each other and the container walls. Elastic collisions conserve total kinetic energy; the idealization becomes less accurate at high pressure and low temperature, when molecules are close together.",
+            "Gas pressure is the force per unit area exerted on a container wall. It arises because molecules repeatedly strike the wall and reverse the component of their momentum perpendicular to it. A single collision produces a tiny impulse, but the enormous number of impacts per second gives a steady macroscopic pressure.",
+            "For a fixed amount of ideal gas, the macroscopic variables are related by PV = nRT = Nk_B T. Here n is the amount in moles, N is the number of molecules, R is the molar gas constant and k_B is Boltzmann's constant. Use consistent SI units: pascals, cubic metres, moles and kelvins.",
+            "Boyle's law describes a fixed amount of gas at constant temperature: pressure is inversely proportional to volume, so PV remains constant. Compressing a gas into half its volume doubles its pressure if its temperature and amount are unchanged.",
+            "Charles's law states that at constant pressure and fixed amount, volume is directly proportional to absolute temperature: V/T is constant. The pressure law states that at constant volume, pressure is directly proportional to absolute temperature: P/T is constant. These relationships must use kelvins, not Celsius readings.",
+            "Combining the three laws gives P1V1/T1 = P2V2/T2 for a fixed amount of gas. If the amount changes, use PV = nRT instead. Before substituting numbers, identify which quantities are fixed, convert temperatures to kelvins, and keep pressure and volume units consistent."
+          ]
+        },
+        {
+          "title": "Kinetic theory and molecular energy",
+          "explanation": [
+            "Consider N molecules, each of mass m, in a cubical container of side L. A molecule with x-component of velocity c_x reverses that component at a wall, changing its momentum by 2mc_x in magnitude. The time between successive impacts on that same wall is 2L/|c_x|, so its average force contribution is mc_x^2/L.",
+            "Adding the contributions of all molecules and dividing by the wall area L^2 gives P = (Nm/V) times the mean of c_x^2. Random motion has no preferred direction, so the mean square components are equal: mean(c_x^2) = mean(c_y^2) = mean(c_z^2) = one third of mean(c^2). Therefore P = (1/3)(Nm/V)c_rms^2 = (1/3)rho c_rms^2.",
+            "The root-mean-square speed is c_rms = sqrt(mean(c^2)); it is not the ordinary arithmetic mean speed. The pressure equation shows that, at fixed density, faster molecular motion means greater pressure. At fixed temperature, increasing the number density also increases pressure.",
+            "Comparing PV = Nk_B T with PV = (1/3)Nm c_rms^2 gives (1/2)m c_rms^2 = (3/2)k_B T. Thus the mean translational kinetic energy per molecule is (3/2)k_B T. Temperature is therefore a measure of average random translational kinetic energy, not the total energy of all the gas molecules.",
+            "At the same absolute temperature, different ideal gases have the same mean translational kinetic energy per molecule, even though their molecules have different masses and speeds. Since kinetic energy is proportional to mass times speed squared, lighter molecules have higher rms speeds: c_rms = sqrt(3k_B T/m) = sqrt(3RT/M), where M is molar mass.",
+            "For a fixed gas, c_rms is proportional to the square root of absolute temperature. Doubling T does not double the rms speed; it multiplies it by sqrt(2). This distinction is useful in both numerical problems and comparisons between gases."
+          ]
+        }
+      ],
+      "formulas": [
+        {
+          "name": "Temperature conversion",
+          "equation": "T(K) = t(C) + 273.15; (tF - 32)/9 = tC/5",
+          "variables": "T absolute temperature; tC and tF Celsius and Fahrenheit readings."
+        },
+        {
+          "name": "Ideal gas equation",
+          "equation": "PV = nRT = Nk_B T",
+          "variables": "P pressure; V volume; n moles; N molecules; R molar gas constant; k_B Boltzmann constant."
+        },
+        {
+          "name": "Combined gas law",
+          "equation": "P1 V1 / T1 = P2 V2 / T2",
+          "variables": "For a fixed amount of gas; temperatures are in kelvins."
+        },
+        {
+          "name": "Kinetic-theory pressure",
+          "equation": "P = (1/3) rho c_rms^2 = (1/3)(Nm/V)c_rms^2",
+          "variables": "rho gas density; m molecular mass; c_rms root-mean-square speed."
+        },
+        {
+          "name": "Mean translational kinetic energy",
+          "equation": "E_avg = (3/2) k_B T; c_rms = sqrt(3RT/M)",
+          "variables": "T kelvin; M molar mass."
+        }
+      ],
+      "questions": [
+        {
+          "id": "physics-u15-q1",
+          "type": "Numerical",
+          "difficulty": "Foundation",
+          "question": "Convert 27 degrees C to kelvins, to the nearest kelvin.",
+          "choices": [
+            "246 K",
+            "273 K",
+            "300 K",
+            "310 K"
+          ],
+          "answer": "C",
+          "explanation": "T = 27 + 273.15 = 300.15 K, which rounds to 300 K."
+        },
+        {
+          "id": "physics-u15-q2",
+          "type": "Numerical",
+          "difficulty": "Standard",
+          "question": "A temperature is 68 degrees F. What is it on the Celsius scale?",
+          "choices": [
+            "10 degrees C",
+            "20 degrees C",
+            "30 degrees C",
+            "36 degrees C"
+          ],
+          "answer": "B",
+          "explanation": "Use tC = (tF - 32) x 5/9. Thus (68 - 32) x 5/9 = 20 degrees C."
+        },
+        {
+          "id": "physics-u15-q3",
+          "type": "Concept",
+          "difficulty": "Foundation",
+          "question": "Which three phases coexist at the triple point of water?",
+          "choices": [
+            "Ice and liquid only",
+            "Liquid and vapour only",
+            "Ice and vapour only",
+            "Ice, liquid and vapour"
+          ],
+          "answer": "D",
+          "explanation": "At the triple point, solid, liquid and gaseous water coexist in equilibrium at one particular temperature and pressure."
+        },
+        {
+          "id": "physics-u15-q4",
+          "type": "Concept",
+          "difficulty": "Foundation",
+          "question": "Two objects in thermal equilibrium are placed in contact. What is true about their temperatures?",
+          "choices": [
+            "They must be equal",
+            "The larger object must be hotter",
+            "They must have equal masses",
+            "They exchange heat at a constant net rate"
+          ],
+          "answer": "A",
+          "explanation": "Thermal equilibrium means there is no net heat transfer between the objects; their temperatures are equal."
+        },
+        {
+          "id": "physics-u15-q5",
+          "type": "Concept",
+          "difficulty": "Standard",
+          "question": "Why must an ideal-gas law use temperature in kelvins?",
+          "choices": [
+            "Kelvins have a smaller degree size",
+            "Gas volume is measured from the freezing point of water",
+            "The gas-law proportionalities use absolute zero as their zero",
+            "Celsius values are always negative"
+          ],
+          "answer": "C",
+          "explanation": "Pressure and volume proportionalities are referenced to absolute zero. Celsius has an arbitrary shifted zero, so using it breaks the direct proportionality."
+        },
+        {
+          "id": "physics-u15-q6",
+          "type": "Concept",
+          "difficulty": "Foundation",
+          "question": "Which statement is an assumption of the ideal-gas model?",
+          "choices": [
+            "Molecules remain fixed in a lattice",
+            "Molecules have negligible volume and undergo elastic collisions",
+            "Molecules attract strongly at all separations",
+            "Every molecule moves at the same speed"
+          ],
+          "answer": "B",
+          "explanation": "The ideal model treats molecules as tiny particles with negligible volume and no significant intermolecular force except during elastic collisions."
+        },
+        {
+          "id": "physics-u15-q7",
+          "type": "Application",
+          "difficulty": "Standard",
+          "question": "Why does a real gas depart most strongly from ideal behaviour at high pressure and low temperature?",
+          "choices": [
+            "Molecules stop colliding with walls",
+            "The gas has no kinetic energy",
+            "Molecular volume and intermolecular forces become important",
+            "The number of molecules changes automatically"
+          ],
+          "answer": "C",
+          "explanation": "High pressure crowds molecules together and low temperature reduces their kinetic energy, making their finite size and attractions significant."
+        },
+        {
+          "id": "physics-u15-q8",
+          "type": "Numerical",
+          "difficulty": "Foundation",
+          "question": "A gas at constant temperature has pressure 100 kPa and volume 4.0 L. It is compressed to 2.0 L. What is its final pressure?",
+          "choices": [
+            "50 kPa",
+            "100 kPa",
+            "200 kPa",
+            "400 kPa"
+          ],
+          "answer": "C",
+          "explanation": "Boyle's law gives P1V1 = P2V2. P2 = 100 x 4.0 / 2.0 = 200 kPa."
+        },
+        {
+          "id": "physics-u15-q9",
+          "type": "Numerical",
+          "difficulty": "Standard",
+          "question": "A gas occupies 3.0 L at 300 K. At constant pressure, what volume will it occupy at 450 K?",
+          "choices": [
+            "2.0 L",
+            "3.0 L",
+            "4.5 L",
+            "6.0 L"
+          ],
+          "answer": "C",
+          "explanation": "Charles's law gives V1/T1 = V2/T2, so V2 = 3.0 x 450/300 = 4.5 L."
+        },
+        {
+          "id": "physics-u15-q10",
+          "type": "Numerical",
+          "difficulty": "Standard",
+          "question": "A sealed rigid container holds gas at 200 kPa and 300 K. What pressure will it have at 450 K?",
+          "choices": [
+            "133 kPa",
+            "200 kPa",
+            "300 kPa",
+            "450 kPa"
+          ],
+          "answer": "C",
+          "explanation": "At constant volume, P/T is constant. P2 = 200 x 450/300 = 300 kPa."
+        },
+        {
+          "id": "physics-u15-q11",
+          "type": "Numerical",
+          "difficulty": "Standard",
+          "question": "A fixed amount of gas is at 100 kPa, 2.0 L and 300 K. It changes to 150 kPa and 450 K. What is its final volume?",
+          "choices": [
+            "1.0 L",
+            "2.0 L",
+            "3.0 L",
+            "4.5 L"
+          ],
+          "answer": "B",
+          "explanation": "V2 = P1V1T2/(P2T1) = (100 x 2.0 x 450)/(150 x 300) = 2.0 L."
+        },
+        {
+          "id": "physics-u15-q12",
+          "type": "Concept",
+          "difficulty": "Foundation",
+          "question": "For a fixed amount of gas at constant temperature, which product remains constant?",
+          "choices": [
+            "P/V",
+            "PV",
+            "P + V",
+            "P + T"
+          ],
+          "answer": "B",
+          "explanation": "Boyle's law states that pressure varies inversely with volume, so their product PV is constant."
+        },
+        {
+          "id": "physics-u15-q13",
+          "type": "Numerical",
+          "difficulty": "Standard",
+          "question": "A gas is heated from 300 K to 600 K at constant volume. If its initial pressure is 80 kPa, what is its final pressure?",
+          "choices": [
+            "40 kPa",
+            "80 kPa",
+            "120 kPa",
+            "160 kPa"
+          ],
+          "answer": "D",
+          "explanation": "At constant volume P is proportional to T. Doubling the kelvin temperature doubles pressure: 160 kPa."
+        },
+        {
+          "id": "physics-u15-q14",
+          "type": "Concept",
+          "difficulty": "Standard",
+          "question": "What causes the pressure of a gas on the walls of its container?",
+          "choices": [
+            "Molecules sticking permanently to the wall",
+            "Momentum transfer when moving molecules collide with the wall",
+            "The weight of each molecule alone",
+            "Heat flowing out of the container"
+          ],
+          "answer": "B",
+          "explanation": "Each collision changes a molecule's momentum and exerts an impulse on the wall; many collisions per second produce pressure."
+        },
+        {
+          "id": "physics-u15-q15",
+          "type": "Numerical",
+          "difficulty": "Standard",
+          "question": "A gas has density 1.2 kg m^-3 and rms molecular speed 500 m s^-1. Estimate its pressure using P = rho c_rms^2/3.",
+          "choices": [
+            "1.0 x 10^4 Pa",
+            "1.0 x 10^5 Pa",
+            "3.0 x 10^5 Pa",
+            "9.0 x 10^5 Pa"
+          ],
+          "answer": "B",
+          "explanation": "P = (1/3)(1.2)(500^2) = 100,000 Pa = 1.0 x 10^5 Pa."
+        },
+        {
+          "id": "physics-u15-q16",
+          "type": "Concept",
+          "difficulty": "Standard",
+          "question": "What is the rms speed of a set of molecular speeds?",
+          "choices": [
+            "Their largest speed",
+            "The square root of the mean of their squared speeds",
+            "Their arithmetic mean divided by three",
+            "The speed of the slowest molecule"
+          ],
+          "answer": "B",
+          "explanation": "By definition c_rms = sqrt(mean(c^2)); squaring first gives greater weight to faster molecules than a simple average would."
+        },
+        {
+          "id": "physics-u15-q17",
+          "type": "Numerical",
+          "difficulty": "Standard",
+          "question": "The absolute temperature of a gas is increased by a factor of four. By what factor does its rms molecular speed increase?",
+          "choices": [
+            "2",
+            "4",
+            "8",
+            "16"
+          ],
+          "answer": "A",
+          "explanation": "For a fixed gas, c_rms is proportional to sqrt(T). A fourfold temperature increase gives a twofold rms speed."
+        },
+        {
+          "id": "physics-u15-q18",
+          "type": "Numerical",
+          "difficulty": "Challenge",
+          "question": "A gas molecule is at 300 K. Using k_B = 1.38 x 10^-23 J K^-1, what is its mean translational kinetic energy?",
+          "choices": [
+            "2.07 x 10^-21 J",
+            "4.14 x 10^-21 J",
+            "6.21 x 10^-21 J",
+            "1.24 x 10^-20 J"
+          ],
+          "answer": "C",
+          "explanation": "E_avg = (3/2)k_BT = 1.5 x 1.38 x 10^-23 x 300 = 6.21 x 10^-21 J."
+        },
+        {
+          "id": "physics-u15-q19",
+          "type": "Concept",
+          "difficulty": "Standard",
+          "question": "At the same temperature, which statement about two ideal gases is correct?",
+          "choices": [
+            "Their molecules have the same rms speed",
+            "Their molecules have the same mean translational kinetic energy",
+            "The heavier gas has more kinetic energy per molecule",
+            "Their pressures must be equal in any containers"
+          ],
+          "answer": "B",
+          "explanation": "Mean translational kinetic energy per molecule is (3/2)k_BT and depends only on absolute temperature. Their speeds can differ because molecular masses differ."
+        },
+        {
+          "id": "physics-u15-q20",
+          "type": "Numerical",
+          "difficulty": "Standard",
+          "question": "At the same temperature, gas X molecules have four times the mass of gas Y molecules. How do their rms speeds compare?",
+          "choices": [
+            "X is twice as fast as Y",
+            "X is equally fast as Y",
+            "X is half as fast as Y",
+            "X is four times as fast as Y"
+          ],
+          "answer": "C",
+          "explanation": "c_rms is proportional to 1/sqrt(m). If mass is four times larger, rms speed is divided by sqrt(4) = 2."
+        },
+        {
+          "id": "physics-u15-q21",
+          "type": "Concept",
+          "difficulty": "Standard",
+          "question": "Why is mean molecular kinetic energy proportional to absolute temperature?",
+          "choices": [
+            "Because the kelvin scale is based on molecular mass",
+            "Because comparing the ideal-gas law with the kinetic pressure equation gives E_avg = 3k_BT/2",
+            "Because all gas molecules have the same speed",
+            "Because pressure is independent of volume"
+          ],
+          "answer": "B",
+          "explanation": "Equating PV = Nk_BT and PV = (1/3)Nm c_rms^2 yields (1/2)m c_rms^2 = (3/2)k_BT."
+        },
+        {
+          "id": "physics-u15-q22",
+          "type": "Application",
+          "difficulty": "Standard",
+          "question": "Two samples of the same ideal gas have the same number density and rms speed. What does the kinetic pressure equation predict?",
+          "choices": [
+            "Equal pressures",
+            "Pressure is proportional to container colour",
+            "The sample with heavier molecules has lower pressure",
+            "Pressure is zero for both"
+          ],
+          "answer": "A",
+          "explanation": "For the same gas, equal number density means equal mass density. With equal rms speed, P = (1/3)rho c_rms^2 gives equal pressures."
+        },
+        {
+          "id": "physics-u15-q23",
+          "type": "Numerical",
+          "difficulty": "Challenge",
+          "question": "A gas has density 2.0 kg m^-3 and pressure 1.2 x 10^5 Pa. What is its rms speed?",
+          "choices": [
+            "100 m s^-1",
+            "200 m s^-1",
+            "300 m s^-1",
+            "424 m s^-1"
+          ],
+          "answer": "D",
+          "explanation": "c_rms = sqrt(3P/rho) = sqrt(3 x 1.2 x 10^5 / 2.0) = sqrt(1.8 x 10^5) about 424 m s^-1."
+        },
+        {
+          "id": "physics-u15-q24",
+          "type": "Numerical",
+          "difficulty": "Standard",
+          "question": "A gas has volume 0.024 m^3 at 100 kPa and 300 K. Approximately how many moles are present? Use R = 8.31 J mol^-1 K^-1.",
+          "choices": [
+            "0.096 mol",
+            "0.48 mol",
+            "0.96 mol",
+            "9.6 mol"
+          ],
+          "answer": "C",
+          "explanation": "n = PV/RT = (100000 x 0.024)/(8.31 x 300) about 0.96 mol."
+        },
+        {
+          "id": "physics-u15-q25",
+          "type": "Application",
+          "difficulty": "Challenge",
+          "question": "A sealed flexible balloon is warmed while remaining at nearly constant external pressure. Which change is predicted for an ideal gas?",
+          "choices": [
+            "Its volume increases in proportion to kelvin temperature",
+            "Its volume decreases in proportion to kelvin temperature",
+            "Its pressure doubles while volume stays fixed",
+            "Its number of molecules increases"
+          ],
+          "answer": "A",
+          "explanation": "With fixed amount and nearly constant pressure, Charles's law gives V/T = constant, so warming increases the volume in proportion to kelvin temperature."
+        }
+      ]
+    },
+    {
+      "unit": 16,
+      "title": "First Law of Thermodynamics",
+      "pages": "16-34",
+      "topics": [
+        {
+          "title": "Internal energy, heat and work",
+          "explanation": [
+            "A thermodynamic system is the matter or region chosen for study; everything outside it is the surroundings. A system's state can be described by quantities such as pressure, volume and temperature. Internal energy U is the microscopic energy within the system: the random kinetic energy of its particles together with their intermolecular potential energy.",
+            "For an ideal gas, intermolecular potential energy is neglected, so internal energy depends only on temperature. If the temperature of a fixed amount of ideal gas changes, its internal energy changes. Heat and work are not energy stored in a system; they describe ways energy crosses the system boundary during a process.",
+            "Internal energy is a state function: its change depends only on the initial and final states. Heat Q and work W are path-dependent transfers, so different processes connecting the same states can involve different values of Q and W while giving the same Delta U.",
+            "When a gas expands against an external pressure, it pushes a boundary outward and does work on its surroundings. For a small volume change, dW = P dV; for a finite change, W = integral(P dV). On a pressure-volume graph, the work is the signed area under the process curve.",
+            "At constant pressure, W = P Delta V. Expansion has Delta V > 0 and therefore positive work done by the gas; compression has Delta V < 0 and negative work by the gas. If volume is fixed, no boundary moves and the gas does no pressure-volume work.",
+            "For a closed cycle the system returns to its starting state, so its net change in internal energy is zero. The net work is the signed area enclosed by the cycle on a P-V diagram, and the net heat transfer over the cycle equals that work."
+          ]
+        },
+        {
+          "title": "Applying the first law",
+          "explanation": [
+            "This course uses Delta U = Q - W, where Q is positive when heat is added to the system and W is positive when the system does work on its surroundings. The law is conservation of energy: energy supplied as heat either raises internal energy or leaves as work. If a problem instead defines work done on the gas as positive, its written sign convention must be adjusted consistently.",
+            "In an isochoric process volume stays fixed, so W = 0 and all net heat added changes internal energy. In an isobaric process pressure is constant and W = P Delta V. An adiabatic process has Q = 0, so Delta U = -W: an expanding gas doing work cools if no heat enters.",
+            "For an ideal gas in an isothermal process, temperature is constant and therefore Delta U = 0; heat entering the gas balances the work it does. These special cases are applications of the same first law, not separate conservation principles."
+          ]
+        },
+        {
+          "title": "Heat capacities of gases",
+          "explanation": [
+            "Specific heat capacity c is the energy needed to raise the temperature of one kilogram of a substance by one kelvin; Q = mc Delta T when the specific heat is constant and no phase change occurs. Molar heat capacity is the corresponding energy per mole per kelvin.",
+            "A gas has different molar heat capacities at constant volume and constant pressure. At constant volume, no expansion work is done, so supplied heat goes into internal energy. At constant pressure, the gas expands as it warms and also does work; therefore more heat is required for the same temperature rise and Cp > Cv.",
+            "For an ideal gas, the molar heat capacities satisfy Mayer's relation Cp - Cv = R. The internal-energy change is Delta U = n Cv Delta T, because ideal-gas internal energy depends only on temperature. In a derivation at constant pressure, the added heat nCpDeltaT is split into internal-energy increase nCvDeltaT and expansion work nRDeltaT, giving Cp - Cv = R."
+          ]
+        }
+      ],
+      "formulas": [
+        {
+          "name": "First law",
+          "equation": "Delta U = Q - W",
+          "variables": "Q heat added to the system; W work done by the system."
+        },
+        {
+          "name": "Pressure-volume work",
+          "equation": "W = integral(P dV); W = P Delta V at constant P",
+          "variables": "Expansion gives positive work by the gas; compression gives negative work."
+        },
+        {
+          "name": "Specific heat",
+          "equation": "Q = m c Delta T",
+          "variables": "m mass; c specific heat capacity; no phase change."
+        },
+        {
+          "name": "Ideal-gas internal-energy change",
+          "equation": "Delta U = n Cv Delta T",
+          "variables": "n moles; Cv molar heat capacity at constant volume."
+        },
+        {
+          "name": "Mayer relation",
+          "equation": "Cp - Cv = R",
+          "variables": "For an ideal gas; Cp and Cv are molar heat capacities."
+        }
+      ],
+      "questions": [
+        {
+          "id": "physics-u16-q1",
+          "type": "Concept",
+          "difficulty": "Foundation",
+          "question": "Which description best defines the internal energy of a thermodynamic system?",
+          "choices": [
+            "Energy transferred only as heat",
+            "The microscopic kinetic and potential energy of its particles",
+            "The work done by the system per second",
+            "The system's pressure multiplied by its volume in every case"
+          ],
+          "answer": "B",
+          "explanation": "Internal energy is microscopic energy stored in the system, including molecular kinetic and potential contributions."
+        },
+        {
+          "id": "physics-u16-q2",
+          "type": "Concept",
+          "difficulty": "Standard",
+          "question": "Why are heat and work not described as properties stored in a system?",
+          "choices": [
+            "They describe energy crossing its boundary during a process",
+            "They are always zero",
+            "They are forms of matter",
+            "They depend only on the system's colour"
+          ],
+          "answer": "A",
+          "explanation": "A system has internal energy as a state property. Heat and work label energy transfer during a particular path."
+        },
+        {
+          "id": "physics-u16-q3",
+          "type": "Numerical",
+          "difficulty": "Foundation",
+          "question": "A gas absorbs 500 J of heat and does 200 J of work. What is its change in internal energy?",
+          "choices": [
+            "300 J",
+            "500 J",
+            "700 J",
+            "-300 J"
+          ],
+          "answer": "A",
+          "explanation": "With Delta U = Q - W, Delta U = 500 - 200 = 300 J."
+        },
+        {
+          "id": "physics-u16-q4",
+          "type": "Numerical",
+          "difficulty": "Standard",
+          "question": "A gas expands by 0.020 m^3 at constant pressure 1.0 x 10^5 Pa. How much work does it do?",
+          "choices": [
+            "500 J",
+            "1,000 J",
+            "2,000 J",
+            "5,000 J"
+          ],
+          "answer": "C",
+          "explanation": "W = P Delta V = (1.0 x 10^5)(0.020) = 2.0 x 10^3 J."
+        },
+        {
+          "id": "physics-u16-q5",
+          "type": "Concept",
+          "difficulty": "Foundation",
+          "question": "What does the area under a process curve on a pressure-volume graph represent?",
+          "choices": [
+            "The gas temperature",
+            "The work done by the gas",
+            "The change in mass",
+            "The heat capacity"
+          ],
+          "answer": "B",
+          "explanation": "Work is the integral of P dV, which is the signed area under the P-V curve."
+        },
+        {
+          "id": "physics-u16-q6",
+          "type": "Concept",
+          "difficulty": "Foundation",
+          "question": "What is the boundary work done by a gas in a rigid sealed container?",
+          "choices": [
+            "Zero",
+            "Equal to the heat supplied",
+            "Always negative",
+            "Equal to its pressure"
+          ],
+          "answer": "A",
+          "explanation": "The volume does not change, so dV = 0 throughout and W = integral(P dV) = 0."
+        },
+        {
+          "id": "physics-u16-q7",
+          "type": "Numerical",
+          "difficulty": "Standard",
+          "question": "A gas is compressed at constant pressure 2.0 x 10^5 Pa from 0.010 m^3 to 0.006 m^3. What is the work done by the gas?",
+          "choices": [
+            "-800 J",
+            "-400 J",
+            "400 J",
+            "800 J"
+          ],
+          "answer": "A",
+          "explanation": "W = P(V2 - V1) = 2.0 x 10^5(0.006 - 0.010) = -800 J. Negative work by the gas indicates compression."
+        },
+        {
+          "id": "physics-u16-q8",
+          "type": "Concept",
+          "difficulty": "Standard",
+          "question": "During one complete cycle, a gas returns to its initial thermodynamic state. What is its net change in internal energy?",
+          "choices": [
+            "Positive",
+            "Negative",
+            "Zero",
+            "Equal to the enclosed P-V area squared"
+          ],
+          "answer": "C",
+          "explanation": "Internal energy is a state function. Returning to the initial state means Delta U over the full cycle is zero."
+        },
+        {
+          "id": "physics-u16-q9",
+          "type": "Numerical",
+          "difficulty": "Standard",
+          "question": "A cyclic engine has a net heat input of 900 J over a complete cycle. How much net work does it do in that cycle?",
+          "choices": [
+            "0 J",
+            "450 J",
+            "900 J",
+            "1,800 J"
+          ],
+          "answer": "C",
+          "explanation": "For a complete cycle Delta U = 0, so the first law gives Q_net = W_net. The stated net heat input is 900 J."
+        },
+        {
+          "id": "physics-u16-q10",
+          "type": "Concept",
+          "difficulty": "Foundation",
+          "question": "Which condition defines an adiabatic process?",
+          "choices": [
+            "The volume is fixed",
+            "The temperature is fixed",
+            "No heat is transferred",
+            "The pressure is fixed"
+          ],
+          "answer": "C",
+          "explanation": "Adiabatic means Q = 0. It does not by itself mean that temperature, pressure or volume is constant."
+        },
+        {
+          "id": "physics-u16-q11",
+          "type": "Application",
+          "difficulty": "Standard",
+          "question": "An ideal gas expands adiabatically and does 120 J of work. What is its change in internal energy?",
+          "choices": [
+            "+120 J",
+            "-120 J",
+            "0 J",
+            "+240 J"
+          ],
+          "answer": "B",
+          "explanation": "For an adiabatic process Q = 0, so Delta U = -W = -120 J. The gas loses internal energy as it does work."
+        },
+        {
+          "id": "physics-u16-q12",
+          "type": "Concept",
+          "difficulty": "Standard",
+          "question": "An ideal gas undergoes an isothermal change. What is its internal-energy change?",
+          "choices": [
+            "Zero",
+            "Always positive",
+            "Always negative",
+            "Equal to its pressure"
+          ],
+          "answer": "A",
+          "explanation": "For an ideal gas U depends only on temperature. Constant temperature therefore gives Delta U = 0."
+        },
+        {
+          "id": "physics-u16-q13",
+          "type": "Application",
+          "difficulty": "Standard",
+          "question": "A gas is heated in a rigid container. If 750 J of heat enters it, what is the change in internal energy?",
+          "choices": [
+            "0 J",
+            "375 J",
+            "750 J",
+            "The answer requires the container's area"
+          ],
+          "answer": "C",
+          "explanation": "At fixed volume W = 0. The first law gives Delta U = Q = 750 J."
+        },
+        {
+          "id": "physics-u16-q14",
+          "type": "Numerical",
+          "difficulty": "Standard",
+          "question": "A system receives 600 J of heat while doing 250 J of work. Find Delta U.",
+          "choices": [
+            "-850 J",
+            "-350 J",
+            "350 J",
+            "850 J"
+          ],
+          "answer": "C",
+          "explanation": "Delta U = Q - W = 600 - 250 = 350 J."
+        },
+        {
+          "id": "physics-u16-q15",
+          "type": "Concept",
+          "difficulty": "Foundation",
+          "question": "Why is Cp greater than Cv for an ideal gas?",
+          "choices": [
+            "At constant pressure, heating also supplies energy for expansion work",
+            "At constant volume, pressure is zero",
+            "Cp measures temperature in kelvins",
+            "Cv includes the gas mass twice"
+          ],
+          "answer": "A",
+          "explanation": "At constant pressure, some heat raises internal energy and some enables the gas to expand and do work."
+        },
+        {
+          "id": "physics-u16-q16",
+          "type": "Numerical",
+          "difficulty": "Standard",
+          "question": "For an ideal gas with Cp = 29 J mol^-1 K^-1, what is Cv? Use R = 8.31 J mol^-1 K^-1.",
+          "choices": [
+            "8.31 J mol^-1 K^-1",
+            "20.69 J mol^-1 K^-1",
+            "29 J mol^-1 K^-1",
+            "37.31 J mol^-1 K^-1"
+          ],
+          "answer": "B",
+          "explanation": "Mayer's relation is Cp - Cv = R, so Cv = 29 - 8.31 = 20.69 J mol^-1 K^-1."
+        },
+        {
+          "id": "physics-u16-q17",
+          "type": "Concept",
+          "difficulty": "Standard",
+          "question": "For a fixed amount of ideal gas, on what does the change in internal energy depend?",
+          "choices": [
+            "Only on the path taken",
+            "Only on the temperature change",
+            "Only on the work done",
+            "Only on the pressure at the final state"
+          ],
+          "answer": "B",
+          "explanation": "Ideal-gas internal energy is a function of temperature alone; its change is determined by the initial and final temperatures."
+        },
+        {
+          "id": "physics-u16-q18",
+          "type": "Numerical",
+          "difficulty": "Challenge",
+          "question": "Two moles of an ideal gas with Cv = 20 J mol^-1 K^-1 are heated by 10 K. What is Delta U?",
+          "choices": [
+            "200 J",
+            "400 J",
+            "600 J",
+            "2,000 J"
+          ],
+          "answer": "B",
+          "explanation": "Delta U = n Cv Delta T = 2 x 20 x 10 = 400 J."
+        },
+        {
+          "id": "physics-u16-q19",
+          "type": "Concept",
+          "difficulty": "Foundation",
+          "question": "What is the SI unit of specific heat capacity?",
+          "choices": [
+            "J kg^-1 K^-1",
+            "J kg K",
+            "W kg^-1",
+            "Pa m^-3"
+          ],
+          "answer": "A",
+          "explanation": "Specific heat capacity is energy per unit mass per unit temperature rise, giving J kg^-1 K^-1."
+        },
+        {
+          "id": "physics-u16-q20",
+          "type": "Application",
+          "difficulty": "Challenge",
+          "question": "Two different processes take an ideal gas between the same initial and final temperatures. Which quantity must be the same in both processes?",
+          "choices": [
+            "Heat supplied",
+            "Work done",
+            "Change in internal energy",
+            "Pressure-volume graph area"
+          ],
+          "answer": "C",
+          "explanation": "For an ideal gas Delta U depends only on the temperature change. Q and W may differ between paths, but their difference Q - W is fixed."
+        }
+      ]
+    },
+    {
+      "unit": 17,
+      "title": "Second Law of Thermodynamics",
+      "pages": "35-53",
+      "topics": [
+        {
+          "title": "Direction of natural processes",
+          "explanation": [
+            "The first law says energy is conserved, but it does not tell us which direction a process will naturally take. The second law supplies that direction: heat flows spontaneously from a hotter body to a colder one, while transferring heat from cold to hot requires external work.",
+            "One statement of the second law is that no cyclic heat engine can take heat from a single reservoir and convert it completely into work. Another is that heat cannot, by itself, pass from a colder body to a hotter body. Both express limits on possible energy transfers.",
+            "Entropy S tracks energy dispersal and the direction of natural processes. For a reversible transfer of heat Q_rev at constant absolute temperature T, Delta S = Q_rev/T. Adding heat raises the system's entropy; removing heat lowers that system's entropy. For an isolated system, total entropy stays constant in an ideal reversible process and increases in a real irreversible one.",
+            "A reversible process is an ideal limiting process that can be reversed so that both system and surroundings return to their initial states. It must proceed through equilibrium states without dissipative effects. Friction, turbulence and unrestrained expansion make real processes irreversible.",
+            "A Carnot engine is an ideal reversible engine operating between hot and cold reservoirs. Its cycle consists of two isothermal processes and two adiabatic processes. No engine operating between the same reservoir temperatures can be more efficient than a Carnot engine.",
+            "The Carnot efficiency is eta_C = 1 - T_C/T_H, with both temperatures in kelvins. It depends only on reservoir temperatures, not on the working substance. Raising the hot-reservoir temperature or lowering the cold-reservoir temperature increases the theoretical maximum efficiency, but it never reaches 100% for a nonzero cold-reservoir temperature."
+          ]
+        },
+        {
+          "title": "Heat engines and refrigerators",
+          "explanation": [
+            "A heat engine operates cyclically between a hot reservoir and a colder reservoir. It absorbs heat Q_H, produces work W, and rejects the remaining heat Q_C to the cold reservoir. Energy conservation gives Q_H = W + Q_C; a real cyclic engine must reject some heat rather than convert all input heat into work.",
+            "Thermal efficiency is the useful work output divided by the heat absorbed: eta = W/Q_H = 1 - Q_C/Q_H. Efficiency is a fraction or percentage, not the same as the amount of work. A larger rejected fraction means a smaller efficiency.",
+            "Petrol and diesel engines are practical internal-combustion engines. In a petrol engine, a spark ignites a compressed fuel-air mixture; in a diesel engine, air is compressed until hot and injected fuel ignites. Both convert only part of released chemical energy to work and reject energy as exhaust and waste heat.",
+            "A refrigerator is a heat engine operated in reverse. It removes heat Q_C from a cold interior and releases Q_H to a warmer room; a compressor supplies work W. The energy balance is Q_H = Q_C + W. The device does not create cold: it moves thermal energy against its natural direction using work.",
+            "A refrigerator's coefficient of performance is COP_R = Q_C/W. It compares the desired cooling effect with the work input and can be greater than one; it is not a thermal efficiency. For an ideal refrigerator operating between reservoirs, COP_R = T_C/(T_H - T_C), with kelvin temperatures.",
+            "A heat pump has the same physical cycle but its useful output is heat delivered to the warm space, so its coefficient of performance is COP_HP = Q_H/W = COP_R + 1. This distinction depends on which effect is considered useful."
+          ]
+        },
+        {
+          "title": "Entropy and energy quality",
+          "explanation": [
+            "For a reversible heat transfer at constant temperature, Delta S = Q_rev/T. Because entropy is a state function, this relation can be used along a reversible path between the same states even when the real process itself is irreversible. Always use kelvin in entropy calculations; the unit is joule per kelvin.",
+            "When heat Q leaves a system at temperature T, the system's entropy change is negative, Delta S = -Q/T if Q is stated as a positive amount removed. The surroundings gain entropy. For the complete isolated system plus surroundings, the total entropy cannot decrease.",
+            "Energy is conserved during natural processes, but its ability to produce useful work tends to decrease as energy becomes more dispersed. This is called degradation of energy. Friction, mixing and heat flowing across a finite temperature difference are examples of irreversible changes that increase total entropy."
+          ]
+        }
+      ],
+      "formulas": [
+        {
+          "name": "Heat-engine energy balance",
+          "equation": "Q_H = W + Q_C",
+          "variables": "Q_H absorbed heat; W work output; Q_C rejected heat."
+        },
+        {
+          "name": "Heat-engine efficiency",
+          "equation": "eta = W/Q_H = 1 - Q_C/Q_H",
+          "variables": "Efficiency is a fraction; multiply by 100 for percent."
+        },
+        {
+          "name": "Carnot efficiency",
+          "equation": "eta_C = 1 - T_C/T_H",
+          "variables": "T_H and T_C absolute reservoir temperatures in kelvins."
+        },
+        {
+          "name": "Refrigerator coefficient of performance",
+          "equation": "COP_R = Q_C/W = T_C/(T_H - T_C) for a Carnot refrigerator",
+          "variables": "Q_C removed from cold space; W input; temperatures in kelvins."
+        },
+        {
+          "name": "Entropy change",
+          "equation": "Delta S = Q_rev/T",
+          "variables": "Reversible heat transfer at constant absolute temperature; unit J K^-1."
+        }
+      ],
+      "questions": [
+        {
+          "id": "physics-u17-q1",
+          "type": "Concept",
+          "difficulty": "Foundation",
+          "question": "In which direction does heat flow spontaneously between two bodies in thermal contact?",
+          "choices": [
+            "From colder to hotter",
+            "From hotter to colder",
+            "Only from the body with less mass",
+            "In both directions with equal net flow"
+          ],
+          "answer": "B",
+          "explanation": "The spontaneous net transfer is from higher temperature to lower temperature. The reverse requires work."
+        },
+        {
+          "id": "physics-u17-q2",
+          "type": "Concept",
+          "difficulty": "Standard",
+          "question": "Which statement expresses the Kelvin-Planck form of the second law?",
+          "choices": [
+            "A cyclic engine cannot convert all heat from one reservoir entirely into work",
+            "Energy cannot be transferred",
+            "All processes must have zero entropy change",
+            "A refrigerator needs no work"
+          ],
+          "answer": "A",
+          "explanation": "A cyclic heat engine must reject some heat; it cannot take energy from a single reservoir and convert it completely into work."
+        },
+        {
+          "id": "physics-u17-q3",
+          "type": "Numerical",
+          "difficulty": "Foundation",
+          "question": "An engine absorbs 800 J and rejects 500 J in each cycle. What work does it produce?",
+          "choices": [
+            "300 J",
+            "500 J",
+            "800 J",
+            "1,300 J"
+          ],
+          "answer": "A",
+          "explanation": "The energy balance is Q_H = W + Q_C, so W = 800 - 500 = 300 J."
+        },
+        {
+          "id": "physics-u17-q4",
+          "type": "Numerical",
+          "difficulty": "Standard",
+          "question": "An engine absorbs 800 J and rejects 500 J per cycle. What is its efficiency?",
+          "choices": [
+            "25%",
+            "37.5%",
+            "62.5%",
+            "80%"
+          ],
+          "answer": "B",
+          "explanation": "It produces 300 J of work, so eta = W/Q_H = 300/800 = 0.375 = 37.5%."
+        },
+        {
+          "id": "physics-u17-q5",
+          "type": "Numerical",
+          "difficulty": "Foundation",
+          "question": "A Carnot engine operates between 600 K and 300 K. What is its maximum efficiency?",
+          "choices": [
+            "25%",
+            "50%",
+            "75%",
+            "100%"
+          ],
+          "answer": "B",
+          "explanation": "eta_C = 1 - T_C/T_H = 1 - 300/600 = 0.50, or 50%."
+        },
+        {
+          "id": "physics-u17-q6",
+          "type": "Concept",
+          "difficulty": "Standard",
+          "question": "What determines the efficiency of a Carnot engine?",
+          "choices": [
+            "Only the kind of gas used",
+            "Only the masses of its pistons",
+            "The hot and cold reservoir temperatures",
+            "The engine's colour"
+          ],
+          "answer": "C",
+          "explanation": "The ideal maximum is eta_C = 1 - T_C/T_H. It depends on the absolute temperatures, not the working substance."
+        },
+        {
+          "id": "physics-u17-q7",
+          "type": "Concept",
+          "difficulty": "Foundation",
+          "question": "Which example is necessarily irreversible in ordinary conditions?",
+          "choices": [
+            "A frictionless idealized cycle",
+            "Heat flowing across a finite temperature difference",
+            "An ideal reversible isothermal step",
+            "A quasistatic reversible step"
+          ],
+          "answer": "B",
+          "explanation": "Spontaneous heat transfer across a finite temperature difference cannot be reversed without leaving changes in the surroundings."
+        },
+        {
+          "id": "physics-u17-q8",
+          "type": "Concept",
+          "difficulty": "Standard",
+          "question": "What is the defining ideal feature of a reversible process?",
+          "choices": [
+            "It occurs instantly",
+            "It can be reversed with no net change to system and surroundings",
+            "It always produces friction",
+            "It has constant pressure"
+          ],
+          "answer": "B",
+          "explanation": "A reversible process is an ideal limit in which reversing the path restores both the system and surroundings to their initial states."
+        },
+        {
+          "id": "physics-u17-q9",
+          "type": "Concept",
+          "difficulty": "Foundation",
+          "question": "How does a petrol engine typically ignite its compressed fuel-air mixture?",
+          "choices": [
+            "By a spark plug",
+            "By a transformer",
+            "By cooling it below room temperature",
+            "By an external refrigerator"
+          ],
+          "answer": "A",
+          "explanation": "A petrol engine uses spark ignition. A diesel engine instead relies on compression heating followed by fuel injection."
+        },
+        {
+          "id": "physics-u17-q10",
+          "type": "Concept",
+          "difficulty": "Standard",
+          "question": "How does ignition in a diesel engine differ from spark ignition in a petrol engine?",
+          "choices": [
+            "Diesel fuel is ignited by compression-heated air",
+            "Diesel engines have no compression",
+            "Diesel fuel is cooled until it burns",
+            "Diesel engines convert all heat into work"
+          ],
+          "answer": "A",
+          "explanation": "Air is compressed to a high temperature in a diesel engine; injected fuel then ignites without the spark-ignition method used in a petrol engine."
+        },
+        {
+          "id": "physics-u17-q11",
+          "type": "Concept",
+          "difficulty": "Foundation",
+          "question": "Why does a refrigerator require external work?",
+          "choices": [
+            "To move heat from a colder region to a warmer one",
+            "To make energy from nothing",
+            "To make the warm room colder without moving energy",
+            "To stop all molecular motion"
+          ],
+          "answer": "A",
+          "explanation": "The compressor supplies work to transfer heat against the spontaneous hot-to-cold direction."
+        },
+        {
+          "id": "physics-u17-q12",
+          "type": "Numerical",
+          "difficulty": "Standard",
+          "question": "A refrigerator removes 1,200 J of heat from its interior using 300 J of work. What is its coefficient of performance?",
+          "choices": [
+            "0.25",
+            "2",
+            "4",
+            "5"
+          ],
+          "answer": "C",
+          "explanation": "COP_R = Q_C/W = 1200/300 = 4. A coefficient of performance is not limited to values below one."
+        },
+        {
+          "id": "physics-u17-q13",
+          "type": "Numerical",
+          "difficulty": "Foundation",
+          "question": "A reversible process transfers 600 J of heat into a system at 300 K. What is the system's entropy change?",
+          "choices": [
+            "-2 J K^-1",
+            "0 J K^-1",
+            "2 J K^-1",
+            "180,000 J K^-1"
+          ],
+          "answer": "C",
+          "explanation": "Delta S = Q_rev/T = 600/300 = 2 J K^-1. Heat entering the system gives a positive change."
+        },
+        {
+          "id": "physics-u17-q14",
+          "type": "Concept",
+          "difficulty": "Standard",
+          "question": "A body loses heat reversibly at constant temperature. What is the sign of its entropy change?",
+          "choices": [
+            "Positive",
+            "Negative",
+            "Always zero",
+            "It has units of watts"
+          ],
+          "answer": "B",
+          "explanation": "For the body, Q_rev is negative when heat leaves, so Delta S = Q_rev/T is negative."
+        },
+        {
+          "id": "physics-u17-q15",
+          "type": "Concept",
+          "difficulty": "Foundation",
+          "question": "What happens to the total entropy of an isolated system during a real irreversible process?",
+          "choices": [
+            "It decreases",
+            "It stays exactly constant",
+            "It increases",
+            "It becomes negative"
+          ],
+          "answer": "C",
+          "explanation": "The second law says the total entropy of an isolated system increases in an irreversible process."
+        },
+        {
+          "id": "physics-u17-q16",
+          "type": "Concept",
+          "difficulty": "Standard",
+          "question": "What does degradation of energy mean?",
+          "choices": [
+            "Energy is destroyed",
+            "Energy becomes less available for useful work while total energy is conserved",
+            "Temperature becomes zero in every process",
+            "Mass is converted to pressure"
+          ],
+          "answer": "B",
+          "explanation": "Energy remains conserved, but irreversible processes disperse it and reduce the fraction available for useful work."
+        },
+        {
+          "id": "physics-u17-q17",
+          "type": "Numerical",
+          "difficulty": "Standard",
+          "question": "An engine absorbs 1,000 J and rejects 600 J each cycle. What percentage of the input becomes work?",
+          "choices": [
+            "20%",
+            "40%",
+            "60%",
+            "80%"
+          ],
+          "answer": "B",
+          "explanation": "Work = 1,000 - 600 = 400 J. Efficiency = 400/1,000 = 0.40 = 40%."
+        },
+        {
+          "id": "physics-u17-q18",
+          "type": "Numerical",
+          "difficulty": "Challenge",
+          "question": "A Carnot engine operates between 450 K and 300 K. What is its maximum efficiency?",
+          "choices": [
+            "25%",
+            "33.3%",
+            "50%",
+            "66.7%"
+          ],
+          "answer": "B",
+          "explanation": "eta_C = 1 - 300/450 = 1/3, approximately 33.3%."
+        },
+        {
+          "id": "physics-u17-q19",
+          "type": "Numerical",
+          "difficulty": "Challenge",
+          "question": "A Carnot refrigerator operates between 270 K and 300 K. What is its coefficient of performance?",
+          "choices": [
+            "1",
+            "9",
+            "10",
+            "30"
+          ],
+          "answer": "B",
+          "explanation": "COP_R = T_C/(T_H - T_C) = 270/(300 - 270) = 9."
+        },
+        {
+          "id": "physics-u17-q20",
+          "type": "Application",
+          "difficulty": "Standard",
+          "question": "A real engine and an ideal Carnot engine operate between the same hot and cold reservoirs. Which comparison must hold?",
+          "choices": [
+            "The real engine is more efficient",
+            "The real engine cannot be more efficient than the Carnot engine",
+            "Both must have 100% efficiency",
+            "Their efficiencies are independent of reservoir temperatures"
+          ],
+          "answer": "B",
+          "explanation": "The Carnot engine sets the theoretical maximum efficiency between given reservoir temperatures; irreversibilities reduce the efficiency of real engines."
+        }
+      ]
+    },
+    {
+      "unit": 18,
+      "title": "Magnetic Fields",
+      "pages": "54-73",
+      "topics": [
+        {
+          "title": "Magnetic fields and forces",
+          "explanation": [
+            "A magnetic field is a region in which moving charges, currents or magnets experience magnetic effects. Field lines show the direction a north test pole would move; for a long straight current-carrying wire, the lines are concentric circles around the wire. Their direction follows the right-hand grip rule: thumb in the conventional current direction, curled fingers in the field direction.",
+            "A wire of length L carrying current I in a magnetic field B experiences F = BIL sin(theta), where theta is the angle between current and field. The force is greatest when the wire is perpendicular to the field and zero when it is parallel. Fleming's left-hand rule relates field, conventional current and force directions.",
+            "Magnetic flux density B can be defined from the force on a perpendicular conductor: B = F/(IL). Its SI unit is the tesla, with 1 T = 1 N A^-1 m^-1. A current balance measures the magnetic force on a known wire carrying a known current and can therefore be used to find B."
+          ]
+        },
+        {
+          "title": "Flux, fields from currents and charged particles",
+          "explanation": [
+            "Magnetic flux measures the component of magnetic field passing through a surface. For a uniform field and flat area, Phi = BA cos(theta), where theta is between B and the surface normal. Flux is greatest when the field is perpendicular to the surface and zero when it is parallel to the surface.",
+            "Ampere's law relates the line integral of magnetic field around a closed path to the current enclosed: integral(B dot dl) = mu_0 I_enclosed. Symmetry makes it useful for fields around long straight wires and inside ideal coils. Around a long straight wire, B = mu_0 I/(2 pi r), so field strength decreases with distance.",
+            "An ideal long solenoid has nearly uniform internal field B = mu_0 n I, where n is turns per unit length. For a toroid, the field is concentrated inside the core and B = mu_0 N I/(2 pi r) at mean radius r. Increasing current or turns per length increases the field.",
+            "A charge q moving at velocity v through a magnetic field experiences F = qvB sin(theta). The direction is perpendicular to both velocity and field; for a negative charge, reverse the direction found for a positive charge. Motion parallel to the field gives no magnetic force.",
+            "When a charged particle enters a uniform field at right angles to its velocity, the magnetic force stays perpendicular to its motion and acts as a centripetal force. It changes the direction but not the speed or kinetic energy. Equating qvB = mv^2/r gives r = mv/(|q|B).",
+            "In a crossed-field velocity selector, electric and magnetic forces can balance: |q|E = |q|vB, giving v = E/B for perpendicular fields. In a cathode-ray tube, an electron beam is accelerated by a potential difference and deflected by electric or magnetic fields; measuring its curved path and field allows the charge-to-mass ratio to be found.",
+            "A current balance uses the force on a conductor to determine magnetic flux density. If the conductor is perpendicular to a uniform field, B = F/(IL); for another angle, include sin(theta). Reversing the current reverses the force, which can help distinguish the magnetic force from the conductor's weight.",
+            "Magnetic fields are used to control electron beams in cathode-ray tubes and to analyze moving charged particles. In a CRT, electric fields can accelerate or deflect electrons, while magnetic fields bend their paths. The direction of deflection depends on charge sign and field orientation.",
+            "Always identify the angle specified in a magnetic formula. In F = qvB sin(theta), theta is between velocity and field; in Phi = BA cos(theta), theta is between field and the area normal. Mixing these angle definitions is a common source of incorrect answers."
+          ]
+        },
+        {
+          "title": "Meters and magnetic effects",
+          "explanation": [
+            "A current-carrying coil in a magnetic field experiences a turning effect because opposite sides of the coil feel forces in opposite directions. For a coil with N turns and area A in field B, the torque magnitude is tau = NIAB sin(theta), where theta is the angle between the coil's normal and B. This is the operating principle of a moving-coil galvanometer.",
+            "A galvanometer detects small currents. To make an ammeter with full-scale range I, connect a small shunt resistance S in parallel so most current bypasses the coil: S = I_g R_g/(I - I_g). An ammeter is connected in series and has low resistance so it does not significantly alter circuit current.",
+            "To make a voltmeter of range V, add a large series resistance R = V/I_g - R_g. A voltmeter is connected in parallel across a component and has high resistance. An avometer (multimeter) combines selectable voltage, current and resistance measurement ranges using suitable internal resistors and circuit connections."
+          ]
+        }
+      ],
+      "formulas": [
+        {
+          "name": "Force on a current-carrying wire",
+          "equation": "F = B I L sin(theta)",
+          "variables": "theta is between current and magnetic field."
+        },
+        {
+          "name": "Magnetic flux and flux density",
+          "equation": "Phi = B A cos(theta); B = F/(I L) for perpendicular wire",
+          "variables": "Flux angle is between B and area normal; B unit tesla."
+        },
+        {
+          "name": "Long straight wire field",
+          "equation": "B = mu_0 I/(2 pi r)",
+          "variables": "I current; r distance from wire."
+        },
+        {
+          "name": "Solenoid and toroid fields",
+          "equation": "B_solenoid = mu_0 n I; B_toroid = mu_0 N I/(2 pi r)",
+          "variables": "n turns per unit length; N total turns; r mean toroid radius."
+        },
+        {
+          "name": "Force on a moving charge",
+          "equation": "F = q v B sin(theta); r = m v/(|q|B)",
+          "variables": "For circular motion, velocity is perpendicular to a uniform magnetic field."
+        },
+        {
+          "name": "Crossed-field velocity selector",
+          "equation": "v = E/B",
+          "variables": "Electric and magnetic fields are perpendicular and forces balance."
+        },
+        {
+          "name": "Galvanometer conversion",
+          "equation": "S = I_g R_g/(I - I_g); R_series = V/I_g - R_g",
+          "variables": "S ammeter shunt; R_series voltmeter resistance; I_g galvanometer full-scale current."
+        },
+        {
+          "name": "Torque on a coil",
+          "equation": "tau = N I A B sin(theta)",
+          "variables": "theta between coil normal and magnetic field."
+        }
+      ],
+      "questions": [
+        {
+          "id": "physics-u18-q1",
+          "type": "Concept",
+          "difficulty": "Foundation",
+          "question": "What is the direction of a magnetic field line at a point?",
+          "choices": [
+            "The direction a north test pole would move",
+            "The direction of electron drift in every wire",
+            "Always vertically downward",
+            "The direction of the electric current only"
+          ],
+          "answer": "A",
+          "explanation": "By convention, the magnetic field direction is the direction of force on a north test pole."
+        },
+        {
+          "id": "physics-u18-q2",
+          "type": "Application",
+          "difficulty": "Foundation",
+          "question": "A long straight wire carries conventional current upward. What shape do its magnetic field lines have?",
+          "choices": [
+            "Straight lines parallel to the wire",
+            "Concentric circles around the wire",
+            "Radial lines pointing outward",
+            "A single ellipse in the wire"
+          ],
+          "answer": "B",
+          "explanation": "The magnetic field around a long straight current is circular, with direction given by the right-hand grip rule."
+        },
+        {
+          "id": "physics-u18-q3",
+          "type": "Numerical",
+          "difficulty": "Foundation",
+          "question": "A 0.20 m wire carries 3.0 A perpendicular to a 0.50 T magnetic field. What force acts on it?",
+          "choices": [
+            "0.03 N",
+            "0.30 N",
+            "1.5 N",
+            "3.0 N"
+          ],
+          "answer": "B",
+          "explanation": "F = BIL sin(90 degrees) = 0.50 x 3.0 x 0.20 = 0.30 N."
+        },
+        {
+          "id": "physics-u18-q4",
+          "type": "Concept",
+          "difficulty": "Foundation",
+          "question": "A current-carrying wire is parallel to a uniform magnetic field. What is the magnetic force on the wire?",
+          "choices": [
+            "Zero",
+            "BIL",
+            "BIL/2",
+            "It depends only on wire mass"
+          ],
+          "answer": "A",
+          "explanation": "F = BIL sin(theta). For a parallel wire theta = 0 and sin(0) = 0."
+        },
+        {
+          "id": "physics-u18-q5",
+          "type": "Application",
+          "difficulty": "Standard",
+          "question": "A current balance measures 0.12 N on a 0.40 m wire carrying 2.0 A perpendicular to a field. What is B?",
+          "choices": [
+            "0.075 T",
+            "0.15 T",
+            "0.24 T",
+            "0.96 T"
+          ],
+          "answer": "B",
+          "explanation": "B = F/(IL) = 0.12/(2.0 x 0.40) = 0.15 T."
+        },
+        {
+          "id": "physics-u18-q6",
+          "type": "Concept",
+          "difficulty": "Foundation",
+          "question": "What is one tesla equivalent to?",
+          "choices": [
+            "1 N A^-1 m^-1",
+            "1 J s",
+            "1 C V^-1",
+            "1 Pa m"
+          ],
+          "answer": "A",
+          "explanation": "From F = BIL for a perpendicular wire, B = F/(IL), so 1 T = 1 N A^-1 m^-1."
+        },
+        {
+          "id": "physics-u18-q7",
+          "type": "Numerical",
+          "difficulty": "Standard",
+          "question": "A 0.50 m wire carrying 4.0 A experiences 0.60 N in a field at 30 degrees to the current. Find B.",
+          "choices": [
+            "0.30 T",
+            "0.60 T",
+            "1.2 T",
+            "2.4 T"
+          ],
+          "answer": "B",
+          "explanation": "F = BIL sin(30 degrees), so B = 0.60/(4.0 x 0.50 x 0.5) = 0.60 T."
+        },
+        {
+          "id": "physics-u18-q8",
+          "type": "Concept",
+          "difficulty": "Standard",
+          "question": "In Phi = BA cos(theta), how is theta measured?",
+          "choices": [
+            "Between B and the surface",
+            "Between B and the area normal",
+            "Between current and voltage",
+            "Between the coil and its support"
+          ],
+          "answer": "B",
+          "explanation": "The area vector points normal to the surface, and theta is the angle between that normal and B."
+        },
+        {
+          "id": "physics-u18-q9",
+          "type": "Application",
+          "difficulty": "Foundation",
+          "question": "For fixed B and area A, when is the magnetic flux through a flat surface maximum?",
+          "choices": [
+            "When B is parallel to the surface",
+            "When B is perpendicular to the surface",
+            "When the surface is edge-on to B",
+            "Flux is independent of orientation"
+          ],
+          "answer": "B",
+          "explanation": "B perpendicular to the surface is parallel to its normal, so theta = 0 and Phi = BA."
+        },
+        {
+          "id": "physics-u18-q10",
+          "type": "Numerical",
+          "difficulty": "Standard",
+          "question": "A 0.20 m^2 surface has a 0.50 T field perpendicular to it. What is the flux?",
+          "choices": [
+            "0.10 Wb",
+            "0.25 Wb",
+            "0.40 Wb",
+            "2.5 Wb"
+          ],
+          "answer": "A",
+          "explanation": "Phi = BA cos(0) = 0.50 x 0.20 = 0.10 Wb."
+        },
+        {
+          "id": "physics-u18-q11",
+          "type": "Concept",
+          "difficulty": "Standard",
+          "question": "What current is used in Ampere's law for a chosen closed path?",
+          "choices": [
+            "The total current in the universe",
+            "The net current enclosed by the path",
+            "Only current outside the path",
+            "The current squared"
+          ],
+          "answer": "B",
+          "explanation": "Ampere's law relates the line integral around a closed path to the net current enclosed by that path."
+        },
+        {
+          "id": "physics-u18-q12",
+          "type": "Numerical",
+          "difficulty": "Challenge",
+          "question": "A long wire carries 10 A. Estimate B at a distance 0.10 m using mu_0 = 4pi x 10^-7 T m A^-1.",
+          "choices": [
+            "2.0 x 10^-6 T",
+            "2.0 x 10^-5 T",
+            "2.0 x 10^-4 T",
+            "2.0 x 10^-3 T"
+          ],
+          "answer": "B",
+          "explanation": "B = mu_0 I/(2pi r) = (4pi x 10^-7 x 10)/(2pi x 0.10) = 2.0 x 10^-5 T."
+        },
+        {
+          "id": "physics-u18-q13",
+          "type": "Application",
+          "difficulty": "Standard",
+          "question": "Which change increases the field inside an ideal long solenoid?",
+          "choices": [
+            "Reducing current",
+            "Reducing turns per unit length",
+            "Increasing current",
+            "Increasing length while keeping total turns fixed"
+          ],
+          "answer": "C",
+          "explanation": "B = mu_0 nI. Increasing current increases the field; increasing length with fixed turns decreases n."
+        },
+        {
+          "id": "physics-u18-q14",
+          "type": "Numerical",
+          "difficulty": "Challenge",
+          "question": "An ideal solenoid has 1,000 turns per metre and carries 2.0 A. Estimate its field using mu_0 = 4pi x 10^-7 T m A^-1.",
+          "choices": [
+            "2.5 x 10^-4 T",
+            "1.3 x 10^-3 T",
+            "2.5 x 10^-3 T",
+            "5.0 x 10^-3 T"
+          ],
+          "answer": "C",
+          "explanation": "B = mu_0 nI = 4pi x 10^-7 x 1000 x 2.0 about 2.51 x 10^-3 T."
+        },
+        {
+          "id": "physics-u18-q15",
+          "type": "Concept",
+          "difficulty": "Standard",
+          "question": "Where is the field of an ideal toroid strongest and most nearly uniform?",
+          "choices": [
+            "Inside the toroidal core",
+            "At the centre hole only",
+            "Everywhere outside the toroid",
+            "Only at the wire terminals"
+          ],
+          "answer": "A",
+          "explanation": "For an ideal toroid, the field is confined mainly within the core and varies approximately as 1/r around its circular path."
+        },
+        {
+          "id": "physics-u18-q16",
+          "type": "Numerical",
+          "difficulty": "Foundation",
+          "question": "A positive charge moves parallel to a uniform magnetic field. What magnetic force acts on it?",
+          "choices": [
+            "Zero",
+            "qvB",
+            "qvB/2",
+            "A force opposite to its motion"
+          ],
+          "answer": "A",
+          "explanation": "F = qvB sin(theta); parallel motion has theta = 0 and therefore zero magnetic force."
+        },
+        {
+          "id": "physics-u18-q17",
+          "type": "Numerical",
+          "difficulty": "Standard",
+          "question": "A charge of 2.0 x 10^-6 C moves at 3.0 x 10^4 m s^-1 perpendicular to a 0.20 T field. What is the force magnitude?",
+          "choices": [
+            "1.2 x 10^-3 N",
+            "6.0 x 10^-3 N",
+            "1.2 x 10^-2 N",
+            "6.0 x 10^-2 N"
+          ],
+          "answer": "C",
+          "explanation": "F = qvB = 2.0 x 10^-6 x 3.0 x 10^4 x 0.20 = 1.2 x 10^-2 N."
+        },
+        {
+          "id": "physics-u18-q18",
+          "type": "Concept",
+          "difficulty": "Standard",
+          "question": "A charged particle enters a uniform magnetic field perpendicular to its velocity. What does the magnetic force do?",
+          "choices": [
+            "Changes its speed but not direction",
+            "Changes its direction while its speed stays constant",
+            "Stops it immediately",
+            "Increases its kinetic energy continuously"
+          ],
+          "answer": "B",
+          "explanation": "The magnetic force is perpendicular to velocity, so it does no work. It bends the path without changing speed."
+        },
+        {
+          "id": "physics-u18-q19",
+          "type": "Numerical",
+          "difficulty": "Challenge",
+          "question": "A proton moves at 2.0 x 10^6 m s^-1 perpendicular to a 0.50 T field. Estimate its circular-path radius using m = 1.67 x 10^-27 kg and q = 1.60 x 10^-19 C.",
+          "choices": [
+            "4.2 mm",
+            "4.2 cm",
+            "0.42 m",
+            "4.2 m"
+          ],
+          "answer": "B",
+          "explanation": "r = mv/(qB) = (1.67 x 10^-27 x 2.0 x 10^6)/(1.60 x 10^-19 x 0.50) about 0.0418 m = 4.2 cm."
+        },
+        {
+          "id": "physics-u18-q20",
+          "type": "Application",
+          "difficulty": "Standard",
+          "question": "In a crossed-field velocity selector, electric and magnetic forces balance for particles moving straight. What is their speed?",
+          "choices": [
+            "EB",
+            "E/B",
+            "B/E",
+            "E + B"
+          ],
+          "answer": "B",
+          "explanation": "Set |q|E = |q|vB and cancel |q|. Thus v = E/B."
+        },
+        {
+          "id": "physics-u18-q21",
+          "type": "Concept",
+          "difficulty": "Foundation",
+          "question": "Which device uses a moving-coil turning effect to detect small currents?",
+          "choices": [
+            "Galvanometer",
+            "Transformer",
+            "Solenoid valve",
+            "Thermometer"
+          ],
+          "answer": "A",
+          "explanation": "A moving-coil galvanometer converts the torque on a current-carrying coil into a deflection that indicates small current."
+        },
+        {
+          "id": "physics-u18-q22",
+          "type": "Application",
+          "difficulty": "Standard",
+          "question": "How is a galvanometer adapted to measure a larger current as an ammeter?",
+          "choices": [
+            "Add a low-resistance shunt in parallel",
+            "Add a high resistance in series",
+            "Remove the coil",
+            "Connect it only across the battery"
+          ],
+          "answer": "A",
+          "explanation": "A low-resistance shunt in parallel carries most of the current, protecting the sensitive galvanometer coil."
+        },
+        {
+          "id": "physics-u18-q23",
+          "type": "Application",
+          "difficulty": "Standard",
+          "question": "How is a galvanometer adapted to measure a larger voltage as a voltmeter?",
+          "choices": [
+            "Add a low-resistance shunt in parallel",
+            "Add a high resistance in series",
+            "Short-circuit the coil",
+            "Connect it in series with the entire circuit"
+          ],
+          "answer": "B",
+          "explanation": "A high series resistance limits the current through the coil; the voltmeter is then connected in parallel across the component."
+        },
+        {
+          "id": "physics-u18-q24",
+          "type": "Numerical",
+          "difficulty": "Challenge",
+          "question": "A galvanometer has Rg = 20 ohm and Ig = 1 mA. What shunt is needed to make a 1 A ammeter?",
+          "choices": [
+            "0.020 ohm",
+            "2.0 ohm",
+            "20 ohm",
+            "1,000 ohm"
+          ],
+          "answer": "A",
+          "explanation": "S = IgRg/(I - Ig) = (0.001 x 20)/(1 - 0.001) about 0.020 ohm."
+        },
+        {
+          "id": "physics-u18-q25",
+          "type": "Numerical",
+          "difficulty": "Challenge",
+          "question": "A galvanometer has Rg = 100 ohm and full-scale current Ig = 1 mA. What series resistance gives a 10 V voltmeter range?",
+          "choices": [
+            "900 ohm",
+            "9,000 ohm",
+            "9,900 ohm",
+            "100,000 ohm"
+          ],
+          "answer": "C",
+          "explanation": "R_series = V/Ig - Rg = 10/0.001 - 100 = 9,900 ohm."
+        }
+      ]
+    },
+    {
+      "unit": 19,
+      "title": "Electromagnetic Induction",
+      "pages": "74-101",
+      "topics": [
+        {
+          "title": "Faraday's and Lenz's laws",
+          "explanation": [
+            "Electromagnetic induction is the production of an induced electromotive force when magnetic flux linked with a circuit changes. Flux can change if the magnetic field strength changes, if the area changes, if the coil rotates, or if a magnet and coil move relative to one another. A steady flux through a stationary coil does not by itself induce an emf.",
+            "Faraday's law states that the magnitude of induced emf is proportional to the rate of change of flux linkage: emf = -N Delta(Phi)/Delta(t). Increasing the number of turns or changing flux more rapidly increases the induced emf. The flux through each turn is measured in webers.",
+            "Lenz's law gives the direction: the induced current produces a magnetic effect that opposes the change in flux that caused it. It does not simply oppose the external magnetic field or the motion in every situation. This opposition is required by conservation of energy; otherwise an induced current could reinforce the change and create energy without input."
+          ]
+        },
+        {
+          "title": "Inductors, transformers and generators",
+          "explanation": [
+            "A changing magnetic flux in a bulk conductor can induce circulating currents called eddy currents. They produce magnetic fields that oppose the change and also heat the conductor through resistance. Eddy currents are useful in induction heating and magnetic braking, but unwanted heating is a loss in motors, generators and transformers.",
+            "Laminating an iron core means building it from thin insulated sheets. The insulation interrupts large circulating current paths, increasing their resistance and reducing eddy-current losses while still allowing magnetic flux through the core.",
+            "Self-induction occurs when a changing current in a coil changes its own magnetic flux and induces an emf in that coil: emf = -L dI/dt. Inductance L is measured in henries. Energy supplied while building current is stored in the inductor's magnetic field, U = (1/2)LI^2. Mutual induction occurs when changing current in one coil induces emf in a nearby second coil.",
+            "A transformer has primary and secondary coils linked by a changing magnetic flux in a shared core. Alternating current in the primary creates changing flux, which induces an alternating emf in the secondary. A transformer needs changing flux, so an ordinary transformer does not operate continuously from steady direct current.",
+            "For an ideal transformer, voltage ratio equals turns ratio: Vs/Vp = Ns/Np. Ideal power is conserved, VpIp = VsIs, so stepping voltage up reduces current by the same ratio. A step-up transformer is used near power stations to raise transmission voltage; for the same power this lowers current and reduces cable heating losses proportional to I^2R. Step-down transformers then lower voltage for homes and appliances.",
+            "Real transformers lose energy through winding resistance, magnetic hysteresis and eddy currents. Laminated cores reduce eddy-current loss, while suitable core materials reduce hysteresis. The transformer efficiency is useful output power divided by input power.",
+            "An AC generator rotates a coil in a magnetic field. As the coil turns, its flux changes and an alternating emf is induced. For a coil of N turns and area A rotating with angular speed omega in a uniform field B, the peak emf is E0 = NBAomega, and the instantaneous emf varies sinusoidally, e = E0 sin(omega t), with the choice of phase depending on the starting position.",
+            "Slip rings and brushes connect the rotating coil to an external circuit while allowing the coil to rotate. The induced emf grows with the number of turns, coil area, magnetic field strength and angular speed. Mechanical work supplied to turn the coil is converted into electrical energy."
+          ]
+        },
+        {
+          "title": "Motional emf and practical applications",
+          "explanation": [
+            "A conductor moving through a magnetic field can develop a potential difference because the magnetic force separates charges along it. For a straight rod of length L moving at speed v perpendicular to a uniform field B, with the rod also perpendicular to the motion, the motional emf is emf = BLv. If the geometry is not perpendicular, the component of motion that cuts the field must be used.",
+            "An AC motor uses the turning effect on a current-carrying coil in a magnetic field. The stator provides a magnetic field, the rotor carries current, and the interaction produces torque. A commutator or an alternating supply arrangement keeps the torque in the useful direction, depending on the motor design.",
+            "As the motor turns, its coil also acts like a generator and induces an emf that opposes the applied voltage. This is back emf. At startup the rotor is stationary, back emf is small and the current can be large; as the motor speeds up, back emf rises and limits the current.",
+            "A motor converts electrical energy into mechanical work, with some energy dissipated as heat and sound. Back emf is important for safe operation and explains why a motor draws more current when starting or when heavily loaded and slowed."
+          ]
+        }
+      ],
+      "formulas": [
+        {
+          "name": "Faraday-Lenz law",
+          "equation": "emf = -N Delta(Phi)/Delta(t)",
+          "variables": "N turns; Phi flux through one turn; minus sign represents Lenz's law."
+        },
+        {
+          "name": "Motional emf",
+          "equation": "emf = B L v",
+          "variables": "For mutually perpendicular field, rod and motion."
+        },
+        {
+          "name": "Self-induction",
+          "equation": "emf = -L dI/dt",
+          "variables": "L inductance in henries; dI/dt rate of current change."
+        },
+        {
+          "name": "Energy stored in an inductor",
+          "equation": "U = (1/2) L I^2",
+          "variables": "L inductance; I current."
+        },
+        {
+          "name": "Ideal transformer",
+          "equation": "Vs/Vp = Ns/Np; VpIp = VsIs",
+          "variables": "V voltage, N turns; p primary and s secondary."
+        },
+        {
+          "name": "AC generator emf",
+          "equation": "E0 = N B A omega; e = E0 sin(omega t)",
+          "variables": "N turns; B field; A coil area; omega angular speed."
+        },
+        {
+          "name": "Mutual induction",
+          "equation": "emf_s = -M dI_p/dt",
+          "variables": "M mutual inductance; I_p primary current."
+        },
+        {
+          "name": "Transformer efficiency",
+          "equation": "efficiency = P_out/P_in x 100%",
+          "variables": "For an ideal transformer efficiency is 100%; real devices have losses."
+        }
+      ],
+      "questions": [
+        {
+          "id": "physics-u19-q1",
+          "type": "Concept",
+          "difficulty": "Foundation",
+          "question": "What is required to induce an emf in a coil?",
+          "choices": [
+            "A changing magnetic flux linked with the coil",
+            "A permanent magnet held far away",
+            "A constant current in a nearby resistor only",
+            "A coil with zero turns"
+          ],
+          "answer": "A",
+          "explanation": "Faraday's law says an emf is induced when magnetic flux linkage changes. Relative motion is one way, but changing field strength or coil orientation also works."
+        },
+        {
+          "id": "physics-u19-q2",
+          "type": "Application",
+          "difficulty": "Standard",
+          "question": "Which change can induce an emf in a stationary coil?",
+          "choices": [
+            "Keep its magnetic field and orientation constant",
+            "Change the magnetic field passing through it",
+            "Keep flux constant for a longer time",
+            "Remove the coil's resistance only"
+          ],
+          "answer": "B",
+          "explanation": "A changing magnetic field changes flux even if the coil itself does not move."
+        },
+        {
+          "id": "physics-u19-q3",
+          "type": "Numerical",
+          "difficulty": "Standard",
+          "question": "A 100-turn coil has its flux per turn change by 0.020 Wb in 0.10 s. What is the induced emf magnitude?",
+          "choices": [
+            "2 V",
+            "20 V",
+            "200 V",
+            "2,000 V"
+          ],
+          "answer": "B",
+          "explanation": "|emf| = N Delta(Phi)/Delta(t) = 100 x 0.020/0.10 = 20 V."
+        },
+        {
+          "id": "physics-u19-q4",
+          "type": "Concept",
+          "difficulty": "Foundation",
+          "question": "What does Lenz's law determine?",
+          "choices": [
+            "The direction of the induced current",
+            "The resistance of a wire",
+            "The number of turns in a coil",
+            "The speed of light"
+          ],
+          "answer": "A",
+          "explanation": "Lenz's law says the induced current's magnetic effect opposes the change in flux that produced it."
+        },
+        {
+          "id": "physics-u19-q5",
+          "type": "Application",
+          "difficulty": "Standard",
+          "question": "A north pole approaches a coil. Which pole must the near face of the coil become to oppose the approach?",
+          "choices": [
+            "North",
+            "South",
+            "It has no magnetic polarity",
+            "It alternates at random"
+          ],
+          "answer": "A",
+          "explanation": "The coil opposes the increasing flux and the approach, so its near face becomes north and repels the approaching north pole."
+        },
+        {
+          "id": "physics-u19-q6",
+          "type": "Concept",
+          "difficulty": "Standard",
+          "question": "Why does Lenz's law agree with conservation of energy?",
+          "choices": [
+            "The induced effect opposes the flux change, so external work is needed to sustain induction",
+            "The induced current always increases the original change",
+            "It allows current without a changing flux",
+            "It destroys magnetic energy"
+          ],
+          "answer": "A",
+          "explanation": "If induced current reinforced the change, energy could grow without an input. Opposing the change means work must be supplied to maintain it."
+        },
+        {
+          "id": "physics-u19-q7",
+          "type": "Numerical",
+          "difficulty": "Foundation",
+          "question": "A 0.50 m rod moves at 3.0 m s^-1 perpendicular to a 0.40 T field. What emf is induced across it?",
+          "choices": [
+            "0.06 V",
+            "0.60 V",
+            "1.2 V",
+            "6.0 V"
+          ],
+          "answer": "B",
+          "explanation": "For perpendicular geometry, emf = BLv = 0.40 x 0.50 x 3.0 = 0.60 V."
+        },
+        {
+          "id": "physics-u19-q8",
+          "type": "Application",
+          "difficulty": "Standard",
+          "question": "What are eddy currents?",
+          "choices": [
+            "Circulating currents induced within a bulk conductor by changing magnetic flux",
+            "Currents that flow only in a vacuum",
+            "Charges permanently at rest in a wire",
+            "Currents that cannot produce heat"
+          ],
+          "answer": "A",
+          "explanation": "Changing flux induces loops of current inside a conducting body. Their resistance causes heating and their magnetic effects oppose the change."
+        },
+        {
+          "id": "physics-u19-q9",
+          "type": "Concept",
+          "difficulty": "Standard",
+          "question": "Why are transformer cores laminated with insulated sheets?",
+          "choices": [
+            "To reduce eddy-current paths and heating",
+            "To increase unwanted currents",
+            "To prevent magnetic flux from linking the coils",
+            "To change the turns ratio"
+          ],
+          "answer": "A",
+          "explanation": "Insulated thin layers interrupt large circulating currents in the core and reduce eddy-current energy loss."
+        },
+        {
+          "id": "physics-u19-q10",
+          "type": "Application",
+          "difficulty": "Foundation",
+          "question": "Which is a useful application of eddy currents?",
+          "choices": [
+            "Induction heating",
+            "Preventing all magnetic fields",
+            "Making a transformer work from steady DC",
+            "Increasing the resistance of a battery"
+          ],
+          "answer": "A",
+          "explanation": "Eddy currents can heat conducting material in induction cookers and can provide magnetic braking."
+        },
+        {
+          "id": "physics-u19-q11",
+          "type": "Concept",
+          "difficulty": "Standard",
+          "question": "What is self-induction?",
+          "choices": [
+            "An induced emf in a coil caused by a change in its own current",
+            "An emf caused only by a second battery",
+            "A constant voltage in an open circuit",
+            "The heating of a resistor by DC"
+          ],
+          "answer": "A",
+          "explanation": "A changing current changes the coil's own magnetic flux and induces an emf in that same coil."
+        },
+        {
+          "id": "physics-u19-q12",
+          "type": "Numerical",
+          "difficulty": "Standard",
+          "question": "A 0.50 H inductor's current changes at 4.0 A s^-1. What is the induced emf magnitude?",
+          "choices": [
+            "0.125 V",
+            "2.0 V",
+            "4.5 V",
+            "8.0 V"
+          ],
+          "answer": "B",
+          "explanation": "|emf| = L|dI/dt| = 0.50 x 4.0 = 2.0 V."
+        },
+        {
+          "id": "physics-u19-q13",
+          "type": "Concept",
+          "difficulty": "Foundation",
+          "question": "What is the SI unit of inductance?",
+          "choices": [
+            "Weber",
+            "Tesla",
+            "Henry",
+            "Farad per second"
+          ],
+          "answer": "C",
+          "explanation": "Inductance is measured in henries (H), equivalent to weber per ampere."
+        },
+        {
+          "id": "physics-u19-q14",
+          "type": "Numerical",
+          "difficulty": "Foundation",
+          "question": "An inductor of 2.0 H carries 3.0 A. How much energy is stored in its magnetic field?",
+          "choices": [
+            "3 J",
+            "6 J",
+            "9 J",
+            "18 J"
+          ],
+          "answer": "C",
+          "explanation": "U = (1/2)LI^2 = 0.5 x 2.0 x 3.0^2 = 9 J."
+        },
+        {
+          "id": "physics-u19-q15",
+          "type": "Concept",
+          "difficulty": "Standard",
+          "question": "What is mutual induction?",
+          "choices": [
+            "An emf in one coil caused by changing current in a nearby linked coil",
+            "An emf caused by a coil's fixed resistance",
+            "A current that flows only inside a magnet",
+            "The force between two stationary charges"
+          ],
+          "answer": "A",
+          "explanation": "Changing current in the primary coil changes linked magnetic flux and induces an emf in the secondary coil."
+        },
+        {
+          "id": "physics-u19-q16",
+          "type": "Concept",
+          "difficulty": "Foundation",
+          "question": "Why does a conventional transformer require alternating or otherwise changing current?",
+          "choices": [
+            "It needs changing magnetic flux to induce secondary emf",
+            "Its iron core works only above 100 degrees C",
+            "A steady field produces unlimited emf",
+            "AC changes the number of turns"
+          ],
+          "answer": "A",
+          "explanation": "A steady DC current produces steady flux after switching transients, so it induces no continuous emf in the secondary."
+        },
+        {
+          "id": "physics-u19-q17",
+          "type": "Numerical",
+          "difficulty": "Foundation",
+          "question": "An ideal transformer has 200 primary turns and 1,000 secondary turns. If the primary voltage is 12 V, what is the secondary voltage?",
+          "choices": [
+            "2.4 V",
+            "12 V",
+            "60 V",
+            "240 V"
+          ],
+          "answer": "C",
+          "explanation": "Vs/Vp = Ns/Np = 1000/200 = 5, so Vs = 5 x 12 = 60 V."
+        },
+        {
+          "id": "physics-u19-q18",
+          "type": "Concept",
+          "difficulty": "Standard",
+          "question": "In an ideal step-up transformer, how does secondary current compare with primary current?",
+          "choices": [
+            "It is larger by the turns ratio",
+            "It is smaller as voltage increases, with power conserved",
+            "It is always equal to zero",
+            "It increases in the same ratio as voltage"
+          ],
+          "answer": "B",
+          "explanation": "For an ideal transformer VpIp = VsIs. Increasing voltage therefore decreases current in inverse proportion."
+        },
+        {
+          "id": "physics-u19-q19",
+          "type": "Application",
+          "difficulty": "Standard",
+          "question": "Why is electricity transmitted over long distances at high voltage?",
+          "choices": [
+            "High voltage requires larger current for the same power",
+            "Lower current reduces I^2R heating losses in cables",
+            "It eliminates the need for transformers",
+            "It makes cable resistance zero"
+          ],
+          "answer": "B",
+          "explanation": "For the same power, raising voltage lowers current. Cable heating is I^2R, so lower current reduces transmission losses."
+        },
+        {
+          "id": "physics-u19-q20",
+          "type": "Concept",
+          "difficulty": "Foundation",
+          "question": "Which device converts mechanical rotation into alternating electrical emf by induction?",
+          "choices": [
+            "AC generator",
+            "Galvanometer",
+            "Thermistor",
+            "Step-down resistor"
+          ],
+          "answer": "A",
+          "explanation": "An AC generator rotates a coil in a magnetic field, changing its flux and inducing an alternating emf."
+        },
+        {
+          "id": "physics-u19-q21",
+          "type": "Numerical",
+          "difficulty": "Standard",
+          "question": "A 100-turn generator coil has area 0.020 m^2 in a 0.50 T field and rotates at 10 rad s^-1. What is its peak emf?",
+          "choices": [
+            "1 V",
+            "5 V",
+            "10 V",
+            "100 V"
+          ],
+          "answer": "C",
+          "explanation": "E0 = NBAomega = 100 x 0.50 x 0.020 x 10 = 10 V."
+        },
+        {
+          "id": "physics-u19-q22",
+          "type": "Concept",
+          "difficulty": "Standard",
+          "question": "Which combination increases the peak emf of an AC generator?",
+          "choices": [
+            "More turns, stronger field, larger coil area or faster rotation",
+            "Fewer turns and slower rotation",
+            "Reducing the magnetic field to zero",
+            "Holding the coil stationary"
+          ],
+          "answer": "A",
+          "explanation": "E0 = NBAomega, so increasing any of N, B, A or angular speed increases peak emf."
+        },
+        {
+          "id": "physics-u19-q23",
+          "type": "Concept",
+          "difficulty": "Foundation",
+          "question": "What is the function of slip rings in a simple AC generator?",
+          "choices": [
+            "Connect the rotating coil to the external circuit while allowing rotation",
+            "Stop the coil from rotating",
+            "Convert AC into a constant magnetic field",
+            "Increase the number of coil turns"
+          ],
+          "answer": "A",
+          "explanation": "Slip rings rotate with the coil and maintain electrical contact through brushes without winding the leads around the shaft."
+        },
+        {
+          "id": "physics-u19-q24",
+          "type": "Concept",
+          "difficulty": "Standard",
+          "question": "What is back emf in an electric motor?",
+          "choices": [
+            "An induced emf that opposes the applied voltage as the motor turns",
+            "The battery voltage when the motor is off",
+            "A voltage that always adds to the supply",
+            "The voltage across an open switch only"
+          ],
+          "answer": "A",
+          "explanation": "The rotating motor coil induces an emf opposing the supply. As speed rises, back emf limits the current."
+        },
+        {
+          "id": "physics-u19-q25",
+          "type": "Application",
+          "difficulty": "Standard",
+          "question": "Why can a motor draw a large current at startup?",
+          "choices": [
+            "It has maximum back emf while stationary",
+            "Back emf is initially small because the rotor has not yet accelerated",
+            "The supply voltage becomes zero",
+            "The coil has no resistance in every motor"
+          ],
+          "answer": "B",
+          "explanation": "At startup there is little rotational back emf opposing the supply, so current is relatively high. Back emf increases as the motor speeds up."
+        }
+      ]
+    },
+    {
+      "unit": 20,
+      "title": "A.C. Circuit",
+      "pages": "102-128",
+      "topics": [
+        {
+          "title": "Sinusoidal current and rms values",
+          "body": "Alternating current changes magnitude and direction periodically. A sinusoidal source is described by its peak value, frequency, period and phase.",
+          "points": [
+            "The period is the time for one cycle and frequency is the number of cycles per second.",
+            "For a sinusoidal voltage or current, the rms value is the peak value divided by the square root of two.",
+            "Rms values are used to compare AC heating effects with equivalent DC values."
+          ]
+        },
+        {
+          "title": "Resistive, capacitive and inductive circuits",
+          "body": "In a pure resistor, current and voltage are in phase. In a capacitor, current leads voltage; in an inductor, current lags voltage.",
+          "points": [
+            "Inductive reactance increases with frequency; capacitive reactance decreases with frequency.",
+            "Impedance combines resistance and reactance and determines the rms current.",
+            "In a series RLC circuit at resonance, the inductive and capacitive reactances cancel."
+          ]
+        },
+        {
+          "title": "Power and resonance",
+          "body": "AC power depends on rms voltage, rms current and the phase difference between them. Resonance is used in tuning circuits and can produce a large response near a selected frequency.",
+          "points": [
+            "The power factor is cos(phi); an ideal pure resistor has power factor one.",
+            "At series resonance, impedance is at its minimum and current is greatest for a fixed source voltage.",
+            "Radio tuning and metal detection use frequency-dependent circuit behaviour."
+          ]
+        }
+      ],
+      "formulas": [
+        {
+          "name": "Sinusoidal signal",
+          "equation": "x = x0 sin(omega t)",
+          "variables": "x0 peak value; omega angular frequency; t time."
+        },
+        {
+          "name": "Rms values",
+          "equation": "Vrms = V0 / sqrt(2); Irms = I0 / sqrt(2)",
+          "variables": "For sinusoidal voltage and current."
+        },
+        {
+          "name": "Reactances",
+          "equation": "XL = omega L; XC = 1 / (omega C)",
+          "variables": "L inductance; C capacitance; omega = 2 pi f."
+        },
+        {
+          "name": "Series RLC impedance and resonance",
+          "equation": "Z = sqrt(R^2 + (XL - XC)^2); f0 = 1 / (2 pi sqrt(LC))",
+          "variables": "At resonance XL = XC and the series impedance is R."
+        },
+        {
+          "name": "Average AC power",
+          "equation": "P = Vrms Irms cos(phi)",
+          "variables": "phi phase difference between voltage and current."
+        }
+      ],
+      "questions": [
+        {
+          "id": "physics-u20-q1",
+          "type": "Numerical",
+          "difficulty": "Foundation",
+          "question": "A sinusoidal source has a peak voltage of 100 V. What is its rms voltage, approximately?",
+          "choices": [
+            "50 V",
+            "70.7 V",
+            "100 V",
+            "141 V"
+          ],
+          "answer": "B",
+          "explanation": "Vrms = V0/sqrt(2) = 100/sqrt(2) = 70.7 V."
+        },
+        {
+          "id": "physics-u20-q2",
+          "type": "Concept",
+          "difficulty": "Foundation",
+          "question": "In a pure capacitive AC circuit, how does current phase compare with voltage?",
+          "choices": [
+            "Current leads voltage by 90 degrees",
+            "Current lags voltage by 90 degrees",
+            "They are always in phase",
+            "Current is zero"
+          ],
+          "answer": "A",
+          "explanation": "In a pure capacitor, current leads the voltage by one quarter of a cycle."
+        },
+        {
+          "id": "physics-u20-q3",
+          "type": "Concept",
+          "difficulty": "Standard",
+          "question": "What condition defines resonance in a series RLC circuit?",
+          "choices": [
+            "R = 0",
+            "XL = XC",
+            "XL = R",
+            "XC = R"
+          ],
+          "answer": "B",
+          "explanation": "At resonance, inductive and capacitive reactances are equal and cancel in the series circuit."
+        },
+        {
+          "id": "physics-u20-q4",
+          "type": "Numerical",
+          "difficulty": "Standard",
+          "question": "A pure resistor has 100 V rms across it and carries 2.0 A rms. What is its average power?",
+          "choices": [
+            "50 W",
+            "100 W",
+            "200 W",
+            "400 W"
+          ],
+          "answer": "C",
+          "explanation": "For a pure resistor, cos(phi) = 1, so P = Vrms Irms = 100 x 2.0 = 200 W."
+        },
+        {
+          "id": "physics-u20-q5",
+          "type": "Application",
+          "difficulty": "Standard",
+          "question": "Why does a radio tuning circuit select a station?",
+          "choices": [
+            "Its resonant frequency responds strongly to the selected signal frequency",
+            "Its resistance becomes infinite",
+            "Its capacitor blocks all frequencies equally",
+            "It converts every signal into direct current"
+          ],
+          "answer": "A",
+          "explanation": "A tuned circuit has a strong response near its resonant frequency, allowing selection of a desired broadcast frequency."
+        }
+      ]
+    },
+    {
+      "unit": 21,
+      "title": "Physics of Solids",
+      "pages": "129-150",
+      "topics": [
+        {
+          "title": "Structure and deformation",
+          "body": "Solids differ in how their particles are arranged. A force can stretch, compress or shear a material, and the response depends on its structure and elastic properties.",
+          "points": [
+            "Crystalline solids have long-range order; amorphous solids lack this repeating order.",
+            "Stress is force per unit area and strain is fractional deformation.",
+            "Within the elastic limit, deformation is reversible when the load is removed."
+          ]
+        },
+        {
+          "title": "Elasticity and material response",
+          "body": "Elastic moduli compare stress with the corresponding strain. A force-extension graph shows stiffness and helps distinguish elastic, plastic and breaking behaviour.",
+          "points": [
+            "Young's modulus applies to tensile or compressive deformation.",
+            "Bulk modulus describes response to uniform pressure; shear modulus describes shape change.",
+            "Ductile materials can undergo substantial plastic deformation before fracture; brittle materials cannot."
+          ]
+        },
+        {
+          "title": "Magnetic and electrical properties",
+          "body": "Energy bands help explain whether a solid conducts electricity. Magnetic materials also differ in how their atomic moments respond to an applied field.",
+          "points": [
+            "A large forbidden energy gap is associated with insulators; overlapping bands or a partially filled band allow conduction.",
+            "Ferromagnets contain domains that can align; above the Curie temperature, long-range ferromagnetic order is lost.",
+            "A hysteresis loop records how magnetization lags behind a changing applied field."
+          ]
+        }
+      ],
+      "formulas": [
+        {
+          "name": "Normal stress",
+          "equation": "stress = F / A",
+          "variables": "F force perpendicular to area A."
+        },
+        {
+          "name": "Longitudinal strain",
+          "equation": "strain = Delta L / L",
+          "variables": "Delta L change in length; L original length."
+        },
+        {
+          "name": "Young's modulus",
+          "equation": "Y = stress / strain = (F/A) / (Delta L/L)",
+          "variables": "Applies in the linear elastic region."
+        },
+        {
+          "name": "Bulk modulus",
+          "equation": "K = -Delta P / (Delta V / V)",
+          "variables": "The negative sign reflects volume decrease when pressure increases."
+        }
+      ],
+      "questions": [
+        {
+          "id": "physics-u21-q1",
+          "type": "Concept",
+          "difficulty": "Foundation",
+          "question": "Which statement best describes a crystalline solid?",
+          "choices": [
+            "Its atoms have long-range repeating order",
+            "Its atoms have no interactions",
+            "It is always electrically conducting",
+            "It has no melting behaviour"
+          ],
+          "answer": "A",
+          "explanation": "Crystalline solids have an ordered structure that repeats over many atomic spacings."
+        },
+        {
+          "id": "physics-u21-q2",
+          "type": "Numerical",
+          "difficulty": "Foundation",
+          "question": "A 100 N force acts normally on an area of 0.020 m^2. What is the stress?",
+          "choices": [
+            "200 Pa",
+            "2,000 Pa",
+            "5,000 Pa",
+            "50,000 Pa"
+          ],
+          "answer": "C",
+          "explanation": "Stress = F/A = 100/0.020 = 5,000 Pa."
+        },
+        {
+          "id": "physics-u21-q3",
+          "type": "Concept",
+          "difficulty": "Standard",
+          "question": "What does Young's modulus measure in the linear elastic region?",
+          "choices": [
+            "The ratio of strain to temperature",
+            "The ratio of tensile stress to longitudinal strain",
+            "The ratio of mass to volume",
+            "The force needed to break any material"
+          ],
+          "answer": "B",
+          "explanation": "Young's modulus is the tensile stress divided by longitudinal strain, within the proportional limit."
+        },
+        {
+          "id": "physics-u21-q4",
+          "type": "Concept",
+          "difficulty": "Standard",
+          "question": "What is a magnetic domain?",
+          "choices": [
+            "A region in which many magnetic moments are aligned",
+            "A region with no atoms",
+            "A complete electric circuit",
+            "A type of semiconductor junction"
+          ],
+          "answer": "A",
+          "explanation": "A ferromagnetic domain is a region where many atomic magnetic moments point in the same direction."
+        },
+        {
+          "id": "physics-u21-q5",
+          "type": "Application",
+          "difficulty": "Standard",
+          "question": "A material returns to its original shape after a small load is removed. Its deformation was mainly:",
+          "choices": [
+            "Plastic",
+            "Elastic",
+            "Fracture",
+            "Magnetic"
+          ],
+          "answer": "B",
+          "explanation": "Elastic deformation is reversible: the material returns to its original shape when the load is removed."
+        }
+      ]
+    },
+    {
+      "unit": 22,
+      "title": "Solid State Electronics",
+      "pages": "151-177",
+      "topics": [
+        {
+          "title": "Semiconductors and p-n junctions",
+          "body": "Semiconductors have conductivity between that of conductors and insulators. Doping introduces charge carriers: electrons are majority carriers in n-type material, and holes are majority carriers in p-type material.",
+          "points": [
+            "A p-n junction forms a depletion region near the boundary.",
+            "Forward bias reduces the junction barrier and allows substantial current after the turn-on region.",
+            "Reverse bias widens the depletion region and normally allows only a small leakage current."
+          ]
+        },
+        {
+          "title": "Diodes and transistors",
+          "body": "Diodes conduct preferentially in one direction and can rectify AC. Transistors use a small control signal to regulate a larger current and can operate as switches or amplifiers.",
+          "points": [
+            "A full-wave rectifier uses both halves of an AC cycle.",
+            "For a transistor, emitter current equals collector current plus base current.",
+            "The common-emitter current gain beta is collector current divided by base current."
+          ]
+        },
+        {
+          "title": "Operational amplifiers",
+          "body": "An ideal operational amplifier has very high open-loop gain, very high input resistance and low output resistance. Negative feedback sets a stable closed-loop gain.",
+          "points": [
+            "An ideal op-amp draws negligible current at its inputs.",
+            "An inverting amplifier produces an output opposite in phase to its input.",
+            "A non-inverting amplifier preserves the input phase."
+          ]
+        }
+      ],
+      "formulas": [
+        {
+          "name": "Transistor current relation",
+          "equation": "IE = IC + IB",
+          "variables": "Emitter, collector and base currents respectively."
+        },
+        {
+          "name": "Common-emitter current gain",
+          "equation": "beta = IC / IB",
+          "variables": "IC collector current; IB base current."
+        },
+        {
+          "name": "Inverting op-amp voltage gain",
+          "equation": "Av = -Rf / Rin",
+          "variables": "Rf feedback resistance; Rin input resistance; ideal op-amp with negative feedback."
+        },
+        {
+          "name": "Non-inverting op-amp voltage gain",
+          "equation": "Av = 1 + Rf / R1",
+          "variables": "Rf feedback resistance; R1 resistance from inverting input to ground."
+        }
+      ],
+      "questions": [
+        {
+          "id": "physics-u22-q1",
+          "type": "Concept",
+          "difficulty": "Foundation",
+          "question": "Which charge carriers are in the majority in an n-type semiconductor?",
+          "choices": [
+            "Holes",
+            "Electrons",
+            "Positive ions",
+            "Photons"
+          ],
+          "answer": "B",
+          "explanation": "Donor doping contributes extra electrons, making electrons the majority carriers in n-type material."
+        },
+        {
+          "id": "physics-u22-q2",
+          "type": "Concept",
+          "difficulty": "Foundation",
+          "question": "What happens to the depletion region of a p-n junction under reverse bias?",
+          "choices": [
+            "It generally widens",
+            "It disappears completely",
+            "It becomes a metal wire",
+            "It changes into a capacitor plate"
+          ],
+          "answer": "A",
+          "explanation": "Reverse bias pulls majority carriers away from the junction, widening the depletion region and opposing current."
+        },
+        {
+          "id": "physics-u22-q3",
+          "type": "Numerical",
+          "difficulty": "Standard",
+          "question": "A transistor has collector current 18 mA and base current 0.30 mA. What is its common-emitter current gain?",
+          "choices": [
+            "6",
+            "18",
+            "60",
+            "600"
+          ],
+          "answer": "C",
+          "explanation": "beta = IC/IB = 18/0.30 = 60."
+        },
+        {
+          "id": "physics-u22-q4",
+          "type": "Application",
+          "difficulty": "Standard",
+          "question": "Which component is commonly used to convert an alternating input into a unidirectional output?",
+          "choices": [
+            "A diode rectifier",
+            "A transformer core alone",
+            "A resistor divider",
+            "A thermistor"
+          ],
+          "answer": "A",
+          "explanation": "A diode conducts preferentially in one direction, which allows rectifier circuits to produce a unidirectional output."
+        },
+        {
+          "id": "physics-u22-q5",
+          "type": "Concept",
+          "difficulty": "Standard",
+          "question": "For an ideal op-amp operating with negative feedback, what is the approximate input current?",
+          "choices": [
+            "Infinite",
+            "Equal to output current",
+            "Zero",
+            "Always the supply current"
+          ],
+          "answer": "C",
+          "explanation": "An ideal op-amp has infinite input resistance, so it draws zero input current."
+        }
+      ]
+    },
+    {
+      "unit": 23,
+      "title": "Digital Electronics",
+      "pages": "178-190",
+      "topics": [
+        {
+          "title": "Binary signal levels",
+          "body": "Digital circuits represent information using discrete signal levels. A low level is interpreted as 0 and a high level as 1, subject to the voltage ranges of the circuit.",
+          "points": [
+            "Binary values are logical states, not necessarily exact voltages.",
+            "A truth table lists a gate's output for every possible input combination.",
+            "For n binary inputs, there are 2^n possible input combinations."
+          ]
+        },
+        {
+          "title": "Logic gates",
+          "body": "Logic gates implement Boolean operations. AND requires all inputs to be high; OR requires at least one; NOT reverses its input.",
+          "points": [
+            "NAND and NOR are inverted AND and OR operations.",
+            "XOR is high when its two inputs differ; XNOR is high when they match.",
+            "NAND or NOR gates can be combined to construct other logic functions."
+          ]
+        },
+        {
+          "title": "Combining and simplifying logic",
+          "body": "Boolean algebra describes how logic expressions can be rearranged without changing their truth-table behaviour. Simplification can reduce the number of gates in a circuit.",
+          "points": [
+            "Use parentheses to make the order of logic operations explicit.",
+            "De Morgan's laws relate the complement of an AND or OR to the opposite operation on complemented inputs.",
+            "Check a simplified expression against a truth table when unsure."
+          ]
+        }
+      ],
+      "formulas": [
+        {
+          "name": "AND",
+          "equation": "Y = A AND B",
+          "variables": "Y is 1 only when both A and B are 1."
+        },
+        {
+          "name": "OR",
+          "equation": "Y = A OR B",
+          "variables": "Y is 1 when at least one input is 1."
+        },
+        {
+          "name": "XOR",
+          "equation": "Y = A XOR B",
+          "variables": "For two inputs, Y is 1 when A and B differ."
+        },
+        {
+          "name": "De Morgan's laws",
+          "equation": "NOT(A AND B) = (NOT A) OR (NOT B)",
+          "variables": "The complement of an AND is the OR of the complemented inputs; a dual law applies to OR."
+        }
+      ],
+      "questions": [
+        {
+          "id": "physics-u23-q1",
+          "type": "Concept",
+          "difficulty": "Foundation",
+          "question": "For a two-input AND gate, when is the output 1?",
+          "choices": [
+            "Only when both inputs are 1",
+            "When either input is 1",
+            "Only when both inputs are 0",
+            "Whenever the inputs differ"
+          ],
+          "answer": "A",
+          "explanation": "An AND gate outputs 1 only for the input combination 1,1."
+        },
+        {
+          "id": "physics-u23-q2",
+          "type": "Concept",
+          "difficulty": "Foundation",
+          "question": "A NAND gate is equivalent to which operation?",
+          "choices": [
+            "AND followed by NOT",
+            "OR followed by NOT",
+            "XOR followed by NOT",
+            "NOT followed by OR"
+          ],
+          "answer": "A",
+          "explanation": "NAND means NOT-AND: it is the complement of the AND output."
+        },
+        {
+          "id": "physics-u23-q3",
+          "type": "Application",
+          "difficulty": "Standard",
+          "question": "What is the output of a two-input XOR gate when both inputs are 1?",
+          "choices": [
+            "0",
+            "1",
+            "Undefined",
+            "It alternates between 0 and 1"
+          ],
+          "answer": "A",
+          "explanation": "XOR is 1 only when its inputs differ. Equal inputs 1,1 produce 0."
+        },
+        {
+          "id": "physics-u23-q4",
+          "type": "Numerical",
+          "difficulty": "Standard",
+          "question": "How many input combinations are in a truth table for a four-input logic gate?",
+          "choices": [
+            "4",
+            "8",
+            "16",
+            "32"
+          ],
+          "answer": "C",
+          "explanation": "Four binary inputs have 2^4 = 16 possible combinations."
+        },
+        {
+          "id": "physics-u23-q5",
+          "type": "Concept",
+          "difficulty": "Standard",
+          "question": "When is a two-input XOR output high?",
+          "choices": [
+            "When both inputs are low",
+            "When both inputs are high",
+            "When exactly one input is high",
+            "For every input combination"
+          ],
+          "answer": "C",
+          "explanation": "XOR outputs 1 when the input values differ, which for two inputs means exactly one is high."
+        }
+      ]
+    },
+    {
+      "unit": 24,
+      "title": "Relativity",
+      "pages": "191-211",
+      "topics": [
+        {
+          "title": "Reference frames and postulates",
+          "body": "Motion is described relative to a reference frame. Special relativity applies to inertial frames and is based on the same physical laws in every such frame and a constant vacuum speed of light.",
+          "points": [
+            "At everyday speeds, classical relative-velocity addition is a good approximation.",
+            "No massive object can be accelerated to the speed of light in vacuum.",
+            "Relativistic effects become important when speed is a significant fraction of c."
+          ]
+        },
+        {
+          "title": "Time, length and simultaneity",
+          "body": "Observers moving relative to one another can disagree about elapsed time, measured length and whether separated events are simultaneous. These effects follow from the invariance of the speed of light.",
+          "points": [
+            "Proper time is measured in the frame where the two events occur at the same place.",
+            "Proper length is measured in the rest frame of the object.",
+            "Time dilation and length contraction are reciprocal comparisons between inertial observers, not mechanical stretching or clock damage."
+          ]
+        },
+        {
+          "title": "Relativistic energy and applications",
+          "body": "Relativity links energy and momentum and explains why accelerating a massive particle requires increasing energy. Satellite navigation must account for timing effects, including both special- and general-relativistic contributions.",
+          "points": [
+            "Rest energy is E0 = mc^2.",
+            "Modern treatments keep rest mass invariant; total energy and momentum depend on the observer's frame.",
+            "GPS clock corrections are needed for accurate position measurements."
+          ]
+        }
+      ],
+      "formulas": [
+        {
+          "name": "Lorentz factor",
+          "equation": "gamma = 1 / sqrt(1 - v^2/c^2)",
+          "variables": "v relative speed; c speed of light in vacuum."
+        },
+        {
+          "name": "Time dilation",
+          "equation": "Delta t = gamma Delta t0",
+          "variables": "Delta t0 proper time; Delta t interval measured by an observer for whom the clock moves."
+        },
+        {
+          "name": "Length contraction",
+          "equation": "L = L0 / gamma",
+          "variables": "L0 proper length along the direction of motion."
+        },
+        {
+          "name": "Energy-momentum relation",
+          "equation": "E^2 = (pc)^2 + (mc^2)^2",
+          "variables": "E total energy; p momentum; m invariant rest mass."
+        }
+      ],
+      "questions": [
+        {
+          "id": "physics-u24-q1",
+          "type": "Numerical",
+          "difficulty": "Standard",
+          "question": "What is the Lorentz factor for an object moving at 0.60c?",
+          "choices": [
+            "0.80",
+            "1.00",
+            "1.25",
+            "1.67"
+          ],
+          "answer": "C",
+          "explanation": "gamma = 1/sqrt(1 - 0.60^2) = 1/sqrt(0.64) = 1.25."
+        },
+        {
+          "id": "physics-u24-q2",
+          "type": "Concept",
+          "difficulty": "Foundation",
+          "question": "Which observer measures the proper time between two events that occur at the same place on a clock?",
+          "choices": [
+            "An observer in the clock's rest frame",
+            "Every moving observer",
+            "Only an observer at infinite distance",
+            "No observer can measure it"
+          ],
+          "answer": "A",
+          "explanation": "Proper time is measured in the inertial frame where the two events occur at the same spatial location."
+        },
+        {
+          "id": "physics-u24-q3",
+          "type": "Concept",
+          "difficulty": "Standard",
+          "question": "How does the measured length of a moving object change along its direction of motion?",
+          "choices": [
+            "It is contracted relative to its proper length",
+            "It is always doubled",
+            "It is unchanged for every observer",
+            "It becomes zero at any nonzero speed"
+          ],
+          "answer": "A",
+          "explanation": "An observer who sees the object moving measures L = L0/gamma, which is shorter than its proper length."
+        },
+        {
+          "id": "physics-u24-q4",
+          "type": "Concept",
+          "difficulty": "Standard",
+          "question": "Why can a massive particle not reach the speed of light in vacuum?",
+          "choices": [
+            "Its rest mass becomes zero at low speed",
+            "The energy required grows without bound as its speed approaches c",
+            "Light travels slower in vacuum",
+            "Its charge must disappear"
+          ],
+          "answer": "B",
+          "explanation": "As v approaches c, gamma grows without bound, so the energy required to accelerate a massive particle also grows without bound."
+        },
+        {
+          "id": "physics-u24-q5",
+          "type": "Application",
+          "difficulty": "Standard",
+          "question": "Why must satellite-navigation systems account for relativistic effects?",
+          "choices": [
+            "Satellite clocks and ground clocks do not accumulate time at exactly the same rate",
+            "Radio waves stop travelling at c",
+            "Satellites have no inertial motion",
+            "The Earth's mass changes each second"
+          ],
+          "answer": "A",
+          "explanation": "Relative motion and the Earth's gravitational field cause small clock-rate differences that accumulate into navigation errors if not corrected."
+        }
+      ]
+    },
+    {
+      "unit": 25,
+      "title": "Quantum Physics",
+      "pages": "212-234",
+      "topics": [
+        {
+          "title": "Quantized radiation and photons",
+          "body": "Black-body radiation and the photoelectric effect show that electromagnetic energy is exchanged in discrete packets called photons. Each photon's energy is proportional to its frequency.",
+          "points": [
+            "Increasing light intensity increases photon number, not the energy of each photon when frequency is fixed.",
+            "Photoelectric emission requires frequency at or above the material's threshold frequency.",
+            "Above threshold, increasing frequency raises the maximum kinetic energy of emitted electrons."
+          ]
+        },
+        {
+          "title": "Wave-particle duality",
+          "body": "Light and matter show both wave-like and particle-like behaviour. The de Broglie relation assigns a wavelength to a particle with momentum.",
+          "points": [
+            "Electron diffraction supports the wave nature of matter.",
+            "An electron microscope uses short electron wavelengths to resolve small structures.",
+            "Compton scattering demonstrates momentum transfer between photons and electrons."
+          ]
+        },
+        {
+          "title": "Quantum interactions and uncertainty",
+          "body": "Pair production and annihilation convert energy between radiation and matter while respecting conservation laws. Quantum uncertainty limits how precisely certain pairs of quantities can be known together.",
+          "points": [
+            "Pair production needs enough photon energy to create the rest energy of the particles, with momentum conserved through interaction with nearby matter.",
+            "A particle and its antiparticle can annihilate, producing radiation.",
+            "The uncertainty principle is a physical limit, not a defect in measuring equipment."
+          ]
+        }
+      ],
+      "formulas": [
+        {
+          "name": "Photon energy",
+          "equation": "E = h f = h c / lambda",
+          "variables": "h Planck constant; f frequency; lambda wavelength; c speed of light."
+        },
+        {
+          "name": "Photoelectric equation",
+          "equation": "K_max = h f - phi",
+          "variables": "phi work function; emission requires hf >= phi."
+        },
+        {
+          "name": "de Broglie wavelength",
+          "equation": "lambda = h / p",
+          "variables": "p particle momentum."
+        },
+        {
+          "name": "Compton wavelength shift",
+          "equation": "Delta lambda = h/(m_e c) (1 - cos(theta))",
+          "variables": "m_e electron rest mass; theta photon scattering angle."
+        },
+        {
+          "name": "Position-momentum uncertainty",
+          "equation": "Delta x Delta p >= hbar / 2",
+          "variables": "hbar = h/(2 pi)."
+        }
+      ],
+      "questions": [
+        {
+          "id": "physics-u25-q1",
+          "type": "Concept",
+          "difficulty": "Foundation",
+          "question": "If light intensity increases while its frequency stays below a metal's threshold frequency, what happens to photoelectric emission?",
+          "choices": [
+            "Electrons are emitted with greater kinetic energy",
+            "The threshold frequency decreases",
+            "No photoelectrons are emitted",
+            "The work function becomes zero"
+          ],
+          "answer": "C",
+          "explanation": "Each photon still has energy hf below the work function. Increasing photon number alone cannot eject electrons."
+        },
+        {
+          "id": "physics-u25-q2",
+          "type": "Numerical",
+          "difficulty": "Standard",
+          "question": "A photon has frequency 5.0 x 10^14 Hz. Using h = 6.63 x 10^-34 J s, what is its energy?",
+          "choices": [
+            "3.3 x 10^-19 J",
+            "1.3 x 10^-19 J",
+            "3.3 x 10^-48 J",
+            "1.3 x 10^-20 J"
+          ],
+          "answer": "A",
+          "explanation": "E = hf = (6.63 x 10^-34)(5.0 x 10^14) = 3.315 x 10^-19 J."
+        },
+        {
+          "id": "physics-u25-q3",
+          "type": "Concept",
+          "difficulty": "Foundation",
+          "question": "What happens to the de Broglie wavelength when a particle's momentum increases?",
+          "choices": [
+            "It increases proportionally",
+            "It decreases",
+            "It stays fixed",
+            "It becomes equal to the particle's mass"
+          ],
+          "answer": "B",
+          "explanation": "The de Broglie relation lambda = h/p shows wavelength is inversely proportional to momentum."
+        },
+        {
+          "id": "physics-u25-q4",
+          "type": "Concept",
+          "difficulty": "Standard",
+          "question": "What observation supports the wave nature of electrons?",
+          "choices": [
+            "Electron diffraction by a crystal",
+            "A charged particle's mass",
+            "A resistor's heating",
+            "The colour of a flame"
+          ],
+          "answer": "A",
+          "explanation": "Diffraction is a wave phenomenon; electron diffraction demonstrates that particles can have wave-like behaviour."
+        },
+        {
+          "id": "physics-u25-q5",
+          "type": "Concept",
+          "difficulty": "Standard",
+          "question": "What does the position-momentum uncertainty relation imply?",
+          "choices": [
+            "Both quantities can be known with unlimited precision simultaneously",
+            "There is a lower bound on the product of their uncertainties",
+            "Position is always exactly zero",
+            "Momentum is not conserved"
+          ],
+          "answer": "B",
+          "explanation": "The uncertainty principle requires Delta x Delta p to be at least hbar/2."
+        }
+      ]
+    },
+    {
+      "unit": 26,
+      "title": "Atomic Physics",
+      "pages": "235-255",
+      "topics": [
+        {
+          "title": "Atomic spectra and energy levels",
+          "body": "Atoms have discrete energy levels. When an electron changes levels, the atom emits or absorbs a photon whose energy equals the level difference.",
+          "points": [
+            "A line spectrum is evidence for discrete atomic energy states.",
+            "Each element has a characteristic spectrum that can be used for identification.",
+            "An atom is ionized when enough energy is supplied to remove an electron completely."
+          ]
+        },
+        {
+          "title": "Bohr model and X-rays",
+          "body": "The Bohr model explains the hydrogen spectrum using quantized electron orbits. Characteristic X-rays arise when an inner-shell vacancy is filled by an electron from a higher energy level.",
+          "points": [
+            "For hydrogen, bound-state energies are negative relative to a free electron at infinity.",
+            "A downward transition emits a photon; an upward transition absorbs one.",
+            "X-ray energies reflect the energy differences between inner atomic shells."
+          ]
+        },
+        {
+          "title": "Lasers",
+          "body": "Laser action relies on stimulated emission from an excited state. A population inversion and an optical cavity allow coherent light to build up.",
+          "points": [
+            "A metastable state has a comparatively long lifetime, allowing excited particles to accumulate.",
+            "Stimulated emission produces photons with matching frequency, phase and direction.",
+            "Laser beams can be hazardous; avoid direct and reflected exposure to the eyes."
+          ]
+        }
+      ],
+      "formulas": [
+        {
+          "name": "Hydrogen-like Bohr energy",
+          "equation": "E_n = -13.6 Z^2 / n^2 eV",
+          "variables": "Z nuclear charge number; n principal quantum number; applies to hydrogen-like ions."
+        },
+        {
+          "name": "Photon in a transition",
+          "equation": "Delta E = h f = h c / lambda",
+          "variables": "Magnitude of the energy-level difference equals photon energy."
+        },
+        {
+          "name": "Hydrogen spectral lines",
+          "equation": "1/lambda = R_H (1/n_f^2 - 1/n_i^2)",
+          "variables": "For emission n_i > n_f; R_H Rydberg constant."
+        },
+        {
+          "name": "Ionization energy from a level",
+          "equation": "E_ion = 0 - E_n",
+          "variables": "Energy needed to take an electron from level n to zero-energy free state."
+        }
+      ],
+      "questions": [
+        {
+          "id": "physics-u26-q1",
+          "type": "Numerical",
+          "difficulty": "Standard",
+          "question": "In hydrogen, what is the energy of the n = 2 level in the Bohr model?",
+          "choices": [
+            "-13.6 eV",
+            "-6.8 eV",
+            "-3.4 eV",
+            "-1.51 eV"
+          ],
+          "answer": "C",
+          "explanation": "E_n = -13.6/n^2 eV, so E_2 = -13.6/4 = -3.4 eV."
+        },
+        {
+          "id": "physics-u26-q2",
+          "type": "Concept",
+          "difficulty": "Foundation",
+          "question": "What happens when an electron moves from a higher atomic energy level to a lower one?",
+          "choices": [
+            "A photon is emitted",
+            "A photon is absorbed",
+            "The nucleus disappears",
+            "The atom must become ionized"
+          ],
+          "answer": "A",
+          "explanation": "The atom loses energy equal to the level difference, which is carried away by an emitted photon."
+        },
+        {
+          "id": "physics-u26-q3",
+          "type": "Application",
+          "difficulty": "Standard",
+          "question": "Characteristic X-rays are produced when:",
+          "choices": [
+            "An outer electron enters an inner-shell vacancy",
+            "A nucleus changes into a molecule",
+            "A resistor emits visible light",
+            "A photon is reflected from a mirror"
+          ],
+          "answer": "A",
+          "explanation": "An electron dropping into an inner-shell vacancy releases a photon whose energy matches the atomic shell energy difference."
+        },
+        {
+          "id": "physics-u26-q4",
+          "type": "Concept",
+          "difficulty": "Standard",
+          "question": "Which condition helps a laser amplify light by stimulated emission?",
+          "choices": [
+            "Population inversion",
+            "A complete absence of excited states",
+            "Random phases only",
+            "A zero-reflectivity cavity"
+          ],
+          "answer": "A",
+          "explanation": "Population inversion means more particles occupy the upper laser state than the lower state, enabling net stimulated emission."
+        },
+        {
+          "id": "physics-u26-q5",
+          "type": "Concept",
+          "difficulty": "Standard",
+          "question": "Why does each element have a characteristic line spectrum?",
+          "choices": [
+            "Its electrons have element-specific allowed energy levels",
+            "All atoms have identical electron energies",
+            "Its nucleus emits every wavelength equally",
+            "Its temperature fixes the speed of light"
+          ],
+          "answer": "A",
+          "explanation": "The allowed energy-level spacings differ between elements, so emitted or absorbed photon wavelengths form characteristic patterns."
+        }
+      ]
+    },
+    {
+      "unit": 27,
+      "title": "Nuclear Physics",
+      "pages": "256-286",
+      "topics": [
+        {
+          "title": "Nuclei, isotopes and radioactive decay",
+          "body": "A nucleus contains protons and neutrons. Isotopes of an element have the same proton number but different neutron numbers; unstable nuclei may decay spontaneously.",
+          "points": [
+            "Radioactive decay is random for an individual nucleus but predictable statistically for a large sample.",
+            "Activity is the number of decays per second and is proportional to the number of undecayed nuclei.",
+            "A decay curve is exponential rather than linear."
+          ]
+        },
+        {
+          "title": "Mass defect and nuclear energy",
+          "body": "The mass of a bound nucleus is less than the total mass of its separated nucleons. The mass defect corresponds to binding energy and can be released or absorbed in nuclear reactions.",
+          "points": [
+            "Binding energy per nucleon helps compare nuclear stability.",
+            "Nuclear equations conserve both nucleon number and electric charge.",
+            "Fission splits a heavy nucleus; fusion combines light nuclei."
+          ]
+        },
+        {
+          "title": "Reactors, stars and radiation",
+          "body": "A reactor controls a fission chain reaction to release energy. In stars, high temperature and pressure allow fusion to provide energy.",
+          "points": [
+            "Control rods absorb neutrons; a moderator slows neutrons in many reactor designs.",
+            "Radiation exposure can damage living tissue, so shielding, distance and exposure time matter.",
+            "Radioisotopes are used in medical diagnosis, treatment, tracing and industrial measurement."
+          ]
+        }
+      ],
+      "formulas": [
+        {
+          "name": "Radioactive decay",
+          "equation": "N = N0 exp(-lambda t)",
+          "variables": "N0 initial undecayed nuclei; lambda decay constant; t time."
+        },
+        {
+          "name": "Activity",
+          "equation": "A = lambda N",
+          "variables": "A activity in becquerels; N undecayed nuclei."
+        },
+        {
+          "name": "Half-life",
+          "equation": "T_half = ln(2) / lambda = 0.693 / lambda",
+          "variables": "lambda decay constant."
+        },
+        {
+          "name": "Mass-energy conversion",
+          "equation": "E = Delta m c^2",
+          "variables": "Delta m mass defect; c speed of light."
+        }
+      ],
+      "questions": [
+        {
+          "id": "physics-u27-q1",
+          "type": "Numerical",
+          "difficulty": "Foundation",
+          "question": "A radioactive sample has a half-life of 4 hours. What fraction remains after 12 hours?",
+          "choices": [
+            "1/2",
+            "1/4",
+            "1/8",
+            "1/16"
+          ],
+          "answer": "C",
+          "explanation": "Twelve hours is three half-lives, so the remaining fraction is (1/2)^3 = 1/8."
+        },
+        {
+          "id": "physics-u27-q2",
+          "type": "Concept",
+          "difficulty": "Foundation",
+          "question": "What does the activity of a radioactive sample measure?",
+          "choices": [
+            "The number of decays per unit time",
+            "The total number of protons",
+            "The sample's temperature",
+            "The binding energy per nucleon"
+          ],
+          "answer": "A",
+          "explanation": "Activity is the rate of nuclear decays, measured in becquerels (decays per second)."
+        },
+        {
+          "id": "physics-u27-q3",
+          "type": "Concept",
+          "difficulty": "Standard",
+          "question": "What happens in nuclear fission?",
+          "choices": [
+            "A heavy nucleus splits into smaller nuclei",
+            "Two electrons combine into a proton",
+            "A light nucleus absorbs a photon and vanishes",
+            "An atom loses all of its electrons"
+          ],
+          "answer": "A",
+          "explanation": "Fission is the splitting of a heavy nucleus, often releasing energy and additional neutrons."
+        },
+        {
+          "id": "physics-u27-q4",
+          "type": "Numerical",
+          "difficulty": "Standard",
+          "question": "A nucleus has a mass defect of 0.002 u. Using 1 u = 931.5 MeV/c^2, what is its binding energy?",
+          "choices": [
+            "0.00186 MeV",
+            "0.186 MeV",
+            "1.863 MeV",
+            "18.63 MeV"
+          ],
+          "answer": "C",
+          "explanation": "Binding energy = 0.002 x 931.5 MeV = 1.863 MeV."
+        },
+        {
+          "id": "physics-u27-q5",
+          "type": "Concept",
+          "difficulty": "Standard",
+          "question": "Which change can control the rate of a fission chain reaction in a reactor?",
+          "choices": [
+            "Absorbing some neutrons with control rods",
+            "Removing every proton from the fuel",
+            "Increasing the speed of light",
+            "Eliminating the moderator's mass"
+          ],
+          "answer": "A",
+          "explanation": "Control rods absorb neutrons, reducing the number available to trigger further fission events."
+        }
+      ]
+    },
+    {
+      "unit": 28,
+      "title": "Particle Physics",
+      "pages": "287-302",
+      "topics": [
+        {
+          "title": "Fundamental particles and forces",
+          "body": "Particle physics studies the fundamental constituents of matter and their interactions. The Standard Model organizes quarks, leptons and force-carrying particles.",
+          "points": [
+            "Quarks combine to form hadrons; baryons contain three quarks and mesons contain a quark-antiquark pair.",
+            "Electrons and neutrinos are leptons.",
+            "The photon is the carrier of the electromagnetic interaction; the Standard Model does not include a confirmed quantum particle for gravity."
+          ]
+        },
+        {
+          "title": "Detecting particles",
+          "body": "Detectors infer particle properties from the effects particles produce in matter. Different detectors reveal tracks or record ionization events.",
+          "points": [
+            "A cloud chamber makes charged-particle paths visible through droplets along ionization trails.",
+            "A Geiger-Muller counter detects ionizing radiation through electrical pulses caused by ionization in a gas.",
+            "Detector readings require calibration and interpretation; a count alone does not identify every particle."
+          ]
+        },
+        {
+          "title": "Conservation and particle evidence",
+          "body": "Particle reactions are constrained by conservation laws, including electric charge and energy-momentum. These rules help determine whether a proposed reaction is possible.",
+          "points": [
+            "Particles and antiparticles have equal rest mass and opposite additive quantum numbers such as electric charge.",
+            "Hadrons experience the strong interaction; leptons do not.",
+            "A detector's interaction mechanism determines which particles it can observe effectively."
+          ]
+        }
+      ],
+      "formulas": [
+        {
+          "name": "Relativistic energy-momentum relation",
+          "equation": "E^2 = (pc)^2 + (mc^2)^2",
+          "variables": "E total energy; p momentum; m invariant rest mass."
+        },
+        {
+          "name": "Rest energy",
+          "equation": "E0 = m c^2",
+          "variables": "m rest mass; c speed of light."
+        },
+        {
+          "name": "Charge conservation",
+          "equation": "sum(charge before) = sum(charge after)",
+          "variables": "Electric charge is conserved in particle interactions."
+        }
+      ],
+      "questions": [
+        {
+          "id": "physics-u28-q1",
+          "type": "Concept",
+          "difficulty": "Foundation",
+          "question": "Which group contains particles made from quarks?",
+          "choices": [
+            "Hadrons",
+            "Photons only",
+            "Leptons",
+            "Neutrinos only"
+          ],
+          "answer": "A",
+          "explanation": "Hadrons are composite particles made from quarks; baryons and mesons are the two main hadron groups."
+        },
+        {
+          "id": "physics-u28-q2",
+          "type": "Concept",
+          "difficulty": "Foundation",
+          "question": "Which particle is a lepton?",
+          "choices": [
+            "Proton",
+            "Neutron",
+            "Electron",
+            "Pion"
+          ],
+          "answer": "C",
+          "explanation": "The electron is a lepton. Protons, neutrons and pions are hadrons."
+        },
+        {
+          "id": "physics-u28-q3",
+          "type": "Concept",
+          "difficulty": "Standard",
+          "question": "Which particle carries the electromagnetic interaction in the Standard Model?",
+          "choices": [
+            "Gluon",
+            "Photon",
+            "W boson only",
+            "Higgs boson"
+          ],
+          "answer": "B",
+          "explanation": "The photon is the gauge boson associated with the electromagnetic interaction."
+        },
+        {
+          "id": "physics-u28-q4",
+          "type": "Application",
+          "difficulty": "Standard",
+          "question": "How does a Geiger-Muller counter detect ionizing radiation?",
+          "choices": [
+            "It measures the colour of the source",
+            "Ionization in its gas produces electrical pulses",
+            "It photographs the source directly",
+            "It measures gravitational waves"
+          ],
+          "answer": "B",
+          "explanation": "Radiation ionizes gas in the detector; the resulting electrical pulses can be counted."
+        },
+        {
+          "id": "physics-u28-q5",
+          "type": "Application",
+          "difficulty": "Standard",
+          "question": "What makes a track visible in a cloud chamber?",
+          "choices": [
+            "Droplets form along a charged particle's ionization trail",
+            "The particle paints the chamber wall",
+            "The chamber converts charge into sound",
+            "The track is a beam of visible light emitted by every neutral particle"
+          ],
+          "answer": "A",
+          "explanation": "A charged particle ionizes the supersaturated vapour along its path, allowing droplets to form and reveal a track."
+        }
+      ]
+    }
+  ]
+}

@@ -11,7 +11,7 @@ const scrim = document.querySelector("#sidebar-scrim");
 const navButtons = [...document.querySelectorAll(".nav-link")];
 const stateResult = loadState();
 let state = stateResult.state;
-let data = { chapters: [], mcqs: [], mcqFacts: [], textbookMcqs: [], aptitudeMcqs: [] };
+let data = { chapters: [], mcqs: [], mcqFacts: [], textbookMcqs: [], aptitudeMcqs: [], physics: [] };
 let currentView = "dashboard";
 let currentChapterId = null;
 let currentEntryId = null;
@@ -27,11 +27,15 @@ const allEntries = () => data.chapters.flatMap((chapter) => chapter.entries.map(
 const findEntry = (id) => allEntries().find((item) => item.id === id);
 const findChapter = (id) => data.chapters.find((chapter) => chapter.id === id);
 const keyedMcqs = () => data.mcqs.filter((question) => question.answer);
-const allMcqs = () => [...data.mcqs, ...data.textbookMcqs, ...data.aptitudeMcqs];
+const physicsChapters = () => data.physics.filter((chapter) =>
+  chapter.topics.every((topic) => Array.isArray(topic.explanation)));
+const physicsMcqs = () => physicsChapters().flatMap((chapter) => chapter.questions);
+const allMcqs = () => [...data.mcqs, ...data.textbookMcqs, ...data.aptitudeMcqs, ...physicsMcqs()];
 const findMcq = (id) => allMcqs().find((question) => question.id === id);
-const poolQuestions = (pool) => pool === "aptitude" ? data.aptitudeMcqs
-  : pool === "book" ? data.textbookMcqs
-    : keyedMcqs();
+const poolQuestions = (pool) => pool === "physics" ? physicsMcqs()
+  : pool === "aptitude" ? data.aptitudeMcqs
+    : pool === "book" ? data.textbookMcqs
+      : keyedMcqs();
 
 function persist() {
   if (!saveState(state)) showNotice("Progress could not be saved in this browser. Check storage settings.", true);
@@ -66,6 +70,7 @@ function updateNav(view) {
     chapters: ["Study library", "Computer Science"],
     mcqs: ["Practice", "Chapter MCQs"],
     aptitude: ["Practice", "Aptitude"],
+    physics: ["Study library", "Physics"],
     tests: ["Practice", "Practice Tests"],
     bookmarks: ["Your study", "Bookmarks"],
     progress: ["Your study", "Progress"]
@@ -134,6 +139,7 @@ function renderDashboard() {
       <button class="quick-tile" id="dash-quick">${tileIcon('<path d="M13 3L5 14h6l-1 7 8-11h-6z"/>')}<strong>Quick revision</strong><small>${data.textbookMcqs.length} MCQs, all units</small></button>
       <button class="quick-tile" data-view="tests">${tileIcon('<circle cx="12" cy="13" r="7.5"/><path d="M12 9v4l2.5 2M9.5 3h5"/>')}<strong>Timed test</strong><small>Simulate the exam</small></button>
       <button class="quick-tile" data-view="aptitude">${tileIcon('<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3.5"/>')}<strong>Aptitude</strong><small>${data.aptitudeMcqs.length} entry-test MCQs</small></button>
+      <button class="quick-tile" data-view="physics">${tileIcon('<path d="M12 3v18M3 12h18"/><circle cx="12" cy="12" r="8"/>')}<strong>Physics</strong><small>${physicsMcqs().length} Class 12 MCQs</small></button>
       <button class="quick-tile" data-view="bookmarks">${tileIcon('<path d="M7 4h10v16l-5-3.5L7 20z"/>')}<strong>Bookmarks</strong><small>${state.bookmarks.length} saved</small></button>
     </section>
     <section class="dash-stats">
@@ -166,7 +172,7 @@ function renderChapters() {
       <div class="library-card-bottom"><span>${chapter.entries.length} topics</span><span class="progress-track"><span style="width:${percent}%"></span></span><button class="button button-secondary" data-open-chapter="${chapter.id}">Open notes <span>→</span></button></div>
     </article>`;
   }).join("");
-  root.innerHTML = `<div class="page-heading"><div><p class="eyebrow">STUDY LIBRARY</p><h1>Computer Science</h1><p class="muted">Five chapters, organized from your supplied exam notes.</p></div></div><div class="library-grid">${cards}</div>`;
+  root.innerHTML = `<div class="page-heading"><div><p class="eyebrow">STUDY LIBRARY</p><h1>Computer Science</h1><p class="muted">Six chapters, organized from your supplied exam notes.</p></div></div><div class="library-grid">${cards}</div>`;
   bindNavigationActions();
 }
 
@@ -189,7 +195,7 @@ function renderChapter(chapterId, entryId = null) {
     const bookmarked = state.bookmarks.includes(entry.id);
     const isLongQuestion = /long question/i.test(entry.section) && !/— overview$/i.test(entry.title);
     const answerLabel = /short question/i.test(entry.section) ? "SHORT QUESTION · 3 MARKS"
-      : isLongQuestion ? "LONG QUESTION · 8–10 MARKS"
+      : isLongQuestion ? "LONG QUESTION · 10 MARKS"
         : /definition/i.test(entry.section) ? "KEY DEFINITION" : "STUDY NOTES";
     const content = entry.html
       ? `<div class="rich-content">${entry.html}</div>`
@@ -268,6 +274,13 @@ function renderMcqs() {
 function renderAptitude() {
   updateNav("aptitude");
   const categories = [...new Set(data.aptitudeMcqs.map((question) => question.category))];
+  const physicsCards = physicsChapters().map((chapter) => `
+    <article class="aptitude-category-card">
+      <div class="library-card-head"><span class="chapter-number">UNIT ${chapter.unit}</span><span class="card-progress">${chapter.questions.length} MCQs</span></div>
+      <h2>${escapeHtml(chapter.title)}</h2>
+      <p class="muted">Physics entry-test questions for this chapter.</p>
+      <div class="aptitude-card-actions"><button class="button button-secondary" data-aptitude-physics-chapter="${chapter.id}">Practice chapter</button></div>
+    </article>`).join("");
   const cards = categories.map((category) => {
     const questions = data.aptitudeMcqs.filter((question) => question.category === category);
     const isMixed = category === "Mixed Test";
@@ -277,12 +290,16 @@ function renderAptitude() {
       <div class="aptitude-card-actions"><button class="button button-secondary" data-aptitude-practice="${escapeHtml(category)}">Practice</button><button class="text-button" data-aptitude-test="${escapeHtml(category)}">Timed test →</button></div>
     </article>`;
   }).join("");
-  root.innerHTML = `<div class="page-heading"><div><p class="eyebrow">CLASS 12 ENTRY TEST</p><h1>Aptitude preparation</h1><p class="muted">Entry-test questions organized from the supplied Class 12 bank.</p></div><span class="date-stamp">${data.aptitudeMcqs.length} QUESTIONS <span>·</span> ANSWER KEY INCLUDED</span></div>
-    <section class="aptitude-source-row"><div><p class="eyebrow">CLASS 12 · COMPUTER SCIENCE ENTRY TEST</p><h2>${data.aptitudeMcqs.length} questions available</h2><p>Six unit banks and the original 40-question mixed test. Questions, options and answers are taken from the supplied file. <a class="source-link" href="./data/source/aptitude-mcq-bank.md" target="_blank" rel="noreferrer">Open source bank ↗</a></p></div><label class="aptitude-duration-label" for="aptitude-duration">Test timer<select id="aptitude-duration" class="select-control"><option value="20">20 minutes</option><option value="40" selected>40 minutes</option><option value="60">60 minutes</option></select></label></section>
-    <div class="section-heading aptitude-heading"><div><p class="eyebrow">QUESTION CATEGORIES</p><h2>Choose a unit</h2></div><button class="button button-primary" data-aptitude-practice="all">Practice all ${data.aptitudeMcqs.length} <span>→</span></button></div>
+  root.innerHTML = `<div class="page-heading"><div><p class="eyebrow">CLASS 12 ENTRY TEST</p><h1>Aptitude preparation</h1><p class="muted">Computer Science MCQs, Physics chapter practice, then question review.</p></div></div>
+    <section class="aptitude-source-row"><div><p class="eyebrow">COMPUTER SCIENCE · ENTRY TEST</p><h2>${data.aptitudeMcqs.length} questions available</h2><p>Six unit banks and the original 40-question mixed test. Questions, options and answers are taken from the supplied file. <a class="source-link" href="./data/source/aptitude-mcq-bank.md" target="_blank" rel="noreferrer">Open source bank ↗</a></p></div><label class="aptitude-duration-label" for="aptitude-duration">Test timer<select id="aptitude-duration" class="select-control"><option value="20">20 minutes</option><option value="40" selected>40 minutes</option><option value="60">60 minutes</option></select></label></section>
+    <div class="section-heading aptitude-heading"><div><p class="eyebrow">COMPUTER SCIENCE · MCQS</p><h2>Computer Science by chapter</h2><p class="muted">${data.aptitudeMcqs.length} questions</p></div><button class="button button-primary" data-aptitude-practice="all">Practice all ${data.aptitudeMcqs.length} <span>→</span></button></div>
     <div class="aptitude-category-grid">${cards}</div>
     <section class="class11-note"><span class="missing-icon">11</span><div><strong>Class 11 bank not found in the current files</strong><p>The available entry-test bank is labeled Class 12. Add the Class 11 MCQ file when ready and it can appear alongside these categories.</p></div></section>
-    <section class="aptitude-review"><div class="section-heading"><div><p class="eyebrow">REVIEW MODE</p><h2>Return to questions</h2></div></div><div class="mode-grid">
+    <section class="aptitude-physics-section">
+      <div class="section-heading"><div><p class="eyebrow">PHYSICS · ENTRY-TEST MCQS</p><h2>Physics by chapter</h2><p class="muted">${physicsMcqs().length} questions across ${physicsChapters().length} chapters</p></div><button class="button button-primary" data-aptitude-physics-all>Practice all Physics →</button></div>
+      <div class="aptitude-category-grid">${physicsCards || '<div class="empty-state">No Physics chapters are available yet.</div>'}</div>
+    </section>
+    <section class="aptitude-review"><div class="section-heading"><div><p class="eyebrow">REVIEW MODE</p><h2>Incorrect, bookmarked &amp; unanswered</h2><p class="muted">Computer Science aptitude questions</p></div></div><div class="mode-grid">
       <button class="mode-card" data-aptitude-review="incorrect"><span>01</span><strong>Incorrect</strong><small>Retry questions answered incorrectly.</small><b>${incorrectQuestionIds("aptitude").length} to review →</b></button>
       <button class="mode-card" data-aptitude-review="bookmarked"><span>02</span><strong>Bookmarked</strong><small>Return to saved entry-test questions.</small><b>${bookmarkMcqCount("aptitude")} saved →</b></button>
       <button class="mode-card" data-aptitude-review="unanswered"><span>03</span><strong>Unanswered</strong><small>Try questions with no recorded attempt.</small><b>${unansweredQuestionCount("aptitude")} to try →</b></button>
@@ -290,11 +307,170 @@ function renderAptitude() {
   document.querySelectorAll("[data-aptitude-practice]").forEach((button) => button.addEventListener("click", () => {
     startPractice("all", null, "aptitude", button.dataset.aptitudePractice === "all" ? null : button.dataset.aptitudePractice);
   }));
+  root.querySelector("[data-aptitude-physics-all]")?.addEventListener("click", () => startPractice("all", null, "physics"));
+  root.querySelectorAll("[data-aptitude-physics-chapter]").forEach((button) => button.addEventListener("click", () => {
+    startPractice("all", null, "physics", button.dataset.aptitudePhysicsChapter);
+  }));
   document.querySelectorAll("[data-aptitude-test]").forEach((button) => button.addEventListener("click", () => {
     startTest("aptitude", button.dataset.aptitudeTest, Number(document.querySelector("#aptitude-duration").value));
   }));
   document.querySelectorAll("[data-aptitude-review]").forEach((button) => button.addEventListener("click", () => {
     startPractice(button.dataset.aptitudeReview, null, "aptitude");
+  }));
+}
+
+function physicsTopicId(chapter, index) {
+  return `physics-unit-${chapter.unit}-topic-${index + 1}`;
+}
+
+function physicsChapterProgress(chapter) {
+  const completed = chapter.topics.filter((_, index) => state.completed.includes(physicsTopicId(chapter, index))).length;
+  return {
+    completed,
+    total: chapter.topics.length,
+    percent: chapter.topics.length ? Math.round(completed / chapter.topics.length * 100) : 0
+  };
+}
+
+function physicsOverallProgress() {
+  const totals = physicsChapters().reduce((result, chapter) => {
+    const progress = physicsChapterProgress(chapter);
+    result.completed += progress.completed;
+    result.total += progress.total;
+    return result;
+  }, { completed: 0, total: 0 });
+  return { ...totals, percent: totals.total ? Math.round(totals.completed / totals.total * 100) : 0 };
+}
+
+function renderPhysics() {
+  updateNav("physics");
+  const progress = physicsOverallProgress();
+  const questions = physicsMcqs();
+  const questionIds = new Set(questions.map((question) => question.id));
+  const attempts = state.attempts.filter((attempt) => questionIds.has(attempt.questionId));
+  const correct = attempts.filter((attempt) => attempt.correct).length;
+  const chapters = physicsChapters();
+  const cards = chapters.map((chapter) => {
+    const chapterProgress = physicsChapterProgress(chapter);
+    const questionCount = chapter.questions.length;
+    const hasDetailedExplanations = chapter.topics.every((topic) => Array.isArray(topic.explanation));
+    return `<article class="physics-chapter-card">
+      <div class="physics-card-head"><span class="chapter-number">UNIT ${chapter.unit}</span><span class="card-progress">${chapterProgress.completed}/${chapterProgress.total} topics</span></div>
+      <h2>${escapeHtml(chapter.title)}</h2><p class="muted">Textbook pages ${escapeHtml(chapter.pages)} · ${questionCount} practice questions · ${hasDetailedExplanations ? "detailed explanations" : "overview content"}</p>
+      <div class="progress-track"><span style="width:${chapterProgress.percent}%"></span></div>
+      <div class="physics-card-actions"><button class="button button-secondary" data-physics-open="${chapter.id}">${hasDetailedExplanations ? "Read explanations" : "Open chapter"}</button><button class="text-button" data-physics-practice="${chapter.id}">Practice →</button></div>
+    </article>`;
+  }).join("");
+  root.innerHTML = `  <div class="page-heading"><div><p class="eyebrow">SINDH TEXTBOOK BOARD · CLASS XII</p><h1>Physics preparation</h1><p class="muted">Detailed explanations and expanded entrance-test MCQs, starting with Units 15–19.</p></div><button class="button button-secondary" data-physics-formulas>Formula library</button></div>
+    <section class="physics-stats">
+      <article><span>Topics completed</span><strong>${progress.completed}<small> / ${progress.total}</small></strong><div class="progress-track"><span style="width:${progress.percent}%"></span></div></article>
+      <article><span>Chapters available</span><strong>${chapters.length}</strong><small>Class XII · Units 15–19</small></article>
+      <article><span>Questions attempted</span><strong>${attempts.length}</strong><small>${attempts.length ? `${Math.round(correct / attempts.length * 100)}% correct` : "Progress saved in this browser"}</small></article>
+    </section>
+    <section class="physics-source-note">
+      <strong>Scope and exam reference</strong>
+      <p>The active Physics library currently focuses on detailed explanations and expanded practice for Units 15–19. More units will be added in later batches. The latest official NED reference available here is the 2026 FAQ and 2025 sample paper; 2027 topic coverage is not yet confirmed. Class XI content can be added when its textbook is provided.</p>
+      <div><a href="https://www.neduet.edu.pk/sites/default/files/Admissions-2026/FAQ.pdf" target="_blank" rel="noreferrer">NED 2026 FAQ ↗</a><a href="https://www.neduet.edu.pk/sites/default/files/Admissions-2025/sample_test_paper.pdf" target="_blank" rel="noreferrer">NED sample paper ↗</a><a href="https://testustad.com/subjects/physics" target="_blank" rel="noreferrer">TestUstad topic reference ↗</a></div>
+    </section>
+    <div class="section-heading physics-units-heading"><div><p class="eyebrow">CHAPTER-WISE LEARNING</p><h2>Class XII units</h2></div><button class="text-button" data-physics-formulas>Browse formulas →</button></div>
+    <div class="physics-chapter-grid">${cards}</div>`;
+  root.querySelectorAll("[data-physics-open]").forEach((button) => button.addEventListener("click", () => renderPhysicsChapter(button.dataset.physicsOpen)));
+  root.querySelectorAll("[data-physics-practice]").forEach((button) => button.addEventListener("click", () => startPractice("all", null, "physics", button.dataset.physicsPractice)));
+  root.querySelectorAll("[data-physics-formulas]").forEach((button) => button.addEventListener("click", renderPhysicsFormulas));
+}
+
+function renderPhysicsFormulas() {
+  updateNav("physics");
+  const formulas = physicsChapters().flatMap((chapter) => chapter.formulas.map((formula, index) => ({
+    chapter,
+    formula,
+    formulaId: `physics-formula-u${chapter.unit}-${index + 1}`
+  })));
+  const cards = formulas.map(({ chapter, formula, formulaId }) => {
+    const searchText = `${chapter.title} ${formula.name} ${formula.equation} ${formula.variables}`.toLowerCase();
+    return `<article class="physics-formula-card" id="${formulaId}" data-physics-formula-card data-search-text="${escapeHtml(searchText)}">
+      <div class="physics-card-head"><span class="chapter-number">UNIT ${chapter.unit}</span><button class="text-button" data-physics-open="${chapter.id}">Open chapter →</button></div>
+      <h2>${escapeHtml(formula.name)}</h2><code>${escapeHtml(formula.equation)}</code><p>${escapeHtml(formula.variables)}</p><small>${escapeHtml(chapter.title)}</small>
+    </article>`;
+  }).join("");
+  root.innerHTML = `<div class="page-heading"><div><p class="eyebrow">CLASS XII PHYSICS</p><h1>Formula library</h1><p class="muted">Search equations, terms and the unit they belong to.</p></div><button class="button button-secondary" data-physics-back>← Physics home</button></div>
+    <label class="physics-formula-search" for="physics-formula-search"><span aria-hidden="true">⌕</span><input id="physics-formula-search" type="search" placeholder="Search formulas or units"></label>
+    <div class="physics-formula-grid">${cards}</div>
+    <div class="empty-state physics-formula-empty" hidden><h2>No matching formulas</h2><p>Try a different term, symbol or unit name.</p></div>`;
+  root.querySelector("[data-physics-back]").addEventListener("click", renderPhysics);
+  root.querySelectorAll("[data-physics-open]").forEach((button) => button.addEventListener("click", () => renderPhysicsChapter(button.dataset.physicsOpen)));
+  root.querySelector("#physics-formula-search").addEventListener("input", (event) => {
+    const query = event.currentTarget.value.trim().toLowerCase();
+    let visible = 0;
+    root.querySelectorAll("[data-physics-formula-card]").forEach((card) => {
+      card.hidden = query && !card.dataset.searchText.includes(query);
+      if (!card.hidden) visible += 1;
+    });
+    root.querySelector(".physics-formula-empty").hidden = visible > 0;
+  });
+}
+
+function renderPhysicsChapter(chapterId) {
+  const chapter = physicsChapters().find((item) => item.id === chapterId);
+  if (!chapter) {
+    root.innerHTML = `<div class="empty-state"><h1>Physics chapter not found</h1><p>Choose a chapter from the Physics library.</p><button class="button button-secondary" data-physics-back>Back to Physics</button></div>`;
+    root.querySelector("[data-physics-back]").addEventListener("click", renderPhysics);
+    return;
+  }
+  updateNav("physics");
+  const progress = physicsChapterProgress(chapter);
+  const topicLinks = chapter.topics.map((topic, index) => {
+    const topicId = physicsTopicId(chapter, index);
+    const complete = state.completed.includes(topicId);
+    return `<button class="reader-link ${index === 0 ? "selected" : ""} ${complete ? "is-done" : ""}" data-physics-topic="${topicId}"><span class="reader-marker">${complete ? "✓" : "○"}</span><span>${escapeHtml(topic.title)}</span></button>`;
+  }).join("");
+  const topicCards = chapter.topics.map((topic, index) => {
+    const topicId = physicsTopicId(chapter, index);
+    const complete = state.completed.includes(topicId);
+    const explanation = Array.isArray(topic.explanation)
+      ? `<div class="physics-explanation"><p class="eyebrow">DETAILED EXPLANATION</p>${topic.explanation.map((paragraph) => `<p>${escapeHtml(paragraph)}</p>`).join("")}</div>`
+      : `<div class="physics-explanation"><p>${escapeHtml(topic.body)}</p><ul>${topic.points.map((point) => `<li>${escapeHtml(point)}</li>`).join("")}</ul></div>`;
+    return `<article class="note-entry physics-topic-card" id="${topicId}" data-physics-topic-card="${topicId}">
+      <h2>${escapeHtml(topic.title)}</h2>${explanation}
+      <footer class="note-entry-footer"><span>Topic ${index + 1} of ${chapter.topics.length}</span><button class="button ${complete ? "button-complete" : "button-secondary"}" data-physics-complete="${topicId}">${complete ? "✓ Completed" : "Mark complete"}</button></footer>
+    </article>`;
+  }).join("");
+  const formulaCards = chapter.formulas.map((formula) => `<article class="physics-formula-card"><h3>${escapeHtml(formula.name)}</h3><code>${escapeHtml(formula.equation)}</code><p>${escapeHtml(formula.variables)}</p></article>`).join("");
+  const hasDetailedExplanations = chapter.topics.every((topic) => Array.isArray(topic.explanation));
+  root.innerHTML = `<div class="physics-reader-actions"><button class="back-link" data-physics-back>← Physics library</button><button class="button button-primary" data-physics-practice="${chapter.id}">Practice ${chapter.questions.length} questions →</button></div>
+    <div class="physics-reader-layout">
+      <aside class="reader-sidebar"><span class="chapter-number">UNIT ${chapter.unit}</span><h2>${escapeHtml(chapter.title)}</h2><div class="reader-progress-label"><span>Topics completed</span><strong data-physics-chapter-percent>${progress.percent}%</strong></div><div class="progress-track"><span data-physics-chapter-progress style="width:${progress.percent}%"></span></div><div class="reader-topic-list">${topicLinks}</div><button class="text-button physics-sidebar-formulas" data-physics-formulas>Open formula library →</button></aside>
+      <div class="reader-main">
+        <header class="reader-main-header"><p class="eyebrow">CLASS XII PHYSICS · TEXTBOOK PAGES ${escapeHtml(chapter.pages)}</p><h1>${escapeHtml(chapter.title)}</h1><p>Read the chapter explanation, review the formulas, and then practice the questions.</p><div class="reader-topline"><span>${hasDetailedExplanations ? "Detailed explanations" : "Chapter overview"}</span><span>${chapter.topics.length} topics</span></div></header>
+        <div class="physics-topic-list">${topicCards}</div>
+        <section class="physics-chapter-formulas"><div class="section-heading"><div><p class="eyebrow">QUICK REFERENCE</p><h2>Key formulas</h2></div><button class="text-button" data-physics-formulas>All formulas →</button></div><div class="physics-formula-grid">${formulaCards}</div></section>
+      </div>
+    </div>`;
+  root.querySelector("[data-physics-back]").addEventListener("click", renderPhysics);
+  root.querySelectorAll("[data-physics-practice]").forEach((button) => button.addEventListener("click", () => startPractice("all", null, "physics", button.dataset.physicsPractice)));
+  root.querySelectorAll("[data-physics-formulas]").forEach((button) => button.addEventListener("click", renderPhysicsFormulas));
+  root.querySelectorAll("[data-physics-topic]").forEach((button) => button.addEventListener("click", () => {
+    root.querySelectorAll("[data-physics-topic]").forEach((link) => link.classList.toggle("selected", link === button));
+    document.getElementById(button.dataset.physicsTopic)?.scrollIntoView({ behavior: "smooth", block: "start" });
+  }));
+  root.querySelectorAll("[data-physics-complete]").forEach((button) => button.addEventListener("click", (event) => {
+    const topicId = event.currentTarget.dataset.physicsComplete;
+    const index = state.completed.indexOf(topicId);
+    if (index >= 0) state.completed.splice(index, 1);
+    else state.completed.push(topicId);
+    persist();
+    const complete = state.completed.includes(topicId);
+    const topicButton = root.querySelector(`[data-physics-complete="${topicId}"]`);
+    const topicLink = root.querySelector(`[data-physics-topic="${topicId}"]`);
+    topicButton.classList.toggle("button-complete", complete);
+    topicButton.classList.toggle("button-secondary", !complete);
+    topicButton.textContent = complete ? "✓ Completed" : "Mark complete";
+    topicLink.classList.toggle("is-done", complete);
+    topicLink.querySelector(".reader-marker").textContent = complete ? "✓" : "○";
+    const updatedProgress = physicsChapterProgress(chapter);
+    root.querySelector("[data-physics-chapter-percent]").textContent = `${updatedProgress.percent}%`;
+    root.querySelector("[data-physics-chapter-progress]").style.width = `${updatedProgress.percent}%`;
+    showNotice(complete ? "Marked complete" : "Marked incomplete");
   }));
 }
 
@@ -372,7 +548,8 @@ function startPractice(mode, questionId = null, pool = "chapter", category = nul
 function renderPractice() {
   if (!practice) return renderTests();
   const question = practice.questions[practice.index];
-  updateNav(practice.pool === "aptitude" ? "aptitude"
+  updateNav(practice.pool === "physics" ? "physics"
+    : practice.pool === "aptitude" ? "aptitude"
     : practice.pool === "mcqs" || practice.pool === "book" ? "mcqs"
       : "tests");
   const latest = getLatestAttempts().get(question.id);
@@ -385,16 +562,23 @@ function renderPractice() {
     if (practice.checked && question.answer && practice.selected === choice.label && choice.label !== question.answer) classes += " option-wrong";
     return `<button class="${classes}" data-option="${choice.label}" ${practice.checked ? "disabled" : ""}><span class="option-key">${choice.label}</span><span>${escapeHtml(choice.text)}</span>${practice.checked && choice.label === question.answer ? '<span class="option-check">✓</span>' : ""}</button>`;
   }).join("");
-  root.innerHTML = `<div class="practice-shell"><button class="back-link" id="practice-back">← Back to ${practice.pool === "aptitude" ? "aptitude" : practice.pool === "mcqs" || practice.pool === "book" ? "chapter MCQs" : "practice tests"}</button><div class="practice-heading"><div><p class="eyebrow">${escapeHtml(practice.pool === "aptitude" ? "CLASS 12 ENTRY-TEST " : practice.pool === "book" ? "CHAPTER MCQ " : practice.pool === "mcqs" ? "CHAPTER MCQ " : "")}${escapeHtml(practice.mode === "all" ? "PRACTICE MODE" : `${practice.mode.toUpperCase()} REVIEW`)}</p><h1>Question ${practice.index + 1}<span class="muted"> of ${practice.questions.length}</span></h1></div><div class="question-progress"><span class="question-progress-label">Progress</span>${Math.round((practice.index + 1) / practice.questions.length * 100)}%<div class="progress-track"><span style="width:${Math.round((practice.index + 1) / practice.questions.length * 100)}%"></span></div></div></div>
+  const backLabel = practice.pool === "physics" ? "Physics"
+    : practice.pool === "aptitude" ? "aptitude"
+      : practice.pool === "mcqs" || practice.pool === "book" ? "chapter MCQs" : "practice tests";
+  const practiceLabel = practice.pool === "physics" ? "CLASS 12 PHYSICS "
+    : practice.pool === "aptitude" ? "CLASS 12 ENTRY-TEST "
+      : practice.pool === "book" || practice.pool === "mcqs" ? "CHAPTER MCQ " : "";
+  root.innerHTML = `<div class="practice-shell"><button class="back-link" id="practice-back">← Back to ${backLabel}</button><div class="practice-heading"><div><p class="eyebrow">${practiceLabel}${escapeHtml(practice.mode === "all" ? "PRACTICE MODE" : `${practice.mode.toUpperCase()} REVIEW`)}</p><h1>Question ${practice.index + 1}<span class="muted"> of ${practice.questions.length}</span></h1></div><div class="question-progress"><span class="question-progress-label">Progress</span>${Math.round((practice.index + 1) / practice.questions.length * 100)}%<div class="progress-track"><span style="width:${Math.round((practice.index + 1) / practice.questions.length * 100)}%"></span></div></div></div>
       <div class="practice-grid"><aside class="question-map">${practice.questions.map((item, index) => `<button class="question-map-item ${index === practice.index ? "current" : ""} ${getLatestAttempts().get(item.id)?.correct === true ? "was-correct" : getLatestAttempts().get(item.id)?.correct === false ? "was-wrong" : ""}" data-practice-index="${index}">${String(index + 1).padStart(2, "0")}</button>`).join("")}</aside>
-      <article class="mcq-card"><div class="mcq-meta"><span>${escapeHtml(question.category)}</span><button class="bookmark-inline ${bookmarked ? "bookmarked" : ""}" data-toggle-bookmark="${question.id}">${bookmarked ? "◆ Saved" : "◇ Save question"}</button></div><h2>${escapeHtml(question.question)}</h2><div class="option-list">${options}</div>
+      <article class="mcq-card"><div class="mcq-meta"><span>${escapeHtml(question.category)}${question.type ? ` · ${escapeHtml(question.type)} · ${escapeHtml(question.difficulty)}` : ""}</span>${question.pool === "physics" ? "" : `<button class="bookmark-inline ${bookmarked ? "bookmarked" : ""}" data-toggle-bookmark="${question.id}">${bookmarked ? "◆ Saved" : "◇ Save question"}</button>`}</div><h2>${escapeHtml(question.question)}</h2><div class="option-list">${options}</div>
       ${question.sourceHref ? `<p class="textbook-question-source"><a href="${escapeHtml(question.sourceHref)}" target="_blank" rel="noreferrer">Open this page in the textbook ↗</a></p>` : ""}
-      ${practice.checked ? `<div class="feedback-box ${question.answer ? (practice.selected === question.answer ? "feedback-correct" : "feedback-wrong") : ""}"><strong>${question.answer ? (practice.selected === question.answer ? "Correct" : "Not quite") : "Answer unavailable"}</strong><p>${question.answer ? (practice.selected === question.answer ? "That matches the answer key." : `Correct answer: ${escapeHtml(correctLabel)}.`) : "An answer is not available for this question yet."}</p></div>` : ""}
+      ${practice.checked ? `<div class="feedback-box ${question.answer ? (practice.selected === question.answer ? "feedback-correct" : "feedback-wrong") : ""}"><strong>${question.answer ? (practice.selected === question.answer ? "Correct" : "Not quite") : "Answer unavailable"}</strong><p>${question.answer ? (practice.selected === question.answer ? "That matches the answer key." : `Correct answer: ${escapeHtml(correctLabel)}.`) : "An answer is not available for this question yet."}</p>${question.explanation ? `<p>${escapeHtml(question.explanation)}</p>` : ""}</div>` : ""}
       <div class="mcq-footer">${latest ? `<span class="muted">Previous attempt: ${latest.correct ? "correct" : "incorrect"}</span>` : "<span></span>"}<div><button class="button button-secondary" id="practice-prev" ${practice.index === 0 ? "disabled" : ""}>← Previous</button>${!practice.checked ? `<button class="button button-secondary" id="practice-skip">${practice.index === practice.questions.length - 1 ? "Finish &amp; see results" : "Skip →"}</button><button class="button button-primary" id="check-answer" ${practice.selected ? "" : "disabled"}>${question.answer ? "Check answer" : "Check key availability"}</button>` : `<button class="button button-primary" id="practice-next">${practice.index === practice.questions.length - 1 ? "Finish review" : "Next question"} <span>→</span></button>`}</div></div></article></div></div>`;
   document.querySelector("#practice-back").addEventListener("click", () => {
     const pool = practice.pool;
     practice = null;
-    if (pool === "aptitude") renderAptitude();
+    if (pool === "physics") renderPhysics();
+    else if (pool === "aptitude") renderAptitude();
     else if (pool === "mcqs" || pool === "book") renderMcqs();
     else renderTests();
   });
@@ -444,7 +628,8 @@ function renderPractice() {
 function leavePractice() {
   const pool = practice?.pool;
   practice = null;
-  if (pool === "aptitude") renderAptitude();
+  if (pool === "physics") renderPhysics();
+  else if (pool === "aptitude") renderAptitude();
   else if (pool === "mcqs" || pool === "book") renderMcqs();
   else renderTests();
 }
@@ -456,18 +641,18 @@ function renderPracticeSummary() {
   const wrong = rows.filter((row) => row.result && !row.result.correct).length;
   const skipped = rows.length - correct - wrong;
   const percent = rows.length ? Math.round(correct / rows.length * 100) : 0;
-  const retryable = wrong + skipped > 0;
-  updateNav(session.pool === "aptitude" ? "aptitude" : session.pool === "tests" ? "tests" : "mcqs");
+  const retryable = session.pool !== "physics" && wrong + skipped > 0;
+  updateNav(session.pool === "physics" ? "physics" : session.pool === "aptitude" ? "aptitude" : session.pool === "tests" ? "tests" : "mcqs");
   root.innerHTML = `<div class="result-shell"><div class="result-badge">${percent}%</div><p class="eyebrow">Set complete</p>
     <h1>${correct === rows.length ? "Perfect score." : `You got ${correct} of ${rows.length} right.`}</h1>
     <p class="muted">${wrong ? `${wrong} answer${wrong === 1 ? " was" : "s were"} wrong — review them below.` : skipped ? `${skipped} question${skipped === 1 ? " was" : "s were"} skipped.` : "Every answer was correct."}</p>
     <div class="result-stats"><div><span>Correct</span><strong class="correct-text">${correct}</strong></div><div><span>Wrong</span><strong class="wrong-text">${wrong}</strong></div><div><span>Skipped</span><strong>${skipped}</strong></div></div>
-    <div class="result-actions">${retryable ? '<button class="button button-primary" id="retry-missed">Retry wrong &amp; skipped</button>' : ""}<button class="button button-secondary" id="summary-done">Back to ${session.pool === "aptitude" ? "aptitude" : "chapter MCQs"}</button></div>
+    <div class="result-actions">${retryable ? '<button class="button button-primary" id="retry-missed">Retry wrong &amp; skipped</button>' : ""}<button class="button button-secondary" id="summary-done">Back to ${session.pool === "physics" ? "Physics" : session.pool === "aptitude" ? "aptitude" : "chapter MCQs"}</button></div>
     <div class="result-review" id="summary-review">${rows.map(({ question, result }, index) => {
       const answer = question.choices.find((choice) => choice.label === question.answer)?.text || question.answer;
       const picked = result ? question.choices.find((choice) => choice.label === result.selected)?.text || result.selected : null;
       const status = !result ? ["Skipped", "skipped-text"] : result.correct ? ["Correct", "correct-text"] : ["Wrong", "wrong-text"];
-      return `<div class="result-review-row row-${status[0].toLowerCase()}"><span>${String(index + 1).padStart(2, "0")}</span><div><strong>${escapeHtml(question.question)}</strong><small>${picked ? `Your answer: ${escapeHtml(picked)}` : "Not answered"}${result?.correct ? "" : ` · Correct answer: ${escapeHtml(answer)}`}</small></div><b class="${status[1]}">${status[0]}</b></div>`;
+      return `<div class="result-review-row row-${status[0].toLowerCase()}"><span>${String(index + 1).padStart(2, "0")}</span><div><strong>${escapeHtml(question.question)}</strong><small>${picked ? `Your answer: ${escapeHtml(picked)}` : "Not answered"}${result?.correct ? "" : ` · Correct answer: ${escapeHtml(answer)}`}</small>${question.explanation ? `<small>${escapeHtml(question.explanation)}</small>` : ""}</div><b class="${status[1]}">${status[0]}</b></div>`;
     }).join("")}</div></div>`;
   document.querySelector("#summary-done").addEventListener("click", leavePractice);
   document.querySelector("#retry-missed")?.addEventListener("click", () => {
@@ -716,6 +901,7 @@ function navigate(view) {
   else if (view === "chapters") renderChapters();
   else if (view === "mcqs") renderMcqs();
   else if (view === "aptitude") renderAptitude();
+  else if (view === "physics") renderPhysics();
   else if (view === "tests") renderTests();
   else if (view === "bookmarks") renderBookmarks();
   else if (view === "progress") renderProgress();
@@ -731,8 +917,21 @@ function renderSearchMatches(query) {
   const matches = allEntries().filter((entry) => `${entry.chapter.title} ${entry.chapter.subtitle} ${entry.title} ${entry.section} ${entry.text}`.toLowerCase().includes(normalized)).slice(0, 8);
   const mcqMatches = allMcqs().filter((question) => `${question.level || "Class 12"} ${question.question} ${question.category} ${question.choices.map((choice) => choice.text).join(" ")}`.toLowerCase().includes(normalized)).slice(0, 4);
   const factMatches = data.mcqFacts.filter((question) => `${question.question} ${question.answerText} ${question.category}`.toLowerCase().includes(normalized)).slice(0, 4);
-  searchResults.innerHTML = matches.length || mcqMatches.length || factMatches.length
-    ? `${matches.map((entry) => `<button class="search-result" data-result-chapter="${entry.chapter.id}" data-result-entry="${entry.id}"><span class="result-kind">CH ${entry.chapter.number}</span><span><strong>${escapeHtml(entry.title)}</strong><small>${escapeHtml(entry.chapter.title)}</small></span></button>`).join("")}${mcqMatches.map((question) => `<button class="search-result" data-result-mcq="${question.id}"><span class="result-kind">MCQ</span><span><strong>${escapeHtml(question.question)}</strong><small>${escapeHtml(question.category)}</small></span></button>`).join("")}${factMatches.map((question) => `<button class="search-result" data-result-fact="${question.id}"><span class="result-kind">MCQ</span><span><strong>${escapeHtml(question.question)}</strong><small>${escapeHtml(question.category)} · quick recall</small></span></button>`).join("")}`
+  const physicsTopicMatches = physicsChapters().flatMap((chapter) => chapter.topics.map((topic, index) => ({
+    chapter,
+    topic,
+    topicId: physicsTopicId(chapter, index)
+  }))).filter(({ chapter, topic }) => {
+    const text = Array.isArray(topic.explanation) ? topic.explanation.join(" ") : `${topic.body} ${topic.points.join(" ")}`;
+    return `${chapter.title} ${topic.title} ${text}`.toLowerCase().includes(normalized);
+  }).slice(0, 4);
+  const physicsFormulaMatches = physicsChapters().flatMap((chapter) => chapter.formulas.map((formula, index) => ({
+    chapter,
+    formula,
+    formulaId: `physics-formula-u${chapter.unit}-${index + 1}`
+  }))).filter(({ chapter, formula }) => `${chapter.title} ${formula.name} ${formula.equation} ${formula.variables}`.toLowerCase().includes(normalized)).slice(0, 4);
+  searchResults.innerHTML = matches.length || mcqMatches.length || factMatches.length || physicsTopicMatches.length || physicsFormulaMatches.length
+    ? `${matches.map((entry) => `<button class="search-result" data-result-chapter="${entry.chapter.id}" data-result-entry="${entry.id}"><span class="result-kind">CH ${entry.chapter.number}</span><span><strong>${escapeHtml(entry.title)}</strong><small>${escapeHtml(entry.chapter.title)}</small></span></button>`).join("")}${physicsTopicMatches.map(({ chapter, topic, topicId }) => `<button class="search-result" data-result-physics-topic="${topicId}" data-result-physics-chapter="${chapter.id}"><span class="result-kind">PHY ${chapter.unit}</span><span><strong>${escapeHtml(topic.title)}</strong><small>${escapeHtml(chapter.title)}</small></span></button>`).join("")}${physicsFormulaMatches.map(({ chapter, formula, formulaId }) => `<button class="search-result" data-result-physics-formula="${formulaId}"><span class="result-kind">FORMULA</span><span><strong>${escapeHtml(formula.name)}</strong><small>${escapeHtml(chapter.title)}</small></span></button>`).join("")}${mcqMatches.map((question) => `<button class="search-result" data-result-mcq="${question.id}"><span class="result-kind">MCQ</span><span><strong>${escapeHtml(question.question)}</strong><small>${escapeHtml(question.category)}</small></span></button>`).join("")}${factMatches.map((question) => `<button class="search-result" data-result-fact="${question.id}"><span class="result-kind">MCQ</span><span><strong>${escapeHtml(question.question)}</strong><small>${escapeHtml(question.category)} · quick recall</small></span></button>`).join("")}`
     : `<div class="search-empty">No notes or questions match “${escapeHtml(query)}”.</div>`;
   searchResults.hidden = false;
   searchResults.querySelectorAll("[data-result-chapter]").forEach((button) => button.addEventListener("click", () => {
@@ -740,12 +939,26 @@ function renderSearchMatches(query) {
     searchInput.value = "";
     renderChapter(button.dataset.resultChapter, button.dataset.resultEntry);
   }));
+  searchResults.querySelectorAll("[data-result-physics-topic]").forEach((button) => button.addEventListener("click", () => {
+    searchResults.hidden = true;
+    searchInput.value = "";
+    renderPhysicsChapter(button.dataset.resultPhysicsChapter);
+    requestAnimationFrame(() => document.getElementById(button.dataset.resultPhysicsTopic)?.scrollIntoView({ block: "start" }));
+  }));
+  searchResults.querySelectorAll("[data-result-physics-formula]").forEach((button) => button.addEventListener("click", () => {
+    searchResults.hidden = true;
+    searchInput.value = "";
+    renderPhysicsFormulas();
+    requestAnimationFrame(() => document.getElementById(button.dataset.resultPhysicsFormula)?.scrollIntoView({ block: "center" }));
+  }));
   searchResults.querySelectorAll("[data-result-mcq]").forEach((button) => button.addEventListener("click", () => {
     searchResults.hidden = true;
     searchInput.value = "";
     const question = findMcq(button.dataset.resultMcq);
-    const pool = question?.pool === "aptitude" ? "aptitude" : question?.pool === "book" ? "book" : "mcqs";
-    const category = pool === "mcqs" ? question?.chapterId : pool === "book" ? question?.unitId : null;
+    const pool = question?.pool === "physics" ? "physics"
+      : question?.pool === "aptitude" ? "aptitude"
+        : question?.pool === "book" ? "book" : "mcqs";
+    const category = pool === "physics" || pool === "mcqs" ? question?.chapterId : pool === "book" ? question?.unitId : null;
     startPractice("all", button.dataset.resultMcq, pool, category);
   }));
   searchResults.querySelectorAll("[data-result-fact]").forEach((button) => button.addEventListener("click", () => {
@@ -766,7 +979,7 @@ function renderSearchMatches(query) {
 searchInput.addEventListener("input", () => renderSearchMatches(searchInput.value));
 searchInput.addEventListener("keydown", (event) => {
   if (event.key === "Enter") {
-    const first = searchResults.querySelector("[data-result-chapter], [data-result-mcq]");
+    const first = searchResults.querySelector("[data-result-chapter], [data-result-physics-topic], [data-result-physics-formula], [data-result-mcq]");
     if (first) first.click();
   }
   if (event.key === "Escape") searchResults.hidden = true;
