@@ -367,11 +367,6 @@ function renderPhysics() {
       <article><span>Chapters available</span><strong>${chapters.length}</strong><small>Class XII · Units 15–19</small></article>
       <article><span>Questions attempted</span><strong>${attempts.length}</strong><small>${attempts.length ? `${Math.round(correct / attempts.length * 100)}% correct` : "Progress saved in this browser"}</small></article>
     </section>
-    <section class="physics-source-note">
-      <strong>Scope and exam reference</strong>
-      <p>The active Physics library currently focuses on detailed explanations and expanded practice for Units 15–19. More units will be added in later batches. The latest official NED reference available here is the 2026 FAQ and 2025 sample paper; 2027 topic coverage is not yet confirmed. Class XI content can be added when its textbook is provided.</p>
-      <div><a href="https://www.neduet.edu.pk/sites/default/files/Admissions-2026/FAQ.pdf" target="_blank" rel="noreferrer">NED 2026 FAQ ↗</a><a href="https://www.neduet.edu.pk/sites/default/files/Admissions-2025/sample_test_paper.pdf" target="_blank" rel="noreferrer">NED sample paper ↗</a><a href="https://testustad.com/subjects/physics" target="_blank" rel="noreferrer">TestUstad topic reference ↗</a></div>
-    </section>
     <div class="section-heading physics-units-heading"><div><p class="eyebrow">CHAPTER-WISE LEARNING</p><h2>Class XII units</h2></div><button class="text-button" data-physics-formulas>Browse formulas →</button></div>
     <div class="physics-chapter-grid">${cards}</div>`;
   root.querySelectorAll("[data-physics-open]").forEach((button) => button.addEventListener("click", () => renderPhysicsChapter(button.dataset.physicsOpen)));
