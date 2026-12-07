@@ -5575,6 +5575,156 @@
       ],
       "questions": [
         {
+          "id": "physics-u25-tb-1",
+          "type": "Textbook MCQ",
+          "difficulty": "Exercise Q1",
+          "question": "If h is the Planck constant, then ħ is:",
+          "choices": [
+            "2πh",
+            "2h",
+            "h/2",
+            "h/2π"
+          ],
+          "answer": "D",
+          "explanation": "ħ (h-bar) is the reduced Planck constant, ħ = h/2π. (The book also prints a fifth option, 2h/π, which is wrong; it is omitted here because the site shows four options.)",
+          "source": "Textbook exercise"
+        },
+        {
+          "id": "physics-u25-tb-2",
+          "type": "Textbook MCQ",
+          "difficulty": "Exercise Q2",
+          "question": "In a photoelectric effect experiment the stopping potential is:",
+          "choices": [
+            "The energy required to remove an electron from the sample",
+            "The kinetic energy of the most energetic electron ejected",
+            "The potential energy of the most energetic electron ejected",
+            "The electric potential that causes the electron current to vanish"
+          ],
+          "answer": "D",
+          "explanation": "The stopping potential V₀ is the retarding potential at which the photocurrent drops to zero. It is related to the maximum kinetic energy by eV₀ = K_max, but it is a potential, not an energy.",
+          "source": "Textbook exercise"
+        },
+        {
+          "id": "physics-u25-tb-3",
+          "type": "Textbook MCQ",
+          "difficulty": "Exercise Q3",
+          "question": "The work function for a certain sample is 2.3 eV. The stopping potential for electrons ejected from the sample by 7.0 × 10¹⁴ Hz electromagnetic radiation is:",
+          "choices": [
+            "0",
+            "0.60 V",
+            "2.3 V",
+            "2.9 V"
+          ],
+          "answer": "B",
+          "explanation": "Photon energy = hf = (4.14 × 10⁻¹⁵ eV·s)(7.0 × 10¹⁴ Hz) ≈ 2.9 eV. K_max = 2.9 − 2.3 = 0.6 eV, so V₀ = 0.60 V.",
+          "source": "Textbook exercise"
+        },
+        {
+          "id": "physics-u25-tb-4",
+          "type": "Textbook MCQ",
+          "difficulty": "Exercise Q4",
+          "question": "In Compton scattering from stationary particles, the maximum change in wavelength can be made smaller by using:",
+          "choices": [
+            "Higher frequency radiation",
+            "Lower frequency radiation",
+            "More massive particles",
+            "Less massive particles"
+          ],
+          "answer": "C",
+          "explanation": "The maximum shift is Δλ = 2h/(mc), which depends only on the mass m of the scattering particle. A larger mass gives a smaller shift.",
+          "source": "Textbook exercise"
+        },
+        {
+          "id": "physics-u25-tb-5",
+          "type": "Textbook MCQ",
+          "difficulty": "Exercise Q5",
+          "question": "Of the following, Compton scattering from electrons is most easily observed for:",
+          "choices": [
+            "Infrared light",
+            "Visible light",
+            "Ultraviolet light",
+            "X-rays"
+          ],
+          "answer": "D",
+          "explanation": "The Compton shift (about 0.0024 nm at most) is noticeable only when compared with a very short wavelength, such as that of X-rays.",
+          "source": "Textbook exercise"
+        },
+        {
+          "id": "physics-u25-tb-6",
+          "type": "Textbook MCQ",
+          "difficulty": "Exercise Q6",
+          "question": "In the Compton scattering from stationary electrons, the largest change in wavelength occurs when the photon is scattered through:",
+          "choices": [
+            "0°",
+            "45°",
+            "90°",
+            "180°"
+          ],
+          "answer": "D",
+          "explanation": "Δλ = (h/mc)(1 − cos θ) is largest when cos θ = −1, that is, θ = 180°.",
+          "source": "Textbook exercise"
+        },
+        {
+          "id": "physics-u25-tb-7",
+          "type": "Textbook MCQ",
+          "difficulty": "Exercise Q7",
+          "question": "A free electron has a momentum of 5.0 × 10⁻²⁴ kg·m/s. The wavelength of its wave function is:",
+          "choices": [
+            "1.3 × 10⁻⁸ m",
+            "1.3 × 10⁻¹⁰ m",
+            "2.1 × 10⁻¹¹ m",
+            "2.1 × 10⁻¹³ m"
+          ],
+          "answer": "B",
+          "explanation": "de Broglie: λ = h/p = (6.63 × 10⁻³⁴)/(5.0 × 10⁻²⁴) ≈ 1.3 × 10⁻¹⁰ m.",
+          "source": "Textbook exercise"
+        },
+        {
+          "id": "physics-u25-tb-8",
+          "type": "Textbook MCQ",
+          "difficulty": "Exercise Q8",
+          "question": "In the photoelectric effect, when light falls on the surface of a metal, the material should emit:",
+          "choices": [
+            "Electrons",
+            "Protons",
+            "Positrons",
+            "Neutrons"
+          ],
+          "answer": "A",
+          "explanation": "The photoelectric effect is the emission of electrons from a metal surface when light of sufficient frequency falls on it.",
+          "source": "Textbook exercise"
+        },
+        {
+          "id": "physics-u25-tb-9",
+          "type": "Textbook MCQ",
+          "difficulty": "Exercise Q9",
+          "question": "Threshold frequency is defined as the ______ frequency of incident light which can cause photoelectric emission.",
+          "choices": [
+            "Maximum",
+            "Minimum",
+            "Average",
+            "Highest"
+          ],
+          "answer": "B",
+          "explanation": "Threshold frequency f₀ is the minimum frequency of incident light that can cause photoelectric emission.",
+          "source": "Textbook exercise"
+        },
+        {
+          "id": "physics-u25-tb-10",
+          "type": "Textbook MCQ",
+          "difficulty": "Exercise Q10",
+          "question": "The amount of energy which is necessary to start photoelectric emission is called:",
+          "choices": [
+            "Maximum",
+            "Average",
+            "Minimum",
+            "Littlest"
+          ],
+          "answer": "C",
+          "explanation": "The book's sentence is incomplete. It refers to the minimum energy needed to start emission, the work function (φ = hf₀).",
+          "source": "Textbook exercise"
+        },
+        {
           "id": "physics-u25-q1",
           "type": "Concept",
           "difficulty": "Foundation",
