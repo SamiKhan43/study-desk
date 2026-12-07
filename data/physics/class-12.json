@@ -5292,6 +5292,156 @@
       ],
       "questions": [
         {
+          "id": "physics-u24-tb-1",
+          "type": "Textbook MCQ",
+          "difficulty": "Exercise Q1",
+          "question": "The General Theory of Relativity was a new way of understanding:",
+          "choices": [
+            "The speed of light",
+            "Gravity",
+            "Mass",
+            "Force"
+          ],
+          "answer": "B",
+          "explanation": "General relativity describes gravity as the curvature of spacetime produced by mass and energy.",
+          "source": "Textbook exercise"
+        },
+        {
+          "id": "physics-u24-tb-2",
+          "type": "Textbook MCQ",
+          "difficulty": "Exercise Q2",
+          "question": "An object at rest has a mass of 1 kg. What is its mass when it is moving at a speed of 0.9c?",
+          "choices": [
+            "Infinite",
+            "1.2 kg",
+            "2.3 kg",
+            "1 kg"
+          ],
+          "answer": "C",
+          "explanation": "m = m₀/√(1 − v²/c²) = 1/√(1 − 0.81) = 1/0.436 ≈ 2.3 kg.",
+          "source": "Textbook exercise"
+        },
+        {
+          "id": "physics-u24-tb-3",
+          "type": "Textbook MCQ",
+          "difficulty": "Exercise Q3",
+          "question": "The equivalence principle in general relativity is:",
+          "choices": [
+            "The equivalence of inertial and gravitational mass",
+            "The equivalence of electric and magnetic fields",
+            "The equivalence of space and time",
+            "The equivalence of matter and energy"
+          ],
+          "answer": "A",
+          "explanation": "The equivalence principle states that inertial mass and gravitational mass are equivalent, so gravity and acceleration are locally indistinguishable. Matter–energy equivalence (E = mc²) is a different idea.",
+          "source": "Textbook exercise"
+        },
+        {
+          "id": "physics-u24-tb-4",
+          "type": "Textbook MCQ",
+          "difficulty": "Exercise Q4",
+          "question": "Which of the following phenomena is NOT predicted by special relativity?",
+          "choices": [
+            "Time dilation",
+            "Length contraction",
+            "Gravitational waves",
+            "Relativistic mass increase"
+          ],
+          "answer": "C",
+          "explanation": "Gravitational waves are a prediction of general relativity. Time dilation, length contraction and mass increase come from special relativity.",
+          "source": "Textbook exercise"
+        },
+        {
+          "id": "physics-u24-tb-5",
+          "type": "Textbook MCQ",
+          "difficulty": "Exercise Q5",
+          "question": "What does the equivalence principle state about acceleration and gravity?",
+          "choices": [
+            "They are completely different forces",
+            "They are indistinguishable for an observer",
+            "Gravity is stronger than acceleration",
+            "Acceleration cancels out gravity"
+          ],
+          "answer": "B",
+          "explanation": "In a small region an observer cannot tell whether they are accelerating or sitting in a gravitational field.",
+          "source": "Textbook exercise"
+        },
+        {
+          "id": "physics-u24-tb-6",
+          "type": "Textbook MCQ",
+          "difficulty": "Exercise Q6",
+          "question": "Light passing near a massive object like a star will bend due to:",
+          "choices": [
+            "Gravitational lensing",
+            "Refraction",
+            "Reflection",
+            "Diffraction"
+          ],
+          "answer": "A",
+          "explanation": "A massive object curves spacetime, so light follows a curved path. This bending is called gravitational lensing.",
+          "source": "Textbook exercise"
+        },
+        {
+          "id": "physics-u24-tb-7",
+          "type": "Textbook MCQ",
+          "difficulty": "Exercise Q7",
+          "question": "What is the main reason astronomers cannot directly observe black holes?",
+          "choices": [
+            "They are too small",
+            "They deflect light",
+            "They are too far away",
+            "Their immense gravity traps light"
+          ],
+          "answer": "D",
+          "explanation": "Inside the event horizon the gravity is so strong that even light cannot escape, so no light reaches us.",
+          "source": "Textbook exercise"
+        },
+        {
+          "id": "physics-u24-tb-8",
+          "type": "Textbook MCQ",
+          "difficulty": "Exercise Q8",
+          "question": "Objects cannot exceed the speed of light because:",
+          "choices": [
+            "Their mass becomes infinite",
+            "Their length becomes zero",
+            "Time slows down to zero",
+            "They lose all energy"
+          ],
+          "answer": "A",
+          "explanation": "As v approaches c the relativistic mass increases without limit, so an infinite amount of energy would be needed to reach c.",
+          "source": "Textbook exercise"
+        },
+        {
+          "id": "physics-u24-tb-9",
+          "type": "Textbook MCQ",
+          "difficulty": "Exercise Q9",
+          "question": "Why is the Galilean transformation not valid at high speeds?",
+          "choices": [
+            "It cannot handle accelerating frames",
+            "It violates the constancy of the speed of light",
+            "It only works in flat spacetime",
+            "It neglects time dilation effects"
+          ],
+          "answer": "B",
+          "explanation": "Galilean transformations add velocities simply, which would make the speed of light different in different inertial frames. This contradicts Einstein's second postulate.",
+          "source": "Textbook exercise"
+        },
+        {
+          "id": "physics-u24-tb-10",
+          "type": "Textbook MCQ",
+          "difficulty": "Exercise Q10",
+          "question": "An example of an inertial frame in our everyday life is:",
+          "choices": [
+            "A car accelerating on a highway",
+            "A train moving smoothly at constant speed",
+            "A person standing on a spinning platform",
+            "An airplane encountering turbulence"
+          ],
+          "answer": "B",
+          "explanation": "An inertial frame moves with constant velocity, without acceleration or rotation. The other options are accelerating frames.",
+          "source": "Textbook exercise"
+        },
+        {
           "id": "physics-u24-q1",
           "type": "Numerical",
           "difficulty": "Standard",
