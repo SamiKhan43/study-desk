@@ -7,7 +7,9 @@ const SOURCES = {
   chapter6: "./data/source/chapter-notes/chapter-6-notes.md",
   aptitude: "./data/source/aptitude-mcq-bank.md",
   textbookMcqs: "./data/extracted/textbook-mcqs.json",
-  physics: "./data/physics/class-12.json"
+  physics: "./data/physics/class-12.json",
+  physicsUnit18Revision: "./data/physics/revision/unit-18-magnetic-fields.md",
+  physicsUnit19Revision: "./data/physics/revision/unit-19-electromagnetic-induction.md"
 };
 
 const CHAPTERS = [
@@ -833,7 +835,7 @@ function parsePhysicsBank(bank) {
 }
 
 export async function loadStudyContent() {
-  const [chapter1Markdown, chapter2Markdown, chapter3Markdown, chapter4Markdown, chapter5Markdown, chapter6Markdown, aptitudeMarkdown, textbookMcqBank, physicsBank] = await Promise.all([
+  const [chapter1Markdown, chapter2Markdown, chapter3Markdown, chapter4Markdown, chapter5Markdown, chapter6Markdown, aptitudeMarkdown, textbookMcqBank, physicsBank, physicsUnit18Revision, physicsUnit19Revision] = await Promise.all([
     fetchText(SOURCES.chapter1),
     fetchText(SOURCES.chapter2),
     fetchText(SOURCES.chapter3),
@@ -842,7 +844,9 @@ export async function loadStudyContent() {
     fetchText(SOURCES.chapter6),
     fetchText(SOURCES.aptitude),
     fetchJson(SOURCES.textbookMcqs),
-    fetchJson(SOURCES.physics)
+    fetchJson(SOURCES.physics),
+    fetchText(SOURCES.physicsUnit18Revision),
+    fetchText(SOURCES.physicsUnit19Revision)
   ]);
   const unitResults = [chapter1Markdown, chapter2Markdown, chapter3Markdown].map(parseUnits);
   const units = new Map(unitResults.flatMap((result) => [...result.units]));
@@ -865,6 +869,10 @@ export async function loadStudyContent() {
     mcqFacts,
     textbookMcqs,
     aptitudeMcqs: parseAptitudeMcqs(aptitudeMarkdown),
-    physics: parsePhysicsBank(physicsBank)
+    physics: parsePhysicsBank(physicsBank).map((chapter) => ({
+      ...chapter,
+      revisionGuide: chapter.unit === 18 ? physicsUnit18Revision
+        : chapter.unit === 19 ? physicsUnit19Revision : ""
+    }))
   };
 }

@@ -1536,6 +1536,356 @@
           ],
           "answer": "C",
           "explanation": "R_series = V/Ig - Rg = 10/0.001 - 100 = 9,900 ohm."
+        },
+        {
+          "id": "physics-u18-q26",
+          "type": "Concept",
+          "difficulty": "Foundation",
+          "question": "Outside a bar magnet, in which direction do magnetic field lines run?",
+          "choices": [
+            "From north pole to south pole",
+            "From south pole to north pole",
+            "From east to west",
+            "Away from both poles"
+          ],
+          "answer": "A",
+          "explanation": "Outside a bar magnet, the conventional direction of magnetic field lines is from the north pole toward the south pole."
+        },
+        {
+          "id": "physics-u18-q27",
+          "type": "Concept",
+          "difficulty": "Foundation",
+          "question": "What does a greater density of magnetic field lines in a diagram represent?",
+          "choices": [
+            "A stronger magnetic field",
+            "A weaker magnetic field",
+            "A higher electric potential",
+            "A larger current in every nearby wire"
+          ],
+          "answer": "A",
+          "explanation": "Field-line density is used to represent relative magnetic field strength; closer lines indicate a stronger field."
+        },
+        {
+          "id": "physics-u18-q28",
+          "type": "Numerical",
+          "difficulty": "Standard",
+          "question": "A 0.50 m wire carries 4.0 A at 30° to a 0.30 T field. What is the magnetic force?",
+          "choices": [
+            "0.15 N",
+            "0.30 N",
+            "0.60 N",
+            "1.20 N"
+          ],
+          "answer": "B",
+          "explanation": "F = BIL sin θ = 0.30 × 4.0 × 0.50 × 0.5 = 0.30 N."
+        },
+        {
+          "id": "physics-u18-q29",
+          "type": "Concept",
+          "difficulty": "Standard",
+          "question": "A negatively charged particle moves through a magnetic field. Compared with a positive charge moving in the same direction, its magnetic-force direction is:",
+          "choices": [
+            "Opposite",
+            "The same",
+            "Always parallel to its velocity",
+            "Always zero"
+          ],
+          "answer": "A",
+          "explanation": "The magnetic-force direction reverses for a negative charge because the charge sign reverses the direction of q(v × B)."
+        },
+        {
+          "id": "physics-u18-q30",
+          "type": "Concept",
+          "difficulty": "Standard",
+          "question": "A charged particle moves at constant speed perpendicular to a uniform magnetic field. Which quantity changes?",
+          "choices": [
+            "Direction of velocity",
+            "Speed",
+            "Kinetic energy",
+            "Magnitude of momentum"
+          ],
+          "answer": "A",
+          "explanation": "The magnetic force is perpendicular to velocity, so it changes the direction of motion while speed and kinetic energy remain constant."
+        },
+        {
+          "id": "physics-u18-q31",
+          "type": "Numerical",
+          "difficulty": "Standard",
+          "question": "A charged particle enters a uniform magnetic field perpendicularly. If its speed is doubled while its mass, charge and field remain unchanged, its circular-path radius becomes:",
+          "choices": [
+            "Half",
+            "Twice",
+            "Four times",
+            "Unchanged"
+          ],
+          "answer": "B",
+          "explanation": "r = mv/(|q|B), so radius is directly proportional to speed when the other quantities are fixed."
+        },
+        {
+          "id": "physics-u18-q32",
+          "type": "Numerical",
+          "difficulty": "Standard",
+          "question": "A particle moves perpendicular to a magnetic field. If its mass is doubled while speed, charge and field remain fixed, its path radius becomes:",
+          "choices": [
+            "Half",
+            "Twice",
+            "Four times",
+            "Unchanged"
+          ],
+          "answer": "B",
+          "explanation": "The radius r = mv/(|q|B) is directly proportional to mass, so doubling mass doubles the radius."
+        },
+        {
+          "id": "physics-u18-q33",
+          "type": "Concept",
+          "difficulty": "Standard",
+          "question": "A charged particle enters a uniform magnetic field with both parallel and perpendicular velocity components. What path does it follow?",
+          "choices": [
+            "A helix",
+            "A straight line",
+            "A circle in a plane perpendicular to the field",
+            "A parabola"
+          ],
+          "answer": "A",
+          "explanation": "The perpendicular component produces circular motion while the parallel component remains unchanged, giving a helical path."
+        },
+        {
+          "id": "physics-u18-q34",
+          "type": "Numerical",
+          "difficulty": "Foundation",
+          "question": "The distance from a long straight wire is increased from r to 4r. If current is unchanged, the magnetic field becomes:",
+          "choices": [
+            "Four times",
+            "Twice",
+            "One-quarter",
+            "Unchanged"
+          ],
+          "answer": "C",
+          "explanation": "B = μ₀I/(2πr), so magnetic field is inversely proportional to distance. At 4r it is one-quarter."
+        },
+        {
+          "id": "physics-u18-q35",
+          "type": "Concept",
+          "difficulty": "Foundation",
+          "question": "What happens to the direction of the magnetic field around a straight wire if the conventional current is reversed?",
+          "choices": [
+            "The field direction reverses",
+            "The field direction stays the same",
+            "The field becomes zero",
+            "The field becomes radial"
+          ],
+          "answer": "A",
+          "explanation": "The right-hand grip rule shows that reversing conventional current reverses the direction of the circular magnetic field."
+        },
+        {
+          "id": "physics-u18-q36",
+          "type": "Numerical",
+          "difficulty": "Challenge",
+          "question": "A closed Amperian path encloses currents of 5 A out of the page and 2 A into the page. What is the magnitude of net enclosed current?",
+          "choices": [
+            "2 A",
+            "3 A",
+            "5 A",
+            "7 A"
+          ],
+          "answer": "B",
+          "explanation": "Taking opposite directions with opposite signs, the net enclosed current is 5 − 2 = 3 A in magnitude."
+        },
+        {
+          "id": "physics-u18-q37",
+          "type": "Numerical",
+          "difficulty": "Challenge",
+          "question": "An ideal long solenoid has 2,000 turns per metre and carries 1.5 A. Using μ₀ = 4π × 10⁻⁷ T m A⁻¹, what is its internal field?",
+          "choices": [
+            "9.42 × 10⁻⁴ T",
+            "1.88 × 10⁻³ T",
+            "3.77 × 10⁻³ T",
+            "7.54 × 10⁻³ T"
+          ],
+          "answer": "C",
+          "explanation": "B = μ₀nI = 4π × 10⁻⁷ × 2,000 × 1.5 ≈ 3.77 × 10⁻³ T."
+        },
+        {
+          "id": "physics-u18-q38",
+          "type": "Numerical",
+          "difficulty": "Standard",
+          "question": "An ideal solenoid has a fixed number of turns. If its length is doubled while current stays constant, its internal magnetic field becomes approximately:",
+          "choices": [
+            "Twice",
+            "Half",
+            "Four times",
+            "Unchanged"
+          ],
+          "answer": "B",
+          "explanation": "For fixed total turns, n = N/l. Doubling length halves turns per metre, so B = μ₀nI is halved."
+        },
+        {
+          "id": "physics-u18-q39",
+          "type": "Numerical",
+          "difficulty": "Standard",
+          "question": "At a point inside an ideal toroid, the mean radius is doubled while current and turns remain fixed. The field becomes:",
+          "choices": [
+            "Twice",
+            "Half",
+            "Four times",
+            "Unchanged"
+          ],
+          "answer": "B",
+          "explanation": "B = μ₀NI/(2πr), so doubling r halves the magnetic field."
+        },
+        {
+          "id": "physics-u18-q40",
+          "type": "Numerical",
+          "difficulty": "Standard",
+          "question": "A surface of area 0.20 m² is in a 0.40 T field. The angle between the field and surface normal is 60°. Find the magnetic flux.",
+          "choices": [
+            "0.020 Wb",
+            "0.040 Wb",
+            "0.080 Wb",
+            "0.160 Wb"
+          ],
+          "answer": "B",
+          "explanation": "Φ = BA cos θ = 0.40 × 0.20 × cos 60° = 0.040 Wb."
+        },
+        {
+          "id": "physics-u18-q41",
+          "type": "Concept",
+          "difficulty": "Standard",
+          "question": "A magnetic field makes an angle of 30° with the plane of a flat surface. What angle should be used in Φ = BA cos θ?",
+          "choices": [
+            "30°",
+            "60°",
+            "90°",
+            "120°"
+          ],
+          "answer": "B",
+          "explanation": "The formula uses the angle from the surface normal. The normal is 90° to the plane, so θ = 90° − 30° = 60°."
+        },
+        {
+          "id": "physics-u18-q42",
+          "type": "Concept",
+          "difficulty": "Foundation",
+          "question": "When is magnetic flux through a flat surface zero for a uniform field?",
+          "choices": [
+            "When the field is parallel to the surface",
+            "When the field is perpendicular to the surface",
+            "When the field is parallel to the surface normal",
+            "When the area is maximum"
+          ],
+          "answer": "A",
+          "explanation": "If B is parallel to the surface, it is perpendicular to the normal, so cos 90° = 0 and flux is zero."
+        },
+        {
+          "id": "physics-u18-q43",
+          "type": "Numerical",
+          "difficulty": "Standard",
+          "question": "A velocity selector has perpendicular fields E = 2.0 × 10⁴ V m⁻¹ and B = 0.50 T. What speed passes through undeflected?",
+          "choices": [
+            "1.0 × 10⁴ m s⁻¹",
+            "2.0 × 10⁴ m s⁻¹",
+            "4.0 × 10⁴ m s⁻¹",
+            "1.0 × 10⁵ m s⁻¹"
+          ],
+          "answer": "C",
+          "explanation": "v = E/B = (2.0 × 10⁴)/0.50 = 4.0 × 10⁴ m s⁻¹."
+        },
+        {
+          "id": "physics-u18-q44",
+          "type": "Concept",
+          "difficulty": "Foundation",
+          "question": "Which SI units give velocity when electric field strength is divided by magnetic flux density?",
+          "choices": [
+            "N C⁻¹ divided by T",
+            "V m⁻¹ divided by T",
+            "T divided by V m⁻¹",
+            "Wb divided by A"
+          ],
+          "answer": "B",
+          "explanation": "Since v = E/B, (V m⁻¹)/T has units of m s⁻¹."
+        },
+        {
+          "id": "physics-u18-q45",
+          "type": "Numerical",
+          "difficulty": "Challenge",
+          "question": "Electrons accelerated through 100 V move in a perpendicular magnetic field of 1.0 × 10⁻³ T along a circular path of radius 0.10 m. Using e/m = 2V/(B²r²), estimate e/m.",
+          "choices": [
+            "2.0 × 10⁸ C kg⁻¹",
+            "2.0 × 10⁹ C kg⁻¹",
+            "2.0 × 10¹⁰ C kg⁻¹",
+            "2.0 × 10¹¹ C kg⁻¹"
+          ],
+          "answer": "C",
+          "explanation": "e/m = 2(100)/[(1.0 × 10⁻³)²(0.10)²] = 200/10⁻⁸ = 2.0 × 10¹⁰ C kg⁻¹."
+        },
+        {
+          "id": "physics-u18-q46",
+          "type": "Numerical",
+          "difficulty": "Standard",
+          "question": "A 100-turn coil carries 0.20 A. Its area is 0.010 m² and the field is 0.50 T. If its normal is perpendicular to B, what is the torque?",
+          "choices": [
+            "0.010 N m",
+            "0.050 N m",
+            "0.10 N m",
+            "1.0 N m"
+          ],
+          "answer": "C",
+          "explanation": "τ = NIAB sin 90° = 100 × 0.20 × 0.010 × 0.50 = 0.10 N m."
+        },
+        {
+          "id": "physics-u18-q47",
+          "type": "Concept",
+          "difficulty": "Standard",
+          "question": "For a current-carrying coil in a uniform magnetic field, when is the torque zero?",
+          "choices": [
+            "When its normal is parallel to the field",
+            "When its normal is perpendicular to the field",
+            "When the plane of the coil is parallel to the field",
+            "When current is maximum"
+          ],
+          "answer": "A",
+          "explanation": "τ = NIAB sin θ, where θ is between the normal and B. If the normal is parallel to B, θ = 0° and torque is zero."
+        },
+        {
+          "id": "physics-u18-q48",
+          "type": "Application",
+          "difficulty": "Standard",
+          "question": "Why is a shunt connected in parallel with a galvanometer when making an ammeter?",
+          "choices": [
+            "To carry most of the current around the sensitive coil",
+            "To increase the coil resistance",
+            "To make the meter connect in parallel with the circuit",
+            "To increase the galvanometer full-scale current without bypassing it"
+          ],
+          "answer": "A",
+          "explanation": "A low-resistance shunt provides a parallel path for most of the current, protecting the galvanometer coil."
+        },
+        {
+          "id": "physics-u18-q49",
+          "type": "Numerical",
+          "difficulty": "Challenge",
+          "question": "A galvanometer has Rg = 100 Ω and Ig = 1.0 mA. What series resistance is needed for a 5.0 V voltmeter?",
+          "choices": [
+            "400 Ω",
+            "900 Ω",
+            "4,900 Ω",
+            "5,100 Ω"
+          ],
+          "answer": "C",
+          "explanation": "R = V/Ig − Rg = 5.0/0.001 − 100 = 5,000 − 100 = 4,900 Ω."
+        },
+        {
+          "id": "physics-u18-q50",
+          "type": "Application",
+          "difficulty": "Foundation",
+          "question": "Why should an ideal ammeter have very low resistance?",
+          "choices": [
+            "To cause a negligible voltage drop when connected in series",
+            "To draw the maximum possible current",
+            "To measure voltage across a component",
+            "To prevent current from flowing"
+          ],
+          "answer": "A",
+          "explanation": "An ammeter is placed in series. Very low resistance minimizes the change it causes to the circuit current."
         }
       ]
     },
@@ -1967,6 +2317,426 @@
           ],
           "answer": "B",
           "explanation": "At startup there is little rotational back emf opposing the supply, so current is relatively high. Back emf increases as the motor speeds up."
+        },
+        {
+          "id": "physics-u19-q26",
+          "type": "Concept",
+          "difficulty": "Foundation",
+          "question": "A coil remains stationary in a magnetic field that is constant in strength and direction. What is the induced emf?",
+          "choices": [
+            "Zero",
+            "Maximum",
+            "Equal to the magnetic flux",
+            "It increases continuously"
+          ],
+          "answer": "A",
+          "explanation": "With no change in magnetic flux linkage, Faraday's law gives zero induced emf."
+        },
+        {
+          "id": "physics-u19-q27",
+          "type": "Application",
+          "difficulty": "Standard",
+          "question": "A stationary coil is placed in a magnetic field whose strength increases with time. Is an emf induced?",
+          "choices": [
+            "Yes, because the linked flux changes",
+            "No, because the coil is stationary",
+            "Only if the coil rotates",
+            "Only if the circuit contains a battery"
+          ],
+          "answer": "A",
+          "explanation": "Relative motion is not essential. A changing magnetic field changes the flux through the stationary coil and induces emf."
+        },
+        {
+          "id": "physics-u19-q28",
+          "type": "Numerical",
+          "difficulty": "Standard",
+          "question": "A 50-turn coil experiences a flux change of 0.020 Wb per turn in 0.10 s. Find the average induced emf magnitude.",
+          "choices": [
+            "1.0 V",
+            "5.0 V",
+            "10 V",
+            "25 V"
+          ],
+          "answer": "C",
+          "explanation": "|ε| = N|ΔΦ|/Δt = 50 × 0.020/0.10 = 10 V."
+        },
+        {
+          "id": "physics-u19-q29",
+          "type": "Numerical",
+          "difficulty": "Standard",
+          "question": "The same flux change occurs in a coil but takes twice as long. What happens to the induced emf magnitude?",
+          "choices": [
+            "It doubles",
+            "It halves",
+            "It becomes four times",
+            "It remains unchanged"
+          ],
+          "answer": "B",
+          "explanation": "Faraday's law makes emf inversely proportional to the time taken for the same flux change. Doubling time halves emf."
+        },
+        {
+          "id": "physics-u19-q30",
+          "type": "Numerical",
+          "difficulty": "Foundation",
+          "question": "If the number of turns in a coil is doubled while the rate of flux change per turn remains the same, the induced emf magnitude:",
+          "choices": [
+            "Doubles",
+            "Halves",
+            "Becomes four times",
+            "Does not change"
+          ],
+          "answer": "A",
+          "explanation": "The induced emf is proportional to the number of turns N for the same rate of change of flux per turn."
+        },
+        {
+          "id": "physics-u19-q31",
+          "type": "Application",
+          "difficulty": "Standard",
+          "question": "A north pole approaches the near face of a coil. To oppose the increasing flux, the near face of the coil becomes:",
+          "choices": [
+            "North",
+            "South",
+            "Neutral in all cases",
+            "Alternately north and south"
+          ],
+          "answer": "A",
+          "explanation": "The coil produces a north pole at its near face to repel the approaching north pole and oppose the increase in flux."
+        },
+        {
+          "id": "physics-u19-q32",
+          "type": "Application",
+          "difficulty": "Standard",
+          "question": "A north pole moves away from the near face of a coil. To oppose the decrease in flux, the near face becomes:",
+          "choices": [
+            "North",
+            "South",
+            "Neutral",
+            "It has no induced field"
+          ],
+          "answer": "B",
+          "explanation": "The near face becomes south and attracts the receding north pole, opposing the decrease in flux."
+        },
+        {
+          "id": "physics-u19-q33",
+          "type": "Concept",
+          "difficulty": "Foundation",
+          "question": "What does Lenz's law oppose?",
+          "choices": [
+            "The change in magnetic flux",
+            "The magnetic field in every situation",
+            "The resistance of the circuit",
+            "The motion of all charges"
+          ],
+          "answer": "A",
+          "explanation": "Lenz's law states that the induced magnetic effect opposes the change in flux that produces the induction."
+        },
+        {
+          "id": "physics-u19-q34",
+          "type": "Numerical",
+          "difficulty": "Foundation",
+          "question": "A straight rod moves parallel to a uniform magnetic field. For the usual motional-emf arrangement, what emf is induced along the rod?",
+          "choices": [
+            "Zero",
+            "BLv",
+            "2BLv",
+            "B/(Lv)"
+          ],
+          "answer": "A",
+          "explanation": "A rod moving parallel to B does not cut magnetic field lines in this arrangement, so the motional emf is zero."
+        },
+        {
+          "id": "physics-u19-q35",
+          "type": "Concept",
+          "difficulty": "Foundation",
+          "question": "Which hand rule is used to find the direction of induced current in a moving conductor?",
+          "choices": [
+            "Fleming's right-hand rule",
+            "Fleming's left-hand rule",
+            "Right-hand grip rule only",
+            "Newton's third law"
+          ],
+          "answer": "A",
+          "explanation": "Fleming's right-hand rule is the generator rule used for induced current direction."
+        },
+        {
+          "id": "physics-u19-q36",
+          "type": "Application",
+          "difficulty": "Standard",
+          "question": "Why does Lenz's law require an external agent to do work when a magnet is moved toward a coil?",
+          "choices": [
+            "The induced magnetic effect resists the change causing the induction",
+            "The induced current removes the magnet's mass",
+            "The coil creates energy without input",
+            "The magnetic field disappears completely"
+          ],
+          "answer": "A",
+          "explanation": "The induced effect opposes the flux change, so the external agent must do work; that work is transferred into electrical and other energy forms."
+        },
+        {
+          "id": "physics-u19-q37",
+          "type": "Application",
+          "difficulty": "Foundation",
+          "question": "Why do eddy currents heat a metal object?",
+          "choices": [
+            "The induced currents flow through the material's resistance",
+            "The metal becomes a permanent magnet",
+            "The magnetic field turns directly into sound",
+            "The conductor loses all its electrons"
+          ],
+          "answer": "A",
+          "explanation": "Eddy currents circulate through a conductor with finite resistance and produce Joule heating."
+        },
+        {
+          "id": "physics-u19-q38",
+          "type": "Application",
+          "difficulty": "Standard",
+          "question": "How does laminating a transformer core reduce eddy-current loss?",
+          "choices": [
+            "It breaks large current loops into smaller paths with greater resistance",
+            "It increases the thickness of one solid conducting path",
+            "It removes the magnetic field from the core",
+            "It reduces the number of turns in the coils"
+          ],
+          "answer": "A",
+          "explanation": "Thin insulated sheets interrupt large circulating-current paths and increase their resistance, reducing eddy currents."
+        },
+        {
+          "id": "physics-u19-q39",
+          "type": "Numerical",
+          "difficulty": "Standard",
+          "question": "An inductor of 2.0 H has its current changing at 3.0 A s⁻¹. What is the induced emf magnitude?",
+          "choices": [
+            "1.5 V",
+            "3.0 V",
+            "6.0 V",
+            "9.0 V"
+          ],
+          "answer": "C",
+          "explanation": "|ε| = L|dI/dt| = 2.0 × 3.0 = 6.0 V."
+        },
+        {
+          "id": "physics-u19-q40",
+          "type": "Numerical",
+          "difficulty": "Standard",
+          "question": "The current through an ideal inductor is doubled while its inductance remains constant. Its stored magnetic energy becomes:",
+          "choices": [
+            "Twice",
+            "Four times",
+            "Half",
+            "Unchanged"
+          ],
+          "answer": "B",
+          "explanation": "U = ½LI². Doubling I multiplies I² and therefore the stored energy by four."
+        },
+        {
+          "id": "physics-u19-q41",
+          "type": "Concept",
+          "difficulty": "Foundation",
+          "question": "One henry is the inductance that produces an induced emf of one volt when current changes at:",
+          "choices": [
+            "One ampere per second",
+            "One coulomb per second",
+            "One volt per second",
+            "One ohm per second"
+          ],
+          "answer": "A",
+          "explanation": "From |ε| = L|dI/dt|, 1 H produces 1 V for a current-change rate of 1 A s⁻¹."
+        },
+        {
+          "id": "physics-u19-q42",
+          "type": "Numerical",
+          "difficulty": "Challenge",
+          "question": "For a long air-core solenoid, inductance is proportional to N² when length and area are fixed. If the number of turns is doubled, inductance becomes:",
+          "choices": [
+            "Twice",
+            "Four times",
+            "Eight times",
+            "Half"
+          ],
+          "answer": "B",
+          "explanation": "L = μ₀N²A/l. Doubling N multiplies N² by four."
+        },
+        {
+          "id": "physics-u19-q43",
+          "type": "Concept",
+          "difficulty": "Foundation",
+          "question": "Which situation produces mutual induction?",
+          "choices": [
+            "A changing current in one coil induces emf in a nearby linked coil",
+            "A steady current flows in an isolated resistor",
+            "A coil is heated without a magnetic field",
+            "A magnet rests far from both coils"
+          ],
+          "answer": "A",
+          "explanation": "Mutual induction occurs when changing current in one coil changes flux linked with another coil, inducing emf there."
+        },
+        {
+          "id": "physics-u19-q44",
+          "type": "Numerical",
+          "difficulty": "Standard",
+          "question": "An ideal transformer has 100 primary turns and 500 secondary turns. If the primary voltage is 12 V, what is the secondary voltage?",
+          "choices": [
+            "2.4 V",
+            "12 V",
+            "60 V",
+            "240 V"
+          ],
+          "answer": "C",
+          "explanation": "Vs/Vp = Ns/Np = 500/100 = 5, so Vs = 5 × 12 = 60 V."
+        },
+        {
+          "id": "physics-u19-q45",
+          "type": "Concept",
+          "difficulty": "Standard",
+          "question": "For an ideal step-down transformer, how does the secondary current compare with the primary current?",
+          "choices": [
+            "It is greater",
+            "It is smaller",
+            "It is always zero",
+            "It is equal for every turns ratio"
+          ],
+          "answer": "A",
+          "explanation": "An ideal transformer conserves power. A lower secondary voltage requires a proportionally larger secondary current."
+        },
+        {
+          "id": "physics-u19-q46",
+          "type": "Concept",
+          "difficulty": "Foundation",
+          "question": "Why does a conventional transformer not continuously induce emf from steady DC after switching transients have ended?",
+          "choices": [
+            "The magnetic flux becomes constant",
+            "The primary coil has no resistance",
+            "The secondary coil has no turns",
+            "DC cannot produce a magnetic field"
+          ],
+          "answer": "A",
+          "explanation": "Steady DC produces steady flux after the switching transient. Without changing flux, there is no continuous induced secondary emf."
+        },
+        {
+          "id": "physics-u19-q47",
+          "type": "Application",
+          "difficulty": "Standard",
+          "question": "Which transformer loss is caused by resistance in the primary and secondary windings?",
+          "choices": [
+            "Copper loss",
+            "Hysteresis loss",
+            "Flux leakage",
+            "Eddy-current loss"
+          ],
+          "answer": "A",
+          "explanation": "Current through winding resistance produces I²R heating, commonly called copper loss."
+        },
+        {
+          "id": "physics-u19-q48",
+          "type": "Application",
+          "difficulty": "Standard",
+          "question": "Which core material property helps reduce transformer hysteresis loss?",
+          "choices": [
+            "A soft magnetic material with a narrow hysteresis loop",
+            "A material with high electrical resistance only",
+            "A material that cannot be magnetized",
+            "A material with a very wide hysteresis loop"
+          ],
+          "answer": "A",
+          "explanation": "Soft magnetic core materials with a narrow hysteresis loop require less energy per magnetization cycle."
+        },
+        {
+          "id": "physics-u19-q49",
+          "type": "Numerical",
+          "difficulty": "Standard",
+          "question": "A transformer takes 1,000 W input power and delivers 800 W output power. What is its efficiency?",
+          "choices": [
+            "20%",
+            "40%",
+            "80%",
+            "125%"
+          ],
+          "answer": "C",
+          "explanation": "η = (Pout/Pin) × 100% = (800/1,000) × 100% = 80%."
+        },
+        {
+          "id": "physics-u19-q50",
+          "type": "Numerical",
+          "difficulty": "Challenge",
+          "question": "Electric power of 100 kW is transmitted at 10 kV and then at 100 kV. For the same power, by what factor does the resistive line loss change if line resistance is unchanged?",
+          "choices": [
+            "It becomes 10 times larger",
+            "It becomes 10 times smaller",
+            "It becomes 100 times smaller",
+            "It remains unchanged"
+          ],
+          "answer": "C",
+          "explanation": "I = P/V. Raising voltage tenfold reduces current tenfold; since line loss is I²R, the loss becomes 1/100 of its former value."
+        },
+        {
+          "id": "physics-u19-q51",
+          "type": "Numerical",
+          "difficulty": "Standard",
+          "question": "An AC generator's rotation speed is doubled while N, B and A remain constant. Its peak emf becomes:",
+          "choices": [
+            "Half",
+            "Twice",
+            "Four times",
+            "Unchanged"
+          ],
+          "answer": "B",
+          "explanation": "E₀ = NBAω, so peak emf is directly proportional to angular speed."
+        },
+        {
+          "id": "physics-u19-q52",
+          "type": "Concept",
+          "difficulty": "Standard",
+          "question": "Why does the emf of a simple rotating-coil AC generator alternate?",
+          "choices": [
+            "The rate and direction of flux change reverse during rotation",
+            "The number of turns changes every half-turn",
+            "The magnetic field becomes permanently zero",
+            "The coil resistance changes sign"
+          ],
+          "answer": "A",
+          "explanation": "As the coil rotates, the rate of change of flux reverses direction every half rotation, so the induced emf changes sign."
+        },
+        {
+          "id": "physics-u19-q53",
+          "type": "Application",
+          "difficulty": "Foundation",
+          "question": "What is the purpose of slip rings in a simple AC generator?",
+          "choices": [
+            "To maintain electrical connection with the rotating coil",
+            "To reverse the current mechanically every half-turn",
+            "To stop the coil from rotating",
+            "To increase the magnetic field strength"
+          ],
+          "answer": "A",
+          "explanation": "Slip rings rotate with the coil and maintain contact with stationary brushes while allowing continuous rotation."
+        },
+        {
+          "id": "physics-u19-q54",
+          "type": "Application",
+          "difficulty": "Standard",
+          "question": "Why can an electric motor draw a large current just after starting?",
+          "choices": [
+            "Its back emf is initially very small",
+            "Its back emf is initially maximum",
+            "Its winding resistance becomes infinite",
+            "The supply voltage is automatically doubled"
+          ],
+          "answer": "A",
+          "explanation": "At startup the rotor is not yet turning, so back emf is small and little voltage is opposing the supply."
+        },
+        {
+          "id": "physics-u19-q55",
+          "type": "Application",
+          "difficulty": "Standard",
+          "question": "A motor is loaded more heavily and slows down. What usually happens to its back emf and current?",
+          "choices": [
+            "Back emf decreases and current increases",
+            "Back emf increases and current decreases",
+            "Both become zero",
+            "Both remain fixed regardless of speed"
+          ],
+          "answer": "A",
+          "explanation": "Lower speed produces smaller back emf. The reduced opposition to the supply causes the motor current to rise."
         }
       ]
     },
