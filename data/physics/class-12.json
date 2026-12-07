@@ -5014,6 +5014,156 @@
       ],
       "questions": [
         {
+          "id": "physics-u23-tb-1",
+          "type": "Textbook MCQ",
+          "difficulty": "Exercise Q1",
+          "question": "The voltage level typically associated with a 'low' state in digital electronics is:",
+          "choices": [
+            "−5 volts",
+            "0 volts",
+            "+5 volts",
+            "+10 volts"
+          ],
+          "answer": "B",
+          "explanation": "In common digital logic (e.g. TTL), the low state (logic 0) is about 0 V and the high state (logic 1) is about +5 V.",
+          "source": "Textbook exercise"
+        },
+        {
+          "id": "physics-u23-tb-2",
+          "type": "Textbook MCQ",
+          "difficulty": "Exercise Q2",
+          "question": "In binary representation, the correspondent of '0' in digital electronics is:",
+          "choices": [
+            "Low state",
+            "High state",
+            "Open circuit",
+            "Closed circuit"
+          ],
+          "answer": "A",
+          "explanation": "Binary 0 corresponds to the low voltage state and binary 1 to the high voltage state.",
+          "source": "Textbook exercise"
+        },
+        {
+          "id": "physics-u23-tb-3",
+          "type": "Textbook MCQ",
+          "difficulty": "Exercise Q3",
+          "question": "The primary purpose of a truth table in digital electronics is to:",
+          "choices": [
+            "Determine input voltage",
+            "Measure circuit resistance",
+            "Analyze output states based on input combinations",
+            "Calculate circuit power"
+          ],
+          "answer": "C",
+          "explanation": "A truth table lists the output of a logic circuit for every possible combination of inputs.",
+          "source": "Textbook exercise"
+        },
+        {
+          "id": "physics-u23-tb-4",
+          "type": "Textbook MCQ",
+          "difficulty": "Exercise Q4",
+          "question": "Which logic gate combination produces an output of '1' when at least one input is '1'?",
+          "choices": [
+            "AND",
+            "OR",
+            "XOR",
+            "NOT"
+          ],
+          "answer": "B",
+          "explanation": "An OR gate outputs 1 whenever one or more inputs are 1. XOR gives 0 when both inputs are 1, and AND needs all inputs 1.",
+          "source": "Textbook exercise"
+        },
+        {
+          "id": "physics-u23-tb-5",
+          "type": "Textbook MCQ",
+          "difficulty": "Exercise Q5",
+          "question": "In a circuit with a 2-input OR gate, the status of the lamp if either switch is closed is:",
+          "choices": [
+            "OFF",
+            "ON",
+            "Blinking",
+            "Flickering"
+          ],
+          "answer": "B",
+          "explanation": "An OR gate gives output 1 if either input is 1, so the lamp is ON.",
+          "source": "Textbook exercise"
+        },
+        {
+          "id": "physics-u23-tb-6",
+          "type": "Textbook MCQ",
+          "difficulty": "Exercise Q6",
+          "question": "The behavior of a 2-input AND gate, when both switches are closed, is that the lamp is:",
+          "choices": [
+            "OFF",
+            "ON",
+            "Blinking",
+            "Flickering"
+          ],
+          "answer": "B",
+          "explanation": "An AND gate gives output 1 only when both inputs are 1. With both switches closed the lamp is ON.",
+          "source": "Textbook exercise"
+        },
+        {
+          "id": "physics-u23-tb-7",
+          "type": "Textbook MCQ",
+          "difficulty": "Exercise Q7",
+          "question": "In a 3-input OR gate, if all inputs are '0', the output will be:",
+          "choices": [
+            "1",
+            "0",
+            "Undefined",
+            "Both A and B"
+          ],
+          "answer": "B",
+          "explanation": "An OR gate outputs 0 only when all of its inputs are 0.",
+          "source": "Textbook exercise"
+        },
+        {
+          "id": "physics-u23-tb-8",
+          "type": "Textbook MCQ",
+          "difficulty": "Exercise Q8",
+          "question": "If the input is '1', the output of a NOT gate will be:",
+          "choices": [
+            "1",
+            "0",
+            "Undefined",
+            "Both A and B"
+          ],
+          "answer": "B",
+          "explanation": "A NOT gate inverts its input, so 1 becomes 0.",
+          "source": "Textbook exercise"
+        },
+        {
+          "id": "physics-u23-tb-9",
+          "type": "Textbook MCQ",
+          "difficulty": "Exercise Q9",
+          "question": "In a 2-input XOR gate, when both inputs are '1', then the output will be:",
+          "choices": [
+            "1",
+            "0",
+            "Undefined",
+            "Both A and B"
+          ],
+          "answer": "B",
+          "explanation": "XOR gives 1 only when the inputs are different. With both inputs 1, the output is 0.",
+          "source": "Textbook exercise"
+        },
+        {
+          "id": "physics-u23-tb-10",
+          "type": "Textbook MCQ",
+          "difficulty": "Exercise Q10",
+          "question": "Which combination of gates is equivalent to an XOR gate?",
+          "choices": [
+            "AND + OR",
+            "NOT + NOR",
+            "OR + NAND",
+            "AND + NAND"
+          ],
+          "answer": "C",
+          "explanation": "A XOR B = (A OR B) AND (A NAND B). It is built from an OR gate and a NAND gate, whose outputs are combined by an AND gate.",
+          "source": "Textbook exercise"
+        },
+        {
           "id": "physics-u23-q1",
           "type": "Concept",
           "difficulty": "Foundation",
