@@ -361,7 +361,7 @@ function renderPhysics() {
       <div class="physics-card-actions"><button class="button button-secondary" data-physics-open="${chapter.id}">${hasDetailedExplanations ? "Read explanations" : "Open chapter"}</button><button class="text-button" data-physics-practice="${chapter.id}">Practice →</button></div>
     </article>`;
   }).join("");
-  root.innerHTML = `  <div class="page-heading"><div><p class="eyebrow">SINDH TEXTBOOK BOARD · CLASS XII</p><h1>Physics preparation</h1><p class="muted">Detailed explanations and expanded entrance-test MCQs, starting with Units 15–19.</p></div><button class="button button-secondary" data-physics-formulas>Formula library</button></div>
+  root.innerHTML = `  <div class="page-heading"><div><p class="eyebrow">SINDH TEXTBOOK BOARD · CLASS XII</p><h1>Physics preparation</h1><p class="muted">Concept-first lessons and entrance-test MCQ practice, starting with Units 15–19.</p></div><button class="button button-secondary" data-physics-formulas>Formula library</button></div>
     <section class="physics-stats">
       <article><span>Topics completed</span><strong>${progress.completed}<small> / ${progress.total}</small></strong><div class="progress-track"><span style="width:${progress.percent}%"></span></div></article>
       <article><span>Chapters available</span><strong>${chapters.length}</strong><small>Class XII · Units 15–19</small></article>
@@ -428,7 +428,7 @@ function renderPhysicsChapter(chapterId) {
     const topicId = physicsTopicId(chapter, index);
     const complete = state.completed.includes(topicId);
     const explanation = Array.isArray(topic.explanation)
-      ? `<div class="physics-explanation"><p class="eyebrow">DETAILED EXPLANATION</p>${topic.explanation.map((paragraph) => `<p>${escapeHtml(paragraph)}</p>`).join("")}</div>`
+      ? `<div class="physics-explanation"><p class="eyebrow">LEARN THE CONCEPT</p>${topic.explanation.map((paragraph) => `<p>${escapeHtml(paragraph)}</p>`).join("")}</div>`
       : `<div class="physics-explanation"><p>${escapeHtml(topic.body)}</p><ul>${topic.points.map((point) => `<li>${escapeHtml(point)}</li>`).join("")}</ul></div>`;
     return `<article class="note-entry physics-topic-card" id="${topicId}" data-physics-topic-card="${topicId}">
       <h2>${escapeHtml(topic.title)}</h2>${explanation}
@@ -441,7 +441,7 @@ function renderPhysicsChapter(chapterId) {
     <div class="physics-reader-layout">
       <aside class="reader-sidebar"><span class="chapter-number">UNIT ${chapter.unit}</span><h2>${escapeHtml(chapter.title)}</h2><div class="reader-progress-label"><span>Topics completed</span><strong data-physics-chapter-percent>${progress.percent}%</strong></div><div class="progress-track"><span data-physics-chapter-progress style="width:${progress.percent}%"></span></div><div class="reader-topic-list">${topicLinks}</div><button class="text-button physics-sidebar-formulas" data-physics-formulas>Open formula library →</button></aside>
       <div class="reader-main">
-        <header class="reader-main-header"><p class="eyebrow">CLASS XII PHYSICS · TEXTBOOK PAGES ${escapeHtml(chapter.pages)}</p><h1>${escapeHtml(chapter.title)}</h1><p>Read the chapter explanation, review the formulas, and then practice the questions.</p><div class="reader-topline"><span>${hasDetailedExplanations ? "Detailed explanations" : "Chapter overview"}</span><span>${chapter.topics.length} topics</span></div></header>
+        <header class="reader-main-header"><p class="eyebrow">CLASS XII PHYSICS · TEXTBOOK PAGES ${escapeHtml(chapter.pages)}</p><h1>${escapeHtml(chapter.title)}</h1><p>Start with the chapter introduction, follow the concepts in order, and use the examples to build the understanding needed for aptitude MCQs.</p><div class="reader-topline"><span>${hasDetailedExplanations ? "Detailed explanations" : "Chapter overview"}</span><span>${chapter.topics.length} topics</span></div></header>
         <div class="physics-topic-list">${topicCards}</div>
         ${chapter.revisionGuide ? `<section class="physics-revision-guide note-entry"><p class="eyebrow">COMPLETE REVISION · NED 2027 PREPARATION</p>${markdownToHtml(chapter.revisionGuide)}</section>` : ""}
         <section class="physics-chapter-formulas"><div class="section-heading"><div><p class="eyebrow">QUICK REFERENCE</p><h2>Key formulas</h2></div><button class="text-button" data-physics-formulas>All formulas →</button></div><div class="physics-formula-grid">${formulaCards}</div></section>
