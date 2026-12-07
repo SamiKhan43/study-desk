@@ -498,242 +498,191 @@ Algorithms
 2A. Short questions with answers (3 marks each)
 
 Priority A – Very important
+
 Q1. Define Big O notation and state its purpose. (model paper Q2-i, textbook exercise)
 
-
-                                                                                          Page 44 of 66
-Big O notation is a method used to describe the efficiency of an algorithm by measuring
-how its running time or memory usage grows as the input size increases.
-
-Purpose: (1) to compare algorithms, (2) to predict performance for large inputs, (3) to
-identify efficient and inefficient solutions.
+Big O notation describes how an algorithm's running time or memory requirement changes as the amount of input data increases. It is used to compare the efficiency of different algorithms. It also helps us understand how well an algorithm will perform when it has to process a large amount of data.
 
 Q2. Compare a trace table with stepwise reasoning. How does each method help us check an algorithm? (model paper Q2-i, other option)
 
+Both methods are used to check an algorithm, but they focus on different things.
 
-A trace table and stepwise reasoning are both used to check whether an algorithm works correctly, but they do it in different ways.
+| Trace table | Stepwise reasoning |
+|---|---|
+| Records the values of variables as the algorithm runs. | Checks the logic of the algorithm one step at a time. |
+| Uses columns to show variables, conditions and output. | Uses a written explanation to check why each step is correct. |
+| Helps find incorrect values and unexpected output. | Helps find mistakes in the order of steps or in the conditions. |
 
- Feature       Trace table                             Stepwise reasoning
-
- Meaning       A table used to record how variable     Checking the algorithm one stage at a
-               values change while the algorithm       time to make sure each step follows
-               runs                                    logically from the previous step
-
- Method        Write variable names as columns,        Read each instruction in order and
-               then record their values after each    check the conditions, decisions and
-               important step                          results
-
- Example       Recording Total as 0, 1, 2 and 3        Explaining why Total increases only
-               while counting passing marks            when a student's marks are 40 or more
-
- Main purpose  Shows exactly what values the          Explains why the steps and decisions
-               algorithm produces during a run        make sense
-
- Result        Helps find incorrect variable values   Helps find mistakes in the logic or
-               and unexpected output                  order of steps
-
-In short, a trace table shows what happens when an algorithm runs, while stepwise reasoning explains why its steps should work correctly.
-
+For example, a trace table can show how a counter changes from 0 to 1, 2 and 3. Stepwise reasoning explains why the counter increases only when a student's marks meet the passing requirement.
 
 Q3. Construct a trace table for the following code. (model paper Q2-x)
 
- numbers = [5, 10, 15, 20]
- for i in range(4):
-        print(numbers[i])
-
-
-
- Loop      List index (i)    number[i]
-
- 1         0                 5
-
- 2         1                 10
-
- 3         2                 15
-
- 4         3                 20
-
-
-Output printed: 5, 10, 15, 20 (each on a new line). The loop runs four times because
-range(4) gives i = 0, 1, 2, 3.
-
-
-
-                                                                                           Page 45 of 66
-Q4. A teacher has recorded the marks of five students: 35, 72, 40, 39 and 88. A student passes if they score 40 marks or more out of 100. Write an algorithm to count how many students passed the test. (model paper Q2-ii, textbook activity 1)
-
-**What the question asks:** Check each student's marks. If the marks are 40 or above, increase the pass counter by 1. At the end, display the number of students who passed.
-
-**Algorithm:**
-
- Step 1:      Start
- Step 2:      SET AllMarks = [35, 72, 40, 39, 88]
- Step 3:      SET PassCount = 0
- Step 4:      FOR EACH Mark IN AllMarks
- Step 5:          IF Mark >= 40 THEN
- Step 6:              SET PassCount = PassCount + 1
- Step 7:          END IF
- Step 8:      END FOR
- Step 9:      OUTPUT PassCount
- Step 10:     End
-
-**How it works:** PassCount starts at 0. The algorithm checks the marks one by one. It adds 1 only when a student's marks are at least 40. Notice that a student with exactly 40 marks also passes.
+```python
+numbers = [5, 10, 15, 20]
+for i in range(4):
+    print(numbers[i])
+```
 
 **Trace table:**
 
- Student   Marks   Marks >= 40?   PassCount
+| Loop number | Value of i | numbers[i] |
+|---:|---:|---:|
+| 1 | 0 | 5 |
+| 2 | 1 | 10 |
+| 3 | 2 | 15 |
+| 4 | 3 | 20 |
 
- Start     —       —              0
- 1         35      No             0
- 2         72      Yes            1
- 3         40      Yes            2
- 4         39      No             2
- 5         88      Yes            3
+**Output:** 5, 10, 15, 20 (each value is printed on a separate line).
+
+The loop runs four times because `range(4)` produces the values 0, 1, 2 and 3. In each turn, the value of `i` is used as the list index.
+
+Q4. A teacher has recorded the marks of five students: 35, 72, 40, 39 and 88. A student passes if they score 40 marks or more out of 100. Write an algorithm to count how many students passed the test. (model paper Q2-ii, textbook activity 1)
+
+**Algorithm:**
+
+```text
+Step 1:  START
+Step 2:  SET Marks = [35, 72, 40, 39, 88]
+Step 3:  SET PassCount = 0
+Step 4:  FOR EACH Mark IN Marks
+Step 5:      IF Mark >= 40 THEN
+Step 6:          SET PassCount = PassCount + 1
+Step 7:      END IF
+Step 8:  END FOR
+Step 9:  OUTPUT PassCount
+Step 10: END
+```
+
+**Explanation:** The algorithm checks each student's marks. If the marks are 40 or above, it increases `PassCount` by 1. The counter starts at 0 and the final count is displayed after all five students have been checked.
+
+**Trace table:**
+
+| Student | Marks | Marks >= 40? | PassCount |
+|---:|---:|---|---:|
+| Start | — | — | 0 |
+| 1 | 35 | No | 0 |
+| 2 | 72 | Yes | 1 |
+| 3 | 40 | Yes | 2 |
+| 4 | 39 | No | 2 |
+| 5 | 88 | Yes | 3 |
 
 **Output:** 3 students passed the test.
 
-**Explanation:** The passing marks are 72, 40 and 88. Therefore, the final value of PassCount is 3.
-
 Q5. What is a trace table? State its purpose and components. (textbook exercise)
 
-A trace table is a technique used to monitor how the values of variables change during the
-execution of an algorithm; it is a manual walkthrough or "paper execution".
+A trace table is a table used to record the values of variables while an algorithm is being executed step by step. It helps us follow the working of an algorithm and find logical errors. Its main components are columns for variables, input values, conditions and output. The values are updated in the table whenever the algorithm changes them.
 
-Purpose: dry running (acting as the computer line by line), debugging (finding logical
-errors where the algorithm runs but gives wrong output) and validation (confirming it
-does what it should).
+Q6. What are the two key aspects used to evaluate algorithm clarity? (textbook exercise)
 
-Components: line number, a column for every variable, input/output columns, and a
-condition-check column (IF, WHILE, FOR).
-
-
-
-
-                                                                                       Page 46 of 66
-Q6. What are the two key aspects used to evaluate algorithm clarity? (textbook
-exercise)
-
-Modularity and readability. Clarity means an algorithm is easy to read, understand and
-modify; a clear algorithm is easier to maintain, debug and extend.
+The two key aspects are **readability** and **modularity**. Readability means that the steps of an algorithm are written clearly and are easy to understand. Modularity means dividing a large algorithm into smaller parts, each performing a specific task. Both make an algorithm easier to understand, test and modify.
 
 Q7. Differentiate between O(1) and O(n) with examples. (textbook exercise)
 
-
- O(1) – constant time                           O(n) – linear time
-
- Time stays the same whatever the input         Time grows in proportion to input size;
- size                                           doubling the input roughly doubles the time
-
- Example: accessing the first element of an     Example: searching for a name in an unsorted
- array                                          list, checking each element until found or the
-                                                end
-
+| O(1) – Constant time | O(n) – Linear time |
+|---|---|
+| The number of steps remains constant as the input size increases. | The number of steps increases with the input size. |
+| Its running time does not depend on how many items are in the collection. | It may need to check each item in the collection. |
+| Example: accessing an array element using its index. | Example: searching for a name in an unsorted list. |
 
 Q8. Compare the retrieval principles of a stack and a queue. (textbook exercise)
 
-
- Stack                                        Queue
-
- Last-In, First-Out (LIFO)                    First-In, First-Out (FIFO)
-
- Add = PUSH, remove = POP, both at the        Add = ENQUEUE at the rear, remove =
- top                                          DEQUEUE from the front
-
- The last element added is removed first      The first element added is removed first
-
- Example: plates; undo/redo in text           Example: ticket-counter line; printer task
- editors                                      scheduling
-
-
+| Stack | Queue |
+|---|---|
+| Follows Last-In, First-Out (LIFO). | Follows First-In, First-Out (FIFO). |
+| The last item added is the first item removed. | The first item added is the first item removed. |
+| Items are added using PUSH and removed using POP, both at the top. | Items are added using ENQUEUE at the rear and removed using DEQUEUE from the front. |
+| Example: a stack of plates. | Example: people waiting in a ticket line. |
 
 Priority B – Important
+
 Q9. Define modularity. Why does it matter?
 
-Modularity means breaking an algorithm into smaller, independent parts such as
-functions, classes or modules. It makes the algorithm easier to understand, simplifies
-debugging, encourages reuse and reduces overall complexity. It is evaluated by the Single
-Responsibility Principle, coupling and abstraction.
+Modularity is the process of dividing a large algorithm or program into smaller, separate parts called modules. Each module performs a specific task. It makes a program easier to understand, test and debug. It also allows a module to be reused and changed without rewriting the whole program.
 
 Q10. What is the Single Responsibility Principle (SRP)?
 
-
-
-
-                                                                                           Page 47 of 66
-The Single Responsibility Principle states that each module or function should have one clear responsibility. For example, a function that calculates a student's average should perform the calculation, while another function can display the result. Keeping responsibilities separate makes a program easier to test, debug and update. A function that performs unrelated tasks becomes difficult to understand and maintain.
+The Single Responsibility Principle states that each function or module should perform one clearly defined task. For example, one function can calculate a student's average, while another function displays the result. This keeps the program organized and makes it easier to test, debug and maintain.
 
 Q11. How is readability of an algorithm evaluated?
 
-By (i) naming conventions (e.g. velocity = distance / time instead of v = d / t ), (ii)
-self-documentation (clear enough to explain itself), (iii) control-flow simplicity (avoid
-deep nesting and too many IF/SWITCH), and (iv) consistency (same indentation, spacing
-and naming style).
+The readability of an algorithm is judged by how easily a person can read and understand its steps. It can be improved by using meaningful variable names, clear instructions and proper indentation. The steps should follow a simple and consistent order. Short comments may also be added when an instruction needs explanation.
 
 Q12. What is a data structure? Name its two classes.
 
-A data structure is a systematic way of organizing and storing data so that it can be accessed, modified and processed efficiently. It helps arrange information according to the operations a program needs to perform. Data structures are broadly classified as **linear** and **non-linear**. Linear structures arrange items in a sequence, such as arrays, linked lists, stacks and queues. Non-linear structures organize data in relationships or hierarchies, such as trees and graphs.
+A data structure is a way of organizing and storing data so that it can be accessed and used easily. It helps a program manage information efficiently. Data structures are divided into two main classes: **linear** and **non-linear**. Arrays, linked lists, stacks and queues are linear structures, while trees and graphs are non-linear structures.
 
 Q13. Differentiate between linear and non-linear data structures.
 
-
- Linear                                         Non-linear
-
- Elements in a sequence, one after the other    Elements connected in hierarchical or
-                                                interconnected ways
-
- Clear "before and after" (next/previous)       An item can link to many others, forming
- relationship                                   layers, branches or networks
-
- Array, linked list, stack, queue               Tree, graph
-
+| Linear data structure | Non-linear data structure |
+|---|---|
+| Elements are arranged in a sequence, one after another. | Elements are arranged in a hierarchy or connected network. |
+| Each element generally has a previous and next position, except at the ends. | An element may be connected to more than one other element. |
+| Examples: array, linked list, stack and queue. | Examples: tree and graph. |
 
 Q14. Name and explain the basic operations on data structures.
 
-The basic operations are **insertion**, adding a new item; **deletion**, removing an item; **traversal**, visiting each item in a structure; **searching**, finding a required item; and **sorting**, arranging items in a particular order. These operations are used to manage data efficiently.
+The basic operations on data structures are:
+
+1. **Insertion:** Adding a new element to the data structure.
+2. **Deletion:** Removing an existing element.
+3. **Traversal:** Visiting each element one by one.
+4. **Searching:** Finding a particular element.
+5. **Sorting:** Arranging elements in a specific order, such as ascending or descending.
+
+These operations are used to store, find and manage data.
 
 Q15. What is short-circuiting?
 
-Short-circuiting is a method of evaluating logical expressions in which evaluation stops as soon as the final result is known. For example, in an AND expression, if the first condition is false, the remaining condition does not need to be checked. Similarly, in an OR expression, a true first condition makes further checking unnecessary. It saves time and avoids unnecessary operations.
+Short-circuiting is a method of evaluating a logical expression in which the remaining conditions are not checked once the final result is known. In an AND expression, if the first condition is false, the whole expression is false. In an OR expression, if the first condition is true, the whole expression is true. It avoids unnecessary condition checks.
 
 Q16. What are the key considerations for assessing algorithm efficiency?
 
-Algorithm efficiency is mainly measured in terms of **time complexity** and **space complexity**. Time complexity describes how the number of operations grows as the input size increases, while space complexity describes the memory required. Other useful considerations include the number of steps, conditions and repetitions. An efficient algorithm should use reasonable time and memory while still producing the correct result.
+The two main considerations are **time complexity** and **space complexity**. Time complexity describes how the number of operations increases when the input size increases. Space complexity describes how much memory an algorithm needs while running. An efficient algorithm should solve the problem correctly while using a reasonable amount of time and memory.
 
 Q17. Define a linked list. What is a node?
 
-
-
-
-                                                                                        Page 48 of 66
-A linked list stores data in a chain-like structure, not in one continuous block of memory. It
-is made of separate elements called nodes; each node has the data and a link (pointer)
-holding the address of the next node. The first node is the head; the last points to NULL.
-
+A linked list is a linear data structure in which elements are connected through links. Each element is called a **node**. A node contains two parts: the data and a link (pointer) to the next node. The first node is called the head, while the last node points to NULL, showing the end of the list.
 
 Priority C – Additional preparation
+
 Q18. Define tree, root and graph with examples.
 
-A **tree** is a non-linear data structure that organizes elements in a hierarchy. The **root** is the topmost node from which the other nodes branch. For example, a college organization chart may show the principal, departments and staff in a tree structure. A **graph** is a collection of vertices (nodes) connected by edges. It does not need to follow a hierarchy; a road map and a social network are common examples.
+A **tree** is a non-linear data structure in which data is arranged in a hierarchy of parent and child nodes. The **root** is the first or topmost node of a tree. For example, a school organization chart can be represented as a tree. A **graph** is a structure made up of vertices (nodes) connected by edges, such as locations connected by roads.
 
 Q19. State the three questions used to evaluate algorithm efficiency.
 
-The three questions are: **Does it scale?** This checks how performance changes when the input becomes larger. **What is the bottleneck?** This identifies the part of the algorithm that takes the most time or uses the most resources. **Is the cost worth it?** This considers whether the improvement in speed justifies extra complexity, development effort or memory use.
+The three questions are:
+
+1. **Does it scale?** This asks how the algorithm performs when the amount of input data increases.
+2. **What is the bottleneck?** This identifies the part of the algorithm that takes the most time or uses the most memory.
+3. **Is the cost worth it?** This checks whether the improvement in performance is worth the extra time, memory or complexity required.
 
 Q20. Compare the efficiency of linear, logarithmic and nested-loop repetition.
 
-A **linear loop O(n)** performs work proportional to the number of input items, so doubling the input roughly doubles the work. **Logarithmic repetition O(log n)** reduces the remaining problem at each step, as in binary search, and grows very slowly. **Nested loops O(n²)** may compare each item with many others; doubling the input can make the work about four times greater. The best choice depends on the problem and input size.
+| Type | Time complexity | Explanation |
+|---|---|---|
+| Linear repetition | O(n) | The number of operations increases in proportion to the input size. |
+| Logarithmic repetition | O(log n) | The problem is reduced at each step, so the number of operations grows slowly. |
+| Nested-loop repetition | O(n²) | One loop runs inside another, so the number of operations can grow rapidly. |
+
+For example, if the input size doubles, linear work roughly doubles, while quadratic work may become about four times greater. Binary search is a common example of logarithmic behaviour.
 
 Q21. How is data retrieved from an array?
 
-Data is retrieved from an array by using its index, which identifies the position of an element. In a zero-based index, the first item is at index 0 and the last item is at index n−1. The required element can be accessed directly without checking all earlier elements. For example, if `Array = [10, 20, 30]`, then `Array[2]` returns 30.
+Data is retrieved from an array by using the **index** of the required element. An index represents the position of an element in the array and usually starts from 0. For example, in `Numbers = [10, 20, 30]`, the statement `Numbers[2]` returns 30. An array allows direct access to an element through its index.
 
 Q22. Explain two ways to retrieve data from a linked list.
 
-Data can be retrieved by **position** or by **value (key)**. In both cases, traversal normally starts at the head node and follows each node's link until the required position or value is reached. Unlike an array, a linked list does not normally provide direct access by index, so earlier nodes must be visited first.
+Data can be retrieved from a linked list in two ways:
+
+1. **By position:** Start from the head node and follow the links until the required position is reached.
+2. **By value:** Start from the head node and check each node until the required value is found.
+
+In both methods, nodes are visited one by one because a linked list does not provide direct access to an element by index.
 
 Q23. Why is binary search not always the best searching method?
 
-Binary search requires the data to be sorted before searching, so arranging an unsorted list may require extra time. It is useful for large sorted collections because it repeatedly divides the search area in half. For a small or unsorted list, linear search is often simpler because it checks items one by one and does not require sorting. The suitable method depends on the data and the task.
+Binary search works only when the data is arranged in sorted order. If the data is not sorted, it may need to be sorted first, which takes extra time. For a small or unsorted list, linear search is often simpler because it checks each item one by one. Therefore, the best searching method depends on the size and arrangement of the data.
 
 2B. Long questions with answers (10 marks each)
 
