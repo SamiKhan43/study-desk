@@ -2193,6 +2193,156 @@
       ],
       "questions": [
         {
+          "id": "physics-u18-tb-1",
+          "type": "Textbook MCQ",
+          "difficulty": "Exercise Q1",
+          "question": "If we reverse the direction of electric current, then the direction of the magnetic field will be:",
+          "choices": [
+            "Same",
+            "Reversed",
+            "Tangent",
+            "Normal"
+          ],
+          "answer": "B",
+          "explanation": "The direction of the magnetic field around a conductor follows the current (right-hand rule). Reversing the current reverses the field.",
+          "source": "Textbook exercise"
+        },
+        {
+          "id": "physics-u18-tb-2",
+          "type": "Textbook MCQ",
+          "difficulty": "Exercise Q2",
+          "question": "An application of the magnetic field is:",
+          "choices": [
+            "Microwave oven",
+            "Magnetic levitation trains",
+            "Electrolysis",
+            "Plant photosynthesis"
+          ],
+          "answer": "B",
+          "explanation": "Maglev trains use magnetic forces to lift and propel the train without contact with the track.",
+          "source": "Textbook exercise"
+        },
+        {
+          "id": "physics-u18-tb-3",
+          "type": "Textbook MCQ",
+          "difficulty": "Exercise Q3",
+          "question": "The equation F = BIL can only be used if the magnetic field, the length of the conductor, and the electric current are:",
+          "choices": [
+            "At right angles to each other",
+            "In the same direction",
+            "Anti-parallel to each other",
+            "Anti-perpendicular to each other"
+          ],
+          "answer": "A",
+          "explanation": "The general force is F = BIL sin θ. It reduces to F = BIL only when the conductor is perpendicular to the field (θ = 90°).",
+          "source": "Textbook exercise"
+        },
+        {
+          "id": "physics-u18-tb-4",
+          "type": "Textbook MCQ",
+          "difficulty": "Exercise Q4",
+          "question": "The charge on a particle is doubled and its velocity remains the same. The magnetic force on the particle will be:",
+          "choices": [
+            "Doubled",
+            "Halved",
+            "The same",
+            "Quadrupled"
+          ],
+          "answer": "A",
+          "explanation": "F = qvB sin θ is directly proportional to q, so doubling the charge doubles the force.",
+          "source": "Textbook exercise"
+        },
+        {
+          "id": "physics-u18-tb-5",
+          "type": "Textbook MCQ",
+          "difficulty": "Exercise Q5",
+          "question": "The strength of the magnetic field of a solenoid can be increased by:",
+          "choices": [
+            "Increasing the number of turns",
+            "Decreasing the number of turns",
+            "Increasing the current through the solenoid",
+            "Inserting a ferromagnetic core (e.g., iron) into the solenoid"
+          ],
+          "answer": "A",
+          "explanation": "Inside a solenoid B = μnI. More turns per unit length (n), more current (I), or a ferromagnetic core (larger μ) all strengthen the field, so options (a), (c) and (d) are all correct; fewer turns weakens it. No answer key is printed in the book, so (a) is keyed.",
+          "source": "Textbook exercise"
+        },
+        {
+          "id": "physics-u18-tb-6",
+          "type": "Textbook MCQ",
+          "difficulty": "Exercise Q6",
+          "question": "The magnetic field inside a long solenoid is:",
+          "choices": [
+            "Equal to zero",
+            "Uniform",
+            "Decreasing as we go away from the centre to the surface",
+            "Increasing as we go towards the surface"
+          ],
+          "answer": "B",
+          "explanation": "Inside a long solenoid, away from its ends, the field is uniform and parallel to the axis.",
+          "source": "Textbook exercise"
+        },
+        {
+          "id": "physics-u18-tb-7",
+          "type": "Textbook MCQ",
+          "difficulty": "Exercise Q7",
+          "question": "The force between two current-carrying conductors arises due to:",
+          "choices": [
+            "Magnetic effect of current",
+            "Polarization",
+            "Electromagnetic induction",
+            "Electrostatic interaction"
+          ],
+          "answer": "A",
+          "explanation": "Each current produces a magnetic field and the other conductor experiences a magnetic force in that field.",
+          "source": "Textbook exercise"
+        },
+        {
+          "id": "physics-u18-tb-8",
+          "type": "Textbook MCQ",
+          "difficulty": "Exercise Q8",
+          "question": "To measure a higher voltage, what should you do with the voltmeter's internal resistance?",
+          "choices": [
+            "Increase it",
+            "Decrease it",
+            "Keep it the same",
+            "It doesn't affect the measurement"
+          ],
+          "answer": "A",
+          "explanation": "A voltmeter is a galvanometer with a large resistance in series. Increasing that series resistance extends its range to higher voltages.",
+          "source": "Textbook exercise"
+        },
+        {
+          "id": "physics-u18-tb-9",
+          "type": "Textbook MCQ",
+          "difficulty": "Exercise Q9",
+          "question": "A proton moves perpendicular to a uniform magnetic field. What is the direction of the force experienced by the proton?",
+          "choices": [
+            "Parallel to the magnetic field",
+            "In the direction of the proton's velocity",
+            "Perpendicular to the magnetic field and the proton's velocity",
+            "Opposite to the direction of the proton's velocity"
+          ],
+          "answer": "C",
+          "explanation": "The magnetic force F = qv × B is perpendicular to both v and B.",
+          "source": "Textbook exercise"
+        },
+        {
+          "id": "physics-u18-tb-10",
+          "type": "Textbook MCQ",
+          "difficulty": "Exercise Q10",
+          "question": "An electron moves parallel to a uniform magnetic field. What is the magnitude of the force experienced by the electron?",
+          "choices": [
+            "Maximum, since the electron is moving in the same direction as the field",
+            "Minimum, since the electron is moving perpendicular to the field",
+            "Zero, since the electron is moving parallel to the field",
+            "Depends on the speed of the electron"
+          ],
+          "answer": "C",
+          "explanation": "F = qvB sin θ. For motion parallel to the field θ = 0°, so sin θ = 0 and F = 0 whatever the speed.",
+          "source": "Textbook exercise"
+        },
+        {
           "id": "physics-u18-q1",
           "type": "Concept",
           "difficulty": "Foundation",
