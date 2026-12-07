@@ -508,26 +508,31 @@ how its running time or memory usage grows as the input size increases.
 Purpose: (1) to compare algorithms, (2) to predict performance for large inputs, (3) to
 identify efficient and inefficient solutions.
 
-Q2. Compare trace table and stepwise reasoning. (model paper Q2-i, other option)
+Q2. Compare a trace table with stepwise reasoning. How does each method help us check an algorithm? (model paper Q2-i, other option)
 
+
+A trace table and stepwise reasoning are both used to check whether an algorithm works correctly, but they do it in different ways.
 
  Feature       Trace table                             Stepwise reasoning
 
- Meaning       A "paper execution" (manual             Breaking the algorithm into logical
-               walkthrough) that records how           sections and verifying its "state" at
-               variable values change                  each stage (logic verification)
+ Meaning       A table used to record how variable     Checking the algorithm one stage at a
+               values change while the algorithm       time to make sure each step follows
+               runs                                    logically from the previous step
 
- Method        Uses a table with a column for each     Uses careful logical thinking, no table
-               variable, input/output and condition
-               checks
+ Method        Write variable names as columns,        Read each instruction in order and
+               then record their values after each    check the conditions, decisions and
+               important step                          results
 
- Best for      Small algorithm blocks, complex loops   Large systems, architectural logic and
-               and beginners                           abstract proofs
+ Example       Recording Total as 0, 1, 2 and 3        Explaining why Total increases only
+               while counting passing marks            when a student's marks are 40 or more
 
- Effort        High (tedious for 1,000 iterations)     Moderate (needs logical deduction)
+ Main purpose  Shows exactly what values the          Explains why the steps and decisions
+               algorithm produces during a run        make sense
 
- Goal          Catching syntax and arithmetic errors   Catching conceptual and structural
-                                                       flaws
+ Result        Helps find incorrect variable values   Helps find mistakes in the logic or
+               and unexpected output                  order of steps
+
+In short, a trace table shows what happens when an algorithm runs, while stepwise reasoning explains why its steps should work correctly.
 
 
 Q3. Construct a trace table for the following code. (model paper Q2-x)
@@ -555,40 +560,39 @@ range(4) gives i = 0, 1, 2, 3.
 
 
                                                                                            Page 45 of 66
-Q4. Write an algorithm that counts the students who pass a class test (pass marks ≥ 40
-out of 100). (model paper Q2-ii, textbook activity 1)
+Q4. A teacher has recorded the marks of five students: 35, 72, 40, 39 and 88. A student passes if they score 40 marks or more out of 100. Write an algorithm to count how many students passed the test. (model paper Q2-ii, textbook activity 1)
+
+**What the question asks:** Check each student's marks. If the marks are 40 or above, increase the pass counter by 1. At the end, display the number of students who passed.
+
+**Algorithm:**
 
  Step 1:      Start
- Step 2:      SET Total = 0
- Step 3:      SET AllMarks = [35, 72, 40, 39, 88]
- Step 4:      FOR EACH marks FROM AllMarks DO
- Step 5:          IF marks >= 40 THEN
- Step 6:              SET Total = Total + 1
+ Step 2:      SET AllMarks = [35, 72, 40, 39, 88]
+ Step 3:      SET PassCount = 0
+ Step 4:      FOR EACH Mark IN AllMarks
+ Step 5:          IF Mark >= 40 THEN
+ Step 6:              SET PassCount = PassCount + 1
  Step 7:          END IF
- Step 8:      END FOR EACH
- Step 9: Print Total
- Step 10: End
+ Step 8:      END FOR
+ Step 9:      OUTPUT PassCount
+ Step 10:     End
 
+**How it works:** PassCount starts at 0. The algorithm checks the marks one by one. It adds 1 only when a student's marks are at least 40. Notice that a student with exactly 40 marks also passes.
 
-Trace for the sample data (activity 2):
+**Trace table:**
 
+ Student   Marks   Marks >= 40?   PassCount
 
- Step    marks    Condition (marks >= 40)   Total
+ Start     —       —              0
+ 1         35      No             0
+ 2         72      Yes            1
+ 3         40      Yes            2
+ 4         39      No             2
+ 5         88      Yes            3
 
- 2                                          0
+**Output:** 3 students passed the test.
 
- 4–5     35       False                     0
-
- 4–6     72       True                      1
-
- 4–6     40       True                      2
-
- 4–5     39       False                     2
-
- 4–6     88       True                      3
-
-
-Output: 3 students passed. (Follows the textbook's soldier-height example in style.)
+**Explanation:** The passing marks are 72, 40 and 88. Therefore, the final value of PassCount is 3.
 
 Q5. What is a trace table? State its purpose and components. (textbook exercise)
 
