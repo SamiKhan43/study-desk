@@ -1479,6 +1479,156 @@
       ],
       "questions": [
         {
+          "id": "physics-u17-tb-1",
+          "type": "Textbook MCQ",
+          "difficulty": "Exercise Q1",
+          "question": "A frictionless heat engine can be 100% efficient only if its exhaust temperature is:",
+          "choices": [
+            "0°C",
+            "Equal to its input temperature",
+            "0 K",
+            "Half of its input temperature"
+          ],
+          "answer": "C",
+          "explanation": "Efficiency = 1 − T₂/T₁. For 100% efficiency T₂ must be 0 K.",
+          "source": "Textbook exercise"
+        },
+        {
+          "id": "physics-u17-tb-2",
+          "type": "Textbook MCQ",
+          "difficulty": "Exercise Q2",
+          "question": "A refrigerator is running with its door open. The temperature of the room will:",
+          "choices": [
+            "Rise",
+            "Fall",
+            "Remain the same",
+            "Rise or fall depending on the area of the room"
+          ],
+          "answer": "A",
+          "explanation": "The refrigerator moves heat from its interior to the room, and the electrical work it consumes is also released as heat. The room gets a net heat input and warms up.",
+          "source": "Textbook exercise"
+        },
+        {
+          "id": "physics-u17-tb-3",
+          "type": "Textbook MCQ",
+          "difficulty": "Exercise Q3",
+          "question": "Which device is not used in a diesel engine?",
+          "choices": [
+            "Outlet valve",
+            "Piston",
+            "Sparking plug",
+            "Injector"
+          ],
+          "answer": "C",
+          "explanation": "A diesel engine ignites the fuel by the heat of compressed air, so it uses a fuel injector, not a spark plug.",
+          "source": "Textbook exercise"
+        },
+        {
+          "id": "physics-u17-tb-4",
+          "type": "Textbook MCQ",
+          "difficulty": "Exercise Q4",
+          "question": "Which one of the following processes is irreversible?",
+          "choices": [
+            "Slow compression of an elastic spring",
+            "Slow evaporation of a substance in an isolated vessel",
+            "Slow compression of a gas",
+            "A chemical explosion"
+          ],
+          "answer": "D",
+          "explanation": "An explosion is rapid and uncontrolled and cannot be undone by a small change in conditions. Slow, quasi-static processes can be reversible.",
+          "source": "Textbook exercise"
+        },
+        {
+          "id": "physics-u17-tb-5",
+          "type": "Textbook MCQ",
+          "difficulty": "Exercise Q5",
+          "question": "According to the 2nd law of thermodynamics, 100% conversion of heat into mechanical work is:",
+          "choices": [
+            "Possible",
+            "Possible, if the conditions are ideal",
+            "Not possible",
+            "Possible, if the process is adiabatic"
+          ],
+          "answer": "C",
+          "explanation": "The Kelvin–Planck statement says no heat engine operating in a cycle can convert all the heat absorbed into work.",
+          "source": "Textbook exercise"
+        },
+        {
+          "id": "physics-u17-tb-6",
+          "type": "Textbook MCQ",
+          "difficulty": "Exercise Q6",
+          "question": "The change in entropy is given by:",
+          "choices": [
+            "ΔS = ΔQ/T",
+            "ΔS = ΔQ·T",
+            "ΔS = ΔU/T",
+            "ΔS = ΔW/T"
+          ],
+          "answer": "A",
+          "explanation": "For heat ΔQ exchanged reversibly at absolute temperature T, ΔS = ΔQ/T.",
+          "source": "Textbook exercise"
+        },
+        {
+          "id": "physics-u17-tb-7",
+          "type": "Textbook MCQ",
+          "difficulty": "Exercise Q7",
+          "question": "The net change in entropy of a system in a natural process is:",
+          "choices": [
+            "Positive",
+            "Negative",
+            "Zero",
+            "Infinite"
+          ],
+          "answer": "A",
+          "explanation": "In natural (irreversible) processes the total entropy increases.",
+          "source": "Textbook exercise"
+        },
+        {
+          "id": "physics-u17-tb-8",
+          "type": "Textbook MCQ",
+          "difficulty": "Exercise Q8",
+          "question": "The efficiency of a diesel engine is:",
+          "choices": [
+            "Greater than a petrol engine",
+            "Less than a petrol engine",
+            "Equal to a petrol engine",
+            "Both have efficiency 1"
+          ],
+          "answer": "A",
+          "explanation": "A diesel engine works at a much higher compression ratio, so it is more efficient than a petrol engine.",
+          "source": "Textbook exercise"
+        },
+        {
+          "id": "physics-u17-tb-9",
+          "type": "Textbook MCQ",
+          "difficulty": "Exercise Q9",
+          "question": "The second law of thermodynamics states that:",
+          "choices": [
+            "Energy can't be converted.",
+            "Entropy decreases over time.",
+            "Heat flows from cold to hot.",
+            "Entropy increases over time."
+          ],
+          "answer": "D",
+          "explanation": "In terms of entropy, the second law says the entropy of an isolated system never decreases and increases in natural processes.",
+          "source": "Textbook exercise"
+        },
+        {
+          "id": "physics-u17-tb-10",
+          "type": "Textbook MCQ",
+          "difficulty": "Exercise Q10",
+          "question": "The process that violates the 2nd law of thermodynamics is:",
+          "choices": [
+            "Refrigerator cooling",
+            "Heat engine working",
+            "Gases mixing",
+            "Heat flowing from cold to hot"
+          ],
+          "answer": "D",
+          "explanation": "Clausius statement: heat cannot flow spontaneously from a colder body to a hotter body. A refrigerator needs work input, so it does not violate the law.",
+          "source": "Textbook exercise"
+        },
+        {
           "id": "physics-u17-q1",
           "type": "Concept",
           "difficulty": "Foundation",
