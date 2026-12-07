@@ -278,8 +278,8 @@ function renderAptitude() {
     <article class="aptitude-category-card">
       <div class="library-card-head"><span class="chapter-number">UNIT ${chapter.unit}</span><span class="card-progress">${chapter.questions.length} MCQs</span></div>
       <h2>${escapeHtml(chapter.title)}</h2>
-      <p class="muted">Physics entry-test questions for this chapter.</p>
-      <div class="aptitude-card-actions"><button class="button button-secondary" data-aptitude-physics-chapter="${chapter.id}">Practice chapter</button></div>
+      <p class="muted">Physics entry-test questions for this unit.</p>
+      <div class="aptitude-card-actions"><button class="button button-secondary" data-aptitude-physics-chapter="${chapter.id}">Practice unit</button></div>
     </article>`).join("");
   const cards = categories.map((category) => {
     const questions = data.aptitudeMcqs.filter((question) => question.category === category);
@@ -290,16 +290,16 @@ function renderAptitude() {
       <div class="aptitude-card-actions"><button class="button button-secondary" data-aptitude-practice="${escapeHtml(category)}">Practice</button><button class="text-button" data-aptitude-test="${escapeHtml(category)}">Timed test →</button></div>
     </article>`;
   }).join("");
-  root.innerHTML = `<div class="page-heading"><div><p class="eyebrow">CLASS 12 ENTRY TEST</p><h1>Aptitude preparation</h1><p class="muted">Computer Science MCQs, Physics chapter practice, then question review.</p></div></div>
-    <section class="aptitude-source-row"><div><p class="eyebrow">COMPUTER SCIENCE · ENTRY TEST</p><h2>${data.aptitudeMcqs.length} questions available</h2><p>Six unit banks and the original 40-question mixed test. Questions, options and answers are taken from the supplied file. <a class="source-link" href="./data/source/aptitude-mcq-bank.md" target="_blank" rel="noreferrer">Open source bank ↗</a></p></div><label class="aptitude-duration-label" for="aptitude-duration">Test timer<select id="aptitude-duration" class="select-control"><option value="20">20 minutes</option><option value="40" selected>40 minutes</option><option value="60">60 minutes</option></select></label></section>
-    <div class="section-heading aptitude-heading"><div><p class="eyebrow">COMPUTER SCIENCE · MCQS</p><h2>Computer Science by chapter</h2><p class="muted">${data.aptitudeMcqs.length} questions</p></div><button class="button button-primary" data-aptitude-practice="all">Practice all ${data.aptitudeMcqs.length} <span>→</span></button></div>
+  root.innerHTML = `<div class="page-heading"><div><p class="eyebrow">CLASS 12 ENTRY TEST</p><h1>Aptitude preparation</h1><p class="muted">Choose Computer Science or Physics. Computer Science has unit practice and timed tests; Physics has practice by unit.</p></div></div>
+    <section class="aptitude-source-row"><div><p class="eyebrow">COMPUTER SCIENCE · CLASS 12</p><h2>Computer Science question bank</h2><p>Six unit banks and one 40-question mixed test. Use the timer for timed tests; practice sessions are untimed. <a class="source-link" href="./data/source/aptitude-mcq-bank.md" target="_blank" rel="noreferrer">Open source bank ↗</a></p></div><label class="aptitude-duration-label" for="aptitude-duration">Timed CS test length<select id="aptitude-duration" class="select-control"><option value="20">20 minutes</option><option value="40" selected>40 minutes</option><option value="60">60 minutes</option></select></label></section>
+    <div class="section-heading aptitude-heading"><div><p class="eyebrow">COMPUTER SCIENCE · PRACTICE &amp; TESTS</p><h2>Computer Science by unit</h2><p class="muted">${data.aptitudeMcqs.length} questions · practice a unit or take a timed test</p></div><button class="button button-primary" data-aptitude-practice="all">Practice all ${data.aptitudeMcqs.length} <span>→</span></button></div>
     <div class="aptitude-category-grid">${cards}</div>
-    <section class="class11-note"><span class="missing-icon">11</span><div><strong>Class 11 bank not found in the current files</strong><p>The available entry-test bank is labeled Class 12. Add the Class 11 MCQ file when ready and it can appear alongside these categories.</p></div></section>
+    <section class="class11-note"><span class="missing-icon">11</span><div><strong>Class 11 Computer Science bank not included</strong><p>The supplied Computer Science bank contains Class 12 questions. Physics practice is available in the separate section below.</p></div></section>
     <section class="aptitude-physics-section">
-      <div class="section-heading"><div><p class="eyebrow">PHYSICS · ENTRY-TEST MCQS</p><h2>Physics by chapter</h2><p class="muted">${physicsMcqs().length} questions across ${physicsChapters().length} chapters</p></div><button class="button button-primary" data-aptitude-physics-all>Practice all Physics →</button></div>
+      <div class="section-heading"><div><p class="eyebrow">PHYSICS · PRACTICE</p><h2>Physics by unit</h2><p class="muted">${physicsMcqs().length} questions across ${physicsChapters().length} units · untimed practice</p></div><button class="button button-primary" data-aptitude-physics-all>Practice all Physics →</button></div>
       <div class="aptitude-category-grid">${physicsCards || '<div class="empty-state">No Physics chapters are available yet.</div>'}</div>
     </section>
-    <section class="aptitude-review"><div class="section-heading"><div><p class="eyebrow">REVIEW MODE</p><h2>Incorrect, bookmarked &amp; unanswered</h2><p class="muted">Computer Science aptitude questions</p></div></div><div class="mode-grid">
+    <section class="aptitude-review"><div class="section-heading"><div><p class="eyebrow">COMPUTER SCIENCE · REVIEW</p><h2>Incorrect, bookmarked &amp; unanswered</h2><p class="muted">These review counts apply to Computer Science aptitude questions.</p></div></div><div class="mode-grid">
       <button class="mode-card" data-aptitude-review="incorrect"><span>01</span><strong>Incorrect</strong><small>Retry questions answered incorrectly.</small><b>${incorrectQuestionIds("aptitude").length} to review →</b></button>
       <button class="mode-card" data-aptitude-review="bookmarked"><span>02</span><strong>Bookmarked</strong><small>Return to saved entry-test questions.</small><b>${bookmarkMcqCount("aptitude")} saved →</b></button>
       <button class="mode-card" data-aptitude-review="unanswered"><span>03</span><strong>Unanswered</strong><small>Try questions with no recorded attempt.</small><b>${unansweredQuestionCount("aptitude")} to try →</b></button>
