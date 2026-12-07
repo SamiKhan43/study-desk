@@ -1,4 +1,4 @@
-import { loadStudyContent } from "./content.js";
+import { loadStudyContent, markdownToHtml } from "./content.js";
 import { loadState, saveState } from "./storage.js";
 
 const root = document.querySelector("#view-content");
@@ -443,6 +443,7 @@ function renderPhysicsChapter(chapterId) {
       <div class="reader-main">
         <header class="reader-main-header"><p class="eyebrow">CLASS XII PHYSICS · TEXTBOOK PAGES ${escapeHtml(chapter.pages)}</p><h1>${escapeHtml(chapter.title)}</h1><p>Read the chapter explanation, review the formulas, and then practice the questions.</p><div class="reader-topline"><span>${hasDetailedExplanations ? "Detailed explanations" : "Chapter overview"}</span><span>${chapter.topics.length} topics</span></div></header>
         <div class="physics-topic-list">${topicCards}</div>
+        ${chapter.revisionGuide ? `<section class="physics-revision-guide note-entry"><p class="eyebrow">COMPLETE REVISION · NED 2027 PREPARATION</p>${markdownToHtml(chapter.revisionGuide)}</section>` : ""}
         <section class="physics-chapter-formulas"><div class="section-heading"><div><p class="eyebrow">QUICK REFERENCE</p><h2>Key formulas</h2></div><button class="text-button" data-physics-formulas>All formulas →</button></div><div class="physics-formula-grid">${formulaCards}</div></section>
       </div>
     </div>`;
