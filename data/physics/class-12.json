@@ -819,6 +819,156 @@
       ],
       "questions": [
         {
+          "id": "physics-u16-tb-1",
+          "type": "Textbook MCQ",
+          "difficulty": "Exercise Q1",
+          "question": "What type of process occurs when a system exchanges both heat and work with its surroundings, and there is no change in internal energy?",
+          "choices": [
+            "Isothermal process",
+            "Adiabatic process",
+            "Isobaric process",
+            "Isochoric process"
+          ],
+          "answer": "A",
+          "explanation": "In an isothermal process the temperature is constant, so for an ideal gas ΔU = 0. Then Q = W: heat and work are exchanged but the internal energy does not change.",
+          "source": "Textbook exercise"
+        },
+        {
+          "id": "physics-u16-tb-2",
+          "type": "Textbook MCQ",
+          "difficulty": "Exercise Q2",
+          "question": "During an isobaric process, what remains constant?",
+          "choices": [
+            "Temperature",
+            "Pressure",
+            "Volume",
+            "Internal energy"
+          ],
+          "answer": "B",
+          "explanation": "'Iso-baric' means constant pressure.",
+          "source": "Textbook exercise"
+        },
+        {
+          "id": "physics-u16-tb-3",
+          "type": "Textbook MCQ",
+          "difficulty": "Exercise Q3",
+          "question": "In which thermodynamic process does a system exchange heat with its surroundings but undergo no change in temperature?",
+          "choices": [
+            "Isothermal process",
+            "Adiabatic process",
+            "Isobaric process",
+            "Isochoric process"
+          ],
+          "answer": "A",
+          "explanation": "An isothermal process takes place at constant temperature. Heat flows in or out while the temperature stays fixed.",
+          "source": "Textbook exercise"
+        },
+        {
+          "id": "physics-u16-tb-4",
+          "type": "Textbook MCQ",
+          "difficulty": "Exercise Q4",
+          "question": "What is the characteristic of an adiabatic process?",
+          "choices": [
+            "Constant pressure",
+            "No heat exchange with the surroundings",
+            "Constant temperature",
+            "Constant volume"
+          ],
+          "answer": "B",
+          "explanation": "In an adiabatic process Q = 0: no heat enters or leaves the system.",
+          "source": "Textbook exercise"
+        },
+        {
+          "id": "physics-u16-tb-5",
+          "type": "Textbook MCQ",
+          "difficulty": "Exercise Q5",
+          "question": "In an isochoric process, what is the primary feature?",
+          "choices": [
+            "Constant temperature",
+            "No work done",
+            "Constant volume",
+            "No heat exchange"
+          ],
+          "answer": "C",
+          "explanation": "'Iso-choric' means constant volume. (No work is done as a consequence, since W = PΔV = 0, but constant volume is the defining feature.)",
+          "source": "Textbook exercise"
+        },
+        {
+          "id": "physics-u16-tb-6",
+          "type": "Textbook MCQ",
+          "difficulty": "Exercise Q6",
+          "question": "What is internal energy in a thermodynamic system?",
+          "choices": [
+            "The energy associated with motion",
+            "The energy associated with the system's position",
+            "The sum of kinetic and potential energy",
+            "The total energy contained within the system"
+          ],
+          "answer": "C",
+          "explanation": "Internal energy U is the sum of the kinetic and potential energies of the molecules of the system. It does not include the kinetic or potential energy of the system as a whole.",
+          "source": "Textbook exercise"
+        },
+        {
+          "id": "physics-u16-tb-7",
+          "type": "Textbook MCQ",
+          "difficulty": "Exercise Q7",
+          "question": "How is the change in internal energy (ΔU) defined in terms of heat (ΔQ) and work (ΔW)?",
+          "choices": [
+            "ΔU = ΔQ + ΔW",
+            "ΔU = ΔQ − ΔW",
+            "ΔU = ΔQ × ΔW",
+            "ΔU = ΔQ / ΔW"
+          ],
+          "answer": "B",
+          "explanation": "First law of thermodynamics: ΔU = ΔQ − ΔW, where ΔQ is heat added to the system and ΔW is work done by the system.",
+          "source": "Textbook exercise"
+        },
+        {
+          "id": "physics-u16-tb-8",
+          "type": "Textbook MCQ",
+          "difficulty": "Exercise Q8",
+          "question": "What is the internal energy of an ideal gas related to?",
+          "choices": [
+            "Temperature only",
+            "Pressure only",
+            "Volume only",
+            "Temperature, pressure, and volume"
+          ],
+          "answer": "A",
+          "explanation": "Molecules of an ideal gas have no intermolecular forces, so there is no potential energy. Internal energy is the total molecular kinetic energy and depends on temperature alone.",
+          "source": "Textbook exercise"
+        },
+        {
+          "id": "physics-u16-tb-9",
+          "type": "Textbook MCQ",
+          "difficulty": "Exercise Q9",
+          "question": "During an adiabatic process, what happens to the internal energy of the system?",
+          "choices": [
+            "Increases",
+            "Decreases",
+            "Remains constant",
+            "Depends on the specific heat"
+          ],
+          "answer": "D",
+          "explanation": "With Q = 0 the first law gives ΔU = −W. Internal energy falls when the gas expands and rises when it is compressed, so being adiabatic does not by itself fix the direction. For an ideal gas ΔU = nC_vΔT, so it depends on C_v and the temperature change. (None of the printed options is fully precise; this is the least wrong.)",
+          "source": "Textbook exercise"
+        },
+        {
+          "id": "physics-u16-tb-10",
+          "type": "Textbook MCQ",
+          "difficulty": "Exercise Q10",
+          "question": "What is the equation for the internal energy change of a system in an isochoric process?",
+          "choices": [
+            "ΔU = ΔQ + ΔW",
+            "ΔU = ΔQ − ΔW",
+            "ΔU = ΔQ × ΔW",
+            "ΔU = ΔQ / ΔW"
+          ],
+          "answer": "B",
+          "explanation": "The first law is ΔU = ΔQ − ΔW. In an isochoric process the volume is constant, so ΔW = 0 and ΔU = ΔQ.",
+          "source": "Textbook exercise"
+        },
+        {
           "id": "physics-u16-q1",
           "type": "Concept",
           "difficulty": "Foundation",
