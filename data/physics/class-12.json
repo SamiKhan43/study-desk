@@ -9,6 +9,30 @@
       "pages": "1-15",
       "topics": [
         {
+          "title": "Chapter introduction: how gases behave",
+          "explanation": [
+            "A gas may look still inside a container, but its molecules are moving continuously in random directions. They collide with one another and with the container walls. These tiny molecular movements explain familiar observations such as gas pressure, expansion when heated and compression when squeezed.",
+            "This chapter connects two levels of physics. At the large scale, we measure pressure, volume and temperature. At the molecular scale, we explain those measurements using particle motion, collisions and kinetic energy. Kinetic theory is the bridge between these two descriptions.",
+            "For aptitude questions, focus on what changes and what stays fixed. Gas-law questions usually depend on whether temperature, pressure, volume or the amount of gas is constant. Molecular questions often test how average kinetic energy and rms speed depend on temperature and molecular mass."
+          ]
+        },
+        {
+          "title": "How to choose and use a gas law",
+          "explanation": [
+            "Start by identifying the condition in the question. If temperature is constant, use Boyle's law: P1V1 = P2V2. If pressure is constant, use Charles's law: V1/T1 = V2/T2. If volume is constant, use the pressure law: P1/T1 = P2/T2. These are not unrelated formulas; they are special cases of the ideal-gas equation.",
+            "If pressure, volume and temperature all change while the amount of gas stays fixed, use P1V1/T1 = P2V2/T2. If the number of moles is given or changes, use PV = nRT. Convert every temperature to kelvins before using a gas-law proportion. A Celsius temperature cannot be used directly.",
+            "A useful MCQ check is to predict the direction before calculating. At constant temperature, reducing volume should raise pressure. At constant pressure, heating should increase volume. If your numerical answer moves in the opposite direction, check the formula or substitution."
+          ]
+        },
+        {
+          "title": "Common molecular-speed comparisons",
+          "explanation": [
+            "The rms speed is not the speed of every molecule. Molecules have a range of speeds, and rms speed is a particular average: square each speed, find the mean, then take the square root. The faster molecules influence this average more strongly because their speeds are squared.",
+            "For the same gas, rms speed varies as the square root of absolute temperature. If temperature becomes four times larger, rms speed becomes twice as large—not four times. If temperature becomes nine times larger, rms speed becomes three times larger.",
+            "At the same temperature, different ideal gases have the same average translational kinetic energy per molecule. A lighter molecule must therefore move faster on average than a heavier one. Since rms speed varies as 1/square-root of molecular mass, four times the molecular mass means half the rms speed."
+          ]
+        },
+        {
           "title": "Temperature and thermal equilibrium",
           "explanation": [
             "Temperature tells us the direction in which thermal energy would flow if two bodies were brought into contact. Heat is energy in transfer because of a temperature difference; it is not the same thing as temperature. When bodies in thermal contact reach the same temperature, they are in thermal equilibrium and there is no net heat flow between them.",
@@ -416,6 +440,146 @@
           ],
           "answer": "A",
           "explanation": "With fixed amount and nearly constant pressure, Charles's law gives V/T = constant, so warming increases the volume in proportion to kelvin temperature."
+        },
+        {
+          "id": "physics-u15-q26",
+          "type": "Concept",
+          "difficulty": "Foundation",
+          "question": "A gas is kept in a sealed rigid container and heated. Which quantity must increase for an ideal gas?",
+          "choices": [
+            "Volume",
+            "Pressure",
+            "Number of molecules",
+            "Molecular mass"
+          ],
+          "answer": "B",
+          "explanation": "The container volume and amount of gas are fixed. From P/T = constant, increasing absolute temperature increases pressure."
+        },
+        {
+          "id": "physics-u15-q27",
+          "type": "Concept",
+          "difficulty": "Standard",
+          "question": "A gas is compressed slowly while its temperature is kept constant. What happens to the average translational kinetic energy of its molecules?",
+          "choices": [
+            "It increases",
+            "It decreases",
+            "It remains unchanged",
+            "It becomes zero"
+          ],
+          "answer": "C",
+          "explanation": "For an ideal gas, average translational kinetic energy depends only on absolute temperature. Since temperature is constant, the average kinetic energy stays the same."
+        },
+        {
+          "id": "physics-u15-q28",
+          "type": "Numerical",
+          "difficulty": "Standard",
+          "question": "A gas occupies 6 L at 2 atm. It is compressed to 3 L at constant temperature. What is its final pressure?",
+          "choices": [
+            "1 atm",
+            "2 atm",
+            "4 atm",
+            "6 atm"
+          ],
+          "answer": "C",
+          "explanation": "Boyle's law gives P2 = P1V1/V2 = 2 x 6/3 = 4 atm."
+        },
+        {
+          "id": "physics-u15-q29",
+          "type": "Numerical",
+          "difficulty": "Standard",
+          "question": "A gas has a volume of 2.0 L at 300 K. At constant pressure it is heated to 600 K. Find its new volume.",
+          "choices": [
+            "1.0 L",
+            "2.0 L",
+            "3.0 L",
+            "4.0 L"
+          ],
+          "answer": "D",
+          "explanation": "Charles's law gives V2 = V1(T2/T1) = 2.0(600/300) = 4.0 L."
+        },
+        {
+          "id": "physics-u15-q30",
+          "type": "Concept",
+          "difficulty": "Standard",
+          "question": "Two ideal gases are at the same temperature. Which statement must be true?",
+          "choices": [
+            "They have equal rms speeds",
+            "They have equal average translational kinetic energy per molecule",
+            "They have equal molecular masses",
+            "They have equal densities"
+          ],
+          "answer": "B",
+          "explanation": "Average translational kinetic energy per molecule is 3kBT/2, so it depends on temperature rather than the identity or mass of the gas."
+        },
+        {
+          "id": "physics-u15-q31",
+          "type": "Numerical",
+          "difficulty": "Challenge",
+          "question": "At the same temperature, gas A has molecular mass 16 u and gas B has molecular mass 64 u. What is the ratio of their rms speeds, vA/vB?",
+          "choices": [
+            "1/2",
+            "1",
+            "2",
+            "4"
+          ],
+          "answer": "C",
+          "explanation": "Rms speed varies as 1/sqrt(m). Therefore vA/vB = sqrt(64/16) = 2."
+        },
+        {
+          "id": "physics-u15-q32",
+          "type": "Concept",
+          "difficulty": "Standard",
+          "question": "Why does gas pressure increase when the gas is heated in a sealed rigid container?",
+          "choices": [
+            "Molecules become larger",
+            "Molecules strike the walls more forcefully on average",
+            "The container gains molecules",
+            "The walls stop exerting force"
+          ],
+          "answer": "B",
+          "explanation": "Heating raises the molecules' average kinetic energy and typical speeds. Their impacts transfer more momentum to the walls, increasing pressure."
+        },
+        {
+          "id": "physics-u15-q33",
+          "type": "Application",
+          "difficulty": "Standard",
+          "question": "A weather balloon expands as it rises into a region of lower atmospheric pressure. If its temperature changes very little, which gas-law trend explains the expansion?",
+          "choices": [
+            "Lower external pressure allows a larger volume",
+            "Lower pressure forces the volume to decrease",
+            "The number of molecules must increase",
+            "Molecular mass becomes smaller"
+          ],
+          "answer": "A",
+          "explanation": "For a fixed amount of gas at nearly constant temperature, Boyle's law predicts that lower pressure corresponds to larger volume."
+        },
+        {
+          "id": "physics-u15-q34",
+          "type": "Numerical",
+          "difficulty": "Challenge",
+          "question": "A gas has rms speed 400 m/s at 300 K. What is its rms speed at 1200 K, assuming the gas is unchanged?",
+          "choices": [
+            "200 m/s",
+            "400 m/s",
+            "800 m/s",
+            "1600 m/s"
+          ],
+          "answer": "C",
+          "explanation": "Rms speed varies as sqrt(T). The temperature becomes four times larger, so the rms speed doubles to 800 m/s."
+        },
+        {
+          "id": "physics-u15-q35",
+          "type": "Concept",
+          "difficulty": "Foundation",
+          "question": "Which condition makes the ideal-gas model least accurate?",
+          "choices": [
+            "Low pressure and high temperature",
+            "High pressure and low temperature",
+            "Low pressure and low density",
+            "Moderate pressure and high temperature"
+          ],
+          "answer": "B",
+          "explanation": "At high pressure molecules are crowded together, and at low temperature their motion is slower. Molecular size and intermolecular attractions then matter more."
         }
       ]
     },
@@ -424,6 +588,30 @@
       "title": "First Law of Thermodynamics",
       "pages": "16-34",
       "topics": [
+        {
+          "title": "Chapter introduction: tracking energy in a gas",
+          "explanation": [
+            "A gas can gain energy when it is heated, and it can transfer energy to its surroundings when it expands and pushes a piston. The first law of thermodynamics keeps track of both effects. It is the law of conservation of energy applied to a thermodynamic system.",
+            "The key idea is to separate three things: internal energy stored microscopically in the system, heat transferred into or out of it, and work done by or on it. Heat and work are methods of energy transfer; internal energy is a property of the system.",
+            "In this chapter, the sign convention is important: heat entering the system is positive, and work done by the system is positive. With this convention, ΔU = Q − W. Most aptitude mistakes happen when the signs or the meaning of the process are mixed up."
+          ]
+        },
+        {
+          "title": "Understanding pressure-volume graphs",
+          "explanation": [
+            "A pressure-volume (P-V) graph shows how pressure changes as a gas volume changes. The work done by the gas is the area under the process curve. This is because a gas doing work must push its boundary through a volume change while pressure acts on that boundary.",
+            "For constant pressure, the graph is a horizontal line and the work is W = PΔV. Expansion has a positive volume change, so work done by the gas is positive. Compression has a negative volume change, so work done by the gas is negative.",
+            "For a curved or changing-pressure path, the work is still the area under the curve, but it is not generally equal to one pressure multiplied by the total volume change. For a complete cycle, the enclosed area gives the net work. A clockwise cycle represents positive net work by the gas under the usual P-V convention."
+          ]
+        },
+        {
+          "title": "Recognising the four common thermodynamic processes",
+          "explanation": [
+            "Isochoric means constant volume. Since the gas cannot expand or contract, pressure-volume work is zero. If heat enters, it changes the internal energy: ΔU = Q.",
+            "Isobaric means constant pressure. The gas may change volume, so it can do work W = PΔV. Isothermal means constant temperature. For an ideal gas, internal energy depends only on temperature, so ΔU = 0 and the heat supplied equals the work done by the gas.",
+            "Adiabatic means no heat enters or leaves, so Q = 0. If the gas expands and does work, its internal energy decreases. For an ideal gas this usually means its temperature falls. Do not confuse adiabatic with isothermal: one means no heat transfer, while the other means no temperature change."
+          ]
+        },
         {
           "title": "Internal energy, heat and work",
           "explanation": [
@@ -759,6 +947,146 @@
           ],
           "answer": "C",
           "explanation": "For an ideal gas Delta U depends only on the temperature change. Q and W may differ between paths, but their difference Q - W is fixed."
+        },
+        {
+          "id": "physics-u16-q21",
+          "type": "Concept",
+          "difficulty": "Foundation",
+          "question": "A gas receives 400 J of heat and 150 J of work is done on the gas. What happens to its internal energy?",
+          "choices": [
+            "It increases by 250 J",
+            "It increases by 550 J",
+            "It decreases by 250 J",
+            "It does not change"
+          ],
+          "answer": "B",
+          "explanation": "The chapter uses W as work done by the gas. Work done on the gas is −150 J, so ΔU = Q − W = 400 − (−150) = 550 J."
+        },
+        {
+          "id": "physics-u16-q22",
+          "type": "Concept",
+          "difficulty": "Standard",
+          "question": "Which pair describes an isochoric process?",
+          "choices": [
+            "Constant pressure and changing volume",
+            "Constant volume and zero boundary work",
+            "Constant temperature and zero heat transfer",
+            "Constant internal energy and constant pressure"
+          ],
+          "answer": "B",
+          "explanation": "Isochoric means volume is fixed. Since ΔV = 0, pressure-volume boundary work is zero."
+        },
+        {
+          "id": "physics-u16-q23",
+          "type": "Application",
+          "difficulty": "Standard",
+          "question": "A gas expands at constant pressure. Which statement about work done by the gas is correct?",
+          "choices": [
+            "It is negative",
+            "It is positive",
+            "It must be zero",
+            "It is independent of the volume change"
+          ],
+          "answer": "B",
+          "explanation": "Expansion means ΔV is positive. At constant positive pressure, W = PΔV is therefore positive."
+        },
+        {
+          "id": "physics-u16-q24",
+          "type": "Numerical",
+          "difficulty": "Standard",
+          "question": "A gas is compressed from 5.0 L to 2.0 L at a constant pressure of 100 kPa. Find the work done by the gas.",
+          "choices": [
+            "−300 J",
+            "−30 J",
+            "+300 J",
+            "+500 J"
+          ],
+          "answer": "A",
+          "explanation": "W = PΔV = 100,000(0.002 − 0.005) = −300 J. Convert litres to cubic metres before calculating."
+        },
+        {
+          "id": "physics-u16-q25",
+          "type": "Concept",
+          "difficulty": "Standard",
+          "question": "An ideal gas completes a cycle and returns to its starting state. Which quantity is necessarily zero over the complete cycle?",
+          "choices": [
+            "Net work",
+            "Net heat transfer",
+            "Change in internal energy",
+            "Area enclosed on the P-V graph"
+          ],
+          "answer": "C",
+          "explanation": "Internal energy is a state function. Returning to the initial state means its net change is zero, although net heat and work can be nonzero."
+        },
+        {
+          "id": "physics-u16-q26",
+          "type": "Concept",
+          "difficulty": "Foundation",
+          "question": "For an ideal gas, what does an isothermal process tell you about internal energy?",
+          "choices": [
+            "It increases",
+            "It decreases",
+            "It remains unchanged",
+            "It becomes equal to pressure"
+          ],
+          "answer": "C",
+          "explanation": "The internal energy of an ideal gas depends only on temperature. Constant temperature therefore means ΔU = 0."
+        },
+        {
+          "id": "physics-u16-q27",
+          "type": "Numerical",
+          "difficulty": "Challenge",
+          "question": "Two moles of an ideal gas are heated by 15 K. If Cv = 12.5 J mol⁻¹ K⁻¹, what is the increase in internal energy?",
+          "choices": [
+            "187.5 J",
+            "250 J",
+            "375 J",
+            "750 J"
+          ],
+          "answer": "C",
+          "explanation": "Use ΔU = nCvΔT = 2 x 12.5 x 15 = 375 J."
+        },
+        {
+          "id": "physics-u16-q28",
+          "type": "Concept",
+          "difficulty": "Standard",
+          "question": "Why is Cp greater than Cv for an ideal gas?",
+          "choices": [
+            "The gas does expansion work at constant pressure",
+            "The gas has no internal energy at constant volume",
+            "Pressure is always zero at constant volume",
+            "The molecules become heavier at constant pressure"
+          ],
+          "answer": "A",
+          "explanation": "At constant pressure, heating raises internal energy and also allows the gas to expand and do work. More heat is needed for the same temperature rise."
+        },
+        {
+          "id": "physics-u16-q29",
+          "type": "Numerical",
+          "difficulty": "Standard",
+          "question": "An ideal gas has Cv = 20 J mol⁻¹ K⁻¹. Using R = 8.31 J mol⁻¹ K⁻¹, find Cp.",
+          "choices": [
+            "11.69 J mol⁻¹ K⁻¹",
+            "20 J mol⁻¹ K⁻¹",
+            "28.31 J mol⁻¹ K⁻¹",
+            "40 J mol⁻¹ K⁻¹"
+          ],
+          "answer": "C",
+          "explanation": "Mayer's relation gives Cp = Cv + R = 20 + 8.31 = 28.31 J mol⁻¹ K⁻¹."
+        },
+        {
+          "id": "physics-u16-q30",
+          "type": "Application",
+          "difficulty": "Challenge",
+          "question": "A gas is compressed rapidly in a well-insulated cylinder. Which description is most appropriate?",
+          "choices": [
+            "Heat enters freely and temperature stays fixed",
+            "No heat is transferred, and work is done on the gas",
+            "The gas does positive work while expanding",
+            "Internal energy must remain constant"
+          ],
+          "answer": "B",
+          "explanation": "Well-insulated means the process is approximately adiabatic, so Q = 0. During compression, work is done on the gas, increasing its internal energy and usually its temperature."
         }
       ]
     },
@@ -767,6 +1095,30 @@
       "title": "Second Law of Thermodynamics",
       "pages": "35-53",
       "topics": [
+        {
+          "title": "Chapter introduction: why energy transfers have a direction",
+          "explanation": [
+            "The first law tells us that energy is conserved, but it does not explain why some processes happen naturally in one direction. A hot cup cools in a room, for example, but the room does not spontaneously give the same energy back to the cup and make it hot again.",
+            "The second law explains this direction. Heat naturally flows from a hotter object to a colder one. Moving heat from cold to hot is possible, but it needs external work, as in a refrigerator. The second law also sets a limit on how much heat an engine can turn into useful work.",
+            "Entropy is a quantity used to describe the direction of natural processes and the spreading of energy. For an isolated system, total entropy never decreases: it stays constant in an ideal reversible process and increases in an irreversible one."
+          ]
+        },
+        {
+          "title": "Comparing engines, refrigerators and heat pumps",
+          "explanation": [
+            "A heat engine takes in heat from a hot source, converts part of it into useful work and sends the remaining heat to a colder surroundings. Its efficiency is the useful work divided by the heat supplied. It cannot convert all the supplied heat into work in a complete cycle.",
+            "A refrigerator works in the opposite direction. It uses work from an external source to remove heat from a cold space and release a larger amount of heat into a warmer room. Its coefficient of performance compares the cooling achieved with the work supplied, so it can be greater than one.",
+            "A heat pump uses the same basic cycle as a refrigerator, but its goal is to warm a space. For a refrigerator the useful effect is Q_C; for a heat pump it is Q_H. This is why their coefficients of performance have different numerators."
+          ]
+        },
+        {
+          "title": "Entropy: signs, units and the second-law test",
+          "explanation": [
+            "For a reversible heat transfer at a constant absolute temperature, entropy change is ΔS = Q_rev/T. If heat enters the system, Q_rev is positive and its entropy increases. If heat leaves, Q_rev is negative and its entropy decreases. The SI unit is joule per kelvin (J/K).",
+            "Always use temperature in kelvins. Entropy is a state function, so its change depends on the initial and final states, not on the path chosen. The reversible expression is used to calculate that change even when the actual path between the states is irreversible.",
+            "To apply the second law, consider the system and its surroundings together. The system's entropy may decrease when it loses heat, but the surroundings gain entropy. For the total isolated combination, entropy cannot decrease. A real irreversible process produces a positive total entropy change."
+          ]
+        },
         {
           "title": "Direction of natural processes",
           "explanation": [
@@ -1105,6 +1457,146 @@
           ],
           "answer": "B",
           "explanation": "The Carnot engine sets the theoretical maximum efficiency between given reservoir temperatures; irreversibilities reduce the efficiency of real engines."
+        },
+        {
+          "id": "physics-u17-q21",
+          "type": "Concept",
+          "difficulty": "Foundation",
+          "question": "A cold object is placed in contact with a hot object. What is the natural direction of net heat transfer?",
+          "choices": [
+            "Cold to hot",
+            "Hot to cold",
+            "Both directions with no net transfer",
+            "No heat can move"
+          ],
+          "answer": "B",
+          "explanation": "The spontaneous net flow of heat is from higher temperature to lower temperature. The reverse direction requires external work."
+        },
+        {
+          "id": "physics-u17-q22",
+          "type": "Concept",
+          "difficulty": "Standard",
+          "question": "Why can a refrigerator transfer heat from its cold interior to the warmer room?",
+          "choices": [
+            "It creates energy",
+            "It uses external work",
+            "It violates energy conservation",
+            "It makes the room temperature irrelevant"
+          ],
+          "answer": "B",
+          "explanation": "The compressor supplies work, allowing heat to be moved against its natural direction. The energy released to the room equals the heat removed plus the work input."
+        },
+        {
+          "id": "physics-u17-q23",
+          "type": "Numerical",
+          "difficulty": "Standard",
+          "question": "A heat engine absorbs 2,000 J and rejects 1,200 J in each cycle. What is its efficiency?",
+          "choices": [
+            "20%",
+            "40%",
+            "60%",
+            "80%"
+          ],
+          "answer": "B",
+          "explanation": "Work output is 2,000 − 1,200 = 800 J. Efficiency = 800/2,000 = 0.40 = 40%."
+        },
+        {
+          "id": "physics-u17-q24",
+          "type": "Concept",
+          "difficulty": "Foundation",
+          "question": "Which statement about a Carnot engine is correct?",
+          "choices": [
+            "It is a real engine with no energy losses",
+            "It gives the maximum possible efficiency between two fixed reservoir temperatures",
+            "Its efficiency is always 100%",
+            "Its efficiency depends on the colour of the working substance"
+          ],
+          "answer": "B",
+          "explanation": "A Carnot engine is an ideal reversible engine. No engine operating between the same hot and cold reservoir temperatures can be more efficient."
+        },
+        {
+          "id": "physics-u17-q25",
+          "type": "Numerical",
+          "difficulty": "Standard",
+          "question": "A Carnot engine works between 500 K and 250 K. What is its maximum efficiency?",
+          "choices": [
+            "25%",
+            "40%",
+            "50%",
+            "75%"
+          ],
+          "answer": "C",
+          "explanation": "η = 1 − TC/TH = 1 − 250/500 = 0.50, or 50%."
+        },
+        {
+          "id": "physics-u17-q26",
+          "type": "Numerical",
+          "difficulty": "Standard",
+          "question": "A refrigerator removes 900 J of heat while receiving 300 J of work. What is its coefficient of performance?",
+          "choices": [
+            "0.33",
+            "2",
+            "3",
+            "4"
+          ],
+          "answer": "C",
+          "explanation": "COPR = QC/W = 900/300 = 3. It is not restricted to values below one."
+        },
+        {
+          "id": "physics-u17-q27",
+          "type": "Concept",
+          "difficulty": "Standard",
+          "question": "A system receives heat reversibly at constant temperature. What happens to its entropy?",
+          "choices": [
+            "It decreases",
+            "It increases",
+            "It must remain zero",
+            "It changes into energy"
+          ],
+          "answer": "B",
+          "explanation": "ΔS = Qrev/T. Heat entering the system is positive, and absolute temperature is positive, so its entropy change is positive."
+        },
+        {
+          "id": "physics-u17-q28",
+          "type": "Numerical",
+          "difficulty": "Challenge",
+          "question": "A reversible process removes 450 J of heat from a system at 300 K. What is the system's entropy change?",
+          "choices": [
+            "+1.5 J/K",
+            "−1.5 J/K",
+            "+150 J/K",
+            "−150 J/K"
+          ],
+          "answer": "B",
+          "explanation": "Heat leaving the system is negative: ΔS = −450/300 = −1.5 J/K."
+        },
+        {
+          "id": "physics-u17-q29",
+          "type": "Concept",
+          "difficulty": "Standard",
+          "question": "During an irreversible process in an isolated system, what happens to total entropy?",
+          "choices": [
+            "It decreases",
+            "It increases",
+            "It is always zero",
+            "It changes sign every second"
+          ],
+          "answer": "B",
+          "explanation": "The second law states that total entropy of an isolated system increases during an irreversible process."
+        },
+        {
+          "id": "physics-u17-q30",
+          "type": "Application",
+          "difficulty": "Challenge",
+          "question": "A heat pump and a refrigerator operate between the same two temperatures using the same work input. Which coefficient of performance is larger?",
+          "choices": [
+            "The refrigerator's COP is larger",
+            "The heat pump's COP is larger",
+            "They are always equal",
+            "Both must be zero"
+          ],
+          "answer": "B",
+          "explanation": "COPHP = QH/W while COPR = QC/W, and QH = QC + W. Therefore COPHP = COPR + 1."
         }
       ]
     },
