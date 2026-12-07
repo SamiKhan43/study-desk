@@ -1,14 +1,15 @@
 # Study Desk
 
-Study Desk is a static, browser-based study portal for Computer Science Class 12 students following the Sindh Board syllabus. It combines chapter notes, textbook practice questions, aptitude MCQs, timed tests, bookmarks, and saved progress in one responsive interface.
+Study Desk is a static, browser-based study portal for Computer Science and Physics students following the Sindh Board syllabus. It combines chapter study material, textbook practice questions, aptitude MCQs, Physics preparation, timed tests, bookmarks, and saved progress in one responsive interface.
 
 **Live site:** <https://samikhan43.github.io/study-desk/>
 
 ## Features
 
-- **Chapter notes** for Units 1-5, with topic navigation, in-chapter search, bookmarks, and completion tracking.
+- **Chapter notes** for Units 1-6, with topic navigation, in-chapter search, bookmarks, and completion tracking.
 - **Computer Science MCQs** for keyed chapter questions and textbook exercise sets for Units 1-6.
-- **Aptitude practice** using the supplied entry-test question bank.
+- **Aptitude practice** with the supplied Computer Science bank and Physics MCQs divided into chapters.
+- **Class 12 Physics preparation** with detailed explanations for Units 15-19, formula search, expanded entrance-test MCQs, and saved topic progress.
 - **Timed practice tests** with answer selection and test-history summaries.
 - **Dashboard and progress tracking** for completed topics, recent study, answer accuracy, and test activity.
 - **Global search** across notes and available questions.
@@ -42,12 +43,17 @@ study-desk/
 │   ├── extracted/
 │   │   ├── chapters-1-3-extracted.txt
 │   │   └── textbook-mcqs.json
+│   ├── physics/
+│   │   └── class-12.json
 │   └── source/
 │       ├── aptitude-mcq-bank.md
 │       ├── chapter-notes/
-│       │   ├── chapter-1-3-notes.pdf
-│       │   ├── chapter-4-notes.html
+│       │   ├── chapter-1-notes.md
+│       │   ├── chapter-2-notes.md
+│       │   ├── chapter-3-notes.md
+│       │   ├── chapter-4-notes.md
 │       │   ├── chapter-5-notes.md
+│       │   ├── chapter-6-notes.md
 │       │   └── model-paper.pdf
 │       └── textbooks/
 │           ├── Unit-1-Computer-Systems.pdf
@@ -69,13 +75,16 @@ study-desk/
 
 | Area | Source | App behavior |
 | --- | --- | --- |
-| Units 1-3 | Extracted notes and source PDF | Chapter reader, keyed MCQs, definitions, and short/long answers |
-| Unit 4 | `chapter-4-notes.html` | Chapter reader and topic search |
+| Units 1-3 | `chapter-1-notes.md` through `chapter-3-notes.md` | Chapter reader, keyed MCQs, definitions, and short/long answers |
+| Unit 4 | `chapter-4-notes.md` | Chapter reader and topic search |
 | Unit 5 | `chapter-5-notes.md` | Chapter reader and topic search |
+| Unit 6 | `chapter-6-notes.md` | Exam-prioritized notes, questions, comparisons and revision |
 | Textbook exercises | `textbook-mcqs.json` linked to Units 1-6 PDFs | 60 practice MCQs organized by unit; no grading is applied to these exercise sets |
 | Aptitude | `aptitude-mcq-bank.md` | Unit MCQs and mixed timed tests with answer keys |
+| Physics | `data/physics/class-12.json` | Active study section: detailed explanations and 115 explained MCQs for Units 15-19. Units 20-28 are queued and hidden until their explanation batch is ready |
 
 Chapter and textbook content is presented as study material rather than a replacement for the official textbooks or board guidance.
+The Physics module is being expanded in five-unit batches from the supplied Class 12 textbook. Units 15-19 currently have detailed explanations and a larger MCQ bank; later units will appear after their explanations are prepared. Physics practice is also linked from Aptitude preparation. NED's latest available official FAQ and sample paper are linked in the app; the 2027 topic coverage is not yet confirmed. Class 11 Physics can be added when its source is provided.
 
 ## Saved data
 
