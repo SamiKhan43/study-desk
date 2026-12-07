@@ -6404,6 +6404,156 @@
       ],
       "questions": [
         {
+          "id": "physics-u28-tb-1",
+          "type": "Textbook MCQ",
+          "difficulty": "Exercise Q1",
+          "question": "The Standard Model classifies elementary particles into two main groups:",
+          "choices": [
+            "Baryons and Leptons",
+            "Fermions and Bosons",
+            "Quarks and Gluons",
+            "Hadrons and Mesons"
+          ],
+          "answer": "B",
+          "explanation": "Elementary particles are fermions (matter particles: quarks and leptons) or bosons (force carriers and the Higgs).",
+          "source": "Textbook exercise"
+        },
+        {
+          "id": "physics-u28-tb-2",
+          "type": "Textbook MCQ",
+          "difficulty": "Exercise Q2",
+          "question": "The following is NOT a flavor of quark:",
+          "choices": [
+            "Up",
+            "Down",
+            "Electron",
+            "Top"
+          ],
+          "answer": "C",
+          "explanation": "The six quark flavors are up, down, charm, strange, top and bottom. The electron is a lepton.",
+          "source": "Textbook exercise"
+        },
+        {
+          "id": "physics-u28-tb-3",
+          "type": "Textbook MCQ",
+          "difficulty": "Exercise Q3",
+          "question": "The charge of an up quark is:",
+          "choices": [
+            "+1/2 e",
+            "−1/2 e",
+            "+2/3 e",
+            "−2/3 e"
+          ],
+          "answer": "C",
+          "explanation": "An up quark has charge +2/3 e. A down quark has −1/3 e.",
+          "source": "Textbook exercise"
+        },
+        {
+          "id": "physics-u28-tb-4",
+          "type": "Textbook MCQ",
+          "difficulty": "Exercise Q4",
+          "question": "The concept of 'quark confinement' implies that:",
+          "choices": [
+            "Quarks cannot exist as free particles outside of hadrons",
+            "Quarks are always found in pairs with opposite charges",
+            "Quarks have a strong affinity for gluons",
+            "Quarks are the fundamental building blocks of all matter"
+          ],
+          "answer": "A",
+          "explanation": "Because the strong force grows with separation, quarks are never observed alone. They are always confined inside hadrons.",
+          "source": "Textbook exercise"
+        },
+        {
+          "id": "physics-u28-tb-5",
+          "type": "Textbook MCQ",
+          "difficulty": "Exercise Q5",
+          "question": "The primary role of the Higgs boson in the Standard Model is:",
+          "choices": [
+            "Mediating electromagnetic interactions",
+            "Providing mass to other particles",
+            "Transmitting the strong nuclear force",
+            "Creating dark matter"
+          ],
+          "answer": "B",
+          "explanation": "The Higgs field, whose quantum is the Higgs boson, gives mass to the elementary particles.",
+          "source": "Textbook exercise"
+        },
+        {
+          "id": "physics-u28-tb-6",
+          "type": "Textbook MCQ",
+          "difficulty": "Exercise Q6",
+          "question": "According to the Standard Model, the term 'color' refers to:",
+          "choices": [
+            "Visible light spectrum",
+            "Charge property of quarks",
+            "Mass of particles",
+            "Spin of particles"
+          ],
+          "answer": "B",
+          "explanation": "Color charge is the property of quarks and gluons that governs the strong interaction. It has nothing to do with visible color.",
+          "source": "Textbook exercise"
+        },
+        {
+          "id": "physics-u28-tb-7",
+          "type": "Textbook MCQ",
+          "difficulty": "Exercise Q7",
+          "question": "A particle made up of a quark and an antiquark is called:",
+          "choices": [
+            "Lepton",
+            "Baryon",
+            "Meson",
+            "Neutrino"
+          ],
+          "answer": "C",
+          "explanation": "Mesons are quark–antiquark pairs. Baryons contain three quarks.",
+          "source": "Textbook exercise"
+        },
+        {
+          "id": "physics-u28-tb-8",
+          "type": "Textbook MCQ",
+          "difficulty": "Exercise Q8",
+          "question": "An elementary particle that feels all three fundamental forces (electromagnetic, weak, and strong nuclear forces) is:",
+          "choices": [
+            "Lepton",
+            "Quark",
+            "Electron",
+            "Neutrino"
+          ],
+          "answer": "B",
+          "explanation": "Quarks carry electric charge, weak charge and color charge. Leptons (including electrons and neutrinos) do not feel the strong force.",
+          "source": "Textbook exercise"
+        },
+        {
+          "id": "physics-u28-tb-9",
+          "type": "Textbook MCQ",
+          "difficulty": "Exercise Q9",
+          "question": "The primary function of a Geiger–Müller counter in particle physics is to:",
+          "choices": [
+            "Measure the velocity of particles",
+            "Detect and count ionizing radiation",
+            "Create antimatter particles",
+            "Generate magnetic fields"
+          ],
+          "answer": "B",
+          "explanation": "A Geiger–Müller counter detects ionizing radiation. Each ionizing particle produces a pulse that is counted.",
+          "source": "Textbook exercise"
+        },
+        {
+          "id": "physics-u28-tb-10",
+          "type": "Textbook MCQ",
+          "difficulty": "Exercise Q10",
+          "question": "In a Geiger–Müller counter, the gas commonly used to detect ionizing radiation is:",
+          "choices": [
+            "Oxygen",
+            "Neon",
+            "Argon",
+            "Helium"
+          ],
+          "answer": "C",
+          "explanation": "G-M tubes are filled with an inert gas, most commonly argon (with a small amount of a quenching gas), at low pressure.",
+          "source": "Textbook exercise"
+        },
+        {
           "id": "physics-u28-q1",
           "type": "Concept",
           "difficulty": "Foundation",
