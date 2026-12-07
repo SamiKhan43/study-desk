@@ -4736,6 +4736,156 @@
       ],
       "questions": [
         {
+          "id": "physics-u22-tb-1",
+          "type": "Textbook MCQ",
+          "difficulty": "Exercise Q1",
+          "question": "A semiconductor is an element with ______ valence electrons.",
+          "choices": [
+            "Four",
+            "Eight",
+            "Two",
+            "One"
+          ],
+          "answer": "A",
+          "explanation": "Silicon and germanium, the common semiconductors, are in group IV and have four valence electrons.",
+          "source": "Textbook exercise"
+        },
+        {
+          "id": "physics-u22-tb-2",
+          "type": "Textbook MCQ",
+          "difficulty": "Exercise Q2",
+          "question": "A pure semiconductor is known as:",
+          "choices": [
+            "Extrinsic",
+            "Intrinsic",
+            "Transistor",
+            "Diode"
+          ],
+          "answer": "B",
+          "explanation": "A pure semiconductor with no doping is intrinsic. Doped semiconductors are extrinsic.",
+          "source": "Textbook exercise"
+        },
+        {
+          "id": "physics-u22-tb-3",
+          "type": "Textbook MCQ",
+          "difficulty": "Exercise Q3",
+          "question": "An acceptor atom is also called:",
+          "choices": [
+            "Penta-valent atom",
+            "Trivalent atom",
+            "Minority carrier",
+            "Majority carrier"
+          ],
+          "answer": "B",
+          "explanation": "An acceptor atom has three valence electrons (for example boron) and creates holes, producing p-type material.",
+          "source": "Textbook exercise"
+        },
+        {
+          "id": "physics-u22-tb-4",
+          "type": "Textbook MCQ",
+          "difficulty": "Exercise Q4",
+          "question": "With which one of the following elements should silicon be doped so as to give a p-type semiconductor?",
+          "choices": [
+            "Germanium",
+            "Arsenic",
+            "Selenium",
+            "Boron"
+          ],
+          "answer": "D",
+          "explanation": "Boron is trivalent. It leaves a hole in the silicon lattice, giving p-type material. Arsenic is pentavalent (n-type).",
+          "source": "Textbook exercise"
+        },
+        {
+          "id": "physics-u22-tb-5",
+          "type": "Textbook MCQ",
+          "difficulty": "Exercise Q5",
+          "question": "For a full-wave rectifier, the output frequency:",
+          "choices": [
+            "Equals one-half of the input frequency",
+            "Equals the line frequency",
+            "Equals two times the input frequency",
+            "Is three times the line frequency"
+          ],
+          "answer": "C",
+          "explanation": "A full-wave rectifier produces one output pulse per half-cycle, so the ripple frequency is twice the input (line) frequency.",
+          "source": "Textbook exercise"
+        },
+        {
+          "id": "physics-u22-tb-6",
+          "type": "Textbook MCQ",
+          "difficulty": "Exercise Q6",
+          "question": "LED construction needs a semiconductor material which is:",
+          "choices": [
+            "Silicon",
+            "Germanium",
+            "Gallium",
+            "Gallium arsenide"
+          ],
+          "answer": "D",
+          "explanation": "Silicon and germanium have indirect band gaps and emit very little light. Direct-gap compounds such as gallium arsenide are used for LEDs.",
+          "source": "Textbook exercise"
+        },
+        {
+          "id": "physics-u22-tb-7",
+          "type": "Textbook MCQ",
+          "difficulty": "Exercise Q7",
+          "question": "The frequency of a half-wave rectified signal is:",
+          "choices": [
+            "Twice the line frequency",
+            "Equal to the line frequency",
+            "One-half of the line frequency",
+            "One-fourth the line frequency"
+          ],
+          "answer": "B",
+          "explanation": "A half-wave rectifier gives one pulse per input cycle, so the output frequency equals the input (line) frequency.",
+          "source": "Textbook exercise"
+        },
+        {
+          "id": "physics-u22-tb-8",
+          "type": "Textbook MCQ",
+          "difficulty": "Exercise Q8",
+          "question": "The voltage gain of an emitter follower circuit is:",
+          "choices": [
+            "High",
+            "Low",
+            "Very high",
+            "Moderate"
+          ],
+          "answer": "B",
+          "explanation": "An emitter follower (common-collector) has a voltage gain slightly less than 1, which is low compared with a common-emitter amplifier. It is used for its high input and low output impedance.",
+          "source": "Textbook exercise"
+        },
+        {
+          "id": "physics-u22-tb-9",
+          "type": "Textbook MCQ",
+          "difficulty": "Exercise Q9",
+          "question": "What is also called the conventional amplifier?",
+          "choices": [
+            "Common-collector circuit",
+            "Emitter follower circuit",
+            "Common base circuit",
+            "Common emitter circuit"
+          ],
+          "answer": "D",
+          "explanation": "The common-emitter configuration, with high voltage and current gain, is the standard (conventional) amplifier.",
+          "source": "Textbook exercise"
+        },
+        {
+          "id": "physics-u22-tb-10",
+          "type": "Textbook MCQ",
+          "difficulty": "Exercise Q10",
+          "question": "An op-amp with negative feedback provides _____ output parameter.",
+          "choices": [
+            "Gain",
+            "Bandwidth",
+            "Input-output impedance",
+            "Amplified"
+          ],
+          "answer": "C",
+          "explanation": "The sentence is incomplete in the book. Negative feedback is used to give a stable, predictable gain, wider bandwidth and improved impedances (higher input and lower output impedance), as the chapter lists. The keyed answer is the closest printed option.",
+          "source": "Textbook exercise"
+        },
+        {
           "id": "physics-u22-q1",
           "type": "Concept",
           "difficulty": "Foundation",
