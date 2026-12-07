@@ -1114,33 +1114,96 @@
       "pages": "54-73",
       "topics": [
         {
-          "title": "Magnetic fields and forces",
+          "title": "Chapter introduction: understanding magnetic fields",
           "explanation": [
-            "A magnetic field is a region in which moving charges, currents or magnets experience magnetic effects. Field lines show the direction a north test pole would move; for a long straight current-carrying wire, the lines are concentric circles around the wire. Their direction follows the right-hand grip rule: thumb in the conventional current direction, curled fingers in the field direction.",
-            "A wire of length L carrying current I in a magnetic field B experiences F = BIL sin(theta), where theta is the angle between current and field. The force is greatest when the wire is perpendicular to the field and zero when it is parallel. Fleming's left-hand rule relates field, conventional current and force directions.",
-            "Magnetic flux density B can be defined from the force on a perpendicular conductor: B = F/(IL). Its SI unit is the tesla, with 1 T = 1 N A^-1 m^-1. A current balance measures the magnetic force on a known wire carrying a known current and can therefore be used to find B."
+            "Magnetism is a force effect that can act without objects touching. A magnet can attract certain materials, and an electric current can also produce magnetic effects. This tells us that magnetism is connected not only with magnets but also with moving electric charges.",
+            "A magnetic field is the region around a magnet or a current-carrying conductor where magnetic forces can be experienced. We use the symbol B for magnetic flux density. The stronger the magnetic field, the larger the magnetic effect it can produce.",
+            "This chapter builds from the idea of a magnetic field to the forces it produces on wires and moving charges. We then use these ideas to understand magnetic fields made by electric currents, the motion of charged particles, and devices such as galvanometers."
           ]
         },
         {
-          "title": "Flux, fields from currents and charged particles",
+          "title": "Magnetic field and magnetic field lines",
           "explanation": [
-            "Magnetic flux measures the component of magnetic field passing through a surface. For a uniform field and flat area, Phi = BA cos(theta), where theta is between B and the surface normal. Flux is greatest when the field is perpendicular to the surface and zero when it is parallel to the surface.",
-            "Ampere's law relates the line integral of magnetic field around a closed path to the current enclosed: integral(B dot dl) = mu_0 I_enclosed. Symmetry makes it useful for fields around long straight wires and inside ideal coils. Around a long straight wire, B = mu_0 I/(2 pi r), so field strength decreases with distance.",
-            "An ideal long solenoid has nearly uniform internal field B = mu_0 n I, where n is turns per unit length. For a toroid, the field is concentrated inside the core and B = mu_0 N I/(2 pi r) at mean radius r. Increasing current or turns per length increases the field.",
-            "A charge q moving at velocity v through a magnetic field experiences F = qvB sin(theta). The direction is perpendicular to both velocity and field; for a negative charge, reverse the direction found for a positive charge. Motion parallel to the field gives no magnetic force.",
-            "When a charged particle enters a uniform field at right angles to its velocity, the magnetic force stays perpendicular to its motion and acts as a centripetal force. It changes the direction but not the speed or kinetic energy. Equating qvB = mv^2/r gives r = mv/(|q|B).",
-            "In a crossed-field velocity selector, electric and magnetic forces can balance: |q|E = |q|vB, giving v = E/B for perpendicular fields. In a cathode-ray tube, an electron beam is accelerated by a potential difference and deflected by electric or magnetic fields; measuring its curved path and field allows the charge-to-mass ratio to be found.",
-            "A current balance uses the force on a conductor to determine magnetic flux density. If the conductor is perpendicular to a uniform field, B = F/(IL); for another angle, include sin(theta). Reversing the current reverses the force, which can help distinguish the magnetic force from the conductor's weight.",
-            "Magnetic fields are used to control electron beams in cathode-ray tubes and to analyze moving charged particles. In a CRT, electric fields can accelerate or deflect electrons, while magnetic fields bend their paths. The direction of deflection depends on charge sign and field orientation.",
-            "Always identify the angle specified in a magnetic formula. In F = qvB sin(theta), theta is between velocity and field; in Phi = BA cos(theta), theta is between field and the area normal. Mixing these angle definitions is a common source of incorrect answers."
+            "A magnetic field describes the magnetic influence around a magnet or a current. We cannot see the field itself, but we can show it using magnetic field lines. A small compass placed in the field turns and points along the field direction.",
+            "Outside a bar magnet, field lines go from the north pole towards the south pole. Inside the magnet, they continue from south to north, so the lines form closed loops. The closer the lines are to one another, the stronger the field in that region.",
+            "Magnetic field lines never cross. If they crossed, the field at the crossing point would have two directions at once, which is impossible. For a long straight current-carrying wire, the field lines are circles around the wire."
           ]
         },
         {
-          "title": "Meters and magnetic effects",
+          "title": "Magnetic field around a current-carrying wire",
           "explanation": [
-            "A current-carrying coil in a magnetic field experiences a turning effect because opposite sides of the coil feel forces in opposite directions. For a coil with N turns and area A in field B, the torque magnitude is tau = NIAB sin(theta), where theta is the angle between the coil's normal and B. This is the operating principle of a moving-coil galvanometer.",
-            "A galvanometer detects small currents. To make an ammeter with full-scale range I, connect a small shunt resistance S in parallel so most current bypasses the coil: S = I_g R_g/(I - I_g). An ammeter is connected in series and has low resistance so it does not significantly alter circuit current.",
-            "To make a voltmeter of range V, add a large series resistance R = V/I_g - R_g. A voltmeter is connected in parallel across a component and has high resistance. An avometer (multimeter) combines selectable voltage, current and resistance measurement ranges using suitable internal resistors and circuit connections."
+            "Electric current is moving electric charge. Since moving charges produce magnetic effects, a wire carrying current creates a magnetic field around itself. This is why a compass near a current-carrying wire changes direction when the current is switched on.",
+            "The right-hand grip rule gives the field direction. Hold the wire in your right hand with your thumb pointing in the direction of conventional current. Your curled fingers show the direction of the circular magnetic field.",
+            "The field becomes stronger when the current increases and weaker when you move farther from the wire. For a long straight wire, B = μ₀I/(2πr). This means B is directly proportional to current I and inversely proportional to distance r."
+          ]
+        },
+        {
+          "title": "Magnetic force on a current-carrying conductor",
+          "explanation": [
+            "A wire carrying current contains moving charges. When the wire is placed in an external magnetic field, the moving charges experience magnetic forces. Together, these forces push the wire sideways.",
+            "The force depends on the magnetic field strength B, current I, length L of wire inside the field, and the angle θ between the current direction and the magnetic field. The relationship is F = BIL sinθ.",
+            "The force is maximum when the wire is at 90° to the field because sin90° = 1. It is zero when the wire is parallel to the field because sin0° = 0. Reversing the current or the magnetic field reverses the force direction.",
+            "Fleming's left-hand rule helps find the direction: first finger shows the magnetic field, second finger shows conventional current, and thumb shows force or motion. It is mainly used for the motor effect."
+          ]
+        },
+        {
+          "title": "Magnetic flux: how much field passes through a surface",
+          "explanation": [
+            "Imagine holding a flat loop in a uniform magnetic field. Magnetic flux tells us how much of the magnetic field passes through the area of the loop. It depends on field strength, the loop's area, and its orientation.",
+            "For a flat surface in a uniform field, Φ = BA cosθ. Here θ is the angle between the magnetic field and the normal to the surface. The normal is an imaginary line drawn at 90° to the surface.",
+            "Flux is maximum when the field is along the normal, which means the field passes straight through the surface. Flux is zero when the field is parallel to the surface because no field passes through it. A common MCQ trap is confusing the angle with the surface and the angle with its normal.",
+            "Magnetic flux is measured in webers (Wb). Since Φ = BA, one weber is equal to one tesla metre squared."
+          ]
+        },
+        {
+          "title": "Magnetic field inside solenoids and toroids",
+          "explanation": [
+            "A solenoid is a long coil made by winding many turns of wire in a cylinder. When current flows through it, the magnetic fields of its turns combine. Inside a long solenoid, the field is strong and nearly uniform; outside, it is much weaker.",
+            "For an ideal long solenoid, B = μ₀nI, where n is the number of turns per metre. Increasing current or turns per metre increases the field. A soft iron core can make the field much stronger because the core becomes magnetized.",
+            "A toroid is a solenoid bent into a closed ring. Its magnetic field is mainly confined inside the ring-shaped core. At a distance r from its centre, the ideal field is B = μ₀NI/(2πr). Unlike a straight solenoid, the toroid has a circular magnetic path."
+          ]
+        },
+        {
+          "title": "Ampere's law and magnetic field strength",
+          "explanation": [
+            "Ampere's law connects the magnetic field around a closed path with the electric current passing through that path. In simple terms, more current enclosed by the path produces a greater total magnetic field around it.",
+            "The law is especially useful when the arrangement has symmetry, such as a long straight wire, a solenoid or a toroid. For a long straight wire it leads to B = μ₀I/(2πr).",
+            "Remember the proportional relationships: doubling the current doubles the field at the same distance; doubling the distance halves the field for a long straight wire. The constant μ₀ is the permeability of free space."
+          ]
+        },
+        {
+          "title": "Magnetic force on a moving charged particle",
+          "explanation": [
+            "A charged particle experiences a magnetic force only when it is moving through a magnetic field. A stationary charge has no magnetic force from a magnetic field. The force magnitude is F = |q|vB sinθ, where θ is the angle between the velocity and the magnetic field.",
+            "If the particle moves parallel or anti-parallel to the field, θ is 0° or 180° and the force is zero. If it moves perpendicular to the field, the force is maximum. The force direction is perpendicular to both the velocity and the field.",
+            "Use the right-hand rule for a positive charge. For a negative charge, such as an electron, reverse the direction. This sign reversal is a frequent conceptual MCQ point.",
+            "When velocity is perpendicular to a uniform magnetic field, the force is always sideways to the motion. It changes the direction of velocity but not its magnitude, so the particle's speed and kinetic energy remain constant."
+          ]
+        },
+        {
+          "title": "Circular motion and the velocity selector",
+          "explanation": [
+            "When a charged particle enters a uniform magnetic field at 90° to the field, the magnetic force is always perpendicular to its velocity. A force at right angles to motion changes direction but not speed, so the particle follows a circular path.",
+            "The magnetic force supplies the centripetal force: |q|vB = mv²/r. Rearranging gives r = mv/(|q|B). A larger mass or speed gives a larger radius; a larger charge magnitude or magnetic field gives a smaller radius.",
+            "In a velocity selector, electric and magnetic fields are arranged perpendicular to each other. A charged particle passes straight through when the electric force and magnetic force are equal and opposite: |q|E = |q|vB. Therefore, the selected speed is v = E/B.",
+            "Notice that the charge cancels from the velocity-selector equation. For the same field strengths, positive and negative particles with the selected speed can pass undeflected, although the directions of their individual forces reverse."
+          ]
+        },
+        {
+          "title": "Galvanometer, ammeter and voltmeter",
+          "explanation": [
+            "A moving-coil galvanometer detects small electric currents. Current in its coil produces a magnetic effect, and the coil turns in the magnetic field. A pointer attached to the coil moves, showing the size and direction of a small current.",
+            "An ammeter is made by connecting a small resistance called a shunt in parallel with the galvanometer. Most of the current passes through the shunt, protecting the delicate coil. An ammeter is connected in series and should have very low resistance so it does not significantly change the circuit current.",
+            "A voltmeter is made by adding a large resistance in series with the galvanometer. It is connected in parallel across the component whose potential difference is being measured. Its high resistance ensures that it draws very little current.",
+            "For an ammeter range I, shunt resistance S = I_gR_g/(I − I_g). For a voltmeter range V, added series resistance R = V/I_g − R_g. Here I_g is the galvanometer full-scale current and R_g is its resistance."
+          ]
+        },
+        {
+          "title": "Torque on a current-carrying coil",
+          "explanation": [
+            "When a rectangular coil carrying current is placed in a magnetic field, the two opposite sides experience forces in opposite directions. These forces form a couple and turn the coil. This turning effect is called torque.",
+            "For a coil with N turns, current I, area A and magnetic field B, the torque magnitude is τ = NIAB sinθ. In this formula θ is the angle between the coil's normal and the magnetic field, not the plane of the coil and the field.",
+            "The torque is maximum when the coil's normal is perpendicular to the field, and zero when the normal is parallel to the field. This turning effect is the basic principle behind a moving-coil galvanometer and many electric motors."
           ]
         }
       ],
@@ -1895,33 +1958,106 @@
       "pages": "74-101",
       "topics": [
         {
-          "title": "Faraday's and Lenz's laws",
+          "title": "Chapter introduction: how changing magnetism produces electricity",
           "explanation": [
-            "Electromagnetic induction is the production of an induced electromotive force when magnetic flux linked with a circuit changes. Flux can change if the magnetic field strength changes, if the area changes, if the coil rotates, or if a magnet and coil move relative to one another. A steady flux through a stationary coil does not by itself induce an emf.",
-            "Faraday's law states that the magnitude of induced emf is proportional to the rate of change of flux linkage: emf = -N Delta(Phi)/Delta(t). Increasing the number of turns or changing flux more rapidly increases the induced emf. The flux through each turn is measured in webers.",
-            "Lenz's law gives the direction: the induced current produces a magnetic effect that opposes the change in flux that caused it. It does not simply oppose the external magnetic field or the motion in every situation. This opposition is required by conservation of energy; otherwise an induced current could reinforce the change and create energy without input."
+            "Electricity and magnetism are connected. We have already seen that an electric current can produce a magnetic field. This chapter studies the reverse effect: a changing magnetic field can produce an electric voltage.",
+            "This process is called electromagnetic induction. It is the basic principle behind generators, transformers and many electrical devices. The important idea is that it is a change in magnetic flux, not simply the presence of a magnetic field, that produces an induced emf.",
+            "We will first understand magnetic flux and Faraday's and Lenz's laws. Then we will study moving conductors, eddy currents, inductance, transformers and generators, and finally see how motors develop back emf."
           ]
         },
         {
-          "title": "Inductors, transformers and generators",
+          "title": "What is electromagnetic induction?",
           "explanation": [
-            "A changing magnetic flux in a bulk conductor can induce circulating currents called eddy currents. They produce magnetic fields that oppose the change and also heat the conductor through resistance. Eddy currents are useful in induction heating and magnetic braking, but unwanted heating is a loss in motors, generators and transformers.",
-            "Laminating an iron core means building it from thin insulated sheets. The insulation interrupts large circulating current paths, increasing their resistance and reducing eddy-current losses while still allowing magnetic flux through the core.",
-            "Self-induction occurs when a changing current in a coil changes its own magnetic flux and induces an emf in that coil: emf = -L dI/dt. Inductance L is measured in henries. Energy supplied while building current is stored in the inductor's magnetic field, U = (1/2)LI^2. Mutual induction occurs when changing current in one coil induces emf in a nearby second coil.",
-            "A transformer has primary and secondary coils linked by a changing magnetic flux in a shared core. Alternating current in the primary creates changing flux, which induces an alternating emf in the secondary. A transformer needs changing flux, so an ordinary transformer does not operate continuously from steady direct current.",
-            "For an ideal transformer, voltage ratio equals turns ratio: Vs/Vp = Ns/Np. Ideal power is conserved, VpIp = VsIs, so stepping voltage up reduces current by the same ratio. A step-up transformer is used near power stations to raise transmission voltage; for the same power this lowers current and reduces cable heating losses proportional to I^2R. Step-down transformers then lower voltage for homes and appliances.",
-            "Real transformers lose energy through winding resistance, magnetic hysteresis and eddy currents. Laminated cores reduce eddy-current loss, while suitable core materials reduce hysteresis. The transformer efficiency is useful output power divided by input power.",
-            "An AC generator rotates a coil in a magnetic field. As the coil turns, its flux changes and an alternating emf is induced. For a coil of N turns and area A rotating with angular speed omega in a uniform field B, the peak emf is E0 = NBAomega, and the instantaneous emf varies sinusoidally, e = E0 sin(omega t), with the choice of phase depending on the starting position.",
-            "Slip rings and brushes connect the rotating coil to an external circuit while allowing the coil to rotate. The induced emf grows with the number of turns, coil area, magnetic field strength and angular speed. Mechanical work supplied to turn the coil is converted into electrical energy."
+            "Consider a coil connected to a sensitive meter. If a magnet is moved towards the coil, the meter shows a momentary current. If the magnet is held still, the reading returns to zero. Moving the magnet away produces a current in the opposite direction.",
+            "This shows that a current is induced when the magnetic flux linked with the coil changes. The voltage produced is called induced electromotive force, or induced emf. If the circuit is closed, this emf drives an induced current.",
+            "Flux can change in several ways: move a magnet relative to the coil, change the magnetic field strength, change the area of the coil, or rotate the coil. If the flux remains constant, no induced emf is produced, even if a magnetic field is present."
           ]
         },
         {
-          "title": "Motional emf and practical applications",
+          "title": "Magnetic flux and flux linkage",
           "explanation": [
-            "A conductor moving through a magnetic field can develop a potential difference because the magnetic force separates charges along it. For a straight rod of length L moving at speed v perpendicular to a uniform field B, with the rod also perpendicular to the motion, the motional emf is emf = BLv. If the geometry is not perpendicular, the component of motion that cuts the field must be used.",
-            "An AC motor uses the turning effect on a current-carrying coil in a magnetic field. The stator provides a magnetic field, the rotor carries current, and the interaction produces torque. A commutator or an alternating supply arrangement keeps the torque in the useful direction, depending on the motor design.",
-            "As the motor turns, its coil also acts like a generator and induces an emf that opposes the applied voltage. This is back emf. At startup the rotor is stationary, back emf is small and the current can be large; as the motor speeds up, back emf rises and limits the current.",
-            "A motor converts electrical energy into mechanical work, with some energy dissipated as heat and sound. Back emf is important for safe operation and explains why a motor draws more current when starting or when heavily loaded and slowed."
+            "Magnetic flux measures how much magnetic field passes through a surface. For a flat coil in a uniform field, Φ = BA cosθ, where θ is measured between the field and the normal to the coil.",
+            "If a coil has N turns and the same flux passes through each turn, the flux linkage is NΦ. A change in either the flux through one turn or the number of turns changes the flux linkage.",
+            "Flux is greatest when the field is perpendicular to the plane of the coil, and zero when the field lies along the plane. Keep the angle convention clear: the formula uses the angle with the normal."
+          ]
+        },
+        {
+          "title": "Faraday's law: what controls induced emf?",
+          "explanation": [
+            "Faraday's law says that the induced emf depends on how quickly the magnetic flux linkage changes. A faster change produces a larger induced emf. A coil with more turns also has a larger induced emf for the same rate of flux change.",
+            "For a change over a time interval, the average induced emf is ε = −NΔΦ/Δt. For a continuously changing flux, the instantaneous form is ε = −N dΦ/dt. The minus sign gives the direction described by Lenz's law.",
+            "To increase induced emf, you can move the magnet faster, use a stronger magnetic field, increase the coil area when the orientation allows, or use more turns. If the magnet is stationary relative to the coil and the flux is constant, the induced emf is zero."
+          ]
+        },
+        {
+          "title": "Lenz's law: finding the direction of induced current",
+          "explanation": [
+            "Faraday's law tells us the size of induced emf, while Lenz's law tells us its direction. Lenz's law says that the induced current produces a magnetic field that opposes the change in magnetic flux that caused it.",
+            "For example, when the north pole of a magnet approaches a coil, the flux through the coil increases. The induced current creates a magnetic field that acts to oppose this increase, so the near face of the coil behaves like a north pole and repels the approaching magnet.",
+            "When the magnet moves away, the flux decreases. The induced current reverses so that its magnetic field tries to maintain the flux. The coil's near face then behaves like a south pole and attracts the retreating north pole.",
+            "The key wording is important: induced field opposes the change in flux, not always the external field itself. This opposition is consistent with conservation of energy; external work is needed to keep moving the magnet against the induced effect."
+          ]
+        },
+        {
+          "title": "Motional emf in a moving conductor",
+          "explanation": [
+            "A metal rod contains free electrons. When the rod moves through a magnetic field, the magnetic force pushes positive and negative charges in opposite directions. Charges collect at opposite ends, creating a potential difference across the rod.",
+            "For a rod of length L moving at speed v perpendicular to a uniform magnetic field B, with the rod perpendicular to its motion, the induced emf is ε = BLv. The emf becomes larger if the field, rod length or speed increases.",
+            "This simple formula assumes the three directions are mutually perpendicular. If the rod moves parallel to the magnetic field, it does not cut across the field in the required way and the motional emf is zero. Check the geometry before using ε = BLv."
+          ]
+        },
+        {
+          "title": "Eddy currents and their effects",
+          "explanation": [
+            "When magnetic flux changes through a large piece of metal, currents can circulate inside the metal even though there is no wire loop. These circulating currents are called eddy currents.",
+            "Eddy currents create their own magnetic fields that oppose the change producing them. Because the metal has electrical resistance, the currents also produce heating. This heating is an energy loss in devices such as transformers and motors.",
+            "Eddy currents are also useful. Induction cookers use them to heat suitable metal cookware, and magnetic braking uses them to slow moving metal parts without direct contact.",
+            "To reduce unwanted eddy currents in a transformer core, the core is made from thin insulated sheets called laminations. The insulation breaks up large current paths and increases their resistance, reducing the current and heating."
+          ]
+        },
+        {
+          "title": "Self-induction and energy stored in an inductor",
+          "explanation": [
+            "When current through a coil changes, the magnetic field produced by that current also changes. This changes the magnetic flux linked with the same coil and induces an emf in it. This effect is called self-induction.",
+            "The induced emf opposes the change in current. If current is increasing, the induced emf acts against the increase; if current is decreasing, it acts to keep the current flowing. This is why an inductor resists changes in current, rather than stopping current completely.",
+            "The relationship is ε = −L dI/dt, where L is the inductance. Inductance is measured in henries (H). A coil has an inductance of one henry if a current changing at one ampere per second produces an induced emf of one volt.",
+            "Energy supplied to build up current is stored in the magnetic field of the inductor: U = ½LI². The energy increases with inductance and with the square of current. Doubling the current makes the stored energy four times larger."
+          ]
+        },
+        {
+          "title": "Mutual induction between two coils",
+          "explanation": [
+            "Imagine two separate coils placed close to each other. A changing current in the first coil changes its magnetic field. Some of this changing magnetic flux passes through the second coil and induces an emf in it.",
+            "This effect is called mutual induction. The first coil is called the primary coil and the second is the secondary coil. The induced emf in the secondary depends on how quickly the primary current changes and on how strongly the coils are magnetically linked.",
+            "The relationship is ε₂ = −M dI₁/dt, where M is mutual inductance. Its SI unit is the henry. Increasing the rate of change of primary current or improving the magnetic coupling increases the induced emf."
+          ]
+        },
+        {
+          "title": "Transformers: changing AC voltage",
+          "explanation": [
+            "A transformer changes the size of an alternating voltage. It has two coils, called the primary and secondary, wound around a shared magnetic core. Alternating current in the primary creates changing magnetic flux in the core, and this changing flux induces an emf in the secondary by mutual induction.",
+            "For an ideal transformer, voltage ratio equals turns ratio: Vₛ/Vₚ = Nₛ/Nₚ. If the secondary has more turns than the primary, the transformer steps voltage up. If it has fewer turns, it steps voltage down.",
+            "An ideal transformer conserves power, so VₚIₚ = VₛIₛ. This means that when voltage increases, current decreases by the same ratio. A transformer does not create extra energy; it trades voltage for current.",
+            "Transformers work with changing magnetic flux, so ordinary transformers need alternating current or another changing current. A steady direct current produces constant flux after the switching moment and therefore cannot maintain a continuous induced emf in the secondary.",
+            "Real transformers lose energy through heating in the windings, eddy currents and repeated magnetization of the core (hysteresis). Thick low-resistance windings, laminated cores and suitable magnetic materials help reduce these losses. Efficiency is output power divided by input power, multiplied by 100%."
+          ]
+        },
+        {
+          "title": "AC generators: converting motion into electricity",
+          "explanation": [
+            "An AC generator converts mechanical energy into electrical energy. A coil is rotated in a magnetic field. As it turns, the angle between the coil and the field changes, so the magnetic flux through the coil changes and an emf is induced.",
+            "The direction of induced emf reverses every half-turn, producing alternating current. Slip rings and brushes connect the rotating coil to the external circuit while allowing it to keep rotating.",
+            "For a coil with N turns and area A rotating at angular speed ω in a uniform field B, the peak emf is E₀ = NBAω. The instantaneous emf varies sinusoidally: e = E₀ sin(ωt), depending on the chosen starting position.",
+            "The peak emf increases if the magnetic field is stronger, the coil has more turns or a larger area, or the coil rotates faster. A generator requires mechanical work to keep the coil turning; that input energy is converted into electrical energy."
+          ]
+        },
+        {
+          "title": "AC motors and back emf",
+          "explanation": [
+            "An electric motor converts electrical energy into mechanical energy. A current-carrying coil in a magnetic field experiences a turning effect, causing the rotor to rotate. The motor's design ensures that the turning effect continues in the useful direction.",
+            "As the motor rotates, its coil also cuts magnetic field lines and acts like a generator. It produces an induced emf that opposes the applied voltage. This opposing voltage is called back emf.",
+            "When a motor first starts, it is not yet rotating, so back emf is very small and the current can be large. As the motor speeds up, back emf increases and limits the current. If the motor is heavily loaded and slows down, back emf falls and the motor draws more current.",
+            "Back emf is therefore not an unwanted mystery voltage; it is a natural result of electromagnetic induction and helps explain how a motor adjusts its current as its speed and load change."
           ]
         }
       ],
