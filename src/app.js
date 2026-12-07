@@ -27,8 +27,7 @@ const allEntries = () => data.chapters.flatMap((chapter) => chapter.entries.map(
 const findEntry = (id) => allEntries().find((item) => item.id === id);
 const findChapter = (id) => data.chapters.find((chapter) => chapter.id === id);
 const keyedMcqs = () => data.mcqs.filter((question) => question.answer);
-const physicsChapters = () => data.physics.filter((chapter) =>
-  chapter.topics.every((topic) => Array.isArray(topic.explanation)));
+const physicsChapters = () => data.physics;
 const physicsMcqs = () => physicsChapters().flatMap((chapter) => chapter.questions);
 const allMcqs = () => [...data.mcqs, ...data.textbookMcqs, ...data.aptitudeMcqs, ...physicsMcqs()];
 const findMcq = (id) => allMcqs().find((question) => question.id === id);
@@ -359,10 +358,10 @@ function renderPhysics() {
       <div class="physics-card-actions"><button class="button button-secondary" data-physics-open="${chapter.id}">${hasDetailedExplanations ? "Read explanations" : "Open chapter"}</button><button class="text-button" data-physics-practice="${chapter.id}">Practice →</button></div>
     </article>`;
   }).join("");
-  root.innerHTML = `  <div class="page-heading"><div><p class="eyebrow">SINDH TEXTBOOK BOARD · CLASS XII</p><h1>Physics preparation</h1><p class="muted">Concept-first lessons and entrance-test MCQ practice, starting with Units 15–19.</p></div><button class="button button-secondary" data-physics-formulas>Formula library</button></div>
+  root.innerHTML = `  <div class="page-heading"><div><p class="eyebrow">SINDH TEXTBOOK BOARD · CLASS XII</p><h1>Physics preparation</h1><p class="muted">Concept-first lessons and chapter-wise MCQ practice, including every textbook exercise MCQ, for Units 15–28.</p></div><button class="button button-secondary" data-physics-formulas>Formula library</button></div>
     <section class="physics-stats">
       <article><span>Topics completed</span><strong>${progress.completed}<small> / ${progress.total}</small></strong><div class="progress-track"><span style="width:${progress.percent}%"></span></div></article>
-      <article><span>Chapters available</span><strong>${chapters.length}</strong><small>Class XII · Units 15–19</small></article>
+      <article><span>Chapters available</span><strong>${chapters.length}</strong><small>Class XII · Units 15–28</small></article>
       <article><span>Questions attempted</span><strong>${attempts.length}</strong><small>${attempts.length ? `${Math.round(correct / attempts.length * 100)}% correct` : "Progress saved in this browser"}</small></article>
     </section>
     <div class="section-heading physics-units-heading"><div><p class="eyebrow">CHAPTER-WISE LEARNING</p><h2>Class XII units</h2></div><button class="text-button" data-physics-formulas>Browse formulas →</button></div>

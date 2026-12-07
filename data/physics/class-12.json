@@ -92,6 +92,156 @@
       ],
       "questions": [
         {
+          "id": "physics-u15-tb-1",
+          "type": "Textbook MCQ",
+          "difficulty": "Exercise Q1",
+          "question": "The relationship between temperature and average kinetic energy of particles in a gas is:",
+          "choices": [
+            "Temperature is inversely proportional to average kinetic energy",
+            "Temperature is directly proportional to average kinetic energy",
+            "Temperature is independent of average kinetic energy",
+            "Temperature is proportional to the square of average kinetic energy"
+          ],
+          "answer": "B",
+          "explanation": "For an ideal gas the mean translational kinetic energy per molecule is (3/2)kT, so it is directly proportional to the absolute temperature.",
+          "source": "Textbook exercise"
+        },
+        {
+          "id": "physics-u15-tb-2",
+          "type": "Textbook MCQ",
+          "difficulty": "Exercise Q2",
+          "question": "Standard conditions of temperature and pressure (STP) refer to a gas at:",
+          "choices": [
+            "0°C and 1 atm",
+            "20°C and 1 atm",
+            "25°C and 1 atm",
+            "30°C and 101.3 kPa (1 atm)"
+          ],
+          "answer": "A",
+          "explanation": "STP is defined as 0°C (273.15 K) and 1 atm (101.3 kPa). At STP one mole of an ideal gas occupies 22.4 litres.",
+          "source": "Textbook exercise"
+        },
+        {
+          "id": "physics-u15-tb-3",
+          "type": "Textbook MCQ",
+          "difficulty": "Exercise Q3",
+          "question": "If the temperature is kept constant and the volume of a gas is doubled, then the pressure of the gas is:",
+          "choices": [
+            "Reduced to ½ of the original value",
+            "Doubled",
+            "Reduced to ¼ of the original value",
+            "Quadrupled"
+          ],
+          "answer": "A",
+          "explanation": "Boyle's law: PV = constant at constant temperature. If V becomes 2V, then P becomes P/2.",
+          "source": "Textbook exercise"
+        },
+        {
+          "id": "physics-u15-tb-4",
+          "type": "Textbook MCQ",
+          "difficulty": "Exercise Q4",
+          "question": "Avogadro's number is the number of molecules in:",
+          "choices": [
+            "One mole of a substance",
+            "One kg of a substance",
+            "One m³ of a gas",
+            "One kilogram of hydrogen gas"
+          ],
+          "answer": "A",
+          "explanation": "Avogadro's number, 6.02 × 10²³ per mole, is the number of particles in one mole of any substance.",
+          "source": "Textbook exercise"
+        },
+        {
+          "id": "physics-u15-tb-5",
+          "type": "Textbook MCQ",
+          "difficulty": "Exercise Q5",
+          "question": "The mean translational kinetic energy per molecule of an ideal gas at temperature T is:",
+          "choices": [
+            "(3/2)kT",
+            "(1/2)kT",
+            "(2/3)kT",
+            "kT⁴"
+          ],
+          "answer": "A",
+          "explanation": "From kinetic theory, the mean translational K.E. per molecule is (3/2)kT, where k is Boltzmann's constant.",
+          "source": "Textbook exercise"
+        },
+        {
+          "id": "physics-u15-tb-6",
+          "type": "Textbook MCQ",
+          "difficulty": "Exercise Q6",
+          "question": "The normal human body temperature is:",
+          "choices": [
+            "98.6°F (37°C)",
+            "99.6°F (37.4°C)",
+            "100.4°F (38°C)",
+            "101°F (38.3°C)"
+          ],
+          "answer": "A",
+          "explanation": "Normal body temperature is 37°C. Converting: F = (9/5)(37) + 32 = 98.6°F.",
+          "source": "Textbook exercise"
+        },
+        {
+          "id": "physics-u15-tb-7",
+          "type": "Textbook MCQ",
+          "difficulty": "Exercise Q7",
+          "question": "The pressure P, the density ρ and the mean square speed ⟨v²⟩ of the molecules of an ideal gas are related by the equation:",
+          "choices": [
+            "P = (2/3) m⟨v²⟩",
+            "P = (1/3) m⟨v²⟩",
+            "P = (1/3) ρ⟨v²⟩",
+            "P = (2/3)⟨v²⟩"
+          ],
+          "answer": "C",
+          "explanation": "Kinetic theory gives P = (1/3)(Nm/V)⟨v²⟩. Since the density is ρ = Nm/V, this is P = (1/3)ρ⟨v²⟩. (The speed symbol in the printed options is unclear in the book; it is read here as the mean square speed.)",
+          "source": "Textbook exercise"
+        },
+        {
+          "id": "physics-u15-tb-8",
+          "type": "Textbook MCQ",
+          "difficulty": "Exercise Q8",
+          "question": "In air at S.T.P., the average speed of the:",
+          "choices": [
+            "Oxygen molecules is greater than Nitrogen molecules",
+            "Nitrogen molecules is greater than Oxygen molecules",
+            "Oxygen molecules is approximately equal to Nitrogen molecules",
+            "Helium atoms is greater than both Oxygen and Nitrogen molecules"
+          ],
+          "answer": "B",
+          "explanation": "At the same temperature the average speed is proportional to 1/√M. Nitrogen (M = 28) is lighter than oxygen (M = 32), so N₂ molecules move about 7% faster. Option (d) is also true of helium in general, but helium is not a significant constituent of air, so the question is about O₂ versus N₂.",
+          "source": "Textbook exercise"
+        },
+        {
+          "id": "physics-u15-tb-9",
+          "type": "Textbook MCQ",
+          "difficulty": "Exercise Q9",
+          "question": "If the absolute temperature of a gas is increased 3 times, the rms velocity of the molecules will be:",
+          "choices": [
+            "3 times",
+            "9 times",
+            "√3 times",
+            "1/3 times"
+          ],
+          "answer": "C",
+          "explanation": "v_rms = √(3kT/m) is proportional to √T. Tripling T multiplies v_rms by √3.",
+          "source": "Textbook exercise"
+        },
+        {
+          "id": "physics-u15-tb-10",
+          "type": "Textbook MCQ",
+          "difficulty": "Exercise Q10",
+          "question": "A gas is enclosed in an isolated container which is placed on a fast-moving train uniformly. The temperature of the gas:",
+          "choices": [
+            "Increases due to the motion of the train",
+            "Decreases due to the motion of the train",
+            "Remains constant",
+            "Fluctuates, depending on the train's speed and direction"
+          ],
+          "answer": "C",
+          "explanation": "Temperature depends on the random molecular motion relative to the container, not on the bulk motion of the container. Moving the train uniformly does not change it.",
+          "source": "Textbook exercise"
+        },
+        {
           "id": "physics-u15-q1",
           "type": "Numerical",
           "difficulty": "Foundation",
@@ -669,6 +819,156 @@
       ],
       "questions": [
         {
+          "id": "physics-u16-tb-1",
+          "type": "Textbook MCQ",
+          "difficulty": "Exercise Q1",
+          "question": "What type of process occurs when a system exchanges both heat and work with its surroundings, and there is no change in internal energy?",
+          "choices": [
+            "Isothermal process",
+            "Adiabatic process",
+            "Isobaric process",
+            "Isochoric process"
+          ],
+          "answer": "A",
+          "explanation": "In an isothermal process the temperature is constant, so for an ideal gas ΔU = 0. Then Q = W: heat and work are exchanged but the internal energy does not change.",
+          "source": "Textbook exercise"
+        },
+        {
+          "id": "physics-u16-tb-2",
+          "type": "Textbook MCQ",
+          "difficulty": "Exercise Q2",
+          "question": "During an isobaric process, what remains constant?",
+          "choices": [
+            "Temperature",
+            "Pressure",
+            "Volume",
+            "Internal energy"
+          ],
+          "answer": "B",
+          "explanation": "'Iso-baric' means constant pressure.",
+          "source": "Textbook exercise"
+        },
+        {
+          "id": "physics-u16-tb-3",
+          "type": "Textbook MCQ",
+          "difficulty": "Exercise Q3",
+          "question": "In which thermodynamic process does a system exchange heat with its surroundings but undergo no change in temperature?",
+          "choices": [
+            "Isothermal process",
+            "Adiabatic process",
+            "Isobaric process",
+            "Isochoric process"
+          ],
+          "answer": "A",
+          "explanation": "An isothermal process takes place at constant temperature. Heat flows in or out while the temperature stays fixed.",
+          "source": "Textbook exercise"
+        },
+        {
+          "id": "physics-u16-tb-4",
+          "type": "Textbook MCQ",
+          "difficulty": "Exercise Q4",
+          "question": "What is the characteristic of an adiabatic process?",
+          "choices": [
+            "Constant pressure",
+            "No heat exchange with the surroundings",
+            "Constant temperature",
+            "Constant volume"
+          ],
+          "answer": "B",
+          "explanation": "In an adiabatic process Q = 0: no heat enters or leaves the system.",
+          "source": "Textbook exercise"
+        },
+        {
+          "id": "physics-u16-tb-5",
+          "type": "Textbook MCQ",
+          "difficulty": "Exercise Q5",
+          "question": "In an isochoric process, what is the primary feature?",
+          "choices": [
+            "Constant temperature",
+            "No work done",
+            "Constant volume",
+            "No heat exchange"
+          ],
+          "answer": "C",
+          "explanation": "'Iso-choric' means constant volume. (No work is done as a consequence, since W = PΔV = 0, but constant volume is the defining feature.)",
+          "source": "Textbook exercise"
+        },
+        {
+          "id": "physics-u16-tb-6",
+          "type": "Textbook MCQ",
+          "difficulty": "Exercise Q6",
+          "question": "What is internal energy in a thermodynamic system?",
+          "choices": [
+            "The energy associated with motion",
+            "The energy associated with the system's position",
+            "The sum of kinetic and potential energy",
+            "The total energy contained within the system"
+          ],
+          "answer": "C",
+          "explanation": "Internal energy U is the sum of the kinetic and potential energies of the molecules of the system. It does not include the kinetic or potential energy of the system as a whole.",
+          "source": "Textbook exercise"
+        },
+        {
+          "id": "physics-u16-tb-7",
+          "type": "Textbook MCQ",
+          "difficulty": "Exercise Q7",
+          "question": "How is the change in internal energy (ΔU) defined in terms of heat (ΔQ) and work (ΔW)?",
+          "choices": [
+            "ΔU = ΔQ + ΔW",
+            "ΔU = ΔQ − ΔW",
+            "ΔU = ΔQ × ΔW",
+            "ΔU = ΔQ / ΔW"
+          ],
+          "answer": "B",
+          "explanation": "First law of thermodynamics: ΔU = ΔQ − ΔW, where ΔQ is heat added to the system and ΔW is work done by the system.",
+          "source": "Textbook exercise"
+        },
+        {
+          "id": "physics-u16-tb-8",
+          "type": "Textbook MCQ",
+          "difficulty": "Exercise Q8",
+          "question": "What is the internal energy of an ideal gas related to?",
+          "choices": [
+            "Temperature only",
+            "Pressure only",
+            "Volume only",
+            "Temperature, pressure, and volume"
+          ],
+          "answer": "A",
+          "explanation": "Molecules of an ideal gas have no intermolecular forces, so there is no potential energy. Internal energy is the total molecular kinetic energy and depends on temperature alone.",
+          "source": "Textbook exercise"
+        },
+        {
+          "id": "physics-u16-tb-9",
+          "type": "Textbook MCQ",
+          "difficulty": "Exercise Q9",
+          "question": "During an adiabatic process, what happens to the internal energy of the system?",
+          "choices": [
+            "Increases",
+            "Decreases",
+            "Remains constant",
+            "Depends on the specific heat"
+          ],
+          "answer": "D",
+          "explanation": "With Q = 0 the first law gives ΔU = −W. Internal energy falls when the gas expands and rises when it is compressed, so being adiabatic does not by itself fix the direction. For an ideal gas ΔU = nC_vΔT, so it depends on C_v and the temperature change. (None of the printed options is fully precise; this is the least wrong.)",
+          "source": "Textbook exercise"
+        },
+        {
+          "id": "physics-u16-tb-10",
+          "type": "Textbook MCQ",
+          "difficulty": "Exercise Q10",
+          "question": "What is the equation for the internal energy change of a system in an isochoric process?",
+          "choices": [
+            "ΔU = ΔQ + ΔW",
+            "ΔU = ΔQ − ΔW",
+            "ΔU = ΔQ × ΔW",
+            "ΔU = ΔQ / ΔW"
+          ],
+          "answer": "B",
+          "explanation": "The first law is ΔU = ΔQ − ΔW. In an isochoric process the volume is constant, so ΔW = 0 and ΔU = ΔQ.",
+          "source": "Textbook exercise"
+        },
+        {
           "id": "physics-u16-q1",
           "type": "Concept",
           "difficulty": "Foundation",
@@ -1178,6 +1478,156 @@
         }
       ],
       "questions": [
+        {
+          "id": "physics-u17-tb-1",
+          "type": "Textbook MCQ",
+          "difficulty": "Exercise Q1",
+          "question": "A frictionless heat engine can be 100% efficient only if its exhaust temperature is:",
+          "choices": [
+            "0°C",
+            "Equal to its input temperature",
+            "0 K",
+            "Half of its input temperature"
+          ],
+          "answer": "C",
+          "explanation": "Efficiency = 1 − T₂/T₁. For 100% efficiency T₂ must be 0 K.",
+          "source": "Textbook exercise"
+        },
+        {
+          "id": "physics-u17-tb-2",
+          "type": "Textbook MCQ",
+          "difficulty": "Exercise Q2",
+          "question": "A refrigerator is running with its door open. The temperature of the room will:",
+          "choices": [
+            "Rise",
+            "Fall",
+            "Remain the same",
+            "Rise or fall depending on the area of the room"
+          ],
+          "answer": "A",
+          "explanation": "The refrigerator moves heat from its interior to the room, and the electrical work it consumes is also released as heat. The room gets a net heat input and warms up.",
+          "source": "Textbook exercise"
+        },
+        {
+          "id": "physics-u17-tb-3",
+          "type": "Textbook MCQ",
+          "difficulty": "Exercise Q3",
+          "question": "Which device is not used in a diesel engine?",
+          "choices": [
+            "Outlet valve",
+            "Piston",
+            "Sparking plug",
+            "Injector"
+          ],
+          "answer": "C",
+          "explanation": "A diesel engine ignites the fuel by the heat of compressed air, so it uses a fuel injector, not a spark plug.",
+          "source": "Textbook exercise"
+        },
+        {
+          "id": "physics-u17-tb-4",
+          "type": "Textbook MCQ",
+          "difficulty": "Exercise Q4",
+          "question": "Which one of the following processes is irreversible?",
+          "choices": [
+            "Slow compression of an elastic spring",
+            "Slow evaporation of a substance in an isolated vessel",
+            "Slow compression of a gas",
+            "A chemical explosion"
+          ],
+          "answer": "D",
+          "explanation": "An explosion is rapid and uncontrolled and cannot be undone by a small change in conditions. Slow, quasi-static processes can be reversible.",
+          "source": "Textbook exercise"
+        },
+        {
+          "id": "physics-u17-tb-5",
+          "type": "Textbook MCQ",
+          "difficulty": "Exercise Q5",
+          "question": "According to the 2nd law of thermodynamics, 100% conversion of heat into mechanical work is:",
+          "choices": [
+            "Possible",
+            "Possible, if the conditions are ideal",
+            "Not possible",
+            "Possible, if the process is adiabatic"
+          ],
+          "answer": "C",
+          "explanation": "The Kelvin–Planck statement says no heat engine operating in a cycle can convert all the heat absorbed into work.",
+          "source": "Textbook exercise"
+        },
+        {
+          "id": "physics-u17-tb-6",
+          "type": "Textbook MCQ",
+          "difficulty": "Exercise Q6",
+          "question": "The change in entropy is given by:",
+          "choices": [
+            "ΔS = ΔQ/T",
+            "ΔS = ΔQ·T",
+            "ΔS = ΔU/T",
+            "ΔS = ΔW/T"
+          ],
+          "answer": "A",
+          "explanation": "For heat ΔQ exchanged reversibly at absolute temperature T, ΔS = ΔQ/T.",
+          "source": "Textbook exercise"
+        },
+        {
+          "id": "physics-u17-tb-7",
+          "type": "Textbook MCQ",
+          "difficulty": "Exercise Q7",
+          "question": "The net change in entropy of a system in a natural process is:",
+          "choices": [
+            "Positive",
+            "Negative",
+            "Zero",
+            "Infinite"
+          ],
+          "answer": "A",
+          "explanation": "In natural (irreversible) processes the total entropy increases.",
+          "source": "Textbook exercise"
+        },
+        {
+          "id": "physics-u17-tb-8",
+          "type": "Textbook MCQ",
+          "difficulty": "Exercise Q8",
+          "question": "The efficiency of a diesel engine is:",
+          "choices": [
+            "Greater than a petrol engine",
+            "Less than a petrol engine",
+            "Equal to a petrol engine",
+            "Both have efficiency 1"
+          ],
+          "answer": "A",
+          "explanation": "A diesel engine works at a much higher compression ratio, so it is more efficient than a petrol engine.",
+          "source": "Textbook exercise"
+        },
+        {
+          "id": "physics-u17-tb-9",
+          "type": "Textbook MCQ",
+          "difficulty": "Exercise Q9",
+          "question": "The second law of thermodynamics states that:",
+          "choices": [
+            "Energy can't be converted.",
+            "Entropy decreases over time.",
+            "Heat flows from cold to hot.",
+            "Entropy increases over time."
+          ],
+          "answer": "D",
+          "explanation": "In terms of entropy, the second law says the entropy of an isolated system never decreases and increases in natural processes.",
+          "source": "Textbook exercise"
+        },
+        {
+          "id": "physics-u17-tb-10",
+          "type": "Textbook MCQ",
+          "difficulty": "Exercise Q10",
+          "question": "The process that violates the 2nd law of thermodynamics is:",
+          "choices": [
+            "Refrigerator cooling",
+            "Heat engine working",
+            "Gases mixing",
+            "Heat flowing from cold to hot"
+          ],
+          "answer": "D",
+          "explanation": "Clausius statement: heat cannot flow spontaneously from a colder body to a hotter body. A refrigerator needs work input, so it does not violate the law.",
+          "source": "Textbook exercise"
+        },
         {
           "id": "physics-u17-q1",
           "type": "Concept",
@@ -1742,6 +2192,156 @@
         }
       ],
       "questions": [
+        {
+          "id": "physics-u18-tb-1",
+          "type": "Textbook MCQ",
+          "difficulty": "Exercise Q1",
+          "question": "If we reverse the direction of electric current, then the direction of the magnetic field will be:",
+          "choices": [
+            "Same",
+            "Reversed",
+            "Tangent",
+            "Normal"
+          ],
+          "answer": "B",
+          "explanation": "The direction of the magnetic field around a conductor follows the current (right-hand rule). Reversing the current reverses the field.",
+          "source": "Textbook exercise"
+        },
+        {
+          "id": "physics-u18-tb-2",
+          "type": "Textbook MCQ",
+          "difficulty": "Exercise Q2",
+          "question": "An application of the magnetic field is:",
+          "choices": [
+            "Microwave oven",
+            "Magnetic levitation trains",
+            "Electrolysis",
+            "Plant photosynthesis"
+          ],
+          "answer": "B",
+          "explanation": "Maglev trains use magnetic forces to lift and propel the train without contact with the track.",
+          "source": "Textbook exercise"
+        },
+        {
+          "id": "physics-u18-tb-3",
+          "type": "Textbook MCQ",
+          "difficulty": "Exercise Q3",
+          "question": "The equation F = BIL can only be used if the magnetic field, the length of the conductor, and the electric current are:",
+          "choices": [
+            "At right angles to each other",
+            "In the same direction",
+            "Anti-parallel to each other",
+            "Anti-perpendicular to each other"
+          ],
+          "answer": "A",
+          "explanation": "The general force is F = BIL sin θ. It reduces to F = BIL only when the conductor is perpendicular to the field (θ = 90°).",
+          "source": "Textbook exercise"
+        },
+        {
+          "id": "physics-u18-tb-4",
+          "type": "Textbook MCQ",
+          "difficulty": "Exercise Q4",
+          "question": "The charge on a particle is doubled and its velocity remains the same. The magnetic force on the particle will be:",
+          "choices": [
+            "Doubled",
+            "Halved",
+            "The same",
+            "Quadrupled"
+          ],
+          "answer": "A",
+          "explanation": "F = qvB sin θ is directly proportional to q, so doubling the charge doubles the force.",
+          "source": "Textbook exercise"
+        },
+        {
+          "id": "physics-u18-tb-5",
+          "type": "Textbook MCQ",
+          "difficulty": "Exercise Q5",
+          "question": "The strength of the magnetic field of a solenoid can be increased by:",
+          "choices": [
+            "Increasing the number of turns",
+            "Decreasing the number of turns",
+            "Increasing the current through the solenoid",
+            "Inserting a ferromagnetic core (e.g., iron) into the solenoid"
+          ],
+          "answer": "A",
+          "explanation": "Inside a solenoid B = μnI. More turns per unit length (n), more current (I), or a ferromagnetic core (larger μ) all strengthen the field, so options (a), (c) and (d) are all correct; fewer turns weakens it. No answer key is printed in the book, so (a) is keyed.",
+          "source": "Textbook exercise"
+        },
+        {
+          "id": "physics-u18-tb-6",
+          "type": "Textbook MCQ",
+          "difficulty": "Exercise Q6",
+          "question": "The magnetic field inside a long solenoid is:",
+          "choices": [
+            "Equal to zero",
+            "Uniform",
+            "Decreasing as we go away from the centre to the surface",
+            "Increasing as we go towards the surface"
+          ],
+          "answer": "B",
+          "explanation": "Inside a long solenoid, away from its ends, the field is uniform and parallel to the axis.",
+          "source": "Textbook exercise"
+        },
+        {
+          "id": "physics-u18-tb-7",
+          "type": "Textbook MCQ",
+          "difficulty": "Exercise Q7",
+          "question": "The force between two current-carrying conductors arises due to:",
+          "choices": [
+            "Magnetic effect of current",
+            "Polarization",
+            "Electromagnetic induction",
+            "Electrostatic interaction"
+          ],
+          "answer": "A",
+          "explanation": "Each current produces a magnetic field and the other conductor experiences a magnetic force in that field.",
+          "source": "Textbook exercise"
+        },
+        {
+          "id": "physics-u18-tb-8",
+          "type": "Textbook MCQ",
+          "difficulty": "Exercise Q8",
+          "question": "To measure a higher voltage, what should you do with the voltmeter's internal resistance?",
+          "choices": [
+            "Increase it",
+            "Decrease it",
+            "Keep it the same",
+            "It doesn't affect the measurement"
+          ],
+          "answer": "A",
+          "explanation": "A voltmeter is a galvanometer with a large resistance in series. Increasing that series resistance extends its range to higher voltages.",
+          "source": "Textbook exercise"
+        },
+        {
+          "id": "physics-u18-tb-9",
+          "type": "Textbook MCQ",
+          "difficulty": "Exercise Q9",
+          "question": "A proton moves perpendicular to a uniform magnetic field. What is the direction of the force experienced by the proton?",
+          "choices": [
+            "Parallel to the magnetic field",
+            "In the direction of the proton's velocity",
+            "Perpendicular to the magnetic field and the proton's velocity",
+            "Opposite to the direction of the proton's velocity"
+          ],
+          "answer": "C",
+          "explanation": "The magnetic force F = qv × B is perpendicular to both v and B.",
+          "source": "Textbook exercise"
+        },
+        {
+          "id": "physics-u18-tb-10",
+          "type": "Textbook MCQ",
+          "difficulty": "Exercise Q10",
+          "question": "An electron moves parallel to a uniform magnetic field. What is the magnitude of the force experienced by the electron?",
+          "choices": [
+            "Maximum, since the electron is moving in the same direction as the field",
+            "Minimum, since the electron is moving perpendicular to the field",
+            "Zero, since the electron is moving parallel to the field",
+            "Depends on the speed of the electron"
+          ],
+          "answer": "C",
+          "explanation": "F = qvB sin θ. For motion parallel to the field θ = 0°, so sin θ = 0 and F = 0 whatever the speed.",
+          "source": "Textbook exercise"
+        },
         {
           "id": "physics-u18-q1",
           "type": "Concept",
@@ -2597,6 +3197,156 @@
       ],
       "questions": [
         {
+          "id": "physics-u19-tb-1",
+          "type": "Textbook MCQ",
+          "difficulty": "Exercise Q1",
+          "question": "Electricity production by magnetism involves:",
+          "choices": [
+            "The conversion of chemical energy to electrical energy",
+            "The use of static electricity for power generation",
+            "The movement of conductors within magnetic fields",
+            "The absorption of solar energy by photovoltaic cells"
+          ],
+          "answer": "C",
+          "explanation": "In a generator a conductor moving in a magnetic field has an emf induced in it (electromagnetic induction).",
+          "source": "Textbook exercise"
+        },
+        {
+          "id": "physics-u19-tb-2",
+          "type": "Textbook MCQ",
+          "difficulty": "Exercise Q2",
+          "question": "Induced e.m.f. can be generated by relative movement, known as the generator effect, and by changing magnetic fields, known as the transformer effect. This statement is:",
+          "choices": [
+            "True in transformers only",
+            "False in all cases",
+            "Applicable to both cases",
+            "True only for static magnetic fields"
+          ],
+          "answer": "C",
+          "explanation": "An emf is induced whenever the magnetic flux through a circuit changes, whether the change is caused by motion (generator effect) or by a changing field (transformer effect).",
+          "source": "Textbook exercise"
+        },
+        {
+          "id": "physics-u19-tb-3",
+          "type": "Textbook MCQ",
+          "difficulty": "Exercise Q3",
+          "question": "The magnitude of induced e.m.f. increases with:",
+          "choices": [
+            "The decrease in the speed of the conductor's motion",
+            "The decrease in the strength of the magnetic field",
+            "The increase in the number of turns in the coil",
+            "The reduction in the area of the coil"
+          ],
+          "answer": "C",
+          "explanation": "Faraday's law: ε = −N dΦ/dt. More turns N give a larger emf.",
+          "source": "Textbook exercise"
+        },
+        {
+          "id": "physics-u19-tb-4",
+          "type": "Textbook MCQ",
+          "difficulty": "Exercise Q4",
+          "question": "Faraday's law of electromagnetic induction states:",
+          "choices": [
+            "That current in a circuit always opposes the change in magnetic flux",
+            "That the induced e.m.f. is directly proportional to the rate of change of magnetic flux",
+            "That a changing electric field produces a magnetic field",
+            "That magnetic fields can only be produced by electric currents"
+          ],
+          "answer": "B",
+          "explanation": "Faraday's law: the induced emf equals the rate of change of magnetic flux linkage. Option (a) describes Lenz's law.",
+          "source": "Textbook exercise"
+        },
+        {
+          "id": "physics-u19-tb-5",
+          "type": "Textbook MCQ",
+          "difficulty": "Exercise Q5",
+          "question": "Lenz's law predicts the direction of an induced current:",
+          "choices": [
+            "To conserve electric charge",
+            "By stating that the induced current will oppose the change causing it",
+            "By following the direction of the applied magnetic field",
+            "Based on the magnitude of the electric field"
+          ],
+          "answer": "B",
+          "explanation": "Lenz's law: the induced current flows in the direction that opposes the change in flux that produced it. This follows from conservation of energy.",
+          "source": "Textbook exercise"
+        },
+        {
+          "id": "physics-u19-tb-6",
+          "type": "Textbook MCQ",
+          "difficulty": "Exercise Q6",
+          "question": "Eddy currents produce:",
+          "choices": [
+            "Static electricity in conductive materials",
+            "Alternating magnetic fields with no heating effects",
+            "Magnetic fields that oppose the inducing field and cause heating in conductors",
+            "Uniform electric fields that have no impact on power generation"
+          ],
+          "answer": "C",
+          "explanation": "Eddy currents are induced in bulk conductors. By Lenz's law they oppose the change that produces them, and they heat the conductor (I²R loss).",
+          "source": "Textbook exercise"
+        },
+        {
+          "id": "physics-u19-tb-7",
+          "type": "Textbook MCQ",
+          "difficulty": "Exercise Q7",
+          "question": "Laminated iron cores are used in electric motors and transformers to:",
+          "choices": [
+            "Reduce the weight of the device",
+            "Enhance the mechanical strength",
+            "Minimize eddy current losses and reduce heating",
+            "Increase the magnetic permeability of the core"
+          ],
+          "answer": "C",
+          "explanation": "Thin insulated laminations break up the paths of eddy currents, which reduces I²R heating.",
+          "source": "Textbook exercise"
+        },
+        {
+          "id": "physics-u19-tb-8",
+          "type": "Textbook MCQ",
+          "difficulty": "Exercise Q8",
+          "question": "Self-induction is the phenomenon where:",
+          "choices": [
+            "A changing electric field induces a magnetic field",
+            "A changing magnetic field within a coil induces an emf in the same coil",
+            "A constant magnetic field induces a constant emf",
+            "Two coils induce emf in each other through mutual induction"
+          ],
+          "answer": "B",
+          "explanation": "Self-induction: a changing current in a coil changes its own flux, which induces an emf in that same coil. Option (d) describes mutual induction.",
+          "source": "Textbook exercise"
+        },
+        {
+          "id": "physics-u19-tb-9",
+          "type": "Textbook MCQ",
+          "difficulty": "Exercise Q9",
+          "question": "An inductor stores electric potential energy in:",
+          "choices": [
+            "The electric field around it",
+            "The magnetic field within its coil",
+            "The capacitance of its windings",
+            "The heat generated by its resistance"
+          ],
+          "answer": "B",
+          "explanation": "An inductor stores energy U = ½LI² in its magnetic field.",
+          "source": "Textbook exercise"
+        },
+        {
+          "id": "physics-u19-tb-10",
+          "type": "Textbook MCQ",
+          "difficulty": "Exercise Q10",
+          "question": "Transformers work on the principle of:",
+          "choices": [
+            "Converting direct current (DC) to alternating current (AC)",
+            "Electromagnetic induction between primary and secondary coils",
+            "Generating electricity through chemical reactions",
+            "Using permanent magnets to maintain a constant voltage"
+          ],
+          "answer": "B",
+          "explanation": "A changing current in the primary coil produces a changing flux that induces an emf in the secondary coil (mutual induction).",
+          "source": "Textbook exercise"
+        },
+        {
           "id": "physics-u19-q1",
           "type": "Concept",
           "difficulty": "Foundation",
@@ -3430,6 +4180,156 @@
       ],
       "questions": [
         {
+          "id": "physics-u20-tb-1",
+          "type": "Textbook MCQ",
+          "difficulty": "Exercise Q1",
+          "question": "In alternating current, the flow of electric charge periodically reverses direction. The term for this specific phenomenon is:",
+          "choices": [
+            "Alternation",
+            "Oscillation",
+            "Cycle",
+            "Resistance"
+          ],
+          "answer": "A",
+          "explanation": "The periodic reversal of the direction of the current is called alternation. One complete set of changes is a cycle.",
+          "source": "Textbook exercise"
+        },
+        {
+          "id": "physics-u20-tb-2",
+          "type": "Textbook MCQ",
+          "difficulty": "Exercise Q2",
+          "question": "The frequency of standard household alternating current in Pakistan is:",
+          "choices": [
+            "50 Hz",
+            "60 Hz",
+            "100 Hz",
+            "120 Hz"
+          ],
+          "answer": "A",
+          "explanation": "Pakistan's mains supply is 220–230 V at 50 Hz.",
+          "source": "Textbook exercise"
+        },
+        {
+          "id": "physics-u20-tb-3",
+          "type": "Textbook MCQ",
+          "difficulty": "Exercise Q3",
+          "question": "The parameter for measuring the rate of change of alternating current or voltage with respect to time is:",
+          "choices": [
+            "Amplitude",
+            "Frequency",
+            "Phase angle",
+            "Peak voltage"
+          ],
+          "answer": "B",
+          "explanation": "Frequency is the number of complete cycles per second, which measures how fast the AC alternates.",
+          "source": "Textbook exercise"
+        },
+        {
+          "id": "physics-u20-tb-4",
+          "type": "Textbook MCQ",
+          "difficulty": "Exercise Q4",
+          "question": "In AC circuits, what is the phase difference between current and voltage in a purely resistive circuit?",
+          "choices": [
+            "0°",
+            "45°",
+            "90°",
+            "180°"
+          ],
+          "answer": "A",
+          "explanation": "In a purely resistive circuit, voltage and current rise and fall together: they are in phase.",
+          "source": "Textbook exercise"
+        },
+        {
+          "id": "physics-u20-tb-5",
+          "type": "Textbook MCQ",
+          "difficulty": "Exercise Q5",
+          "question": "A device used to measure the root mean square (RMS) value of an AC voltage or current is:",
+          "choices": [
+            "Voltmeter",
+            "Oscilloscope",
+            "Ammeter",
+            "AVO meter"
+          ],
+          "answer": "D",
+          "explanation": "An AVO meter (multimeter) reads the rms value of both AC voltage and AC current, as well as resistance. A voltmeter or an ammeter reads only one of them, and an oscilloscope displays the waveform. (The third option is mislabelled (b) in the book.)",
+          "source": "Textbook exercise"
+        },
+        {
+          "id": "physics-u20-tb-6",
+          "type": "Textbook MCQ",
+          "difficulty": "Exercise Q6",
+          "question": "In an AC circuit, the term 'reactance' represents:",
+          "choices": [
+            "Ohmic resistance only",
+            "Resistance to DC currents only",
+            "Capacitive and inductive opposition to current flow",
+            "Total impedance, including resistance and phase angle"
+          ],
+          "answer": "C",
+          "explanation": "Reactance X is the opposition to AC current by inductors (X_L = ωL) and capacitors (X_C = 1/ωC).",
+          "source": "Textbook exercise"
+        },
+        {
+          "id": "physics-u20-tb-7",
+          "type": "Textbook MCQ",
+          "difficulty": "Exercise Q7",
+          "question": "A type of circuit characterized by equal values of resistance and reactance is:",
+          "choices": [
+            "Resistive",
+            "Inductive",
+            "Capacitive",
+            "Resonant"
+          ],
+          "answer": "D",
+          "explanation": "Resonant is the intended answer: at resonance the inductive and capacitive reactances are equal (X_L = X_C), so they cancel and only the resistance remains. (Strictly, the printed wording is imprecise.)",
+          "source": "Textbook exercise"
+        },
+        {
+          "id": "physics-u20-tb-8",
+          "type": "Textbook MCQ",
+          "difficulty": "Exercise Q8",
+          "question": "In an AC sine wave, the peak-to-peak voltage is:",
+          "choices": [
+            "Double the peak voltage",
+            "The difference between the peak voltage and zero",
+            "The sum of the peak voltage and zero",
+            "The difference between the positive and negative peak voltages"
+          ],
+          "answer": "D",
+          "explanation": "Peak-to-peak voltage is the difference between the positive and negative peaks. For a symmetric sine wave this equals 2V₀, so option (a) is also true; (d) is the definition.",
+          "source": "Textbook exercise"
+        },
+        {
+          "id": "physics-u20-tb-9",
+          "type": "Textbook MCQ",
+          "difficulty": "Exercise Q9",
+          "question": "What is the power factor of a purely resistive circuit?",
+          "choices": [
+            "0",
+            "0.5",
+            "1",
+            "−1"
+          ],
+          "answer": "C",
+          "explanation": "Power factor = cos φ. With φ = 0° in a purely resistive circuit, cos φ = 1.",
+          "source": "Textbook exercise"
+        },
+        {
+          "id": "physics-u20-tb-10",
+          "type": "Textbook MCQ",
+          "difficulty": "Exercise Q10",
+          "question": "The purpose of a transformer in an AC power distribution system is:",
+          "choices": [
+            "To convert AC to DC",
+            "To step up or step down voltage",
+            "To store electrical energy",
+            "To regulate current flow"
+          ],
+          "answer": "B",
+          "explanation": "Transformers raise (step up) or lower (step down) AC voltage, for example to cut transmission losses.",
+          "source": "Textbook exercise"
+        },
+        {
           "id": "physics-u20-q1",
           "type": "Numerical",
           "difficulty": "Foundation",
@@ -3557,6 +4457,156 @@
         }
       ],
       "questions": [
+        {
+          "id": "physics-u21-tb-1",
+          "type": "Textbook MCQ",
+          "difficulty": "Exercise Q1",
+          "question": "The property of a body by virtue of which it tends to regain its original size and shape when the applied force is removed is called:",
+          "choices": [
+            "Elasticity",
+            "Plasticity",
+            "Rigidity",
+            "Compressibility"
+          ],
+          "answer": "A",
+          "explanation": "This is the definition of elasticity.",
+          "source": "Textbook exercise"
+        },
+        {
+          "id": "physics-u21-tb-2",
+          "type": "Textbook MCQ",
+          "difficulty": "Exercise Q2",
+          "question": "Substances which can be stretched to cause large strains are called:",
+          "choices": [
+            "Brittle",
+            "Ductile",
+            "Plastic",
+            "Elastomer"
+          ],
+          "answer": "D",
+          "explanation": "Elastomers such as rubber undergo very large elastic strains for a given stress.",
+          "source": "Textbook exercise"
+        },
+        {
+          "id": "physics-u21-tb-3",
+          "type": "Textbook MCQ",
+          "difficulty": "Exercise Q3",
+          "question": "If the load is increased beyond this point, the strain increases rapidly for even a small change in the stress:",
+          "choices": [
+            "Elastic point",
+            "Yield point",
+            "Plastic point",
+            "Fracture point"
+          ],
+          "answer": "B",
+          "explanation": "Beyond the yield point the material starts to deform plastically and the strain rises rapidly with little extra stress.",
+          "source": "Textbook exercise"
+        },
+        {
+          "id": "physics-u21-tb-4",
+          "type": "Textbook MCQ",
+          "difficulty": "Exercise Q4",
+          "question": "The reciprocal of the bulk modulus is called:",
+          "choices": [
+            "Compressibility",
+            "Volume stress",
+            "Modulus of rigidity",
+            "Volume strain"
+          ],
+          "answer": "A",
+          "explanation": "Compressibility = 1/K, where K is the bulk modulus.",
+          "source": "Textbook exercise"
+        },
+        {
+          "id": "physics-u21-tb-5",
+          "type": "Textbook MCQ",
+          "difficulty": "Exercise Q5",
+          "question": "Which of the following statements is/are wrong? (i) A hollow shaft is much stronger than a solid one of the same length and same mass. (ii) The reciprocal of the bulk modulus of elasticity is called compressibility. (iii) It is difficult to twist a long rod as compared to a small rod.",
+          "choices": [
+            "III only",
+            "I only",
+            "II and III",
+            "I and II"
+          ],
+          "answer": "A",
+          "explanation": "(i) is true: for equal mass and length a hollow shaft resists twisting and bending better. (ii) is true. (iii) is wrong: the twisting couple needed for a given twist is inversely proportional to the length, so a long rod is easier to twist than a short one. (The printed 'along rod' is read as 'a long rod'.)",
+          "source": "Textbook exercise"
+        },
+        {
+          "id": "physics-u21-tb-6",
+          "type": "Textbook MCQ",
+          "difficulty": "Exercise Q6",
+          "question": "Metals are good conductors of heat and electricity. This property is conferred by which bonding?",
+          "choices": [
+            "Covalent",
+            "Ionic",
+            "Metallic",
+            "Hydrogen"
+          ],
+          "answer": "C",
+          "explanation": "In metallic bonding, delocalized electrons move freely through the lattice, carrying charge and heat.",
+          "source": "Textbook exercise"
+        },
+        {
+          "id": "physics-u21-tb-7",
+          "type": "Textbook MCQ",
+          "difficulty": "Exercise Q7",
+          "question": "For a metallic crystal, the band occupied by delocalized electrons is the:",
+          "choices": [
+            "Conduction band",
+            "Valence band",
+            "Conduction and valence bands",
+            "There are no delocalized electrons"
+          ],
+          "answer": "A",
+          "explanation": "In a metal the delocalized (free) electrons occupy the conduction band, which is partly filled.",
+          "source": "Textbook exercise"
+        },
+        {
+          "id": "physics-u21-tb-8",
+          "type": "Textbook MCQ",
+          "difficulty": "Exercise Q8",
+          "question": "Semiconductors have a resistivity:",
+          "choices": [
+            "Between conductors and insulators",
+            "More than insulators",
+            "Less than conductors",
+            "Depending upon the semiconductor material property"
+          ],
+          "answer": "A",
+          "explanation": "Semiconductors have resistivity greater than conductors but less than insulators.",
+          "source": "Textbook exercise"
+        },
+        {
+          "id": "physics-u21-tb-9",
+          "type": "Textbook MCQ",
+          "difficulty": "Exercise Q9",
+          "question": "A ferromagnetic substance becomes a permanent magnet when it is placed in a magnetic field because:",
+          "choices": [
+            "All the domains get oriented in the direction of the magnetic field",
+            "All the domains get oriented opposite to the direction of the magnetic field",
+            "Domains get oriented randomly",
+            "Domains are not affected by the magnetic field"
+          ],
+          "answer": "A",
+          "explanation": "In an external field the magnetic domains line up with the field. In a hard ferromagnet they stay aligned after the field is removed.",
+          "source": "Textbook exercise"
+        },
+        {
+          "id": "physics-u21-tb-10",
+          "type": "Textbook MCQ",
+          "difficulty": "Exercise Q10",
+          "question": "Identify the methods to demagnetize a ferromagnet:",
+          "choices": [
+            "By cooling, heating, or submerging in water",
+            "By heating, hammering, and spinning it in an external magnetic field",
+            "By hammering, heating, and rubbing with cloth",
+            "By cooling, submerging in water, or rubbing with cloth"
+          ],
+          "answer": "B",
+          "explanation": "Heating, hammering, and placing the magnet in an alternating (decreasing) field all disorder the domains and demagnetize it. Cooling, water and rubbing with cloth do not.",
+          "source": "Textbook exercise"
+        },
         {
           "id": "physics-u21-q1",
           "type": "Concept",
@@ -3686,6 +4736,156 @@
       ],
       "questions": [
         {
+          "id": "physics-u22-tb-1",
+          "type": "Textbook MCQ",
+          "difficulty": "Exercise Q1",
+          "question": "A semiconductor is an element with ______ valence electrons.",
+          "choices": [
+            "Four",
+            "Eight",
+            "Two",
+            "One"
+          ],
+          "answer": "A",
+          "explanation": "Silicon and germanium, the common semiconductors, are in group IV and have four valence electrons.",
+          "source": "Textbook exercise"
+        },
+        {
+          "id": "physics-u22-tb-2",
+          "type": "Textbook MCQ",
+          "difficulty": "Exercise Q2",
+          "question": "A pure semiconductor is known as:",
+          "choices": [
+            "Extrinsic",
+            "Intrinsic",
+            "Transistor",
+            "Diode"
+          ],
+          "answer": "B",
+          "explanation": "A pure semiconductor with no doping is intrinsic. Doped semiconductors are extrinsic.",
+          "source": "Textbook exercise"
+        },
+        {
+          "id": "physics-u22-tb-3",
+          "type": "Textbook MCQ",
+          "difficulty": "Exercise Q3",
+          "question": "An acceptor atom is also called:",
+          "choices": [
+            "Penta-valent atom",
+            "Trivalent atom",
+            "Minority carrier",
+            "Majority carrier"
+          ],
+          "answer": "B",
+          "explanation": "An acceptor atom has three valence electrons (for example boron) and creates holes, producing p-type material.",
+          "source": "Textbook exercise"
+        },
+        {
+          "id": "physics-u22-tb-4",
+          "type": "Textbook MCQ",
+          "difficulty": "Exercise Q4",
+          "question": "With which one of the following elements should silicon be doped so as to give a p-type semiconductor?",
+          "choices": [
+            "Germanium",
+            "Arsenic",
+            "Selenium",
+            "Boron"
+          ],
+          "answer": "D",
+          "explanation": "Boron is trivalent. It leaves a hole in the silicon lattice, giving p-type material. Arsenic is pentavalent (n-type).",
+          "source": "Textbook exercise"
+        },
+        {
+          "id": "physics-u22-tb-5",
+          "type": "Textbook MCQ",
+          "difficulty": "Exercise Q5",
+          "question": "For a full-wave rectifier, the output frequency:",
+          "choices": [
+            "Equals one-half of the input frequency",
+            "Equals the line frequency",
+            "Equals two times the input frequency",
+            "Is three times the line frequency"
+          ],
+          "answer": "C",
+          "explanation": "A full-wave rectifier produces one output pulse per half-cycle, so the ripple frequency is twice the input (line) frequency.",
+          "source": "Textbook exercise"
+        },
+        {
+          "id": "physics-u22-tb-6",
+          "type": "Textbook MCQ",
+          "difficulty": "Exercise Q6",
+          "question": "LED construction needs a semiconductor material which is:",
+          "choices": [
+            "Silicon",
+            "Germanium",
+            "Gallium",
+            "Gallium arsenide"
+          ],
+          "answer": "D",
+          "explanation": "Silicon and germanium have indirect band gaps and emit very little light. Direct-gap compounds such as gallium arsenide are used for LEDs.",
+          "source": "Textbook exercise"
+        },
+        {
+          "id": "physics-u22-tb-7",
+          "type": "Textbook MCQ",
+          "difficulty": "Exercise Q7",
+          "question": "The frequency of a half-wave rectified signal is:",
+          "choices": [
+            "Twice the line frequency",
+            "Equal to the line frequency",
+            "One-half of the line frequency",
+            "One-fourth the line frequency"
+          ],
+          "answer": "B",
+          "explanation": "A half-wave rectifier gives one pulse per input cycle, so the output frequency equals the input (line) frequency.",
+          "source": "Textbook exercise"
+        },
+        {
+          "id": "physics-u22-tb-8",
+          "type": "Textbook MCQ",
+          "difficulty": "Exercise Q8",
+          "question": "The voltage gain of an emitter follower circuit is:",
+          "choices": [
+            "High",
+            "Low",
+            "Very high",
+            "Moderate"
+          ],
+          "answer": "B",
+          "explanation": "An emitter follower (common-collector) has a voltage gain slightly less than 1, which is low compared with a common-emitter amplifier. It is used for its high input and low output impedance.",
+          "source": "Textbook exercise"
+        },
+        {
+          "id": "physics-u22-tb-9",
+          "type": "Textbook MCQ",
+          "difficulty": "Exercise Q9",
+          "question": "What is also called the conventional amplifier?",
+          "choices": [
+            "Common-collector circuit",
+            "Emitter follower circuit",
+            "Common base circuit",
+            "Common emitter circuit"
+          ],
+          "answer": "D",
+          "explanation": "The common-emitter configuration, with high voltage and current gain, is the standard (conventional) amplifier.",
+          "source": "Textbook exercise"
+        },
+        {
+          "id": "physics-u22-tb-10",
+          "type": "Textbook MCQ",
+          "difficulty": "Exercise Q10",
+          "question": "An op-amp with negative feedback provides _____ output parameter.",
+          "choices": [
+            "Gain",
+            "Bandwidth",
+            "Input-output impedance",
+            "Amplified"
+          ],
+          "answer": "C",
+          "explanation": "The sentence is incomplete in the book. Negative feedback is used to give a stable, predictable gain, wider bandwidth and improved impedances (higher input and lower output impedance), as the chapter lists. The keyed answer is the closest printed option.",
+          "source": "Textbook exercise"
+        },
+        {
           "id": "physics-u22-q1",
           "type": "Concept",
           "difficulty": "Foundation",
@@ -3814,6 +5014,156 @@
       ],
       "questions": [
         {
+          "id": "physics-u23-tb-1",
+          "type": "Textbook MCQ",
+          "difficulty": "Exercise Q1",
+          "question": "The voltage level typically associated with a 'low' state in digital electronics is:",
+          "choices": [
+            "−5 volts",
+            "0 volts",
+            "+5 volts",
+            "+10 volts"
+          ],
+          "answer": "B",
+          "explanation": "In common digital logic (e.g. TTL), the low state (logic 0) is about 0 V and the high state (logic 1) is about +5 V.",
+          "source": "Textbook exercise"
+        },
+        {
+          "id": "physics-u23-tb-2",
+          "type": "Textbook MCQ",
+          "difficulty": "Exercise Q2",
+          "question": "In binary representation, the correspondent of '0' in digital electronics is:",
+          "choices": [
+            "Low state",
+            "High state",
+            "Open circuit",
+            "Closed circuit"
+          ],
+          "answer": "A",
+          "explanation": "Binary 0 corresponds to the low voltage state and binary 1 to the high voltage state.",
+          "source": "Textbook exercise"
+        },
+        {
+          "id": "physics-u23-tb-3",
+          "type": "Textbook MCQ",
+          "difficulty": "Exercise Q3",
+          "question": "The primary purpose of a truth table in digital electronics is to:",
+          "choices": [
+            "Determine input voltage",
+            "Measure circuit resistance",
+            "Analyze output states based on input combinations",
+            "Calculate circuit power"
+          ],
+          "answer": "C",
+          "explanation": "A truth table lists the output of a logic circuit for every possible combination of inputs.",
+          "source": "Textbook exercise"
+        },
+        {
+          "id": "physics-u23-tb-4",
+          "type": "Textbook MCQ",
+          "difficulty": "Exercise Q4",
+          "question": "Which logic gate combination produces an output of '1' when at least one input is '1'?",
+          "choices": [
+            "AND",
+            "OR",
+            "XOR",
+            "NOT"
+          ],
+          "answer": "B",
+          "explanation": "An OR gate outputs 1 whenever one or more inputs are 1. XOR gives 0 when both inputs are 1, and AND needs all inputs 1.",
+          "source": "Textbook exercise"
+        },
+        {
+          "id": "physics-u23-tb-5",
+          "type": "Textbook MCQ",
+          "difficulty": "Exercise Q5",
+          "question": "In a circuit with a 2-input OR gate, the status of the lamp if either switch is closed is:",
+          "choices": [
+            "OFF",
+            "ON",
+            "Blinking",
+            "Flickering"
+          ],
+          "answer": "B",
+          "explanation": "An OR gate gives output 1 if either input is 1, so the lamp is ON.",
+          "source": "Textbook exercise"
+        },
+        {
+          "id": "physics-u23-tb-6",
+          "type": "Textbook MCQ",
+          "difficulty": "Exercise Q6",
+          "question": "The behavior of a 2-input AND gate, when both switches are closed, is that the lamp is:",
+          "choices": [
+            "OFF",
+            "ON",
+            "Blinking",
+            "Flickering"
+          ],
+          "answer": "B",
+          "explanation": "An AND gate gives output 1 only when both inputs are 1. With both switches closed the lamp is ON.",
+          "source": "Textbook exercise"
+        },
+        {
+          "id": "physics-u23-tb-7",
+          "type": "Textbook MCQ",
+          "difficulty": "Exercise Q7",
+          "question": "In a 3-input OR gate, if all inputs are '0', the output will be:",
+          "choices": [
+            "1",
+            "0",
+            "Undefined",
+            "Both A and B"
+          ],
+          "answer": "B",
+          "explanation": "An OR gate outputs 0 only when all of its inputs are 0.",
+          "source": "Textbook exercise"
+        },
+        {
+          "id": "physics-u23-tb-8",
+          "type": "Textbook MCQ",
+          "difficulty": "Exercise Q8",
+          "question": "If the input is '1', the output of a NOT gate will be:",
+          "choices": [
+            "1",
+            "0",
+            "Undefined",
+            "Both A and B"
+          ],
+          "answer": "B",
+          "explanation": "A NOT gate inverts its input, so 1 becomes 0.",
+          "source": "Textbook exercise"
+        },
+        {
+          "id": "physics-u23-tb-9",
+          "type": "Textbook MCQ",
+          "difficulty": "Exercise Q9",
+          "question": "In a 2-input XOR gate, when both inputs are '1', then the output will be:",
+          "choices": [
+            "1",
+            "0",
+            "Undefined",
+            "Both A and B"
+          ],
+          "answer": "B",
+          "explanation": "XOR gives 1 only when the inputs are different. With both inputs 1, the output is 0.",
+          "source": "Textbook exercise"
+        },
+        {
+          "id": "physics-u23-tb-10",
+          "type": "Textbook MCQ",
+          "difficulty": "Exercise Q10",
+          "question": "Which combination of gates is equivalent to an XOR gate?",
+          "choices": [
+            "AND + OR",
+            "NOT + NOR",
+            "OR + NAND",
+            "AND + NAND"
+          ],
+          "answer": "C",
+          "explanation": "A XOR B = (A OR B) AND (A NAND B). It is built from an OR gate and a NAND gate, whose outputs are combined by an AND gate.",
+          "source": "Textbook exercise"
+        },
+        {
           "id": "physics-u23-q1",
           "type": "Concept",
           "difficulty": "Foundation",
@@ -3941,6 +5291,156 @@
         }
       ],
       "questions": [
+        {
+          "id": "physics-u24-tb-1",
+          "type": "Textbook MCQ",
+          "difficulty": "Exercise Q1",
+          "question": "The General Theory of Relativity was a new way of understanding:",
+          "choices": [
+            "The speed of light",
+            "Gravity",
+            "Mass",
+            "Force"
+          ],
+          "answer": "B",
+          "explanation": "General relativity describes gravity as the curvature of spacetime produced by mass and energy.",
+          "source": "Textbook exercise"
+        },
+        {
+          "id": "physics-u24-tb-2",
+          "type": "Textbook MCQ",
+          "difficulty": "Exercise Q2",
+          "question": "An object at rest has a mass of 1 kg. What is its mass when it is moving at a speed of 0.9c?",
+          "choices": [
+            "Infinite",
+            "1.2 kg",
+            "2.3 kg",
+            "1 kg"
+          ],
+          "answer": "C",
+          "explanation": "m = m₀/√(1 − v²/c²) = 1/√(1 − 0.81) = 1/0.436 ≈ 2.3 kg.",
+          "source": "Textbook exercise"
+        },
+        {
+          "id": "physics-u24-tb-3",
+          "type": "Textbook MCQ",
+          "difficulty": "Exercise Q3",
+          "question": "The equivalence principle in general relativity is:",
+          "choices": [
+            "The equivalence of inertial and gravitational mass",
+            "The equivalence of electric and magnetic fields",
+            "The equivalence of space and time",
+            "The equivalence of matter and energy"
+          ],
+          "answer": "A",
+          "explanation": "The equivalence principle states that inertial mass and gravitational mass are equivalent, so gravity and acceleration are locally indistinguishable. Matter–energy equivalence (E = mc²) is a different idea.",
+          "source": "Textbook exercise"
+        },
+        {
+          "id": "physics-u24-tb-4",
+          "type": "Textbook MCQ",
+          "difficulty": "Exercise Q4",
+          "question": "Which of the following phenomena is NOT predicted by special relativity?",
+          "choices": [
+            "Time dilation",
+            "Length contraction",
+            "Gravitational waves",
+            "Relativistic mass increase"
+          ],
+          "answer": "C",
+          "explanation": "Gravitational waves are a prediction of general relativity. Time dilation, length contraction and mass increase come from special relativity.",
+          "source": "Textbook exercise"
+        },
+        {
+          "id": "physics-u24-tb-5",
+          "type": "Textbook MCQ",
+          "difficulty": "Exercise Q5",
+          "question": "What does the equivalence principle state about acceleration and gravity?",
+          "choices": [
+            "They are completely different forces",
+            "They are indistinguishable for an observer",
+            "Gravity is stronger than acceleration",
+            "Acceleration cancels out gravity"
+          ],
+          "answer": "B",
+          "explanation": "In a small region an observer cannot tell whether they are accelerating or sitting in a gravitational field.",
+          "source": "Textbook exercise"
+        },
+        {
+          "id": "physics-u24-tb-6",
+          "type": "Textbook MCQ",
+          "difficulty": "Exercise Q6",
+          "question": "Light passing near a massive object like a star will bend due to:",
+          "choices": [
+            "Gravitational lensing",
+            "Refraction",
+            "Reflection",
+            "Diffraction"
+          ],
+          "answer": "A",
+          "explanation": "A massive object curves spacetime, so light follows a curved path. This bending is called gravitational lensing.",
+          "source": "Textbook exercise"
+        },
+        {
+          "id": "physics-u24-tb-7",
+          "type": "Textbook MCQ",
+          "difficulty": "Exercise Q7",
+          "question": "What is the main reason astronomers cannot directly observe black holes?",
+          "choices": [
+            "They are too small",
+            "They deflect light",
+            "They are too far away",
+            "Their immense gravity traps light"
+          ],
+          "answer": "D",
+          "explanation": "Inside the event horizon the gravity is so strong that even light cannot escape, so no light reaches us.",
+          "source": "Textbook exercise"
+        },
+        {
+          "id": "physics-u24-tb-8",
+          "type": "Textbook MCQ",
+          "difficulty": "Exercise Q8",
+          "question": "Objects cannot exceed the speed of light because:",
+          "choices": [
+            "Their mass becomes infinite",
+            "Their length becomes zero",
+            "Time slows down to zero",
+            "They lose all energy"
+          ],
+          "answer": "A",
+          "explanation": "As v approaches c the relativistic mass increases without limit, so an infinite amount of energy would be needed to reach c.",
+          "source": "Textbook exercise"
+        },
+        {
+          "id": "physics-u24-tb-9",
+          "type": "Textbook MCQ",
+          "difficulty": "Exercise Q9",
+          "question": "Why is the Galilean transformation not valid at high speeds?",
+          "choices": [
+            "It cannot handle accelerating frames",
+            "It violates the constancy of the speed of light",
+            "It only works in flat spacetime",
+            "It neglects time dilation effects"
+          ],
+          "answer": "B",
+          "explanation": "Galilean transformations add velocities simply, which would make the speed of light different in different inertial frames. This contradicts Einstein's second postulate.",
+          "source": "Textbook exercise"
+        },
+        {
+          "id": "physics-u24-tb-10",
+          "type": "Textbook MCQ",
+          "difficulty": "Exercise Q10",
+          "question": "An example of an inertial frame in our everyday life is:",
+          "choices": [
+            "A car accelerating on a highway",
+            "A train moving smoothly at constant speed",
+            "A person standing on a spinning platform",
+            "An airplane encountering turbulence"
+          ],
+          "answer": "B",
+          "explanation": "An inertial frame moves with constant velocity, without acceleration or rotation. The other options are accelerating frames.",
+          "source": "Textbook exercise"
+        },
         {
           "id": "physics-u24-q1",
           "type": "Numerical",
@@ -4075,6 +5575,156 @@
       ],
       "questions": [
         {
+          "id": "physics-u25-tb-1",
+          "type": "Textbook MCQ",
+          "difficulty": "Exercise Q1",
+          "question": "If h is the Planck constant, then ħ is:",
+          "choices": [
+            "2πh",
+            "2h",
+            "h/2",
+            "h/2π"
+          ],
+          "answer": "D",
+          "explanation": "ħ (h-bar) is the reduced Planck constant, ħ = h/2π. (The book also prints a fifth option, 2h/π, which is wrong; it is omitted here because the site shows four options.)",
+          "source": "Textbook exercise"
+        },
+        {
+          "id": "physics-u25-tb-2",
+          "type": "Textbook MCQ",
+          "difficulty": "Exercise Q2",
+          "question": "In a photoelectric effect experiment the stopping potential is:",
+          "choices": [
+            "The energy required to remove an electron from the sample",
+            "The kinetic energy of the most energetic electron ejected",
+            "The potential energy of the most energetic electron ejected",
+            "The electric potential that causes the electron current to vanish"
+          ],
+          "answer": "D",
+          "explanation": "The stopping potential V₀ is the retarding potential at which the photocurrent drops to zero. It is related to the maximum kinetic energy by eV₀ = K_max, but it is a potential, not an energy.",
+          "source": "Textbook exercise"
+        },
+        {
+          "id": "physics-u25-tb-3",
+          "type": "Textbook MCQ",
+          "difficulty": "Exercise Q3",
+          "question": "The work function for a certain sample is 2.3 eV. The stopping potential for electrons ejected from the sample by 7.0 × 10¹⁴ Hz electromagnetic radiation is:",
+          "choices": [
+            "0",
+            "0.60 V",
+            "2.3 V",
+            "2.9 V"
+          ],
+          "answer": "B",
+          "explanation": "Photon energy = hf = (4.14 × 10⁻¹⁵ eV·s)(7.0 × 10¹⁴ Hz) ≈ 2.9 eV. K_max = 2.9 − 2.3 = 0.6 eV, so V₀ = 0.60 V.",
+          "source": "Textbook exercise"
+        },
+        {
+          "id": "physics-u25-tb-4",
+          "type": "Textbook MCQ",
+          "difficulty": "Exercise Q4",
+          "question": "In Compton scattering from stationary particles, the maximum change in wavelength can be made smaller by using:",
+          "choices": [
+            "Higher frequency radiation",
+            "Lower frequency radiation",
+            "More massive particles",
+            "Less massive particles"
+          ],
+          "answer": "C",
+          "explanation": "The maximum shift is Δλ = 2h/(mc), which depends only on the mass m of the scattering particle. A larger mass gives a smaller shift.",
+          "source": "Textbook exercise"
+        },
+        {
+          "id": "physics-u25-tb-5",
+          "type": "Textbook MCQ",
+          "difficulty": "Exercise Q5",
+          "question": "Of the following, Compton scattering from electrons is most easily observed for:",
+          "choices": [
+            "Infrared light",
+            "Visible light",
+            "Ultraviolet light",
+            "X-rays"
+          ],
+          "answer": "D",
+          "explanation": "The Compton shift (about 0.0024 nm at most) is noticeable only when compared with a very short wavelength, such as that of X-rays.",
+          "source": "Textbook exercise"
+        },
+        {
+          "id": "physics-u25-tb-6",
+          "type": "Textbook MCQ",
+          "difficulty": "Exercise Q6",
+          "question": "In the Compton scattering from stationary electrons, the largest change in wavelength occurs when the photon is scattered through:",
+          "choices": [
+            "0°",
+            "45°",
+            "90°",
+            "180°"
+          ],
+          "answer": "D",
+          "explanation": "Δλ = (h/mc)(1 − cos θ) is largest when cos θ = −1, that is, θ = 180°.",
+          "source": "Textbook exercise"
+        },
+        {
+          "id": "physics-u25-tb-7",
+          "type": "Textbook MCQ",
+          "difficulty": "Exercise Q7",
+          "question": "A free electron has a momentum of 5.0 × 10⁻²⁴ kg·m/s. The wavelength of its wave function is:",
+          "choices": [
+            "1.3 × 10⁻⁸ m",
+            "1.3 × 10⁻¹⁰ m",
+            "2.1 × 10⁻¹¹ m",
+            "2.1 × 10⁻¹³ m"
+          ],
+          "answer": "B",
+          "explanation": "de Broglie: λ = h/p = (6.63 × 10⁻³⁴)/(5.0 × 10⁻²⁴) ≈ 1.3 × 10⁻¹⁰ m.",
+          "source": "Textbook exercise"
+        },
+        {
+          "id": "physics-u25-tb-8",
+          "type": "Textbook MCQ",
+          "difficulty": "Exercise Q8",
+          "question": "In the photoelectric effect, when light falls on the surface of a metal, the material should emit:",
+          "choices": [
+            "Electrons",
+            "Protons",
+            "Positrons",
+            "Neutrons"
+          ],
+          "answer": "A",
+          "explanation": "The photoelectric effect is the emission of electrons from a metal surface when light of sufficient frequency falls on it.",
+          "source": "Textbook exercise"
+        },
+        {
+          "id": "physics-u25-tb-9",
+          "type": "Textbook MCQ",
+          "difficulty": "Exercise Q9",
+          "question": "Threshold frequency is defined as the ______ frequency of incident light which can cause photoelectric emission.",
+          "choices": [
+            "Maximum",
+            "Minimum",
+            "Average",
+            "Highest"
+          ],
+          "answer": "B",
+          "explanation": "Threshold frequency f₀ is the minimum frequency of incident light that can cause photoelectric emission.",
+          "source": "Textbook exercise"
+        },
+        {
+          "id": "physics-u25-tb-10",
+          "type": "Textbook MCQ",
+          "difficulty": "Exercise Q10",
+          "question": "The amount of energy which is necessary to start photoelectric emission is called:",
+          "choices": [
+            "Maximum",
+            "Average",
+            "Minimum",
+            "Littlest"
+          ],
+          "answer": "C",
+          "explanation": "The book's sentence is incomplete. It refers to the minimum energy needed to start emission, the work function (φ = hf₀).",
+          "source": "Textbook exercise"
+        },
+        {
           "id": "physics-u25-q1",
           "type": "Concept",
           "difficulty": "Foundation",
@@ -4202,6 +5852,156 @@
         }
       ],
       "questions": [
+        {
+          "id": "physics-u26-tb-1",
+          "type": "Textbook MCQ",
+          "difficulty": "Exercise Q1",
+          "question": "Atomic spectra are also known as:",
+          "choices": [
+            "Discrete spectra",
+            "Line spectra",
+            "Emission spectrum",
+            "Continuous spectra"
+          ],
+          "answer": "B",
+          "explanation": "Atomic spectra consist of sharp lines at particular wavelengths, so they are called line spectra. 'Discrete' and 'emission' also describe them, but continuous spectra do not. No answer key is printed; (b) is the standard term.",
+          "source": "Textbook exercise"
+        },
+        {
+          "id": "physics-u26-tb-2",
+          "type": "Textbook MCQ",
+          "difficulty": "Exercise Q2",
+          "question": "The ratio of kinetic energy to total energy for an electron in a Bohr orbit is:",
+          "choices": [
+            "1:1",
+            "2:3",
+            "1:2",
+            "2:1"
+          ],
+          "answer": "A",
+          "explanation": "In a Bohr orbit the total energy E = −K (it equals minus the kinetic energy, with P.E. = −2K). The kinetic energy has the same magnitude as the total energy, so the ratio of magnitudes is 1:1.",
+          "source": "Textbook exercise"
+        },
+        {
+          "id": "physics-u26-tb-3",
+          "type": "Textbook MCQ",
+          "difficulty": "Exercise Q3",
+          "question": "The Bohr radius increases as the principal quantum number:",
+          "choices": [
+            "Increases",
+            "Decreases",
+            "Remains constant",
+            "Oscillates"
+          ],
+          "answer": "A",
+          "explanation": "The Bohr orbit radius is rₙ = n²r₁, so it grows with n.",
+          "source": "Textbook exercise"
+        },
+        {
+          "id": "physics-u26-tb-4",
+          "type": "Textbook MCQ",
+          "difficulty": "Exercise Q4",
+          "question": "Laser beams consist of:",
+          "choices": [
+            "Highly coherent electrons",
+            "Highly coherent photons",
+            "Highly coherent phonons",
+            "Highly coherent neutrons"
+          ],
+          "answer": "B",
+          "explanation": "A laser beam is made of photons that are in phase with one another (coherent) and have the same wavelength.",
+          "source": "Textbook exercise"
+        },
+        {
+          "id": "physics-u26-tb-5",
+          "type": "Textbook MCQ",
+          "difficulty": "Exercise Q5",
+          "question": "The ruby laser is an example of:",
+          "choices": [
+            "Optical pumping",
+            "Electrical pumping",
+            "Chemical pumping",
+            "Thermal pumping"
+          ],
+          "answer": "A",
+          "explanation": "A ruby laser is pumped by intense light from a flash lamp (optical pumping).",
+          "source": "Textbook exercise"
+        },
+        {
+          "id": "physics-u26-tb-6",
+          "type": "Textbook MCQ",
+          "difficulty": "Exercise Q6",
+          "question": "Laser action requires a medium with at least:",
+          "choices": [
+            "Three energy levels",
+            "Four energy levels",
+            "Two energy levels",
+            "Five energy levels"
+          ],
+          "answer": "A",
+          "explanation": "Population inversion cannot be achieved with only two levels. At least three levels are needed.",
+          "source": "Textbook exercise"
+        },
+        {
+          "id": "physics-u26-tb-7",
+          "type": "Textbook MCQ",
+          "difficulty": "Exercise Q7",
+          "question": "Population inversion occurs in:",
+          "choices": [
+            "Active medium",
+            "Passive medium",
+            "Gaseous medium",
+            "Vapour medium"
+          ],
+          "answer": "A",
+          "explanation": "The active (gain) medium of a laser is the material in which more atoms are in an excited state than in the lower state.",
+          "source": "Textbook exercise"
+        },
+        {
+          "id": "physics-u26-tb-8",
+          "type": "Textbook MCQ",
+          "difficulty": "Exercise Q8",
+          "question": "X-rays transfer ______ to metals.",
+          "choices": [
+            "Energy",
+            "Force",
+            "Pressure",
+            "Momentum"
+          ],
+          "answer": "A",
+          "explanation": "X-ray photons give up their energy to atoms and electrons in metals (photoelectric absorption and heating). Momentum transfer is also present but negligible, so energy is the keyed answer.",
+          "source": "Textbook exercise"
+        },
+        {
+          "id": "physics-u26-tb-9",
+          "type": "Textbook MCQ",
+          "difficulty": "Exercise Q9",
+          "question": "X-rays are deflected by:",
+          "choices": [
+            "Magnetic fields",
+            "Electric fields",
+            "Gravitational fields",
+            "No fields"
+          ],
+          "answer": "D",
+          "explanation": "X-rays are uncharged electromagnetic waves, so electric and magnetic fields do not deflect them.",
+          "source": "Textbook exercise"
+        },
+        {
+          "id": "physics-u26-tb-10",
+          "type": "Textbook MCQ",
+          "difficulty": "Exercise Q10",
+          "question": "Doubling the voltage of an X-ray tube:",
+          "choices": [
+            "Halves the intensity",
+            "Keeps the intensity unchanged",
+            "Doubles the intensity",
+            "Quadruples the intensity"
+          ],
+          "answer": "D",
+          "explanation": "The X-ray power produced is roughly proportional to the square of the tube voltage (P ∝ ZiV²), so doubling V quadruples it.",
+          "source": "Textbook exercise"
+        },
         {
           "id": "physics-u26-q1",
           "type": "Numerical",
@@ -4331,6 +6131,156 @@
       ],
       "questions": [
         {
+          "id": "physics-u27-tb-1",
+          "type": "Textbook MCQ",
+          "difficulty": "Exercise Q1",
+          "question": "Identify the particle x in the following nuclear reaction: ⁹₄Be + ⁴₂He → ¹²₆C + x",
+          "choices": [
+            "Electron",
+            "Proton",
+            "Neutron",
+            "Photon"
+          ],
+          "answer": "C",
+          "explanation": "Mass number: 9 + 4 = 13 = 12 + A, so A = 1. Charge: 4 + 2 = 6 = 6 + Z, so Z = 0. A particle with A = 1, Z = 0 is a neutron.",
+          "source": "Textbook exercise"
+        },
+        {
+          "id": "physics-u27-tb-2",
+          "type": "Textbook MCQ",
+          "difficulty": "Exercise Q2",
+          "question": "In the equation ²⁷₁₃Al + ⁴₂He → ³⁰₁₅P + X, the correct symbol for X is:",
+          "choices": [
+            "⁰₋₁e",
+            "¹₁H",
+            "⁴₂He",
+            "¹₀n"
+          ],
+          "answer": "D",
+          "explanation": "Mass number: 27 + 4 = 31 = 30 + A, so A = 1. Charge: 13 + 2 = 15 = 15 + Z, so Z = 0. X is a neutron, ¹₀n.",
+          "source": "Textbook exercise"
+        },
+        {
+          "id": "physics-u27-tb-3",
+          "type": "Textbook MCQ",
+          "difficulty": "Exercise Q3",
+          "question": "Beta rays emitted by a radioactive material are:",
+          "choices": [
+            "Electromagnetic radiations",
+            "The electrons orbiting around the nucleus",
+            "Charged particles emitted by the nucleus",
+            "Neutral particles"
+          ],
+          "answer": "C",
+          "explanation": "Beta rays are fast electrons (or positrons) created in and emitted from the nucleus. They are charged particles, not electromagnetic radiation, and do not come from the orbiting electrons.",
+          "source": "Textbook exercise"
+        },
+        {
+          "id": "physics-u27-tb-4",
+          "type": "Textbook MCQ",
+          "difficulty": "Exercise Q4",
+          "question": "The number of α and β particles emitted in the following radioactive decay is: ²⁰⁰₉₀X → ¹⁶⁸₈₀Y + ?",
+          "choices": [
+            "8 and 6",
+            "6 and 8",
+            "8 and 8",
+            "6 and 6"
+          ],
+          "answer": "A",
+          "explanation": "Mass number falls by 32, and each α removes 4, so there are 8 α-particles. They lower Z by 16, but Z falls only by 10, so 6 β⁻ particles (each raising Z by 1) must be emitted.",
+          "source": "Textbook exercise"
+        },
+        {
+          "id": "physics-u27-tb-5",
+          "type": "Textbook MCQ",
+          "difficulty": "Exercise Q5",
+          "question": "If radium has a half-life of 5 years, then for a nucleus in a sample of radium, the probability of decay in ten years is:",
+          "choices": [
+            "50%",
+            "75%",
+            "100%",
+            "60%"
+          ],
+          "answer": "B",
+          "explanation": "Ten years is two half-lives. The fraction remaining is (1/2)² = 25%, so the probability that a nucleus has decayed is 75%.",
+          "source": "Textbook exercise"
+        },
+        {
+          "id": "physics-u27-tb-6",
+          "type": "Textbook MCQ",
+          "difficulty": "Exercise Q6",
+          "question": "Emission of β particles by an element affects its mass number A in the following way:",
+          "choices": [
+            "Increases by 1",
+            "Decreases by 1",
+            "Increases by 2",
+            "Remains the same"
+          ],
+          "answer": "D",
+          "explanation": "In β decay a neutron changes to a proton (or vice versa). The number of nucleons stays the same, so A is unchanged and only Z changes.",
+          "source": "Textbook exercise"
+        },
+        {
+          "id": "physics-u27-tb-7",
+          "type": "Textbook MCQ",
+          "difficulty": "Exercise Q7",
+          "question": "As the number of nucleons in a nucleus increases, the binding energy per nucleon:",
+          "choices": [
+            "Increases continuously with mass number",
+            "Decreases continuously with mass number",
+            "Remains constant with mass number",
+            "First increases and then decreases with increase of mass number"
+          ],
+          "answer": "D",
+          "explanation": "Binding energy per nucleon rises to a maximum (about 8.8 MeV) near iron (A ≈ 56–60) and then slowly decreases for heavier nuclei.",
+          "source": "Textbook exercise"
+        },
+        {
+          "id": "physics-u27-tb-8",
+          "type": "Textbook MCQ",
+          "difficulty": "Exercise Q8",
+          "question": "A moderator in a nuclear reactor slows down the neutrons to:",
+          "choices": [
+            "Decrease the probability of escape",
+            "Increase the probability of nuclear fission",
+            "Decrease the probability of absorption",
+            "All of the above"
+          ],
+          "answer": "B",
+          "explanation": "Slow (thermal) neutrons are far more likely than fast ones to cause fission of U-235. Moderating the neutrons therefore increases the probability of nuclear fission.",
+          "source": "Textbook exercise"
+        },
+        {
+          "id": "physics-u27-tb-9",
+          "type": "Textbook MCQ",
+          "difficulty": "Exercise Q9",
+          "question": "Emission of β⁺ particles by an element affects its atomic number Z in the following way:",
+          "choices": [
+            "Increases by 1",
+            "Decreases by 1",
+            "Increases by 2",
+            "Remains the same"
+          ],
+          "answer": "B",
+          "explanation": "In β⁺ decay a proton changes into a neutron, a positron and a neutrino. Z decreases by 1 and A is unchanged.",
+          "source": "Textbook exercise"
+        },
+        {
+          "id": "physics-u27-tb-10",
+          "type": "Textbook MCQ",
+          "difficulty": "Exercise Q10",
+          "question": "The half-life of a radioactive element is 100 days. After 400 days, 16 g of the element will be reduced to:",
+          "choices": [
+            "8 g",
+            "4 g",
+            "2 g",
+            "1 g"
+          ],
+          "answer": "D",
+          "explanation": "400 days is 4 half-lives. The mass becomes 16 × (1/2)⁴ = 1 g.",
+          "source": "Textbook exercise"
+        },
+        {
           "id": "physics-u27-q1",
           "type": "Numerical",
           "difficulty": "Foundation",
@@ -4453,6 +6403,156 @@
         }
       ],
       "questions": [
+        {
+          "id": "physics-u28-tb-1",
+          "type": "Textbook MCQ",
+          "difficulty": "Exercise Q1",
+          "question": "The Standard Model classifies elementary particles into two main groups:",
+          "choices": [
+            "Baryons and Leptons",
+            "Fermions and Bosons",
+            "Quarks and Gluons",
+            "Hadrons and Mesons"
+          ],
+          "answer": "B",
+          "explanation": "Elementary particles are fermions (matter particles: quarks and leptons) or bosons (force carriers and the Higgs).",
+          "source": "Textbook exercise"
+        },
+        {
+          "id": "physics-u28-tb-2",
+          "type": "Textbook MCQ",
+          "difficulty": "Exercise Q2",
+          "question": "The following is NOT a flavor of quark:",
+          "choices": [
+            "Up",
+            "Down",
+            "Electron",
+            "Top"
+          ],
+          "answer": "C",
+          "explanation": "The six quark flavors are up, down, charm, strange, top and bottom. The electron is a lepton.",
+          "source": "Textbook exercise"
+        },
+        {
+          "id": "physics-u28-tb-3",
+          "type": "Textbook MCQ",
+          "difficulty": "Exercise Q3",
+          "question": "The charge of an up quark is:",
+          "choices": [
+            "+1/2 e",
+            "−1/2 e",
+            "+2/3 e",
+            "−2/3 e"
+          ],
+          "answer": "C",
+          "explanation": "An up quark has charge +2/3 e. A down quark has −1/3 e.",
+          "source": "Textbook exercise"
+        },
+        {
+          "id": "physics-u28-tb-4",
+          "type": "Textbook MCQ",
+          "difficulty": "Exercise Q4",
+          "question": "The concept of 'quark confinement' implies that:",
+          "choices": [
+            "Quarks cannot exist as free particles outside of hadrons",
+            "Quarks are always found in pairs with opposite charges",
+            "Quarks have a strong affinity for gluons",
+            "Quarks are the fundamental building blocks of all matter"
+          ],
+          "answer": "A",
+          "explanation": "Because the strong force grows with separation, quarks are never observed alone. They are always confined inside hadrons.",
+          "source": "Textbook exercise"
+        },
+        {
+          "id": "physics-u28-tb-5",
+          "type": "Textbook MCQ",
+          "difficulty": "Exercise Q5",
+          "question": "The primary role of the Higgs boson in the Standard Model is:",
+          "choices": [
+            "Mediating electromagnetic interactions",
+            "Providing mass to other particles",
+            "Transmitting the strong nuclear force",
+            "Creating dark matter"
+          ],
+          "answer": "B",
+          "explanation": "The Higgs field, whose quantum is the Higgs boson, gives mass to the elementary particles.",
+          "source": "Textbook exercise"
+        },
+        {
+          "id": "physics-u28-tb-6",
+          "type": "Textbook MCQ",
+          "difficulty": "Exercise Q6",
+          "question": "According to the Standard Model, the term 'color' refers to:",
+          "choices": [
+            "Visible light spectrum",
+            "Charge property of quarks",
+            "Mass of particles",
+            "Spin of particles"
+          ],
+          "answer": "B",
+          "explanation": "Color charge is the property of quarks and gluons that governs the strong interaction. It has nothing to do with visible color.",
+          "source": "Textbook exercise"
+        },
+        {
+          "id": "physics-u28-tb-7",
+          "type": "Textbook MCQ",
+          "difficulty": "Exercise Q7",
+          "question": "A particle made up of a quark and an antiquark is called:",
+          "choices": [
+            "Lepton",
+            "Baryon",
+            "Meson",
+            "Neutrino"
+          ],
+          "answer": "C",
+          "explanation": "Mesons are quark–antiquark pairs. Baryons contain three quarks.",
+          "source": "Textbook exercise"
+        },
+        {
+          "id": "physics-u28-tb-8",
+          "type": "Textbook MCQ",
+          "difficulty": "Exercise Q8",
+          "question": "An elementary particle that feels all three fundamental forces (electromagnetic, weak, and strong nuclear forces) is:",
+          "choices": [
+            "Lepton",
+            "Quark",
+            "Electron",
+            "Neutrino"
+          ],
+          "answer": "B",
+          "explanation": "Quarks carry electric charge, weak charge and color charge. Leptons (including electrons and neutrinos) do not feel the strong force.",
+          "source": "Textbook exercise"
+        },
+        {
+          "id": "physics-u28-tb-9",
+          "type": "Textbook MCQ",
+          "difficulty": "Exercise Q9",
+          "question": "The primary function of a Geiger–Müller counter in particle physics is to:",
+          "choices": [
+            "Measure the velocity of particles",
+            "Detect and count ionizing radiation",
+            "Create antimatter particles",
+            "Generate magnetic fields"
+          ],
+          "answer": "B",
+          "explanation": "A Geiger–Müller counter detects ionizing radiation. Each ionizing particle produces a pulse that is counted.",
+          "source": "Textbook exercise"
+        },
+        {
+          "id": "physics-u28-tb-10",
+          "type": "Textbook MCQ",
+          "difficulty": "Exercise Q10",
+          "question": "In a Geiger–Müller counter, the gas commonly used to detect ionizing radiation is:",
+          "choices": [
+            "Oxygen",
+            "Neon",
+            "Argon",
+            "Helium"
+          ],
+          "answer": "C",
+          "explanation": "G-M tubes are filled with an inert gas, most commonly argon (with a small amount of a quenching gas), at low pressure.",
+          "source": "Textbook exercise"
+        },
         {
           "id": "physics-u28-q1",
           "type": "Concept",
