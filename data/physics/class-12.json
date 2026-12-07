@@ -6131,6 +6131,156 @@
       ],
       "questions": [
         {
+          "id": "physics-u27-tb-1",
+          "type": "Textbook MCQ",
+          "difficulty": "Exercise Q1",
+          "question": "Identify the particle x in the following nuclear reaction: ⁹₄Be + ⁴₂He → ¹²₆C + x",
+          "choices": [
+            "Electron",
+            "Proton",
+            "Neutron",
+            "Photon"
+          ],
+          "answer": "C",
+          "explanation": "Mass number: 9 + 4 = 13 = 12 + A, so A = 1. Charge: 4 + 2 = 6 = 6 + Z, so Z = 0. A particle with A = 1, Z = 0 is a neutron.",
+          "source": "Textbook exercise"
+        },
+        {
+          "id": "physics-u27-tb-2",
+          "type": "Textbook MCQ",
+          "difficulty": "Exercise Q2",
+          "question": "In the equation ²⁷₁₃Al + ⁴₂He → ³⁰₁₅P + X, the correct symbol for X is:",
+          "choices": [
+            "⁰₋₁e",
+            "¹₁H",
+            "⁴₂He",
+            "¹₀n"
+          ],
+          "answer": "D",
+          "explanation": "Mass number: 27 + 4 = 31 = 30 + A, so A = 1. Charge: 13 + 2 = 15 = 15 + Z, so Z = 0. X is a neutron, ¹₀n.",
+          "source": "Textbook exercise"
+        },
+        {
+          "id": "physics-u27-tb-3",
+          "type": "Textbook MCQ",
+          "difficulty": "Exercise Q3",
+          "question": "Beta rays emitted by a radioactive material are:",
+          "choices": [
+            "Electromagnetic radiations",
+            "The electrons orbiting around the nucleus",
+            "Charged particles emitted by the nucleus",
+            "Neutral particles"
+          ],
+          "answer": "C",
+          "explanation": "Beta rays are fast electrons (or positrons) created in and emitted from the nucleus. They are charged particles, not electromagnetic radiation, and do not come from the orbiting electrons.",
+          "source": "Textbook exercise"
+        },
+        {
+          "id": "physics-u27-tb-4",
+          "type": "Textbook MCQ",
+          "difficulty": "Exercise Q4",
+          "question": "The number of α and β particles emitted in the following radioactive decay is: ²⁰⁰₉₀X → ¹⁶⁸₈₀Y + ?",
+          "choices": [
+            "8 and 6",
+            "6 and 8",
+            "8 and 8",
+            "6 and 6"
+          ],
+          "answer": "A",
+          "explanation": "Mass number falls by 32, and each α removes 4, so there are 8 α-particles. They lower Z by 16, but Z falls only by 10, so 6 β⁻ particles (each raising Z by 1) must be emitted.",
+          "source": "Textbook exercise"
+        },
+        {
+          "id": "physics-u27-tb-5",
+          "type": "Textbook MCQ",
+          "difficulty": "Exercise Q5",
+          "question": "If radium has a half-life of 5 years, then for a nucleus in a sample of radium, the probability of decay in ten years is:",
+          "choices": [
+            "50%",
+            "75%",
+            "100%",
+            "60%"
+          ],
+          "answer": "B",
+          "explanation": "Ten years is two half-lives. The fraction remaining is (1/2)² = 25%, so the probability that a nucleus has decayed is 75%.",
+          "source": "Textbook exercise"
+        },
+        {
+          "id": "physics-u27-tb-6",
+          "type": "Textbook MCQ",
+          "difficulty": "Exercise Q6",
+          "question": "Emission of β particles by an element affects its mass number A in the following way:",
+          "choices": [
+            "Increases by 1",
+            "Decreases by 1",
+            "Increases by 2",
+            "Remains the same"
+          ],
+          "answer": "D",
+          "explanation": "In β decay a neutron changes to a proton (or vice versa). The number of nucleons stays the same, so A is unchanged and only Z changes.",
+          "source": "Textbook exercise"
+        },
+        {
+          "id": "physics-u27-tb-7",
+          "type": "Textbook MCQ",
+          "difficulty": "Exercise Q7",
+          "question": "As the number of nucleons in a nucleus increases, the binding energy per nucleon:",
+          "choices": [
+            "Increases continuously with mass number",
+            "Decreases continuously with mass number",
+            "Remains constant with mass number",
+            "First increases and then decreases with increase of mass number"
+          ],
+          "answer": "D",
+          "explanation": "Binding energy per nucleon rises to a maximum (about 8.8 MeV) near iron (A ≈ 56–60) and then slowly decreases for heavier nuclei.",
+          "source": "Textbook exercise"
+        },
+        {
+          "id": "physics-u27-tb-8",
+          "type": "Textbook MCQ",
+          "difficulty": "Exercise Q8",
+          "question": "A moderator in a nuclear reactor slows down the neutrons to:",
+          "choices": [
+            "Decrease the probability of escape",
+            "Increase the probability of nuclear fission",
+            "Decrease the probability of absorption",
+            "All of the above"
+          ],
+          "answer": "B",
+          "explanation": "Slow (thermal) neutrons are far more likely than fast ones to cause fission of U-235. Moderating the neutrons therefore increases the probability of nuclear fission.",
+          "source": "Textbook exercise"
+        },
+        {
+          "id": "physics-u27-tb-9",
+          "type": "Textbook MCQ",
+          "difficulty": "Exercise Q9",
+          "question": "Emission of β⁺ particles by an element affects its atomic number Z in the following way:",
+          "choices": [
+            "Increases by 1",
+            "Decreases by 1",
+            "Increases by 2",
+            "Remains the same"
+          ],
+          "answer": "B",
+          "explanation": "In β⁺ decay a proton changes into a neutron, a positron and a neutrino. Z decreases by 1 and A is unchanged.",
+          "source": "Textbook exercise"
+        },
+        {
+          "id": "physics-u27-tb-10",
+          "type": "Textbook MCQ",
+          "difficulty": "Exercise Q10",
+          "question": "The half-life of a radioactive element is 100 days. After 400 days, 16 g of the element will be reduced to:",
+          "choices": [
+            "8 g",
+            "4 g",
+            "2 g",
+            "1 g"
+          ],
+          "answer": "D",
+          "explanation": "400 days is 4 half-lives. The mass becomes 16 × (1/2)⁴ = 1 g.",
+          "source": "Textbook exercise"
+        },
+        {
           "id": "physics-u27-q1",
           "type": "Numerical",
           "difficulty": "Foundation",
