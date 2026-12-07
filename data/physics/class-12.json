@@ -5853,6 +5853,156 @@
       ],
       "questions": [
         {
+          "id": "physics-u26-tb-1",
+          "type": "Textbook MCQ",
+          "difficulty": "Exercise Q1",
+          "question": "Atomic spectra are also known as:",
+          "choices": [
+            "Discrete spectra",
+            "Line spectra",
+            "Emission spectrum",
+            "Continuous spectra"
+          ],
+          "answer": "B",
+          "explanation": "Atomic spectra consist of sharp lines at particular wavelengths, so they are called line spectra. 'Discrete' and 'emission' also describe them, but continuous spectra do not. No answer key is printed; (b) is the standard term.",
+          "source": "Textbook exercise"
+        },
+        {
+          "id": "physics-u26-tb-2",
+          "type": "Textbook MCQ",
+          "difficulty": "Exercise Q2",
+          "question": "The ratio of kinetic energy to total energy for an electron in a Bohr orbit is:",
+          "choices": [
+            "1:1",
+            "2:3",
+            "1:2",
+            "2:1"
+          ],
+          "answer": "A",
+          "explanation": "In a Bohr orbit the total energy E = −K (it equals minus the kinetic energy, with P.E. = −2K). The kinetic energy has the same magnitude as the total energy, so the ratio of magnitudes is 1:1.",
+          "source": "Textbook exercise"
+        },
+        {
+          "id": "physics-u26-tb-3",
+          "type": "Textbook MCQ",
+          "difficulty": "Exercise Q3",
+          "question": "The Bohr radius increases as the principal quantum number:",
+          "choices": [
+            "Increases",
+            "Decreases",
+            "Remains constant",
+            "Oscillates"
+          ],
+          "answer": "A",
+          "explanation": "The Bohr orbit radius is rₙ = n²r₁, so it grows with n.",
+          "source": "Textbook exercise"
+        },
+        {
+          "id": "physics-u26-tb-4",
+          "type": "Textbook MCQ",
+          "difficulty": "Exercise Q4",
+          "question": "Laser beams consist of:",
+          "choices": [
+            "Highly coherent electrons",
+            "Highly coherent photons",
+            "Highly coherent phonons",
+            "Highly coherent neutrons"
+          ],
+          "answer": "B",
+          "explanation": "A laser beam is made of photons that are in phase with one another (coherent) and have the same wavelength.",
+          "source": "Textbook exercise"
+        },
+        {
+          "id": "physics-u26-tb-5",
+          "type": "Textbook MCQ",
+          "difficulty": "Exercise Q5",
+          "question": "The ruby laser is an example of:",
+          "choices": [
+            "Optical pumping",
+            "Electrical pumping",
+            "Chemical pumping",
+            "Thermal pumping"
+          ],
+          "answer": "A",
+          "explanation": "A ruby laser is pumped by intense light from a flash lamp (optical pumping).",
+          "source": "Textbook exercise"
+        },
+        {
+          "id": "physics-u26-tb-6",
+          "type": "Textbook MCQ",
+          "difficulty": "Exercise Q6",
+          "question": "Laser action requires a medium with at least:",
+          "choices": [
+            "Three energy levels",
+            "Four energy levels",
+            "Two energy levels",
+            "Five energy levels"
+          ],
+          "answer": "A",
+          "explanation": "Population inversion cannot be achieved with only two levels. At least three levels are needed.",
+          "source": "Textbook exercise"
+        },
+        {
+          "id": "physics-u26-tb-7",
+          "type": "Textbook MCQ",
+          "difficulty": "Exercise Q7",
+          "question": "Population inversion occurs in:",
+          "choices": [
+            "Active medium",
+            "Passive medium",
+            "Gaseous medium",
+            "Vapour medium"
+          ],
+          "answer": "A",
+          "explanation": "The active (gain) medium of a laser is the material in which more atoms are in an excited state than in the lower state.",
+          "source": "Textbook exercise"
+        },
+        {
+          "id": "physics-u26-tb-8",
+          "type": "Textbook MCQ",
+          "difficulty": "Exercise Q8",
+          "question": "X-rays transfer ______ to metals.",
+          "choices": [
+            "Energy",
+            "Force",
+            "Pressure",
+            "Momentum"
+          ],
+          "answer": "A",
+          "explanation": "X-ray photons give up their energy to atoms and electrons in metals (photoelectric absorption and heating). Momentum transfer is also present but negligible, so energy is the keyed answer.",
+          "source": "Textbook exercise"
+        },
+        {
+          "id": "physics-u26-tb-9",
+          "type": "Textbook MCQ",
+          "difficulty": "Exercise Q9",
+          "question": "X-rays are deflected by:",
+          "choices": [
+            "Magnetic fields",
+            "Electric fields",
+            "Gravitational fields",
+            "No fields"
+          ],
+          "answer": "D",
+          "explanation": "X-rays are uncharged electromagnetic waves, so electric and magnetic fields do not deflect them.",
+          "source": "Textbook exercise"
+        },
+        {
+          "id": "physics-u26-tb-10",
+          "type": "Textbook MCQ",
+          "difficulty": "Exercise Q10",
+          "question": "Doubling the voltage of an X-ray tube:",
+          "choices": [
+            "Halves the intensity",
+            "Keeps the intensity unchanged",
+            "Doubles the intensity",
+            "Quadruples the intensity"
+          ],
+          "answer": "D",
+          "explanation": "The X-ray power produced is roughly proportional to the square of the tube voltage (P ∝ ZiV²), so doubling V quadruples it.",
+          "source": "Textbook exercise"
+        },
+        {
           "id": "physics-u26-q1",
           "type": "Numerical",
           "difficulty": "Standard",
