@@ -67,7 +67,7 @@ kbd{padding:1px 6px;border:1px solid var(--line-2);border-bottom-width:2px;borde
 .progress-track,.mini-progress,.reader-progress-bar{height:6px;border-radius:99px;background:var(--surface-2);overflow:hidden}
 .progress-track span,.mini-progress span,.reader-progress-bar span{display:block;height:100%;border-radius:inherit;background:var(--accent);transition:width .6s var(--ease)}
 .reader-progress-bar{height:3px;position:sticky;top:60px;z-index:5}
-.stat-card,.chapter-card,.library-card,.continue-card,.aptitude-card,.test-setup-card,.history-card,.progress-panel,.chapter-mcq-card,.aptitude-category-card,.mode-card,.mcq-card,.note-entry,.reader-sidebar,.quick-revision-card,.aptitude-source-row,.chapter-mcq-intro,.progress-summary article,.result-stats,.result-review,.bookmark-list,.class11-note,.question-map{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-l);box-shadow:var(--shadow)}
+.stat-card,.chapter-card,.library-card,.continue-card,.aptitude-card,.test-setup-card,.history-card,.progress-panel,.chapter-mcq-card,.aptitude-category-card,.mode-card,.mcq-card,.note-entry,.reader-sidebar,.quick-revision-card,.chapter-mcq-intro,.progress-summary article,.result-stats,.result-review,.bookmark-list,.question-map{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-l);box-shadow:var(--shadow)}
 .chapter-card,.library-card,.chapter-mcq-card,.aptitude-category-card,.mode-card,.bookmark-row{transition:border-color .18s,transform .18s var(--ease),box-shadow .18s}
 .chapter-card:hover,.library-card:hover,.chapter-mcq-card:hover,.aptitude-category-card:hover,.mode-card:hover{border-color:var(--line-2);transform:translateY(-2px);box-shadow:var(--shadow-lg)}
 
@@ -153,8 +153,8 @@ kbd{padding:1px 6px;border:1px solid var(--line-2);border-bottom-width:2px;borde
 .quick-revision-card{display:flex;align-items:center;justify-content:space-between;gap:20px;margin-bottom:22px;padding:22px 24px;background:linear-gradient(120deg,var(--accent-soft),var(--surface) 65%)}
 .quick-revision-copy{display:flex;align-items:center;gap:16px}.quick-revision-icon{width:44px;height:44px;flex:none;display:grid;place-items:center;border-radius:12px;background:var(--accent);color:var(--accent-ink);font-size:20px}
 .quick-revision-card h2{margin:0 0 2px;font-size:20px}.quick-revision-card p:not(.eyebrow){margin:0;color:var(--muted);font-size:13px}
-.chapter-mcq-intro,.aptitude-source-row{display:flex;align-items:center;justify-content:space-between;gap:20px;margin-bottom:14px;padding:18px 22px}
-.chapter-mcq-intro h2,.aptitude-source-row h2{margin:0 0 4px;font-size:18px}.chapter-mcq-intro p:not(.eyebrow),.aptitude-source-row p:not(.eyebrow){margin:0;max-width:70ch;color:var(--muted);font-size:13px}
+.chapter-mcq-intro{display:flex;align-items:center;justify-content:space-between;gap:20px;margin-bottom:14px;padding:18px 22px}
+.chapter-mcq-intro h2{margin:0 0 4px;font-size:18px}.chapter-mcq-intro p:not(.eyebrow){margin:0;max-width:70ch;color:var(--muted);font-size:13px}
 .chapter-mcq-total{font-size:28px;font-weight:600;text-align:center;letter-spacing:-.03em}.chapter-mcq-total small{display:block;color:var(--faint);font-size:12px;font-weight:400}
 .chapter-mcq-grid,.aptitude-category-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 .chapter-mcq-card,.aptitude-category-card{display:flex;flex-direction:column;padding:18px;min-width:0}
@@ -163,9 +163,9 @@ kbd{padding:1px 6px;border:1px solid var(--line-2);border-bottom-width:2px;borde
 .chapter-mcq-card-bottom{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:auto;padding-top:12px;border-top:1px solid var(--line);color:var(--faint);font-size:12px}
 .aptitude-category-card>.muted{margin:0 0 14px;font-size:12.5px}.aptitude-card-actions{display:flex;justify-content:space-between;align-items:center;margin-top:auto}
 .aptitude-duration-label{display:flex;flex-direction:column;gap:6px;color:var(--muted);font-size:12px}
-.aptitude-physics-section{margin:0 0 28px}
+.aptitude-controls{display:flex;align-items:flex-end;gap:12px}
+.aptitude-physics-section{margin:32px 0 28px}
 .select-control{width:200px;height:36px;padding:0 10px;border:1px solid var(--line-2);border-radius:var(--r-m);background:var(--surface);font-size:13px}
-.class11-note{display:flex;gap:12px;margin-top:16px;padding:14px 16px;box-shadow:none;background:var(--surface-2)}.class11-note strong{display:block;font-size:13px}.class11-note p{margin:2px 0 0;color:var(--muted);font-size:12.5px}
 .missing-icon{width:32px;height:32px;flex:none;display:grid;place-items:center;border-radius:9px;background:var(--accent-soft);color:var(--accent-text);font-size:13px;font-weight:600}
 .aptitude-review,.practice-section{margin-top:30px}
 .mode-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
@@ -228,7 +228,8 @@ kbd{padding:1px 6px;border:1px solid var(--line-2);border-bottom-width:2px;borde
 .view-content{padding:22px 16px 56px}.page-heading h1{font-size:26px}.stats-grid{gap:8px}.stat-card{padding:14px}.stat-card>strong{font-size:26px}
 .chapter-grid,.library-grid,.chapter-mcq-grid,.aptitude-category-grid,.test-dashboard-grid,.progress-detail-grid,.dashboard-rail{grid-template-columns:1fr}.library-card{min-height:0}
 .reader-layout{display:block}.reader-sidebar{position:static;max-height:none;margin-bottom:16px}.reader-topic-list{max-height:200px;overflow:auto}.reader-progress-bar{top:60px}
-.note-entry{padding:18px 16px 12px;border-radius:var(--r-m)}.plain-content,.rich-content{font-size:14.5px}.quick-revision-card,.aptitude-source-row,.chapter-mcq-intro{flex-direction:column;align-items:stretch}.quick-revision-card .button{width:100%}
+.note-entry{padding:18px 16px 12px;border-radius:var(--r-m)}.plain-content,.rich-content{font-size:14.5px}.quick-revision-card,.chapter-mcq-intro{flex-direction:column;align-items:stretch}.quick-revision-card .button{width:100%}
+.aptitude-heading{align-items:stretch;flex-direction:column}.aptitude-controls{display:grid;grid-template-columns:1fr}.aptitude-duration-label,.aptitude-controls .button,.aptitude-duration-label .select-control{width:100%}
 .mode-grid{gap:8px}.practice-heading{align-items:flex-start}.question-progress{min-width:96px}
 .question-map{display:flex;overflow-x:auto;gap:6px;padding:8px}.question-map-item{flex:0 0 42px;height:42px}
 .answer-option{min-height:60px;padding:12px}.mcq-footer{flex-direction:column;align-items:stretch}.mcq-footer>div{display:grid;grid-template-columns:1fr 1fr}.mcq-footer .button{width:100%;min-height:46px}#check-answer,#practice-next{grid-column:1/-1;grid-row:1}
