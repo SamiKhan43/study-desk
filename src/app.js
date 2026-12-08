@@ -262,9 +262,23 @@ function renderMcqs() {
       <div class="chapter-mcq-card-bottom"><span>${questions.length} questions</span><button class="button button-secondary" data-book-mcq-practice="${first.unitId}">Practice unit <span>→</span></button></div>
     </article>`;
   }).join("");
-  root.innerHTML = `<div class="page-heading"><div><p class="eyebrow">COMPUTER SCIENCE · PRACTICE</p><h1>Chapter MCQs</h1><p class="muted">Practice 60 multiple-choice questions across six units, with answers and instant feedback.</p></div><span class="date-stamp">${data.textbookMcqs.length} MCQs <span>·</span> ${textbookUnits.length} UNITS</span></div>
-    <section class="quick-revision-card"><div class="quick-revision-copy"><span class="quick-revision-icon">↻</span><div><p class="eyebrow">FAST RECAP</p><h2>Quick Revision</h2><p>Run through all 60 MCQs in one practice session to refresh the six units.</p></div></div><button class="button button-primary" id="quick-revision-start">Start quick revision <span>→</span></button></section>
-    <section class="chapter-mcq-section"><div class="chapter-mcq-intro"><div><p class="eyebrow">UNITS 1–6</p><h2>Choose a unit</h2><p>Pick a unit to start practicing. Your question progress is clearly shown while you practice.</p></div><span class="chapter-mcq-total">${data.textbookMcqs.length}<small>MCQs</small></span></div><div class="chapter-mcq-grid">${unitCards || '<div class="empty-state">No MCQs are available yet.</div>'}</div></section>`;
+  const physicsUnitCards = physicsChapters().map((chapter) => {
+    const textbookCount = chapter.questions.filter((question) => question.source === "Textbook exercise").length;
+    const extraCount = chapter.questions.length - textbookCount;
+    return `<article class="chapter-mcq-card">
+      <div class="chapter-mcq-card-top"><span class="chapter-number">UNIT ${String(chapter.unit).padStart(2, "0")}</span><span class="card-progress">${chapter.questions.length} MCQs</span></div>
+      <h2>${escapeHtml(chapter.title)}</h2>
+      <p class="chapter-mcq-source">${textbookCount} textbook${extraCount ? ` + ${extraCount} extra` : ""} · Answers included</p>
+      <div class="chapter-mcq-card-bottom"><span>${chapter.questions.length} questions</span><button class="button button-secondary" data-physics-mcq-practice="${chapter.id}">Practice unit <span>→</span></button></div>
+    </article>`;
+  }).join("");
+  root.innerHTML = `<div class="page-heading"><div><p class="eyebrow">CHAPTER-WISE PRACTICE</p><h1>Chapter MCQs</h1><p class="muted">Computer Science Units 1–6 and Physics Units 15–28, with answers and instant feedback.</p></div><span class="date-stamp">${data.textbookMcqs.length + physicsMcqs().length} MCQs <span>·</span> ${textbookUnits.length + physicsChapters().length} UNITS</span></div>
+    <section class="quick-revision-card"><div class="quick-revision-copy"><span class="quick-revision-icon">↻</span><div><p class="eyebrow">FAST RECAP · COMPUTER SCIENCE</p><h2>Quick Revision</h2><p>Run through all 60 MCQs in one practice session to refresh the six units.</p></div></div><button class="button button-primary" id="quick-revision-start">Start quick revision <span>→</span></button></section>
+    <section class="chapter-mcq-section"><div class="chapter-mcq-intro"><div><p class="eyebrow">COMPUTER SCIENCE · UNITS 1–6</p><h2>Choose a unit</h2><p>Pick a unit to start practicing. Your question progress is clearly shown while you practice.</p></div><span class="chapter-mcq-total">${data.textbookMcqs.length}<small>MCQs</small></span></div><div class="chapter-mcq-grid">${unitCards || '<div class="empty-state">No MCQs are available yet.</div>'}</div></section>
+    <section class="chapter-mcq-section" style="margin-top:24px"><div class="chapter-mcq-intro"><div><p class="eyebrow">PHYSICS · UNITS 15–28</p><h2>Choose a physics unit</h2><p>Each unit starts with the textbook exercise MCQs, followed by extra practice questions.</p></div><span class="chapter-mcq-total">${physicsMcqs().length}<small>MCQs</small></span></div><div class="chapter-mcq-grid">${physicsUnitCards || '<div class="empty-state">No Physics MCQs are available yet.</div>'}</div></section>`;
+  root.querySelectorAll("[data-physics-mcq-practice]").forEach((button) => button.addEventListener("click", () => {
+    startPractice("all", null, "physics", button.dataset.physicsMcqPractice);
+  }));
   root.querySelector("#quick-revision-start")?.addEventListener("click", () => startPractice("all", null, "book"));
   root.querySelectorAll("[data-book-mcq-practice]").forEach((button) => button.addEventListener("click", () => {
     startPractice("all", null, "book", button.dataset.bookMcqPractice);
