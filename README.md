@@ -45,6 +45,7 @@ study-desk/
 │   │   └── textbook-mcqs.json
 │   ├── physics/
 │   │   ├── class-12.json
+│   │   ├── teacher-guides.json
 │   │   └── lessons/
 │   │       ├── unit-20.md
 │   │       ├── ...
@@ -85,7 +86,7 @@ study-desk/
 | Unit 6 | `chapter-6-notes.md` | Exam-prioritized notes, questions, comparisons and revision |
 | Textbook exercises | `textbook-mcqs.json` linked to Units 1-6 PDFs | 60 practice MCQs organized by unit; no grading is applied to these exercise sets |
 | Aptitude | `aptitude-mcq-bank.md` | Unit MCQs and mixed timed tests with answer keys |
-| Physics | `data/physics/class-12.json` and `data/physics/lessons/unit-20.md` through `unit-28.md` | Study section for Units 15-28. Units 20-28 include textbook-aligned topic navigation, beginner-first explanations, worked numericals, chapter formula sheets, summaries, common mistakes and NED entry-test focus. Textbook exercise MCQs and aptitude practice remain separate |
+| Physics | `data/physics/class-12.json`, `data/physics/teacher-guides.json`, and `data/physics/lessons/unit-20.md` through `unit-28.md` | Study section for Units 15-28. All topics include teacher-led introductions and interactive think-and-reveal reasoning; Units 20-28 also include textbook-aligned lessons, worked numericals, formula sheets, summaries, common mistakes and NED entry-test focus. Textbook exercise MCQs and aptitude practice remain separate |
 
 Chapter and textbook content is presented as study material rather than a replacement for the official textbooks or board guidance.
 The Units 20-28 lesson files follow the corresponding source PDFs in `data/source/physics/chapters/`. Their numbered topic sections are loaded into the existing Physics reader; chapter introductions, objectives, formula sheets, summaries, common mistakes and entry-test focus appear alongside the lessons. NED does not publish an official topic-weightage claim in these lessons.

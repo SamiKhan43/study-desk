@@ -338,6 +338,16 @@ body{font-size:14.5px}h1,h2,h3{letter-spacing:-.03em}
 .physics-topic-card .physics-explanation ul{margin-top:4px}
 .physics-topic-card .physics-explanation.rich-content{max-width:82ch;line-height:1.75}
 .physics-topic-card .physics-explanation.rich-content>p{color:var(--text);font-size:14px}
+.physics-topic-card .teacher-voice{max-width:78ch;margin:0 0 12px;color:var(--accent-text);font-size:14px;font-weight:550;line-height:1.7}
+.think-about-it{max-width:82ch;margin:18px 0 4px;padding:14px 16px;border:1px solid var(--line-2);border-left:3px solid var(--accent);border-radius:var(--r-m);background:var(--surface-2)}
+.think-about-it h3{margin:0 0 10px;font-size:14px}
+.think-about-it .think-question,.think-about-it .think-answer{font-size:13.5px;line-height:1.7}
+.think-about-it .think-question strong,.think-about-it .think-answer>strong{display:block;margin-bottom:4px;color:var(--text)}
+.think-about-it .think-question p,.think-about-it .think-answer p{margin:0;color:var(--text)}
+.think-about-it .think-pause{margin:9px 0;color:var(--muted);font-size:12px}
+.think-about-it details{border-top:1px solid var(--line);padding-top:9px}
+.think-about-it summary{color:var(--accent-text);cursor:pointer;font-size:12.5px;font-weight:650}
+.think-about-it .think-answer{margin-top:9px}
 .physics-lesson-panel{margin-bottom:12px}
 .physics-lesson-panel h2{margin:0 0 12px;font-size:19px}
 .physics-lesson-panel .rich-content{max-width:82ch;line-height:1.75}

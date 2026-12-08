@@ -450,13 +450,20 @@ function renderPhysicsChapter(chapterId) {
   const topicCards = chapter.topics.map((topic, index) => {
     const topicId = physicsTopicId(chapter, index);
     const complete = state.completed.includes(topicId);
+    const teacherGuide = topic.teacherGuide;
     const explanation = Array.isArray(topic.explanation)
       ? `<div class="physics-explanation"><p class="eyebrow">LEARN THE CONCEPT</p>${topic.explanation.map((paragraph) => `<p>${escapeHtml(paragraph)}</p>`).join("")}</div>`
       : topic.contentHtml
         ? `<div class="physics-explanation rich-content">${topic.contentHtml}</div>`
         : `<div class="physics-explanation"><p>${escapeHtml(topic.body)}</p><ul>${topic.points.map((point) => `<li>${escapeHtml(point)}</li>`).join("")}</ul></div>`;
+    const teachingLead = teacherGuide
+      ? `<div class="teacher-voice">${teacherGuide.leadInHtml}</div>`
+      : "";
+    const thinkAboutIt = teacherGuide
+      ? `<aside class="think-about-it"><h3>Think About It</h3><div class="think-question"><strong>Question</strong>${teacherGuide.questionHtml}</div><p class="think-pause">Pause and reason it through before revealing the answer.</p><details><summary>Reveal the answer and reasoning</summary><div class="think-answer"><strong>Answer</strong>${teacherGuide.answerHtml}</div></details></aside>`
+      : "";
     return `<article class="note-entry physics-topic-card" id="${topicId}" data-physics-topic-card="${topicId}">
-      <h2>${escapeHtml(topic.title)}</h2>${explanation}
+      <h2>${escapeHtml(topic.title)}</h2>${teachingLead}${explanation}${thinkAboutIt}
       <footer class="note-entry-footer"><span>Topic ${index + 1} of ${chapter.topics.length}</span><button class="button ${complete ? "button-complete" : "button-secondary"}" data-physics-complete="${topicId}">${complete ? "✓ Completed" : "Mark complete"}</button></footer>
     </article>`;
   }).join("");
@@ -968,7 +975,10 @@ function renderSearchMatches(query) {
     const text = Array.isArray(topic.explanation) ? topic.explanation.join(" ")
       : typeof topic.contentHtml === "string" ? topic.contentHtml.replace(/<[^>]*>/g, " ")
         : `${topic.body} ${topic.points.join(" ")}`;
-    return `${chapter.title} ${topic.title} ${text}`.toLowerCase().includes(normalized);
+    const teacherText = topic.teacherGuide
+      ? `${topic.teacherGuide.leadInHtml} ${topic.teacherGuide.questionHtml} ${topic.teacherGuide.answerHtml}`.replace(/<[^>]*>/g, " ")
+      : "";
+    return `${chapter.title} ${topic.title} ${text} ${teacherText}`.toLowerCase().includes(normalized);
   }).slice(0, 4);
   const physicsFormulaMatches = physicsChapters().flatMap((chapter) => chapter.formulas.map((formula, index) => ({
     chapter,
