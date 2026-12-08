@@ -336,6 +336,14 @@ body{font-size:14.5px}h1,h2,h3{letter-spacing:-.03em}
 .physics-topic-card .physics-explanation>p:last-child{margin-bottom:0}
 .physics-topic-card .physics-explanation .eyebrow{margin:0 0 10px}
 .physics-topic-card .physics-explanation ul{margin-top:4px}
+.physics-topic-card .physics-explanation.rich-content{max-width:82ch;line-height:1.75}
+.physics-topic-card .physics-explanation.rich-content>p{color:var(--text);font-size:14px}
+.physics-lesson-panel{margin-bottom:12px}
+.physics-lesson-panel h2{margin:0 0 12px;font-size:19px}
+.physics-lesson-panel .rich-content{max-width:82ch;line-height:1.75}
+.physics-lesson-panel .rich-content p{color:var(--text)}
+.physics-lesson-panel .rich-content h3{margin:18px 0 7px;font-size:15px}
+.physics-lesson-panel .rich-content li{margin:6px 0}
 .physics-chapter-formulas{margin-top:24px}
 .physics-formula-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .physics-formula-card{min-width:0;padding:15px;border:1px solid var(--line);border-radius:var(--r-m);background:var(--surface)}

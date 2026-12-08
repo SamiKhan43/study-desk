@@ -8,6 +8,7 @@ const SOURCES = {
   aptitude: "./data/source/aptitude-mcq-bank.md",
   textbookMcqs: "./data/extracted/textbook-mcqs.json",
   physics: "./data/physics/class-12.json",
+  physicsLessons: Array.from({ length: 9 }, (_, index) => `./data/physics/lessons/unit-${index + 20}.md`),
   physicsUnit18Revision: "./data/physics/revision/unit-18-magnetic-fields.md",
   physicsUnit19Revision: "./data/physics/revision/unit-19-electromagnetic-induction.md"
 };
@@ -834,8 +835,36 @@ function parsePhysicsBank(bank) {
   });
 }
 
+function parsePhysicsLesson(markdown) {
+  const headings = [...markdown.matchAll(/^##\s+(.+)$/gm)];
+  const sections = headings.map((heading, index) => ({
+    title: heading[1].trim(),
+    content: markdown.slice(
+      heading.index + heading[0].length,
+      headings[index + 1]?.index ?? markdown.length
+    ).trim()
+  }));
+  const section = (title) => sections.find((item) => item.title.toLowerCase() === title)?.content || "";
+  const topics = sections.filter((item) => /^\d+\.\d+(?:\.\d+)?\b/.test(item.title));
+  if (!topics.length || !section("chapter introduction") || !section("learning objectives")) {
+    throw new Error("A Physics lesson must include an introduction, learning objectives and numbered topics.");
+  }
+  return {
+    introductionHtml: markdownToHtml(section("chapter introduction")),
+    learningObjectivesHtml: markdownToHtml(section("learning objectives")),
+    summaryHtml: markdownToHtml(section("chapter summary")),
+    formulaSheetHtml: markdownToHtml(section("formula sheet")),
+    commonMistakesHtml: markdownToHtml(section("common mistakes")),
+    nedFocusHtml: markdownToHtml(section("ned entry-test focus")),
+    topics: topics.map((topic) => ({
+      title: topic.title.replace(/^\d+\.\d+(?:\.\d+)?(?:\s*[–—-]\s*\d+\.\d+(?:\.\d+)?)?\s*[—–:-]?\s*/, ""),
+      contentHtml: markdownToHtml(topic.content)
+    }))
+  };
+}
+
 export async function loadStudyContent() {
-  const [chapter1Markdown, chapter2Markdown, chapter3Markdown, chapter4Markdown, chapter5Markdown, chapter6Markdown, aptitudeMarkdown, textbookMcqBank, physicsBank, physicsUnit18Revision, physicsUnit19Revision] = await Promise.all([
+  const [chapter1Markdown, chapter2Markdown, chapter3Markdown, chapter4Markdown, chapter5Markdown, chapter6Markdown, aptitudeMarkdown, textbookMcqBank, physicsBank, physicsUnit18Revision, physicsUnit19Revision, ...physicsLessonMarkdown] = await Promise.all([
     fetchText(SOURCES.chapter1),
     fetchText(SOURCES.chapter2),
     fetchText(SOURCES.chapter3),
@@ -846,7 +875,8 @@ export async function loadStudyContent() {
     fetchJson(SOURCES.textbookMcqs),
     fetchJson(SOURCES.physics),
     fetchText(SOURCES.physicsUnit18Revision),
-    fetchText(SOURCES.physicsUnit19Revision)
+    fetchText(SOURCES.physicsUnit19Revision),
+    ...SOURCES.physicsLessons.map(fetchText)
   ]);
   const unitResults = [chapter1Markdown, chapter2Markdown, chapter3Markdown].map(parseUnits);
   const units = new Map(unitResults.flatMap((result) => [...result.units]));
@@ -869,10 +899,17 @@ export async function loadStudyContent() {
     mcqFacts,
     textbookMcqs,
     aptitudeMcqs: parseAptitudeMcqs(aptitudeMarkdown),
-    physics: parsePhysicsBank(physicsBank).map((chapter) => ({
-      ...chapter,
-      revisionGuide: chapter.unit === 18 ? physicsUnit18Revision
-        : chapter.unit === 19 ? physicsUnit19Revision : ""
-    }))
+    physics: parsePhysicsBank(physicsBank).map((chapter) => {
+      const lessonIndex = chapter.unit - 20;
+      const lesson = lessonIndex >= 0 && lessonIndex < physicsLessonMarkdown.length
+        ? parsePhysicsLesson(physicsLessonMarkdown[lessonIndex])
+        : null;
+      return {
+        ...chapter,
+        ...(lesson ? { ...lesson, lesson } : {}),
+        revisionGuide: chapter.unit === 18 ? physicsUnit18Revision
+          : chapter.unit === 19 ? physicsUnit19Revision : ""
+      };
+    })
   };
 }
