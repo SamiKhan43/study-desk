@@ -342,6 +342,10 @@ function renderAptitude() {
 }
 
 function physicsTopicId(chapter, index) {
+  if (chapter.lesson) {
+    const topicKey = chapter.topics[index].title.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+    return `physics-unit-${chapter.unit}-topic-${topicKey}`;
+  }
   return `physics-unit-${chapter.unit}-topic-${index + 1}`;
 }
 
@@ -375,7 +379,9 @@ function renderPhysics() {
   const cards = chapters.map((chapter) => {
     const chapterProgress = physicsChapterProgress(chapter);
     const questionCount = chapter.questions.length;
-    const hasDetailedExplanations = chapter.topics.every((topic) => Array.isArray(topic.explanation));
+    const hasDetailedExplanations = chapter.topics.every((topic) =>
+      Array.isArray(topic.explanation) || typeof topic.contentHtml === "string"
+    );
     return `<article class="physics-chapter-card">
       <div class="physics-card-head"><span class="chapter-number">UNIT ${chapter.unit}</span><span class="card-progress">${chapterProgress.completed}/${chapterProgress.total} topics</span></div>
       <h2>${escapeHtml(chapter.title)}</h2><p class="muted">Textbook pages ${escapeHtml(chapter.pages)} · ${questionCount} practice questions · ${hasDetailedExplanations ? "detailed explanations" : "overview content"}</p>
@@ -446,20 +452,34 @@ function renderPhysicsChapter(chapterId) {
     const complete = state.completed.includes(topicId);
     const explanation = Array.isArray(topic.explanation)
       ? `<div class="physics-explanation"><p class="eyebrow">LEARN THE CONCEPT</p>${topic.explanation.map((paragraph) => `<p>${escapeHtml(paragraph)}</p>`).join("")}</div>`
-      : `<div class="physics-explanation"><p>${escapeHtml(topic.body)}</p><ul>${topic.points.map((point) => `<li>${escapeHtml(point)}</li>`).join("")}</ul></div>`;
+      : topic.contentHtml
+        ? `<div class="physics-explanation rich-content">${topic.contentHtml}</div>`
+        : `<div class="physics-explanation"><p>${escapeHtml(topic.body)}</p><ul>${topic.points.map((point) => `<li>${escapeHtml(point)}</li>`).join("")}</ul></div>`;
     return `<article class="note-entry physics-topic-card" id="${topicId}" data-physics-topic-card="${topicId}">
       <h2>${escapeHtml(topic.title)}</h2>${explanation}
       <footer class="note-entry-footer"><span>Topic ${index + 1} of ${chapter.topics.length}</span><button class="button ${complete ? "button-complete" : "button-secondary"}" data-physics-complete="${topicId}">${complete ? "✓ Completed" : "Mark complete"}</button></footer>
     </article>`;
   }).join("");
   const formulaCards = chapter.formulas.map((formula) => `<article class="physics-formula-card"><h3>${escapeHtml(formula.name)}</h3><code>${escapeHtml(formula.equation)}</code><p>${escapeHtml(formula.variables)}</p></article>`).join("");
-  const hasDetailedExplanations = chapter.topics.every((topic) => Array.isArray(topic.explanation));
+  const lesson = chapter.lesson;
+  const lessonPanel = (eyebrow, title, html) => html
+    ? `<section class="physics-lesson-panel note-entry"><p class="eyebrow">${eyebrow}</p><h2>${title}</h2><div class="rich-content">${html}</div></section>`
+    : "";
+  const hasDetailedExplanations = chapter.topics.every((topic) =>
+    Array.isArray(topic.explanation) || typeof topic.contentHtml === "string"
+  );
   root.innerHTML = `<div class="physics-reader-actions"><button class="back-link" data-physics-back>← Physics library</button><button class="button button-primary" data-physics-practice="${chapter.id}">Practice ${chapter.questions.length} questions →</button></div>
     <div class="physics-reader-layout">
       <aside class="reader-sidebar"><span class="chapter-number">UNIT ${chapter.unit}</span><h2>${escapeHtml(chapter.title)}</h2><div class="reader-progress-label"><span>Topics completed</span><strong data-physics-chapter-percent>${progress.percent}%</strong></div><div class="progress-track"><span data-physics-chapter-progress style="width:${progress.percent}%"></span></div><div class="reader-topic-list">${topicLinks}</div><button class="text-button physics-sidebar-formulas" data-physics-formulas>Open formula library →</button></aside>
       <div class="reader-main">
-        <header class="reader-main-header"><p class="eyebrow">CLASS XII PHYSICS · TEXTBOOK PAGES ${escapeHtml(chapter.pages)}</p><h1>${escapeHtml(chapter.title)}</h1><p>Start with the chapter introduction, follow the concepts in order, and use the examples to build the understanding needed for aptitude MCQs.</p><div class="reader-topline"><span>${hasDetailedExplanations ? "Detailed explanations" : "Chapter overview"}</span><span>${chapter.topics.length} topics</span></div></header>
+        <header class="reader-main-header"><p class="eyebrow">CLASS XII PHYSICS · TEXTBOOK PAGES ${escapeHtml(chapter.pages)}</p><h1>${escapeHtml(chapter.title)}</h1><p>${lesson ? "Learn each textbook concept from its foundations, then practise with worked examples and entry-test checkpoints." : "Start with the chapter introduction, follow the concepts in order, and use the examples to build the understanding needed for aptitude MCQs."}</p><div class="reader-topline"><span>${hasDetailedExplanations ? "Detailed explanations" : "Chapter overview"}</span><span>${chapter.topics.length} topics</span></div></header>
+        ${lessonPanel("START HERE", "Chapter introduction", lesson?.introductionHtml)}
+        ${lessonPanel("WHAT YOU WILL LEARN", "Learning objectives", lesson?.learningObjectivesHtml)}
         <div class="physics-topic-list">${topicCards}</div>
+        ${lessonPanel("REVIEW THE CHAPTER", "Chapter summary", lesson?.summaryHtml)}
+        ${lessonPanel("NED ENTRY-TEST PREPARATION", "Concepts to recognise", lesson?.nedFocusHtml)}
+        ${lessonPanel("CHECK YOUR UNDERSTANDING", "Common mistakes", lesson?.commonMistakesHtml)}
+        ${lessonPanel("QUICK REFERENCE", "Chapter formula sheet", lesson?.formulaSheetHtml)}
         ${chapter.revisionGuide ? `<section class="physics-revision-guide note-entry"><p class="eyebrow">COMPLETE REVISION · NED 2027 PREPARATION</p>${markdownToHtml(chapter.revisionGuide)}</section>` : ""}
         <section class="physics-chapter-formulas"><div class="section-heading"><div><p class="eyebrow">QUICK REFERENCE</p><h2>Key formulas</h2></div><button class="text-button" data-physics-formulas>All formulas →</button></div><div class="physics-formula-grid">${formulaCards}</div></section>
       </div>
@@ -945,7 +965,9 @@ function renderSearchMatches(query) {
     topic,
     topicId: physicsTopicId(chapter, index)
   }))).filter(({ chapter, topic }) => {
-    const text = Array.isArray(topic.explanation) ? topic.explanation.join(" ") : `${topic.body} ${topic.points.join(" ")}`;
+    const text = Array.isArray(topic.explanation) ? topic.explanation.join(" ")
+      : typeof topic.contentHtml === "string" ? topic.contentHtml.replace(/<[^>]*>/g, " ")
+        : `${topic.body} ${topic.points.join(" ")}`;
     return `${chapter.title} ${topic.title} ${text}`.toLowerCase().includes(normalized);
   }).slice(0, 4);
   const physicsFormulaMatches = physicsChapters().flatMap((chapter) => chapter.formulas.map((formula, index) => ({
