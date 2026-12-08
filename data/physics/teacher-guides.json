@@ -1,0 +1,1194 @@
+{
+  "15": [
+    {
+      "topic": "Chapter introduction: how gases behave",
+      "leadIn": "A sealed bicycle pump gives us a familiar way to picture a gas: a small push can change what we feel at the handle.",
+      "question": "If the air molecules inside the pump were motionless, could they keep pushing outward on its walls?",
+      "answer": "No. Pressure comes from moving molecules colliding with the walls and transferring momentum. Many tiny impacts combine into the steady force we measure as pressure."
+    },
+    {
+      "topic": "How to choose and use a gas law",
+      "leadIn": "Before choosing an equation, first describe what the gas is allowed to change and what is held fixed.",
+      "question": "A sealed syringe is squeezed slowly while its temperature stays nearly constant. As its volume falls, what should happen to its pressure?",
+      "answer": "The pressure rises. Boyle's law says P and V are inversely related at fixed temperature and fixed amount, so halving V doubles P."
+    },
+    {
+      "topic": "Common molecular-speed comparisons",
+      "leadIn": "Temperature tells us about average molecular energy, but molecular mass determines how fast a molecule must move to carry that energy.",
+      "question": "At the same temperature, which has the larger rms speed: a light gas molecule or a molecule four times as massive?",
+      "answer": "The lighter molecule moves twice as fast on average. Equal temperature gives equal mean kinetic energy per molecule, and v_rms varies as 1/√m."
+    },
+    {
+      "topic": "Temperature and thermal equilibrium",
+      "leadIn": "Touching a warm mug tells you heat is moving, but temperature and heat describe different things.",
+      "question": "Two objects at different temperatures are placed in thermal contact. When does net heat transfer stop?",
+      "answer": "It stops when they reach the same temperature and thermal equilibrium. Individual microscopic exchanges continue, but equal amounts flow each way so there is no net transfer."
+    },
+    {
+      "topic": "Gas laws and the ideal-gas model",
+      "leadIn": "We can connect the pressure you measure to the countless molecular impacts on the container wall.",
+      "question": "Why does the ideal-gas model become less accurate when a gas is compressed strongly and cooled?",
+      "answer": "The molecules are closer and move more slowly, so their finite size and intermolecular attractions matter more. The ideal model assumes those effects are negligible."
+    },
+    {
+      "topic": "Kinetic theory and molecular energy",
+      "leadIn": "Imagine the same gas in a rigid container receiving heat: its molecules gain average kinetic energy, but the walls cannot move.",
+      "question": "If the Kelvin temperature becomes four times larger, does the rms molecular speed also become four times larger?",
+      "answer": "No. Since average kinetic energy is proportional to T and kinetic energy is proportional to speed squared, rms speed scales as √T. Four times T means twice the speed."
+    }
+  ],
+  "16": [
+    {
+      "topic": "Chapter introduction: tracking energy in a gas",
+      "leadIn": "A gas in a piston can receive energy as heat and send energy back out by pushing the piston.",
+      "question": "If the gas absorbs 100 J of heat but does 30 J of work, how much does its internal energy change?",
+      "answer": "It increases by 70 J. With work by the system positive, ΔU = Q − W = 100 − 30 J."
+    },
+    {
+      "topic": "Understanding pressure-volume graphs",
+      "leadIn": "On a pressure-volume graph, the path itself tells us how the boundary work accumulates during expansion or compression.",
+      "question": "Why is the work done by a gas represented by the area under its P–V curve?",
+      "answer": "For a small volume change, work is dW = P dV. Adding these small contributions along the path gives the area under the curve."
+    },
+    {
+      "topic": "Recognising the four common thermodynamic processes",
+      "leadIn": "The four process names tell us which quantity is constrained, so they predict which energy transfers can occur.",
+      "question": "A gas expands adiabatically and does positive work. With no heat entering, what happens to its internal energy?",
+      "answer": "It decreases by the amount of work done: ΔU = Q − W and Q = 0, so ΔU = −W. For an ideal gas its temperature falls too."
+    },
+    {
+      "topic": "Internal energy, heat and work",
+      "leadIn": "Think of the system boundary as a drawn line around the gas; heat and work describe energy crossing that line.",
+      "question": "Can heat be stored inside a gas in the same way internal energy can?",
+      "answer": "No. Internal energy is a property of the system's microscopic state. Heat is energy in transit because of a temperature difference, and work is energy transferred by organized forces."
+    },
+    {
+      "topic": "Applying the first law",
+      "leadIn": "The safest way to use the first law is to decide what enters, what leaves, and which work convention the question uses.",
+      "question": "A rigid container is heated. If no volume change occurs, where does the heat go in the first-law model?",
+      "answer": "There is no pressure-volume work because ΔV = 0. The heat raises internal energy: ΔU = Q."
+    },
+    {
+      "topic": "Heat capacities of gases",
+      "leadIn": "Warm the same gas once in a rigid tank and once beneath a freely moving piston; the second setup must also push its surroundings.",
+      "question": "Why is the molar heat capacity at constant pressure greater than at constant volume?",
+      "answer": "At constant pressure, some supplied heat becomes expansion work as well as increasing internal energy. At constant volume, no boundary work is done, so Cₚ > Cᵥ."
+    }
+  ],
+  "17": [
+    {
+      "topic": "Chapter introduction: why energy transfers have a direction",
+      "leadIn": "A hot drink cools on a table, yet the room does not spontaneously gather its heat and warm the drink again.",
+      "question": "Does the first law alone forbid heat from flowing from a cool room into a warmer cup?",
+      "answer": "No. Energy could be conserved in that imagined transfer; the second law explains why the reverse does not happen spontaneously. Moving heat from cold to hot needs external work."
+    },
+    {
+      "topic": "Comparing engines, refrigerators and heat pumps",
+      "leadIn": "A refrigerator and a heat pump can use the same machine; what changes is the useful result we care about.",
+      "question": "For a refrigerator, which heat transfer belongs in the numerator of its coefficient of performance: heat removed from inside or heat delivered to the room?",
+      "answer": "Use the heat removed from the cold interior, Q_C, because cooling is the refrigerator's useful effect. A heat pump instead uses Q_H delivered to the warm space."
+    },
+    {
+      "topic": "Entropy: signs, units and the second-law test",
+      "leadIn": "When heat leaves one object, that object's entropy may fall, so we must include the surroundings before judging the whole process.",
+      "question": "Can a system's entropy decrease without violating the second law?",
+      "answer": "Yes. The surroundings can gain more entropy than the system loses. The second law requires the total entropy change of an isolated system plus surroundings to be nonnegative."
+    },
+    {
+      "topic": "Direction of natural processes",
+      "leadIn": "Energy conservation tells us how much energy is accounted for; entropy helps decide which direction a real process can naturally take.",
+      "question": "Can a heat engine operating in a complete cycle convert all heat from one reservoir into work?",
+      "answer": "No. The second law requires some heat to be rejected to a colder reservoir. A cyclic engine cannot turn a single reservoir's heat completely into work."
+    },
+    {
+      "topic": "Heat engines and refrigerators",
+      "leadIn": "Follow one refrigerator cycle: the compressor consumes work while the device moves heat from its cold interior into a warmer room.",
+      "question": "If the refrigerator removes 300 J from its interior and receives 100 J of work, how much heat does it release to the room?",
+      "answer": "It releases 400 J. Energy conservation gives Q_H = Q_C + W = 300 + 100 J."
+    },
+    {
+      "topic": "Entropy and energy quality",
+      "leadIn": "Friction does not destroy energy, but it spreads organized motion into microscopic motion that is harder to use.",
+      "question": "When a moving object stops because of friction, has energy been lost?",
+      "answer": "Total energy is conserved, but some mechanical energy becomes dispersed thermal energy in the object and surroundings. That energy is less available for useful work, and total entropy rises."
+    }
+  ],
+  "18": [
+    {
+      "topic": "Chapter introduction: understanding magnetic fields",
+      "leadIn": "A compass turns near a magnet, and it can also turn near a wire when current is switched on.",
+      "question": "What does the compass response suggest about the space around a current-carrying wire?",
+      "answer": "The current creates a magnetic field. The compass needle experiences a torque from that field, showing that magnetic effects do not require a permanent magnet."
+    },
+    {
+      "topic": "Magnetic field and magnetic field lines",
+      "leadIn": "A field-line sketch is a map of direction and relative strength, not a set of physical threads.",
+      "question": "Why can two magnetic field lines never cross?",
+      "answer": "At one point the magnetic field has one definite direction. A crossing would assign two directions to the same point, which is impossible."
+    },
+    {
+      "topic": "Magnetic field around a current-carrying wire",
+      "leadIn": "Place a compass beside a straight wire and switch on the current; the needle turns because charge motion creates a magnetic field.",
+      "question": "At the same distance from a long wire, what happens to B if the current is doubled?",
+      "answer": "The field doubles because B = μ₀I/(2πr) is directly proportional to I when r stays fixed."
+    },
+    {
+      "topic": "Magnetic force on a current-carrying conductor",
+      "leadIn": "A motor's wire can move because the magnetic field pushes on the moving charges that make up its current.",
+      "question": "When is the magnetic force on a straight current-carrying wire inside a uniform field zero?",
+      "answer": "It is zero when the current is parallel or antiparallel to the field, because F = BIL sinθ and sin0° = sin180° = 0."
+    },
+    {
+      "topic": "Magnetic flux: how much field passes through a surface",
+      "leadIn": "Imagine turning a loop in a uniform field: the same field can pass straight through it or skim along its surface.",
+      "question": "At what orientation is flux through a flat loop greatest?",
+      "answer": "Flux is greatest when the field is along the surface normal, so it passes straight through the area and cosθ = 1."
+    },
+    {
+      "topic": "Magnetic field inside solenoids and toroids",
+      "leadIn": "A coil gathers the magnetic effects of many wire turns, and bending the coil into a ring confines the field further.",
+      "question": "What happens to the ideal solenoid field if the current and turns per metre are both doubled?",
+      "answer": "The field becomes four times larger because B = μ₀nI is proportional to both n and I."
+    },
+    {
+      "topic": "Ampere's law and magnetic field strength",
+      "leadIn": "Ampere's law is most useful when symmetry lets us choose a simple closed path around the current.",
+      "question": "For a long straight wire, if you double the distance from the wire but keep current fixed, what happens to B?",
+      "answer": "It becomes half as large. The field varies as I/r, so doubling r halves the field."
+    },
+    {
+      "topic": "Magnetic force on a moving charged particle",
+      "leadIn": "A magnetic field can bend a moving particle's path without necessarily changing how fast it travels.",
+      "question": "Can a uniform magnetic field increase a charged particle's kinetic energy when its velocity is perpendicular to B?",
+      "answer": "No. The magnetic force is perpendicular to velocity, so it changes the direction but does no work; speed and kinetic energy stay constant."
+    },
+    {
+      "topic": "Circular motion and the velocity selector",
+      "leadIn": "When a charged particle enters a uniform field sideways, the magnetic force continually turns its velocity toward a circular path.",
+      "question": "In a velocity selector, why does the charge magnitude not appear in v = E/B?",
+      "answer": "Both electric and magnetic forces contain |q|. Setting them equal gives |q|E = |q|vB, so the charge cancels and only particles with v = E/B pass straight."
+    },
+    {
+      "topic": "Galvanometer, ammeter and voltmeter",
+      "leadIn": "A galvanometer is delicate, so we adapt it differently depending on whether we want to measure circuit current or voltage.",
+      "question": "Why is a voltmeter connected in parallel and designed with high resistance?",
+      "answer": "It measures the potential difference across a component, so it connects across that component. High resistance keeps its own current small and limits disturbance to the circuit."
+    },
+    {
+      "topic": "Torque on a current-carrying coil",
+      "leadIn": "Opposite sides of a current loop feel opposite forces, and together those forces can make the loop rotate.",
+      "question": "In τ = NIAB sinθ, what happens when the coil's normal is parallel to B?",
+      "answer": "The torque is zero because θ = 0° and sinθ = 0. The field then produces no turning couple about the coil's axis."
+    }
+  ],
+  "19": [
+    {
+      "topic": "Chapter introduction: how changing magnetism produces electricity",
+      "leadIn": "Move a magnet near a coil and a meter responds; hold it still and the response disappears.",
+      "question": "Is the magnetic field's mere presence enough to induce an emf in the coil?",
+      "answer": "No. The linked magnetic flux must change. A steady field through a stationary coil produces no continuous induced emf."
+    },
+    {
+      "topic": "What is electromagnetic induction?",
+      "leadIn": "A moving magnet and a changing current can both alter the flux through a nearby coil.",
+      "question": "If a magnet is held motionless beside a closed coil, what current is induced after the brief switching transient?",
+      "answer": "No continuing current is induced because the flux is constant. Induction depends on changing flux, not simply on having a magnetic field nearby."
+    },
+    {
+      "topic": "Magnetic flux and flux linkage",
+      "leadIn": "Before using Faraday's law, we need to track how much field passes through each turn of the coil.",
+      "question": "A field lies parallel to the plane of a loop. What is the flux through it?",
+      "answer": "Zero. The field is perpendicular to the loop's normal, so Φ = BA cos90° = 0."
+    },
+    {
+      "topic": "Faraday's law: what controls induced emf?",
+      "leadIn": "A faster-moving magnet changes flux more quickly, so the coil develops a larger voltage.",
+      "question": "If the same flux change happens in half the time, how does the average induced emf change?",
+      "answer": "Its magnitude doubles because |ε| = N|ΔΦ|/Δt. The same change per turn per second is now happening twice as fast."
+    },
+    {
+      "topic": "Lenz's law: finding the direction of induced current",
+      "leadIn": "The induced current responds to a change in flux by creating a field that resists that change.",
+      "question": "A north pole approaches a coil. Why does the near face of the coil become north?",
+      "answer": "The approaching pole increases flux through the coil. A north near face repels it, opposing that increase; this is Lenz's law and is consistent with energy conservation."
+    },
+    {
+      "topic": "Motional emf in a moving conductor",
+      "leadIn": "A metal rod moving across a magnetic field separates charges because the magnetic force pushes them in opposite directions.",
+      "question": "What happens to motional emf if the rod moves parallel to the magnetic field?",
+      "answer": "It becomes zero because the rod does not cut across the field lines in the required direction; the magnetic force cannot separate charges along the rod."
+    },
+    {
+      "topic": "Eddy currents and their effects",
+      "leadIn": "Changing magnetic flux can drive loops of current inside a solid metal plate, even without attached wires.",
+      "question": "Why do transformer cores use thin insulated laminations?",
+      "answer": "The insulation interrupts large circulating current paths and raises their resistance. Smaller eddy currents mean less unwanted heating and energy loss."
+    },
+    {
+      "topic": "Self-induction and energy stored in an inductor",
+      "leadIn": "An inductor's own changing current changes its magnetic field, so the coil pushes back against the change.",
+      "question": "If current through an inductor doubles, how does its stored magnetic energy change?",
+      "answer": "It becomes four times larger because U = ½LI². The current is squared, while L stays fixed."
+    },
+    {
+      "topic": "Mutual induction between two coils",
+      "leadIn": "A changing current in one coil can create an emf in a nearby second coil through shared changing flux.",
+      "question": "Would a steady current in the primary coil keep inducing an emf in the secondary?",
+      "answer": "No, not after the current becomes steady. The primary's flux then stops changing, so the secondary has no continuing induced emf."
+    },
+    {
+      "topic": "Transformers: changing AC voltage",
+      "leadIn": "A transformer transfers energy between coils by changing magnetic flux in their shared core.",
+      "question": "Why does an ordinary transformer not continuously transform a steady DC supply?",
+      "answer": "After the switching transient, DC creates nearly constant flux. Without changing flux there is no continuing secondary emf."
+    },
+    {
+      "topic": "AC generators: converting motion into electricity",
+      "leadIn": "Rotate a coil in a magnetic field and its changing orientation changes the flux through it.",
+      "question": "Why does a simple rotating-coil generator produce alternating rather than one-directional emf?",
+      "answer": "After each half-turn the coil's sides move through the field in the opposite direction, so the induced emf reverses sign."
+    },
+    {
+      "topic": "AC motors and back emf",
+      "leadIn": "Once a motor spins, its coil also behaves like a generator and creates a voltage opposing the supply.",
+      "question": "Why can a motor draw a large current at startup but a smaller current as it speeds up?",
+      "answer": "At startup back emf is small, so more supply voltage drives current. As speed rises, back emf grows and reduces the net voltage across the winding."
+    }
+  ],
+  "20": [
+    {
+      "topic": "20.1 Alternating current",
+      "leadIn": "A wall socket supplies current that repeatedly reverses direction, unlike the steady one-way current from a battery.",
+      "question": "If an AC current is zero at one instant, does that mean it has stopped permanently?",
+      "answer": "No. It is changing continuously and passes through zero twice per cycle before reversing direction. Its instantaneous value is only zero at that moment."
+    },
+    {
+      "topic": "20.1.1 AC terminologies",
+      "leadIn": "To compare AC sources, we need a shared language for cycles, frequency, period, amplitude and effective value.",
+      "question": "A supply has frequency 50 Hz. How long does one complete cycle take?",
+      "answer": "The period is T = 1/f = 1/50 s = 0.020 s. Frequency counts cycles each second, while period is the time for one cycle."
+    },
+    {
+      "topic": "20.1.2 Alternating current and voltage equation",
+      "leadIn": "A rotating generator makes voltage rise and fall smoothly, which is why a sine curve is a useful model.",
+      "question": "For i = I₀ sin(ωt), what is the current at ωt = 90°?",
+      "answer": "It is I₀, the peak value, because sin90° = 1. The expression describes the instantaneous current at a particular phase."
+    },
+    {
+      "topic": "20.1.3 Phase of AC",
+      "leadIn": "Two AC signals can have the same frequency and still reach their peaks at different times.",
+      "question": "If two same-frequency voltages are 180° out of phase, what happens when their equal instantaneous values are added?",
+      "answer": "They cancel at every instant because one is the negative of the other. Phase describes the position in a cycle, not the size of the amplitude."
+    },
+    {
+      "topic": "20.2 AC through a resistor",
+      "leadIn": "A pure resistor opposes current by dissipating electrical energy as heat, whether the applied voltage is AC or DC.",
+      "question": "In a pure resistor, does current reach its maximum before or after voltage?",
+      "answer": "Neither; they are in phase. Ohm's law gives i = v/R at every instant, so both change sign and reach peaks together."
+    },
+    {
+      "topic": "20.2.3 Phasor diagram of a resistive circuit",
+      "leadIn": "A phasor turns at the AC frequency, and its projection represents the changing voltage or current.",
+      "question": "What angle separates the voltage and current phasors for a pure resistor?",
+      "answer": "Zero degrees. Their phasors point in the same direction because voltage and current are in phase."
+    },
+    {
+      "topic": "20.3.1 AC through capacitors",
+      "leadIn": "A capacitor stores separated charge, so an alternating voltage repeatedly charges and discharges its plates.",
+      "question": "In a pure capacitor, which reaches its peak first, current or voltage?",
+      "answer": "Current leads voltage by 90°. Current is greatest while the capacitor voltage is changing most rapidly, and it is zero when voltage is at an extreme."
+    },
+    {
+      "topic": "20.3.2 Reactance of a capacitor",
+      "leadIn": "Capacitive reactance measures how strongly a capacitor opposes alternating current at a particular frequency.",
+      "question": "If AC frequency doubles, what happens to capacitive reactance?",
+      "answer": "It halves because X_C = 1/(2πfC). A faster-changing voltage lets the capacitor charge and discharge more readily."
+    },
+    {
+      "topic": "20.3.3 Phasor diagram of a capacitive circuit",
+      "leadIn": "The capacitor's phase relationship is easier to remember when we connect the rotating phasors to the charging process.",
+      "question": "If current is drawn as the reference phasor, where does the capacitor voltage phasor point?",
+      "answer": "It lags current by 90°. Equivalently, current leads voltage by 90°, which follows from i = C(dv/dt)."
+    },
+    {
+      "topic": "20.4 AC through an inductor; choke coil",
+      "leadIn": "An inductor resists changes in current because changing current changes its magnetic field and induces a back emf.",
+      "question": "Why can an inductor oppose AC more strongly than steady DC?",
+      "answer": "AC is continually changing, so it continually induces a back emf. Once ideal DC reaches a steady value, the current no longer changes and this inductive opposition disappears."
+    },
+    {
+      "topic": "20.4.1 Inductive reactance",
+      "leadIn": "Inductive reactance is the AC opposition associated with building and changing an inductor's magnetic field.",
+      "question": "What happens to X_L when the frequency is doubled?",
+      "answer": "It doubles because X_L = 2πfL. Faster current changes produce a larger induced back emf."
+    },
+    {
+      "topic": "20.5 Impedance and phase angle",
+      "leadIn": "A resistor and a reactive component do not oppose AC in exactly the same way, so we combine their effects as impedance.",
+      "question": "Can you add resistance and reactance as ordinary numbers to find impedance in a series RLC circuit?",
+      "answer": "Not directly: resistance and net reactance are at right angles in the phasor diagram. Their magnitudes combine as Z = √(R² + (X_L − X_C)²)."
+    },
+    {
+      "topic": "20.5.1 RC series circuit",
+      "leadIn": "In a series RC circuit the same current passes through both components, while their voltage drops have different phases.",
+      "question": "At sufficiently high frequency, which component tends to control a series RC circuit's impedance?",
+      "answer": "The resistor, because X_C = 1/(2πfC) decreases as frequency rises. The capacitor then offers less opposition."
+    },
+    {
+      "topic": "20.5.2 RL series circuit",
+      "leadIn": "An RL circuit combines immediate resistive dissipation with the inductor's tendency to resist changing current.",
+      "question": "In a series RL circuit, does current lead or lag the supply voltage?",
+      "answer": "It lags. The inductive voltage leads the current, so the total supply voltage is ahead of the current by a phase angle between 0° and 90°."
+    },
+    {
+      "topic": "20.5.3 Series RLC circuit",
+      "leadIn": "In a series RLC circuit, inductive and capacitive effects compete; their reactances can partly or fully cancel.",
+      "question": "At resonance, what is the net reactance of an ideal series RLC circuit?",
+      "answer": "Zero, because X_L = X_C. The impedance is then the resistance alone, so current is in phase with the supply voltage."
+    },
+    {
+      "topic": "20.5.4 AC power and power factor",
+      "leadIn": "Voltage and current can both be large while their phase difference means not all supplied energy is converted to useful work each cycle.",
+      "question": "What is the power factor of a purely resistive AC circuit?",
+      "answer": "One, because voltage and current are in phase and cosφ = 1. Average power is P = V_rms I_rms cosφ."
+    },
+    {
+      "topic": "20.5.5 Series resonance",
+      "leadIn": "At series resonance the inductor and capacitor exchange stored energy while their reactances cancel in the total circuit.",
+      "question": "What happens to the series-circuit current at resonance if the source voltage and resistance stay fixed?",
+      "answer": "It is greatest because impedance falls to R, its minimum value. The resonant frequency is f₀ = 1/(2π√LC)."
+    },
+    {
+      "topic": "20.5.6 Parallel RL circuit",
+      "leadIn": "In a parallel RL circuit both branches share the same supply voltage, but their currents have different phases.",
+      "question": "Why is the total current not generally the arithmetic sum of the resistor and inductor current magnitudes?",
+      "answer": "The branch currents are out of phase, so they must be added as phasors. The resistor current is in phase with voltage; the ideal inductor current lags it by 90°."
+    },
+    {
+      "topic": "20.5.7 Parallel RC circuit",
+      "leadIn": "A parallel capacitor draws a current that leads the shared supply voltage, while the resistor current stays in phase.",
+      "question": "If the two branch currents are perpendicular in phase, how do you find the total current magnitude?",
+      "answer": "Use the right-triangle relation I = √(I_R² + I_C²). Phasor addition is needed because the currents do not peak together."
+    },
+    {
+      "topic": "20.5.8 Parallel RLC circuit",
+      "leadIn": "With three parallel branches, it is often clearest to compare the reactive branch currents rather than treating the circuit like a series RLC.",
+      "question": "At parallel resonance, what happens to the inductor and capacitor branch currents?",
+      "answer": "Their magnitudes are equal and their phases oppose, so they cancel at the source. The supply current is then set by the resistive branch in the ideal case."
+    },
+    {
+      "topic": "20.5.9 Phasor diagram of a parallel RLC circuit",
+      "leadIn": "Take the common supply voltage as the horizontal reference to see how each branch contributes to the total current.",
+      "question": "Which direction does the net reactive current point when I_C is greater than I_L?",
+      "answer": "It points in the capacitive, leading direction. The net quadrature current is I_C − I_L, while I_R remains in phase with the voltage."
+    },
+    {
+      "topic": "20.5.10 Parallel resonance",
+      "leadIn": "Parallel resonance can produce large circulating currents inside the LC branches even when the source current is comparatively small.",
+      "question": "At ideal parallel resonance, is source current maximum or minimum?",
+      "answer": "It is minimum, because the equal and opposite inductor and capacitor currents cancel at the supply. This contrasts with series resonance, where source current is maximum."
+    },
+    {
+      "topic": "20.5.11 Maximum power transfer",
+      "leadIn": "A source delivers the most power to a load when the load is matched to the source's effective resistance.",
+      "question": "In a simple resistive source-and-load model, what condition gives maximum load power?",
+      "answer": "The load resistance equals the source's internal resistance. If the load is much larger or smaller, the product of load voltage and current is reduced."
+    },
+    {
+      "topic": "20.6.1 Metal detectors",
+      "leadIn": "A metal detector uses a changing magnetic field to create currents in nearby conducting objects and then senses their response.",
+      "question": "Why can a metal object change the detector coil's signal?",
+      "answer": "The alternating field induces eddy currents in the object. Those currents create their own magnetic field, changing the coil's effective impedance and detected signal."
+    },
+    {
+      "topic": "20.6.2 Electrocardiograph",
+      "leadIn": "An electrocardiograph records small voltage changes at the skin that accompany the heart's electrical activity.",
+      "question": "Does an ECG directly record the heart's mechanical pumping force?",
+      "answer": "No. It records electrical potential differences over time. The waveform helps clinicians assess the timing and pattern of cardiac electrical activity."
+    },
+    {
+      "topic": "20.6.3 Oscillator circuit",
+      "leadIn": "An LC oscillator repeatedly transfers energy between the capacitor's electric field and the inductor's magnetic field.",
+      "question": "What sets the natural frequency of an ideal LC oscillator?",
+      "answer": "Its inductance and capacitance: f₀ = 1/(2π√LC). Larger L or C means slower energy exchange and a lower frequency."
+    },
+    {
+      "topic": "20.6.4 Resonance in a radio tuning circuit",
+      "leadIn": "A radio selects a station by adjusting an LC circuit so its natural frequency matches the station's carrier frequency.",
+      "question": "What should happen to the tuning capacitance if the receiver is adjusted to select a lower frequency, with L fixed?",
+      "answer": "The capacitance must increase, since f₀ = 1/(2π√LC). A larger LC product lowers the resonant frequency."
+    }
+  ],
+  "21": [
+    {
+      "topic": "21.1 Classification of solids",
+      "leadIn": "Some solids have a repeating atomic arrangement, while others freeze into a structure without long-range order.",
+      "question": "Why can crystalline solids have a definite melting point while amorphous solids soften over a range?",
+      "answer": "A crystal has an ordered repeating structure that changes phase at a well-defined temperature. An amorphous solid lacks that long-range order and gradually softens."
+    },
+    {
+      "topic": "21.1.1 Deformation",
+      "leadIn": "Press a soft spring and it changes shape; release it and it may return, or it may keep some of the change.",
+      "question": "What distinguishes elastic deformation from plastic deformation?",
+      "answer": "Elastic deformation is substantially reversible when the load is removed; plastic deformation leaves a permanent change. The material's response depends on the stress range."
+    },
+    {
+      "topic": "21.2 Mechanical properties of solids",
+      "leadIn": "To compare materials fairly, we relate the applied force and shape change to the original dimensions.",
+      "question": "Why is stress defined using force per area rather than force alone?",
+      "answer": "The same force causes a greater effect on a smaller area. Stress, σ = F/A, accounts for how concentrated the load is."
+    },
+    {
+      "topic": "21.2.1 Young's modulus",
+      "leadIn": "A stretched wire's extension depends both on its material and on its length, area and applied force.",
+      "question": "For the same material and force, what happens to a wire's extension if its length doubles while area stays fixed?",
+      "answer": "It doubles. From ΔL = FL/(AY), extension is proportional to original length for a given load, area and Young's modulus."
+    },
+    {
+      "topic": "21.2.2 Shear modulus",
+      "leadIn": "A book pushed sideways at its top face changes shape even if its volume hardly changes.",
+      "question": "Which deformation does shear modulus describe?",
+      "answer": "It relates shear stress to shear strain: G = (F/A)/(x/L). It measures resistance to a change in shape caused by tangential force."
+    },
+    {
+      "topic": "21.2.3 Bulk modulus and compressibility",
+      "leadIn": "Press equally on all sides of a sample and its volume changes, unlike the shape change from a shear force.",
+      "question": "If a material has a large bulk modulus, is it easy or difficult to compress?",
+      "answer": "Difficult. Bulk modulus is pressure change divided by fractional volume decrease, so a large value means only a small volume change for a given pressure."
+    },
+    {
+      "topic": "21.2.4–21.2.5 Force-extension graphs; elastic and plastic behaviour",
+      "leadIn": "A force-extension graph shows when a material follows a proportional response and when it begins to deform permanently.",
+      "question": "On a force-extension graph, what does the area under the curve represent?",
+      "answer": "It represents the work done in stretching the sample, stored as elastic energy when deformation is reversible. Beyond the elastic range, some energy can be dissipated."
+    },
+    {
+      "topic": "21.3 Electrical properties of solids",
+      "leadIn": "A solid's electrical behaviour depends on which electron energy states are available and how easily electrons can move.",
+      "question": "Why are the energy bands more useful than isolated-atom energy levels when describing a solid?",
+      "answer": "In a solid, many neighbouring atoms interact and their closely spaced energy levels form bands. Band structure helps explain conductivity across the whole material."
+    },
+    {
+      "topic": "21.3.1 Energy bands in solids",
+      "leadIn": "When many atoms come together, their allowed electron energies spread into bands separated by forbidden gaps.",
+      "question": "What does a band gap represent?",
+      "answer": "It is an energy range with no allowed electron states in the ideal solid. Electrons need enough energy to cross a gap into a conducting band."
+    },
+    {
+      "topic": "21.3.2 Classification of solids by energy bands",
+      "leadIn": "Compare the valence and conduction bands to predict whether electrons can respond to an applied electric field.",
+      "question": "Why can a metal conduct even when no energy is supplied to lift electrons across a large band gap?",
+      "answer": "In a metal, a band is partly filled or bands overlap, leaving nearby unoccupied states. Electrons can shift into them under an electric field."
+    },
+    {
+      "topic": "21.3.3–21.3.4 Superconductors and applications",
+      "leadIn": "Some materials undergo a dramatic change below a critical temperature: their electrical resistance falls to zero.",
+      "question": "Would a superconductor remain superconducting if its temperature rose above its critical temperature?",
+      "answer": "Not in the superconducting state; it returns to a resistive state. The transition also depends on staying below critical magnetic-field and current limits."
+    },
+    {
+      "topic": "21.4.1 Magnetic properties of solids",
+      "leadIn": "Materials respond differently to a magnetic field because their electrons and magnetic moments interact in different ways.",
+      "question": "Do all materials become permanent magnets when placed in an external field?",
+      "answer": "No. Many materials are only weakly magnetized and lose most of that response when the field is removed. Ferromagnets can retain magnetization because domains align."
+    },
+    {
+      "topic": "21.4.2 Magnetic domains",
+      "leadIn": "A ferromagnetic sample contains tiny regions whose atomic magnetic moments are aligned together.",
+      "question": "Why can an unmagnetized iron sample contain domains yet have little overall magnetic field?",
+      "answer": "The domains may point in different directions, so their magnetic effects largely cancel. Applying a field can grow and align domains to produce a net magnetization."
+    },
+    {
+      "topic": "21.4.3 Curie point",
+      "leadIn": "Heating a ferromagnet disrupts the alignment that allows its domains to produce strong magnetization.",
+      "question": "What happens to ferromagnetic order above the Curie temperature?",
+      "answer": "Thermal agitation destroys long-range domain alignment, and the material becomes paramagnetic. It can become ferromagnetic again on cooling below the Curie point."
+    },
+    {
+      "topic": "21.4.4 Hard and soft ferromagnets",
+      "leadIn": "A transformer core and a permanent magnet need opposite magnetic behaviours: one should magnetize and demagnetize easily, the other should retain its magnetization.",
+      "question": "Which type of ferromagnet is preferred for a transformer core?",
+      "answer": "A soft ferromagnet, because it is easy to magnetize and demagnetize each AC cycle and has low hysteresis loss."
+    },
+    {
+      "topic": "21.4.5 Hysteresis loss",
+      "leadIn": "When magnetization lags behind a changing applied field, energy is dissipated during each complete cycle.",
+      "question": "What does the area enclosed by a hysteresis loop tell us?",
+      "answer": "It gives the energy lost as heat per unit volume in one complete magnetization cycle. A narrower loop means lower hysteresis loss."
+    },
+    {
+      "topic": "21.4.6 Synthesis of the hysteresis loop",
+      "leadIn": "Trace the magnetization while increasing and then reversing the applied field; the material follows a path rather than retracing one line.",
+      "question": "Why does the magnetization not return along its original path when the applied field is reduced?",
+      "answer": "The domains do not instantly undo their changes; some remain aligned. This memory of the magnetic history produces remanence and the hysteresis loop."
+    },
+    {
+      "topic": "21.4.7 Hysteresis loops for permanent and temporary magnets",
+      "leadIn": "A loop's width and enclosed area reveal whether a material is suited to keep magnetism or switch repeatedly.",
+      "question": "Which has a wider hysteresis loop: a good permanent magnet or a soft temporary magnet?",
+      "answer": "A permanent magnet generally has a wider loop and large coercivity, so it resists demagnetization. A soft magnet has a narrow loop and low coercivity."
+    }
+  ],
+  "22": [
+    {
+      "topic": "22.1.1 Intrinsic and extrinsic semiconductors",
+      "leadIn": "Pure silicon conducts less than a metal, but its conductivity can be deliberately changed by adding a tiny amount of another element.",
+      "question": "In an intrinsic semiconductor, how are the numbers of free electrons and holes related?",
+      "answer": "They are equal. Each thermally created electron in the conduction band leaves behind one hole in the valence band."
+    },
+    {
+      "topic": "22.1.2 Production of p-type and n-type semiconductors",
+      "leadIn": "Doping adds impurity atoms that provide either an extra mobile electron or an opportunity for a missing bond electron.",
+      "question": "Which dopant type creates an n-type semiconductor: a donor or an acceptor?",
+      "answer": "A donor impurity supplies an extra electron, making electrons the majority carriers. The material remains electrically neutral overall."
+    },
+    {
+      "topic": "22.1.3 Electrons and holes in a semiconductor",
+      "leadIn": "A hole is not a tiny positive particle moving through the crystal; it is a useful way to track a missing electron.",
+      "question": "Why can a hole behave as a positive charge carrier?",
+      "answer": "When neighbouring electrons fill a vacancy, the vacancy appears to move in the opposite direction. This motion is mathematically equivalent to a positive carrier."
+    },
+    {
+      "topic": "22.2–22.2.1 Formation of a p–n junction",
+      "leadIn": "Join p-type and n-type materials and carriers diffuse across the boundary, leaving charged ions behind.",
+      "question": "Why does a depletion region form at the junction?",
+      "answer": "Electrons and holes diffuse and recombine near the boundary, leaving fixed ionized donors and acceptors. Their electric field opposes further diffusion."
+    },
+    {
+      "topic": "22.2.2 P–N junction as a diode",
+      "leadIn": "The built-in electric field makes a p–n junction conduct much more readily in one direction than the other.",
+      "question": "Why is a diode called a one-way device even though reverse current is not always exactly zero?",
+      "answer": "Forward bias allows substantial majority-carrier current after the barrier is reduced. Reverse bias blocks most current, apart from a small leakage current before breakdown."
+    },
+    {
+      "topic": "22.2.3 Diode biasing",
+      "leadIn": "A battery can either help carriers cross the junction barrier or strengthen the barrier, depending on how it is connected.",
+      "question": "What happens to the depletion layer in forward bias?",
+      "answer": "It becomes narrower because the applied voltage opposes the built-in potential barrier, allowing majority carriers to cross more easily."
+    },
+    {
+      "topic": "22.2.4 I–V characteristics of a p–n junction",
+      "leadIn": "A diode's current-voltage graph is not a straight line because the junction barrier changes with applied voltage.",
+      "question": "Why does forward current rise rapidly after the turn-on region?",
+      "answer": "The forward voltage has sufficiently reduced the junction barrier, so many more carriers cross. The diode is therefore a nonlinear component."
+    },
+    {
+      "topic": "22.2.5 Rectification",
+      "leadIn": "A diode can turn an alternating current that reverses direction into a current that flows in only one direction.",
+      "question": "What is the key difference between half-wave and full-wave rectification?",
+      "answer": "Half-wave rectification uses one half-cycle and blocks the other. Full-wave rectification uses both half-cycles, reversing one so the output has the same polarity."
+    },
+    {
+      "topic": "22.2.6 LED, photodiode and photovoltaic cell",
+      "leadIn": "A semiconductor junction can convert electrical energy into light or light energy into electrical effects.",
+      "question": "In normal operation, does an LED emit light under forward or reverse bias?",
+      "answer": "Forward bias. Electrons and holes recombine near the junction, and the released energy can emerge as photons."
+    },
+    {
+      "topic": "22.3 Transistor structure",
+      "leadIn": "A transistor uses a thin central region between two semiconductor junctions to control a much larger current.",
+      "question": "Why is a transistor's base made thin and lightly doped?",
+      "answer": "So most carriers injected from the emitter pass through the base into the collector instead of recombining there. A small base current can then control a larger collector current."
+    },
+    {
+      "topic": "22.3.1 NPN and PNP comparison",
+      "leadIn": "NPN and PNP transistors have reversed semiconductor layers, so their conventional current directions and bias polarities also reverse.",
+      "question": "What does the emitter arrow on a transistor symbol indicate?",
+      "answer": "It indicates the direction of conventional current through the emitter when the transistor is operating. It points out for NPN and in for PNP."
+    },
+    {
+      "topic": "22.3.2 Operation of transistors",
+      "leadIn": "In the common-emitter active mode, the emitter-base junction injects carriers and the collector-base junction sweeps most of them into the collector.",
+      "question": "Why can a small change in base current produce a larger change in collector current?",
+      "answer": "The transistor's current gain β relates them by I_C ≈ βI_B in active operation. The base controls a much larger carrier flow supplied by the collector circuit."
+    },
+    {
+      "topic": "22.3.3 Transistor current equation",
+      "leadIn": "At the transistor, conventional current entering through the emitter divides between base and collector.",
+      "question": "If emitter current is 10 mA and base current is 0.2 mA, what is collector current?",
+      "answer": "I_C = I_E − I_B = 9.8 mA, using conservation of charge at the transistor terminals."
+    },
+    {
+      "topic": "22.3.4 Transistor characteristics and biasing",
+      "leadIn": "A transistor needs suitable junction biasing to work as an amplifier rather than being fully off or saturated.",
+      "question": "For common-emitter active operation, how are the two junctions normally biased?",
+      "answer": "The emitter-base junction is forward biased and the collector-base junction is reverse biased. This lets the emitter inject carriers while the collector gathers them."
+    },
+    {
+      "topic": "22.3.5 Transistor as switch and amplifier",
+      "leadIn": "The same transistor can either switch a load between two states or amplify a small changing signal.",
+      "question": "Which operating regions are used for a transistor switch's OFF and ON states?",
+      "answer": "Cutoff is the OFF state, with negligible collector current. Saturation is the ON state, where the transistor conducts strongly and the collector-emitter voltage is small."
+    },
+    {
+      "topic": "22.3.6 Common-collector and common-base configurations",
+      "leadIn": "The name of a transistor configuration tells us which terminal is shared by the input and output circuits.",
+      "question": "Which configuration is commonly used as a buffer because its voltage gain is near one and its input resistance is high?",
+      "answer": "The common-collector, or emitter-follower, configuration. It provides current gain and impedance matching without substantially changing signal voltage."
+    },
+    {
+      "topic": "22.4–22.4.1 Ideal operational amplifier",
+      "leadIn": "An ideal op-amp is a simplifying model that helps us reason about feedback circuits before considering real limitations.",
+      "question": "What ideal input-current assumption makes op-amp circuit analysis easier?",
+      "answer": "The input current is zero because ideal input resistance is infinite. No current enters either input terminal in the ideal model."
+    },
+    {
+      "topic": "22.4.2 Op-amp as a comparator",
+      "leadIn": "Without negative feedback, an op-amp can compare two input voltages and drive its output toward one supply rail.",
+      "question": "If the non-inverting input is slightly higher than the inverting input, which way does an ideal comparator output go?",
+      "answer": "It goes toward positive saturation. The open-loop gain is enormous, so even a small positive difference produces a large positive output."
+    },
+    {
+      "topic": "22.4.3 Negative feedback",
+      "leadIn": "Negative feedback returns part of an amplifier's output in a way that opposes changes at its input.",
+      "question": "Why does negative feedback usually make amplifier gain more stable?",
+      "answer": "It reduces the effect of internal gain variations by making the overall gain depend more on the feedback network. It also commonly improves bandwidth and linearity."
+    },
+    {
+      "topic": "22.4.4 Inverting and non-inverting amplifier circuits",
+      "leadIn": "The two basic op-amp amplifier arrangements differ in which input receives the signal and whether the output reverses its phase.",
+      "question": "Does an inverting amplifier reverse the signal's sign?",
+      "answer": "Yes. Its gain is −R_f/R_in, so the negative sign means the output is 180° out of phase with the input."
+    },
+    {
+      "topic": "22.4.5 Virtual earth approximation",
+      "leadIn": "With strong negative feedback, an op-amp can hold its two input voltages nearly equal even though they are not physically connected.",
+      "question": "If the non-inverting input is grounded, why is the inverting input called a virtual earth?",
+      "answer": "Feedback holds it near 0 V, but the node is not directly wired to ground. It is a virtual reference voltage, and ideally draws almost no input current."
+    }
+  ],
+  "23": [
+    {
+      "topic": "23.1–23.1.2 Digital signal levels",
+      "leadIn": "Digital electronics represents information using ranges of voltage interpreted as two logical states.",
+      "question": "Does a digital 1 always mean exactly 1 volt?",
+      "answer": "No. Logic 1 represents an allowed HIGH voltage range defined by the circuit family; its exact voltage is not necessarily 1 V."
+    },
+    {
+      "topic": "23.2 Logic gates",
+      "leadIn": "A logic gate applies a precise rule to one or more binary inputs and produces a binary output.",
+      "question": "How can you check a gate's behaviour for every possible input combination?",
+      "answer": "Write its truth table. A table lists each input combination and the output dictated by the gate's logical rule."
+    },
+    {
+      "topic": "23.2.1 AND gate",
+      "leadIn": "An AND gate acts like two conditions in series: the output is high only when every required input is high.",
+      "question": "For inputs A = 1 and B = 0, what is A AND B?",
+      "answer": "The output is 0 because an AND gate gives 1 only when both inputs are 1."
+    },
+    {
+      "topic": "23.2.1 OR gate",
+      "leadIn": "An OR gate is like a choice between conditions: any one high input is enough to make its output high.",
+      "question": "For inputs A = 0 and B = 1, what is A OR B?",
+      "answer": "The output is 1 because at least one input is high. OR gives 0 only when all its inputs are 0."
+    },
+    {
+      "topic": "23.2.1 NOT gate",
+      "leadIn": "A NOT gate has one input and flips its logical state.",
+      "question": "If the input to a NOT gate is 0, what is the output?",
+      "answer": "It is 1. NOT produces the complement of its input: 0 becomes 1 and 1 becomes 0."
+    },
+    {
+      "topic": "23.2.1 NAND and NOR gates",
+      "leadIn": "NAND and NOR gates combine a familiar operation with inversion, making them powerful building blocks for digital circuits.",
+      "question": "When does a two-input NAND gate output 0?",
+      "answer": "Only when both inputs are 1. NAND is the inverse of AND, so it outputs 1 for the other three input combinations."
+    },
+    {
+      "topic": "23.2.1 XOR and XNOR gates",
+      "leadIn": "XOR detects whether two binary inputs differ; XNOR detects whether they match.",
+      "question": "What does an XOR gate output when both inputs are 1?",
+      "answer": "It outputs 0 because the inputs are equal. XOR is high only when exactly one of its two inputs is high."
+    }
+  ],
+  "24": [
+    {
+      "topic": "24.1–24.1.1 Reference frames and relative motion",
+      "leadIn": "A passenger seated on a moving bus is at rest relative to the bus but moving relative to the road.",
+      "question": "Can the same object's velocity have different values for two observers?",
+      "answer": "Yes. Velocity is measured relative to a reference frame. Observers moving relative to each other can assign different velocities to the same object."
+    },
+    {
+      "topic": "24.1.2 Inertial and non-inertial frames",
+      "leadIn": "When a bus accelerates, passengers feel pushed even though nothing has touched them in that direction.",
+      "question": "Why is an accelerating bus a non-inertial frame?",
+      "answer": "Newton's laws in their simplest form apply in inertial frames, which do not accelerate. In the bus frame we must introduce an apparent inertial force to explain the passengers' motion."
+    },
+    {
+      "topic": "24.1.3 Galilean transformation",
+      "leadIn": "At everyday speeds, classical mechanics combines velocities by adding the observer's motion to the object's motion.",
+      "question": "A person walks forward at 2 m/s inside a bus moving forward at 10 m/s. What speed does a roadside observer measure?",
+      "answer": "12 m/s, using the Galilean velocity addition for same-direction motion: 10 + 2 m/s. This approximation works well when speeds are far below light speed."
+    },
+    {
+      "topic": "24.2 Special theory of relativity",
+      "leadIn": "Special relativity becomes essential when observers or objects move at speeds close to the speed of light.",
+      "question": "Why did physicists need a new framework beyond Galilean transformations?",
+      "answer": "Galilean rules do not keep the speed of light the same for all inertial observers. Special relativity reconciles the constant light speed with the laws of physics."
+    },
+    {
+      "topic": "24.2.1 Special-relativity postulates and Lorentz transformation",
+      "leadIn": "Einstein's two postulates lead to Lorentz transformations, which connect space and time measurements between inertial observers.",
+      "question": "According to special relativity, do inertial observers measure different speeds for light in vacuum?",
+      "answer": "No. They all measure c, regardless of the motion of the source or observer. The Lorentz transformation preserves this result."
+    },
+    {
+      "topic": "24.2.2 Space and time are relative",
+      "leadIn": "Two observers can disagree about the duration and length of a moving event while both measurements are valid in their own frames.",
+      "question": "Which observer measures the proper time between two events that happen at the same place?",
+      "answer": "The observer in the frame where both events occur at the same location measures the proper time. Other inertial observers measure a longer interval."
+    },
+    {
+      "topic": "24.2.3 Consequences of special relativity",
+      "leadIn": "Time dilation, length contraction and relativity of simultaneity are connected consequences of the Lorentz transformation.",
+      "question": "Does length contraction occur along every dimension of an object moving relative to an observer?",
+      "answer": "No. The measured length contracts only along the direction of relative motion; transverse dimensions are unchanged in the standard treatment."
+    },
+    {
+      "topic": "24.2.4 Maximum velocity of a particle",
+      "leadIn": "Adding another object's speed to a near-light-speed object's speed does not allow the result to exceed light speed.",
+      "question": "Why can a massive particle not be accelerated to exactly c?",
+      "answer": "As its speed approaches c, the energy required for further acceleration grows without bound in special relativity. Massive particles can approach but not reach light speed."
+    },
+    {
+      "topic": "24.2.5 Relativistic effects in space travel",
+      "leadIn": "A long journey at a speed near c can take less time for travellers than for people who remain on Earth.",
+      "question": "If a spacecraft travels at 0.8c relative to Earth, whose clock records less elapsed time for the journey?",
+      "answer": "The spacecraft's clock records less proper time between departure and arrival. Earth measures a longer interval because the spacecraft is moving relative to Earth."
+    },
+    {
+      "topic": "24.2.6 NAVSTAR/GPS timing",
+      "leadIn": "A GPS receiver finds its position from signal travel times, so tiny clock errors can cause large distance errors.",
+      "question": "Why must GPS satellite clocks be corrected for relativity?",
+      "answer": "Satellite motion and the weaker gravitational field at orbital height affect clock rates. Without corrections, timing offsets would build up into significant positioning errors."
+    },
+    {
+      "topic": "24.3 General relativity and gravity as curved spacetime",
+      "leadIn": "General relativity describes gravity not as an ordinary pulling force in all situations, but through the geometry of spacetime.",
+      "question": "In Einstein's picture, why does a freely falling object follow a curved path near a planet?",
+      "answer": "Mass and energy curve spacetime, and the object follows the natural path through that curved geometry. Near Earth this description agrees with the familiar gravitational acceleration."
+    }
+  ],
+  "25": [
+    {
+      "topic": "25.1 Quantum theory of radiation",
+      "leadIn": "Some observations of light cannot be explained by treating energy as a perfectly continuous flow.",
+      "question": "What key idea does quantum theory add to the description of radiation?",
+      "answer": "Radiation exchanges energy in discrete packets called quanta. For light, each photon carries energy E = hf."
+    },
+    {
+      "topic": "25.1.1 Black-body radiation",
+      "leadIn": "A hot object glows with a spectrum that changes as its temperature changes.",
+      "question": "As a black body's temperature rises, toward which direction does its peak emission shift?",
+      "answer": "Toward shorter wavelengths. Wien's displacement law gives λ_max T = constant, so a higher temperature means a smaller peak wavelength."
+    },
+    {
+      "topic": "25.1.2 Classical ideas and the ultraviolet catastrophe",
+      "leadIn": "Classical theory predicted too much high-frequency radiation from a hot cavity, contradicting measurements.",
+      "question": "Why was this disagreement called the ultraviolet catastrophe?",
+      "answer": "The classical prediction grew without limit at short wavelengths in the ultraviolet region. Experiments showed finite emission, revealing a failure of the classical model."
+    },
+    {
+      "topic": "25.1.3–25.1.4 Planck's hypothesis and photons",
+      "leadIn": "Planck resolved the black-body problem by proposing that oscillators exchange energy in steps proportional to frequency.",
+      "question": "If the frequency of a photon doubles, what happens to its energy?",
+      "answer": "It doubles because E = hf, where h is Planck's constant. Photon energy depends on frequency, not on the light's intensity."
+    },
+    {
+      "topic": "25.2 Photoelectric effect",
+      "leadIn": "Shine light on a clean metal surface and electrons may be ejected, but brightness alone does not determine whether emission begins.",
+      "question": "Can arbitrarily intense light eject electrons if its frequency is below the metal's threshold frequency?",
+      "answer": "No, not in the one-photon photoelectric model. Each photon must have energy hf at least equal to the work function; increasing intensity only adds more photons of the same insufficient energy."
+    },
+    {
+      "topic": "25.2.1 Photoelectric-effect phenomenon",
+      "leadIn": "The photoelectric effect shows a threshold frequency and an almost immediate response once suitable light reaches the surface.",
+      "question": "What happens to the maximum kinetic energy of emitted electrons if intensity increases while frequency stays fixed above threshold?",
+      "answer": "It does not increase. The energy per photon stays hf, so maximum kinetic energy stays hf − φ; higher intensity increases the number of emitted electrons."
+    },
+    {
+      "topic": "25.2.2 Quantum explanation of the photoelectric effect",
+      "leadIn": "Einstein's explanation assigns each emitted electron energy from a single photon rather than sharing a continuous wave's energy over time.",
+      "question": "If the stopping potential is 2 V, what is the maximum photoelectron kinetic energy in electron-volts?",
+      "answer": "It is 2 eV because K_max = eV_s. The stopping potential measures the electric potential needed to just prevent the fastest electrons from reaching the collector."
+    },
+    {
+      "topic": "25.3 Compton effect",
+      "leadIn": "When high-energy light scatters from an electron, its wavelength can increase as it transfers momentum.",
+      "question": "Why does a scattered photon usually have a longer wavelength after the Compton interaction?",
+      "answer": "It transfers energy and momentum to the recoil electron, so the photon has less energy. Since E = hc/λ, lower photon energy means a longer wavelength."
+    },
+    {
+      "topic": "25.3.1 Particle model of photons with energy and frequency",
+      "leadIn": "A photon carries both energy and momentum, even though its rest mass is zero.",
+      "question": "If a photon's wavelength is halved, how do its energy and momentum change?",
+      "answer": "Both double: E = hc/λ and p = h/λ. Shorter wavelength corresponds to a more energetic photon."
+    },
+    {
+      "topic": "25.3.2 Compton effect qualitatively",
+      "leadIn": "The Compton effect is especially clear when radiation behaves as particles colliding with electrons.",
+      "question": "Would scattering angle affect the wavelength shift in Compton scattering?",
+      "answer": "Yes. The shift is Δλ = h/(m_e c)(1 − cosθ), so it is zero for forward scattering and greatest for backscattering at 180°."
+    },
+    {
+      "topic": "25.4 Pair production",
+      "leadIn": "A sufficiently energetic photon can create matter, but conservation laws require the process to occur near another object.",
+      "question": "Why can a single photon not create an electron-positron pair in empty space?",
+      "answer": "Energy and momentum cannot both be conserved for that process in empty space. A nearby nucleus can recoil and take momentum while the photon energy supplies the pair's rest and kinetic energy."
+    },
+    {
+      "topic": "25.4.1 Conservation laws in pair production",
+      "leadIn": "Creating a particle and its antiparticle respects charge conservation because their charges cancel.",
+      "question": "What is the minimum photon energy needed to create an electron and positron at rest, ignoring recoil?",
+      "answer": "At least 2m_e c² = 1.022 MeV, the sum of their rest energies. In a real pair-production event, additional energy may be needed for recoil and kinetic energy."
+    },
+    {
+      "topic": "25.5 Annihilation of matter",
+      "leadIn": "When an electron meets a positron, their rest energy can be converted into radiation.",
+      "question": "Why are two photons commonly produced when an electron and positron annihilate at rest?",
+      "answer": "Two photons traveling in opposite directions can conserve both energy and momentum. Each has energy approximately m_e c², giving a total of 1.022 MeV."
+    },
+    {
+      "topic": "25.5.1 Conservation laws in annihilation of matter",
+      "leadIn": "Annihilation does not mean energy vanishes; rest mass energy becomes energy carried by outgoing particles.",
+      "question": "Can an electron and positron at rest annihilate into only one photon in empty space?",
+      "answer": "No. One photon cannot carry zero net momentum while carrying the pair's nonzero energy. At least two photons are needed to satisfy momentum conservation."
+    },
+    {
+      "topic": "25.6 Wave nature of particles",
+      "leadIn": "Electrons can form diffraction patterns, a wave-like behaviour that is surprising if we picture them only as tiny balls.",
+      "question": "Does observing particle-like detection spots mean an electron has no wave properties?",
+      "answer": "No. Quantum objects show wave-particle behaviour: they are detected in localized events but can produce interference and diffraction patterns."
+    },
+    {
+      "topic": "25.6.1 De Broglie matter waves",
+      "leadIn": "De Broglie proposed that moving matter has a wavelength related to its momentum.",
+      "question": "For the same momentum, which has the longer de Broglie wavelength: an electron or a proton?",
+      "answer": "They have the same wavelength because λ = h/p depends on momentum, not particle identity. At the same speed, however, the lighter electron has greater wavelength."
+    },
+    {
+      "topic": "25.6.2 Davisson–Germer experiment",
+      "leadIn": "The Davisson–Germer experiment directed electrons at a crystal and observed a diffraction pattern.",
+      "question": "What did the electron diffraction result support?",
+      "answer": "It supported de Broglie's prediction that particles such as electrons have wave properties. The crystal's regular atomic spacing acts like a diffraction grating."
+    },
+    {
+      "topic": "25.6.3 Electron microscope",
+      "leadIn": "An electron microscope uses electrons with very short wavelengths to reveal details too small for ordinary visible-light microscopes.",
+      "question": "Why can increasing electron momentum improve a microscope's resolving power?",
+      "answer": "Higher momentum gives a shorter de Broglie wavelength, λ = h/p. Shorter wavelengths can distinguish finer details."
+    },
+    {
+      "topic": "25.6.4 Role of the electron microscope",
+      "leadIn": "Electron microscopes help scientists study fine structures in materials and biological samples.",
+      "question": "Why can a transmission electron microscope show internal structure while a scanning electron microscope emphasizes surface detail?",
+      "answer": "A transmission instrument forms an image from electrons passing through a thin sample; a scanning instrument detects signals from a focused beam moving across the surface."
+    },
+    {
+      "topic": "25.7 Uncertainty principle",
+      "leadIn": "At quantum scales, there is a fundamental limit to how precisely certain pairs of quantities can be known together.",
+      "question": "Does Heisenberg uncertainty mean a better instrument could eventually measure both position and momentum exactly?",
+      "answer": "No. The uncertainty relation is intrinsic, not merely a measurement flaw: ΔxΔp ≥ ħ/2. Sharper localization necessarily comes with greater momentum uncertainty."
+    },
+    {
+      "topic": "25.7.1 Heisenberg uncertainty principle",
+      "leadIn": "The uncertainty principle is most noticeable when the object's scale is small enough that quantum effects matter.",
+      "question": "If position uncertainty is reduced by a factor of 10, what must happen to the minimum possible momentum uncertainty?",
+      "answer": "It must increase by at least a factor of 10, so their product remains at least ħ/2. This is a lower bound, not a claim that every measurement reaches it."
+    }
+  ],
+  "26": [
+    {
+      "topic": "26.1.1 Optical spectra",
+      "leadIn": "Split light from a lamp into its colours and you may see a continuous rainbow or distinct bright and dark lines.",
+      "question": "What does a line spectrum tell us that a continuous spectrum does not?",
+      "answer": "It reveals that atoms emit or absorb only particular photon energies, corresponding to differences between allowed energy levels."
+    },
+    {
+      "topic": "26.1.2 Spectral lines and hydrogen series",
+      "leadIn": "Hydrogen's spectral lines group into series according to the final energy level of each electron transition.",
+      "question": "Which hydrogen series includes transitions that end at n = 2?",
+      "answer": "The Balmer series. Transitions ending at n = 1 belong to the Lyman series, while those ending at n = 3 form the Paschen series."
+    },
+    {
+      "topic": "26.1.3 Identifying elements from spectra",
+      "leadIn": "Each element has a characteristic pattern of spectral lines, much like a fingerprint.",
+      "question": "Why can astronomers identify an element in a star's atmosphere from its spectrum?",
+      "answer": "The element's allowed energy differences produce characteristic wavelengths. Matching observed absorption or emission lines to laboratory spectra identifies the element."
+    },
+    {
+      "topic": "26.2 Bohr's model and its postulates",
+      "leadIn": "Bohr's model explained hydrogen's line spectrum by allowing only certain electron orbits and energies.",
+      "question": "In Bohr's model, does an electron radiate energy while in an allowed stationary orbit?",
+      "answer": "No. The model postulates stationary states with fixed energies; radiation is emitted or absorbed only when the electron transitions between states."
+    },
+    {
+      "topic": "26.2.1 Bohr's model and postulates",
+      "leadIn": "Bohr combined classical circular motion with a quantum condition on the electron's angular momentum.",
+      "question": "What is quantized in Bohr's angular-momentum condition?",
+      "answer": "The orbital angular momentum: mvr = nħ, where n is a positive integer. Only certain radii and energies are therefore allowed."
+    },
+    {
+      "topic": "26.2.2 Quantized Bohr radius",
+      "leadIn": "Because only certain electron orbits are allowed, hydrogen's electron cannot occupy any arbitrary radius in this model.",
+      "question": "How does the Bohr radius of a hydrogen-like ion vary with nuclear charge Z for a fixed orbit number n?",
+      "answer": "It varies as 1/Z: r_n = a₀n²/Z. A stronger nuclear charge pulls the electron into a smaller orbit."
+    },
+    {
+      "topic": "26.2.3 Orbital energy",
+      "leadIn": "The electron's bound energy is negative when zero energy is defined for a free electron infinitely far from the nucleus.",
+      "question": "What does the negative sign of hydrogen's ground-state energy mean?",
+      "answer": "The electron is bound to the atom; energy must be supplied to remove it to zero energy at infinity. The ground-state energy is −13.6 eV."
+    },
+    {
+      "topic": "26.2.4 Excitation and ionization energy",
+      "leadIn": "Excitation moves an electron to a higher bound state, while ionization removes it completely from the atom.",
+      "question": "How much energy is needed to ionize hydrogen from its n = 2 state?",
+      "answer": "3.4 eV. The n = 2 energy is −3.4 eV, so that amount raises the electron to zero energy at the ionization limit."
+    },
+    {
+      "topic": "26.2.5 Hydrogen spectrum",
+      "leadIn": "When an electron falls to a lower energy level, the atom emits a photon whose energy equals the level difference.",
+      "question": "If an electron drops from a higher level to a lower one, does the emitted photon have energy equal to the sum or difference of the level energies?",
+      "answer": "The difference in their energies: hf = E_high − E_low. Energy is conserved as the atom loses exactly what the photon carries."
+    },
+    {
+      "topic": "26.3 X-rays",
+      "leadIn": "X-rays are high-frequency electromagnetic waves that can pass through soft tissue more easily than through many dense materials.",
+      "question": "Why do bones appear differently from soft tissue on an X-ray image?",
+      "answer": "Bone absorbs more of the X-rays because it is denser and contains higher-atomic-number elements. Fewer photons reach the detector behind bone."
+    },
+    {
+      "topic": "26.3.1 Inner-shell transitions",
+      "leadIn": "An electron filling an inner-shell vacancy can emit an X-ray photon with energy characteristic of the atom.",
+      "question": "Why are characteristic X-ray energies different for different elements?",
+      "answer": "The inner-shell binding energies depend on nuclear charge and electron structure. A transition between those levels releases a characteristic energy."
+    },
+    {
+      "topic": "26.3.2 Production and characteristics of X-rays",
+      "leadIn": "In an X-ray tube, fast electrons strike a metal target and produce both a continuous spectrum and characteristic lines.",
+      "question": "What sets the maximum photon energy in an X-ray tube?",
+      "answer": "The accelerating potential: an electron gains energy eV, so the maximum photon energy is eV if it gives all that energy to one photon."
+    },
+    {
+      "topic": "26.3.3 Properties and uses of X-rays",
+      "leadIn": "X-rays' short wavelength and penetrating ability make them useful for imaging and material inspection, but exposure must be controlled.",
+      "question": "Why can X-rays damage living tissue?",
+      "answer": "They are ionizing radiation: their photons can remove electrons and disrupt molecules in cells. Dose and exposure time therefore matter."
+    },
+    {
+      "topic": "26.4.1 Laser action: absorption and emission",
+      "leadIn": "Laser light is produced when stimulated emission makes excited atoms release matching photons in a coordinated way.",
+      "question": "What is special about the photon emitted by stimulated emission?",
+      "answer": "It matches the stimulating photon in frequency, phase, direction and polarization. This coherent amplification is central to laser action."
+    },
+    {
+      "topic": "26.4.2 Helium–neon gas laser",
+      "leadIn": "In a helium–neon laser, electrical discharge excites helium atoms, which transfer energy to neon atoms that provide the laser transitions.",
+      "question": "Why include helium if neon produces the laser light?",
+      "answer": "Excited helium atoms efficiently transfer energy to suitable neon states through collisions, helping create the population inversion needed for laser action."
+    },
+    {
+      "topic": "26.4.3 Laser properties and applications",
+      "leadIn": "A laser's narrow beam and well-defined wavelength make it useful in communication, measurement, medicine and manufacturing.",
+      "question": "Why is a laser beam more directional than light from an ordinary bulb?",
+      "answer": "Laser photons are produced in a coherent, closely aligned mode, so the beam spreads much less. Ordinary bulb light contains many directions and phases."
+    },
+    {
+      "topic": "26.4.4 Safe handling of lasers",
+      "leadIn": "A narrow beam can concentrate energy on a small spot, so even a laser that looks dim can be hazardous to eyes.",
+      "question": "Why should you never look directly into a laser beam or its mirror-like reflection?",
+      "answer": "The eye can focus the beam onto a tiny retinal area, causing injury. Use appropriate rated protection and follow the device's safety classification."
+    }
+  ],
+  "27": [
+    {
+      "topic": "27.1 Atomic nucleus, nuclide notation and isotopes",
+      "leadIn": "Nuclide notation records how many protons and neutrons are in a nucleus.",
+      "question": "For a nuclide written ²³₁₁Na, how many neutrons does it contain?",
+      "answer": "It contains 12 neutrons: neutron number = mass number − proton number = 23 − 11. The atomic number identifies the element."
+    },
+    {
+      "topic": "27.1.4 Mass spectrograph",
+      "leadIn": "A mass spectrograph separates ions by how their paths curve in electric and magnetic fields.",
+      "question": "For ions with the same charge and speed entering the same magnetic field, which curves more: the heavier or lighter ion?",
+      "answer": "The lighter ion curves more because r = mv/(qB). A smaller mass gives a smaller radius at the same speed, charge and field."
+    },
+    {
+      "topic": "27.2–27.2.1 Radioactivity and decay modes",
+      "leadIn": "An unstable nucleus can transform spontaneously by emitting alpha, beta or gamma radiation.",
+      "question": "Which emission changes the atomic number but leaves the mass number unchanged: alpha, beta-minus or gamma?",
+      "answer": "Beta-minus decay. A neutron becomes a proton, so atomic number increases by one while the total number of nucleons stays the same."
+    },
+    {
+      "topic": "27.2.2–27.2.3 Radioactive decay law; random and spontaneous nature",
+      "leadIn": "A large sample follows a predictable decay curve even though we cannot predict exactly when one particular nucleus will decay.",
+      "question": "Does doubling the number of undecayed nuclei double the expected activity?",
+      "answer": "Yes. Activity A = λN, so for the same nuclide and decay constant, twice as many undecayed nuclei means twice as many expected decays per second."
+    },
+    {
+      "topic": "27.2.4 Activity",
+      "leadIn": "Activity measures how many nuclear decays occur each second, not how much material is present by mass alone.",
+      "question": "What is the SI unit of activity, and what does one unit mean?",
+      "answer": "The becquerel (Bq); 1 Bq means one decay per second. Activity depends on both the number of nuclei and their decay constant."
+    },
+    {
+      "topic": "27.2.6–27.2.7 Exponential decay and half-life",
+      "leadIn": "Radioactive decay removes a constant fraction of the remaining nuclei in equal time intervals, producing exponential change.",
+      "question": "After three half-lives, what fraction of the original radioactive nuclei remains?",
+      "answer": "One eighth. Each half-life halves the remainder: (1/2)³ = 1/8, or 12.5%."
+    },
+    {
+      "topic": "27.3 Mass defect and binding energy",
+      "leadIn": "A bound nucleus has less mass than its separated protons and neutrons because energy was released when it formed.",
+      "question": "What does the mass defect represent physically?",
+      "answer": "It is the difference between the total mass of separated nucleons and the actual nucleus. Its equivalent energy, Δmc², is the nuclear binding energy."
+    },
+    {
+      "topic": "27.3.1 Unified mass scale and mass defect",
+      "leadIn": "Atomic mass units make nuclear mass comparisons convenient, and the mass difference can be converted into energy.",
+      "question": "If a mass defect is 0.001 u, approximately how much binding energy does it represent?",
+      "answer": "About 0.931 MeV, using 1 u c² ≈ 931 MeV. The energy equivalent comes from E = Δmc²."
+    },
+    {
+      "topic": "27.3.2 Binding energy per nucleon",
+      "leadIn": "Binding energy per nucleon lets us compare how tightly different nuclei are bound on average.",
+      "question": "Does a larger binding energy per nucleon generally indicate a more stable nucleus?",
+      "answer": "Yes, it means more energy is required on average to separate each nucleon. The trend helps explain why fusion of light nuclei and fission of very heavy nuclei can release energy."
+    },
+    {
+      "topic": "27.4 Nuclear reactions",
+      "leadIn": "A nuclear reaction changes the arrangement of nucleons and may release or absorb energy.",
+      "question": "What must you check first when balancing a nuclear reaction equation?",
+      "answer": "Conserve total nucleon number (mass number) and total charge (atomic number) on both sides. Then use mass-energy accounting to determine the energy change."
+    },
+    {
+      "topic": "27.4.1 Energy released from nuclear reactions",
+      "leadIn": "The energy released in a reaction can be found by comparing the total mass before and after.",
+      "question": "If the products have less total rest mass than the reactants, where did the missing mass go?",
+      "answer": "It became released energy, such as kinetic energy and radiation. The Q-value is Q = (m_initial − m_final)c²."
+    },
+    {
+      "topic": "27.4.2 Conservation of atomic and mass numbers",
+      "leadIn": "Nuclear equations must balance both the number of nucleons and electric charge.",
+      "question": "In alpha decay, how do the parent nucleus's mass number and atomic number change?",
+      "answer": "Mass number decreases by 4 and atomic number decreases by 2, because an alpha particle contains two protons and two neutrons."
+    },
+    {
+      "topic": "27.4.3 Conservation of mass and energy",
+      "leadIn": "Nuclear reactions conserve total mass-energy, even though rest mass alone may change.",
+      "question": "Is it correct to say mass is always separately conserved in a nuclear reaction?",
+      "answer": "Not as rest mass alone. Rest mass can convert into kinetic energy or radiation, but total mass-energy is conserved."
+    },
+    {
+      "topic": "27.4.4 Nuclear fission and fusion",
+      "leadIn": "Fission splits a heavy nucleus and fusion joins light nuclei; either can release energy when products are more tightly bound.",
+      "question": "Why can both fission of a heavy nucleus and fusion of light nuclei release energy?",
+      "answer": "Both processes can move nuclei toward greater binding energy per nucleon. The products' increased total binding energy appears as released energy."
+    },
+    {
+      "topic": "27.4.5 Fission chain reaction",
+      "leadIn": "A fission event can release neutrons that trigger further fissions, creating a chain reaction.",
+      "question": "What does it mean for a fission chain reaction to be critical?",
+      "answer": "On average, each fission causes exactly one further fission, so the reaction rate remains steady. Below criticality it dies away; above it grows."
+    },
+    {
+      "topic": "27.4.6 Nuclear reactor",
+      "leadIn": "A reactor controls a fission chain reaction so that the energy release can be used steadily.",
+      "question": "What is the role of control rods in a reactor?",
+      "answer": "They absorb neutrons. Inserting them further reduces the number of neutrons available to cause fission and helps control the reaction rate."
+    },
+    {
+      "topic": "27.4.7 Fusion in the Sun and stars",
+      "leadIn": "Stars release energy as light nuclei fuse in their hot, dense cores.",
+      "question": "If positively charged nuclei repel electrically, how can fusion occur in stars?",
+      "answer": "The high temperature gives nuclei enough kinetic energy to approach closely, and quantum tunnelling also allows some to cross the Coulomb barrier. The strong nuclear force can then bind them."
+    },
+    {
+      "topic": "27.5 Radiation exposure",
+      "leadIn": "Radiation exposure describes energy deposited in matter, while biological risk also depends on radiation type and affected tissue.",
+      "question": "Does the same absorbed energy always cause the same biological effect?",
+      "answer": "No. Different radiation types deposit energy differently, and organs vary in sensitivity. Equivalent and effective dose account for these differences."
+    },
+    {
+      "topic": "27.5.1 Nuclear radiation exposure and biological effects",
+      "leadIn": "Ionizing radiation can alter atoms and molecules in living tissue, with effects depending on dose and exposure conditions.",
+      "question": "Why can a small dose be acceptable in one medical procedure but repeated unnecessary exposure still be a concern?",
+      "answer": "Medical imaging can provide a benefit that justifies a carefully limited dose. Exposure accumulates risk, so procedures should be justified and optimized."
+    },
+    {
+      "topic": "27.5.2 Dosimetry",
+      "leadIn": "Dosimetry quantifies radiation exposure so safety decisions are based on measured dose rather than guesswork.",
+      "question": "What physical quantity is measured in grays?",
+      "answer": "Absorbed dose: one gray is one joule of radiation energy deposited per kilogram of material. Sieverts account for radiation type and biological weighting."
+    },
+    {
+      "topic": "27.5.3 Medical uses of nuclear radiation",
+      "leadIn": "Radiation can help diagnose disease, treat tumours and sterilize medical equipment when it is carefully controlled.",
+      "question": "Why can radiotherapy harm a tumour while also posing a risk to nearby healthy tissue?",
+      "answer": "Ionizing radiation damages cells' molecules, including DNA. Treatment aims to concentrate dose on the tumour while limiting exposure to surrounding tissue."
+    },
+    {
+      "topic": "27.5.4 Reducing radiation exposure",
+      "leadIn": "The practical protection strategy is to reduce time near a source, increase distance and use suitable shielding.",
+      "question": "Why does increasing distance from a compact radiation source usually reduce exposure?",
+      "answer": "The radiation spreads over a larger area; for a point source the intensity approximately follows the inverse-square law, I ∝ 1/r²."
+    },
+    {
+      "topic": "27.5.5 Uses of radioactive tracers",
+      "leadIn": "A radioactive tracer can reveal where a substance travels because its radiation can be detected from outside the system.",
+      "question": "Why should a medical tracer have a suitably short half-life?",
+      "answer": "It needs to remain detectable during the test but should decay afterward to limit the patient's continuing radiation dose. The tracer must also behave appropriately in the body."
+    }
+  ],
+  "28": [
+    {
+      "topic": "28.1 The Standard Model",
+      "leadIn": "The Standard Model organizes known fundamental particles and describes three of the four fundamental interactions.",
+      "question": "Does the Standard Model include a quantum description of gravity?",
+      "answer": "No. It describes electromagnetic, weak and strong interactions, but a complete quantum theory of gravity is outside the Standard Model."
+    },
+    {
+      "topic": "28.1.1 Fundamental forces and field particles",
+      "leadIn": "In quantum field descriptions, interactions are associated with exchange particles that mediate forces.",
+      "question": "Which field particle mediates the electromagnetic interaction?",
+      "answer": "The photon. It is the gauge boson of electromagnetism and has no electric charge."
+    },
+    {
+      "topic": "28.1.2 Particle zoo: fermions, quarks and leptons",
+      "leadIn": "Matter particles are fermions, grouped into quarks and leptons, with distinct interaction properties.",
+      "question": "Can an isolated quark normally be detected because it has fractional electric charge?",
+      "answer": "No. Quarks are confined inside hadrons by the strong interaction. Experiments infer their properties through jets and other observable effects."
+    },
+    {
+      "topic": "28.1.2 Hadrons, baryons and mesons",
+      "leadIn": "Hadrons are composite particles made from quarks, with baryons and mesons forming two main families.",
+      "question": "What quark content distinguishes a baryon from a meson?",
+      "answer": "A baryon contains three quarks (or three antiquarks for an antibaryon); a meson contains a quark-antiquark pair."
+    },
+    {
+      "topic": "28.1.2 Beta decay at quark level",
+      "leadIn": "Beta-minus decay can be understood as a down quark changing into an up quark inside a neutron.",
+      "question": "How does a neutron become a proton in beta-minus decay at the quark level?",
+      "answer": "One down quark changes to an up quark by emitting a W⁻ boson, which decays into an electron and an electron antineutrino. The quark change converts udd to uud."
+    },
+    {
+      "topic": "28.2 Radiation detectors",
+      "leadIn": "Radiation detectors turn invisible interactions into observable signals such as tracks, flashes or electrical pulses.",
+      "question": "Why might two detectors show different evidence from the same radioactive source?",
+      "answer": "They rely on different physical effects and are sensitive to different radiation types or energies. One may show particle tracks while another counts electrical pulses."
+    },
+    {
+      "topic": "28.2.1 Wilson cloud chamber",
+      "leadIn": "A cloud chamber makes charged-particle paths visible by condensing vapour droplets along ionized trails.",
+      "question": "Why does a charged particle leave a visible track in a cloud chamber?",
+      "answer": "It ionizes gas molecules along its path. Vapour condenses around these ions, forming a line of droplets that traces the particle's motion."
+    },
+    {
+      "topic": "28.2.2 Geiger–Müller counter",
+      "leadIn": "A Geiger–Müller tube detects radiation through ionization that triggers a measurable electrical pulse.",
+      "question": "Does a typical Geiger–Müller counter directly measure the particle's energy from each pulse size?",
+      "answer": "No. Each detected event produces a pulse of nearly standardized size, so the counter is useful for counting events but generally does not provide their energy."
+    }
+  ]
+}

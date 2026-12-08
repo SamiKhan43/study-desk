@@ -8,6 +8,7 @@ const SOURCES = {
   aptitude: "./data/source/aptitude-mcq-bank.md",
   textbookMcqs: "./data/extracted/textbook-mcqs.json",
   physics: "./data/physics/class-12.json",
+  physicsTeacherGuides: "./data/physics/teacher-guides.json",
   physicsLessons: Array.from({ length: 9 }, (_, index) => `./data/physics/lessons/unit-${index + 20}.md`),
   physicsUnit18Revision: "./data/physics/revision/unit-18-magnetic-fields.md",
   physicsUnit19Revision: "./data/physics/revision/unit-19-electromagnetic-induction.md"
@@ -864,7 +865,7 @@ function parsePhysicsLesson(markdown) {
 }
 
 export async function loadStudyContent() {
-  const [chapter1Markdown, chapter2Markdown, chapter3Markdown, chapter4Markdown, chapter5Markdown, chapter6Markdown, aptitudeMarkdown, textbookMcqBank, physicsBank, physicsUnit18Revision, physicsUnit19Revision, ...physicsLessonMarkdown] = await Promise.all([
+  const [chapter1Markdown, chapter2Markdown, chapter3Markdown, chapter4Markdown, chapter5Markdown, chapter6Markdown, aptitudeMarkdown, textbookMcqBank, physicsBank, physicsUnit18Revision, physicsUnit19Revision, physicsTeacherGuides, ...physicsLessonMarkdown] = await Promise.all([
     fetchText(SOURCES.chapter1),
     fetchText(SOURCES.chapter2),
     fetchText(SOURCES.chapter3),
@@ -876,6 +877,7 @@ export async function loadStudyContent() {
     fetchJson(SOURCES.physics),
     fetchText(SOURCES.physicsUnit18Revision),
     fetchText(SOURCES.physicsUnit19Revision),
+    fetchJson(SOURCES.physicsTeacherGuides),
     ...SOURCES.physicsLessons.map(fetchText)
   ]);
   const unitResults = [chapter1Markdown, chapter2Markdown, chapter3Markdown].map(parseUnits);
@@ -904,9 +906,32 @@ export async function loadStudyContent() {
       const lesson = lessonIndex >= 0 && lessonIndex < physicsLessonMarkdown.length
         ? parsePhysicsLesson(physicsLessonMarkdown[lessonIndex])
         : null;
+      const topics = lesson?.topics ?? chapter.topics;
+      const teacherGuides = physicsTeacherGuides[String(chapter.unit)];
+      if (!Array.isArray(teacherGuides) || teacherGuides.length !== topics.length) {
+        throw new Error(`Physics unit ${chapter.unit} must have one teacher guide for each topic.`);
+      }
+      const guidedTopics = topics.map((topic, index) => {
+        const guide = teacherGuides[index];
+        const guideTopicTitle = typeof guide?.topic === "string"
+          ? guide.topic.replace(/^\d+\.\d+(?:\.\d+)?(?:\s*[–—-]\s*\d+\.\d+(?:\.\d+)?)?\s*[—–:-]?\s*/, "")
+          : "";
+        if (!guide || guideTopicTitle !== topic.title || !guide.leadIn || !guide.question || !guide.answer) {
+          throw new Error(`Physics unit ${chapter.unit} has a missing or mismatched teacher guide for topic ${index + 1}.`);
+        }
+        return {
+          ...topic,
+          teacherGuide: {
+            leadInHtml: markdownToHtml(guide.leadIn),
+            questionHtml: markdownToHtml(guide.question),
+            answerHtml: markdownToHtml(guide.answer)
+          }
+        };
+      });
       return {
         ...chapter,
         ...(lesson ? { ...lesson, lesson } : {}),
+        topics: guidedTopics,
         revisionGuide: chapter.unit === 18 ? physicsUnit18Revision
           : chapter.unit === 19 ? physicsUnit19Revision : ""
       };
