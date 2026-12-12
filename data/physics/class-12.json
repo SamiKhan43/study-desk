@@ -3347,774 +3347,754 @@
           "source": "Textbook exercise"
         },
         {
-          "id": "physics-u19-q1",
-          "type": "Concept",
-          "difficulty": "Foundation",
-          "question": "What is required to induce an emf in a coil?",
+          "id": "physics-u19-ned2027-01",
+          "type": "Entry Test MCQ",
+          "difficulty": "NED 2027 practice",
+          "question": "Electromagnetic induction is the phenomenon of producing an induced EMF due to:",
           "choices": [
-            "A changing magnetic flux linked with the coil",
-            "A permanent magnet held far away",
-            "A constant current in a nearby resistor only",
-            "A coil with zero turns"
-          ],
-          "answer": "A",
-          "explanation": "Faraday's law says an emf is induced when magnetic flux linkage changes. Relative motion is one way, but changing field strength or coil orientation also works."
-        },
-        {
-          "id": "physics-u19-q2",
-          "type": "Application",
-          "difficulty": "Standard",
-          "question": "Which change can induce an emf in a stationary coil?",
-          "choices": [
-            "Keep its magnetic field and orientation constant",
-            "Change the magnetic field passing through it",
-            "Keep flux constant for a longer time",
-            "Remove the coil's resistance only"
+            "A constant electric field",
+            "A change in magnetic flux linked with a circuit",
+            "A constant current in a nearby wire",
+            "The resistance of a conductor"
           ],
           "answer": "B",
-          "explanation": "A changing magnetic field changes flux even if the coil itself does not move."
+          "explanation": "A changing magnetic flux linked with a circuit produces an induced emf.",
+          "source": "NED 2027 Electromagnetic Induction practice set"
         },
         {
-          "id": "physics-u19-q3",
-          "type": "Numerical",
-          "difficulty": "Standard",
-          "question": "A 100-turn coil has its flux per turn change by 0.020 Wb in 0.10 s. What is the induced emf magnitude?",
+          "id": "physics-u19-ned2027-02",
+          "type": "Entry Test MCQ",
+          "difficulty": "NED 2027 practice",
+          "question": "The law that gives the magnitude of induced EMF is:",
           "choices": [
-            "2 V",
-            "20 V",
-            "200 V",
-            "2,000 V"
-          ],
-          "answer": "B",
-          "explanation": "|emf| = N Delta(Phi)/Delta(t) = 100 x 0.020/0.10 = 20 V."
-        },
-        {
-          "id": "physics-u19-q4",
-          "type": "Concept",
-          "difficulty": "Foundation",
-          "question": "What does Lenz's law determine?",
-          "choices": [
-            "The direction of the induced current",
-            "The resistance of a wire",
-            "The number of turns in a coil",
-            "The speed of light"
-          ],
-          "answer": "A",
-          "explanation": "Lenz's law says the induced current's magnetic effect opposes the change in flux that produced it."
-        },
-        {
-          "id": "physics-u19-q5",
-          "type": "Application",
-          "difficulty": "Standard",
-          "question": "A north pole approaches a coil. Which pole must the near face of the coil become to oppose the approach?",
-          "choices": [
-            "North",
-            "South",
-            "It has no magnetic polarity",
-            "It alternates at random"
-          ],
-          "answer": "A",
-          "explanation": "The coil opposes the increasing flux and the approach, so its near face becomes north and repels the approaching north pole."
-        },
-        {
-          "id": "physics-u19-q6",
-          "type": "Concept",
-          "difficulty": "Standard",
-          "question": "Why does Lenz's law agree with conservation of energy?",
-          "choices": [
-            "The induced effect opposes the flux change, so external work is needed to sustain induction",
-            "The induced current always increases the original change",
-            "It allows current without a changing flux",
-            "It destroys magnetic energy"
-          ],
-          "answer": "A",
-          "explanation": "If induced current reinforced the change, energy could grow without an input. Opposing the change means work must be supplied to maintain it."
-        },
-        {
-          "id": "physics-u19-q7",
-          "type": "Numerical",
-          "difficulty": "Foundation",
-          "question": "A 0.50 m rod moves at 3.0 m s^-1 perpendicular to a 0.40 T field. What emf is induced across it?",
-          "choices": [
-            "0.06 V",
-            "0.60 V",
-            "1.2 V",
-            "6.0 V"
-          ],
-          "answer": "B",
-          "explanation": "For perpendicular geometry, emf = BLv = 0.40 x 0.50 x 3.0 = 0.60 V."
-        },
-        {
-          "id": "physics-u19-q8",
-          "type": "Application",
-          "difficulty": "Standard",
-          "question": "What are eddy currents?",
-          "choices": [
-            "Circulating currents induced within a bulk conductor by changing magnetic flux",
-            "Currents that flow only in a vacuum",
-            "Charges permanently at rest in a wire",
-            "Currents that cannot produce heat"
-          ],
-          "answer": "A",
-          "explanation": "Changing flux induces loops of current inside a conducting body. Their resistance causes heating and their magnetic effects oppose the change."
-        },
-        {
-          "id": "physics-u19-q9",
-          "type": "Concept",
-          "difficulty": "Standard",
-          "question": "Why are transformer cores laminated with insulated sheets?",
-          "choices": [
-            "To reduce eddy-current paths and heating",
-            "To increase unwanted currents",
-            "To prevent magnetic flux from linking the coils",
-            "To change the turns ratio"
-          ],
-          "answer": "A",
-          "explanation": "Insulated thin layers interrupt large circulating currents in the core and reduce eddy-current energy loss."
-        },
-        {
-          "id": "physics-u19-q10",
-          "type": "Application",
-          "difficulty": "Foundation",
-          "question": "Which is a useful application of eddy currents?",
-          "choices": [
-            "Induction heating",
-            "Preventing all magnetic fields",
-            "Making a transformer work from steady DC",
-            "Increasing the resistance of a battery"
-          ],
-          "answer": "A",
-          "explanation": "Eddy currents can heat conducting material in induction cookers and can provide magnetic braking."
-        },
-        {
-          "id": "physics-u19-q11",
-          "type": "Concept",
-          "difficulty": "Standard",
-          "question": "What is self-induction?",
-          "choices": [
-            "An induced emf in a coil caused by a change in its own current",
-            "An emf caused only by a second battery",
-            "A constant voltage in an open circuit",
-            "The heating of a resistor by DC"
-          ],
-          "answer": "A",
-          "explanation": "A changing current changes the coil's own magnetic flux and induces an emf in that same coil."
-        },
-        {
-          "id": "physics-u19-q12",
-          "type": "Numerical",
-          "difficulty": "Standard",
-          "question": "A 0.50 H inductor's current changes at 4.0 A s^-1. What is the induced emf magnitude?",
-          "choices": [
-            "0.125 V",
-            "2.0 V",
-            "4.5 V",
-            "8.0 V"
-          ],
-          "answer": "B",
-          "explanation": "|emf| = L|dI/dt| = 0.50 x 4.0 = 2.0 V."
-        },
-        {
-          "id": "physics-u19-q13",
-          "type": "Concept",
-          "difficulty": "Foundation",
-          "question": "What is the SI unit of inductance?",
-          "choices": [
-            "Weber",
-            "Tesla",
-            "Henry",
-            "Farad per second"
+            "Ohm's law",
+            "Ampere's law",
+            "Faraday's law",
+            "Coulomb's law"
           ],
           "answer": "C",
-          "explanation": "Inductance is measured in henries (H), equivalent to weber per ampere."
+          "explanation": "Faraday's law relates induced emf to the rate of change of magnetic flux linkage.",
+          "source": "NED 2027 Electromagnetic Induction practice set"
         },
         {
-          "id": "physics-u19-q14",
-          "type": "Numerical",
-          "difficulty": "Foundation",
-          "question": "An inductor of 2.0 H carries 3.0 A. How much energy is stored in its magnetic field?",
+          "id": "physics-u19-ned2027-03",
+          "type": "Entry Test MCQ",
+          "difficulty": "NED 2027 practice",
+          "question": "The negative sign in Faraday's law represents:",
           "choices": [
-            "3 J",
-            "6 J",
-            "9 J",
-            "18 J"
-          ],
-          "answer": "C",
-          "explanation": "U = (1/2)LI^2 = 0.5 x 2.0 x 3.0^2 = 9 J."
-        },
-        {
-          "id": "physics-u19-q15",
-          "type": "Concept",
-          "difficulty": "Standard",
-          "question": "What is mutual induction?",
-          "choices": [
-            "An emf in one coil caused by changing current in a nearby linked coil",
-            "An emf caused by a coil's fixed resistance",
-            "A current that flows only inside a magnet",
-            "The force between two stationary charges"
-          ],
-          "answer": "A",
-          "explanation": "Changing current in the primary coil changes linked magnetic flux and induces an emf in the secondary coil."
-        },
-        {
-          "id": "physics-u19-q16",
-          "type": "Concept",
-          "difficulty": "Foundation",
-          "question": "Why does a conventional transformer require alternating or otherwise changing current?",
-          "choices": [
-            "It needs changing magnetic flux to induce secondary emf",
-            "Its iron core works only above 100 degrees C",
-            "A steady field produces unlimited emf",
-            "AC changes the number of turns"
-          ],
-          "answer": "A",
-          "explanation": "A steady DC current produces steady flux after switching transients, so it induces no continuous emf in the secondary."
-        },
-        {
-          "id": "physics-u19-q17",
-          "type": "Numerical",
-          "difficulty": "Foundation",
-          "question": "An ideal transformer has 200 primary turns and 1,000 secondary turns. If the primary voltage is 12 V, what is the secondary voltage?",
-          "choices": [
-            "2.4 V",
-            "12 V",
-            "60 V",
-            "240 V"
-          ],
-          "answer": "C",
-          "explanation": "Vs/Vp = Ns/Np = 1000/200 = 5, so Vs = 5 x 12 = 60 V."
-        },
-        {
-          "id": "physics-u19-q18",
-          "type": "Concept",
-          "difficulty": "Standard",
-          "question": "In an ideal step-up transformer, how does secondary current compare with primary current?",
-          "choices": [
-            "It is larger by the turns ratio",
-            "It is smaller as voltage increases, with power conserved",
-            "It is always equal to zero",
-            "It increases in the same ratio as voltage"
+            "Conservation of charge",
+            "Lenz's law",
+            "Conservation of mass",
+            "Ohm's law"
           ],
           "answer": "B",
-          "explanation": "For an ideal transformer VpIp = VsIs. Increasing voltage therefore decreases current in inverse proportion."
+          "explanation": "The negative sign represents Lenz's law: the induced effect opposes the change producing it.",
+          "source": "NED 2027 Electromagnetic Induction practice set"
         },
         {
-          "id": "physics-u19-q19",
-          "type": "Application",
-          "difficulty": "Standard",
-          "question": "Why is electricity transmitted over long distances at high voltage?",
+          "id": "physics-u19-ned2027-04",
+          "type": "Entry Test MCQ",
+          "difficulty": "NED 2027 practice",
+          "question": "According to Lenz's law, induced current flows in a direction that:",
           "choices": [
-            "High voltage requires larger current for the same power",
-            "Lower current reduces I^2R heating losses in cables",
-            "It eliminates the need for transformers",
-            "It makes cable resistance zero"
+            "Always supports the original magnetic field",
+            "Opposes the change in magnetic flux that produces it",
+            "Always flows clockwise",
+            "Always increases the magnetic flux"
           ],
           "answer": "B",
-          "explanation": "For the same power, raising voltage lowers current. Cable heating is I^2R, so lower current reduces transmission losses."
+          "explanation": "The induced magnetic field opposes the change in flux, not necessarily the original field itself.",
+          "source": "NED 2027 Electromagnetic Induction practice set"
         },
         {
-          "id": "physics-u19-q20",
-          "type": "Concept",
-          "difficulty": "Foundation",
-          "question": "Which device converts mechanical rotation into alternating electrical emf by induction?",
-          "choices": [
-            "AC generator",
-            "Galvanometer",
-            "Thermistor",
-            "Step-down resistor"
-          ],
-          "answer": "A",
-          "explanation": "An AC generator rotates a coil in a magnetic field, changing its flux and inducing an alternating emf."
-        },
-        {
-          "id": "physics-u19-q21",
-          "type": "Numerical",
-          "difficulty": "Standard",
-          "question": "A 100-turn generator coil has area 0.020 m^2 in a 0.50 T field and rotates at 10 rad s^-1. What is its peak emf?",
-          "choices": [
-            "1 V",
-            "5 V",
-            "10 V",
-            "100 V"
-          ],
-          "answer": "C",
-          "explanation": "E0 = NBAomega = 100 x 0.50 x 0.020 x 10 = 10 V."
-        },
-        {
-          "id": "physics-u19-q22",
-          "type": "Concept",
-          "difficulty": "Standard",
-          "question": "Which combination increases the peak emf of an AC generator?",
-          "choices": [
-            "More turns, stronger field, larger coil area or faster rotation",
-            "Fewer turns and slower rotation",
-            "Reducing the magnetic field to zero",
-            "Holding the coil stationary"
-          ],
-          "answer": "A",
-          "explanation": "E0 = NBAomega, so increasing any of N, B, A or angular speed increases peak emf."
-        },
-        {
-          "id": "physics-u19-q23",
-          "type": "Concept",
-          "difficulty": "Foundation",
-          "question": "What is the function of slip rings in a simple AC generator?",
-          "choices": [
-            "Connect the rotating coil to the external circuit while allowing rotation",
-            "Stop the coil from rotating",
-            "Convert AC into a constant magnetic field",
-            "Increase the number of coil turns"
-          ],
-          "answer": "A",
-          "explanation": "Slip rings rotate with the coil and maintain electrical contact through brushes without winding the leads around the shaft."
-        },
-        {
-          "id": "physics-u19-q24",
-          "type": "Concept",
-          "difficulty": "Standard",
-          "question": "What is back emf in an electric motor?",
-          "choices": [
-            "An induced emf that opposes the applied voltage as the motor turns",
-            "The battery voltage when the motor is off",
-            "A voltage that always adds to the supply",
-            "The voltage across an open switch only"
-          ],
-          "answer": "A",
-          "explanation": "The rotating motor coil induces an emf opposing the supply. As speed rises, back emf limits the current."
-        },
-        {
-          "id": "physics-u19-q25",
-          "type": "Application",
-          "difficulty": "Standard",
-          "question": "Why can a motor draw a large current at startup?",
-          "choices": [
-            "It has maximum back emf while stationary",
-            "Back emf is initially small because the rotor has not yet accelerated",
-            "The supply voltage becomes zero",
-            "The coil has no resistance in every motor"
-          ],
-          "answer": "B",
-          "explanation": "At startup there is little rotational back emf opposing the supply, so current is relatively high. Back emf increases as the motor speeds up."
-        },
-        {
-          "id": "physics-u19-q26",
-          "type": "Concept",
-          "difficulty": "Foundation",
-          "question": "A coil remains stationary in a magnetic field that is constant in strength and direction. What is the induced emf?",
+          "id": "physics-u19-ned2027-05",
+          "type": "Entry Test MCQ",
+          "difficulty": "NED 2027 practice",
+          "question": "If the magnetic flux linked with a coil remains constant, the induced EMF is:",
           "choices": [
             "Zero",
             "Maximum",
             "Equal to the magnetic flux",
-            "It increases continuously"
+            "Infinite"
           ],
           "answer": "A",
-          "explanation": "With no change in magnetic flux linkage, Faraday's law gives zero induced emf."
+          "explanation": "Faraday's law gives zero induced emf when the flux does not change with time.",
+          "source": "NED 2027 Electromagnetic Induction practice set"
         },
         {
-          "id": "physics-u19-q27",
-          "type": "Application",
-          "difficulty": "Standard",
-          "question": "A stationary coil is placed in a magnetic field whose strength increases with time. Is an emf induced?",
+          "id": "physics-u19-ned2027-06",
+          "type": "Entry Test MCQ",
+          "difficulty": "NED 2027 practice",
+          "question": "Which statement about an open coil is correct?",
           "choices": [
-            "Yes, because the linked flux changes",
-            "No, because the coil is stationary",
-            "Only if the coil rotates",
-            "Only if the circuit contains a battery"
+            "It can have neither induced EMF nor current",
+            "It can have induced EMF, but no current flows through the open circuit",
+            "It always has induced current",
+            "Its induced EMF is always zero"
           ],
-          "answer": "A",
-          "explanation": "Relative motion is not essential. A changing magnetic field changes the flux through the stationary coil and induces emf."
+          "answer": "B",
+          "explanation": "An open circuit can have induced emf, but its open path prevents current from flowing.",
+          "source": "NED 2027 Electromagnetic Induction practice set"
         },
         {
-          "id": "physics-u19-q28",
-          "type": "Numerical",
-          "difficulty": "Standard",
-          "question": "A 50-turn coil experiences a flux change of 0.020 Wb per turn in 0.10 s. Find the average induced emf magnitude.",
+          "id": "physics-u19-ned2027-07",
+          "type": "Entry Test MCQ",
+          "difficulty": "NED 2027 practice",
+          "question": "The SI unit of magnetic flux is:",
           "choices": [
-            "1.0 V",
-            "5.0 V",
-            "10 V",
-            "25 V"
+            "Tesla",
+            "Henry",
+            "Weber",
+            "Farad"
           ],
           "answer": "C",
-          "explanation": "|ε| = N|ΔΦ|/Δt = 50 × 0.020/0.10 = 10 V."
+          "explanation": "The SI unit of magnetic flux is the weber (Wb).",
+          "source": "NED 2027 Electromagnetic Induction practice set"
         },
         {
-          "id": "physics-u19-q29",
-          "type": "Numerical",
-          "difficulty": "Standard",
-          "question": "The same flux change occurs in a coil but takes twice as long. What happens to the induced emf magnitude?",
+          "id": "physics-u19-ned2027-08",
+          "type": "Entry Test MCQ",
+          "difficulty": "NED 2027 practice",
+          "question": "The SI unit of inductance is:",
           "choices": [
-            "It doubles",
-            "It halves",
-            "It becomes four times",
-            "It remains unchanged"
+            "Weber",
+            "Henry",
+            "Tesla",
+            "Volt"
           ],
           "answer": "B",
-          "explanation": "Faraday's law makes emf inversely proportional to the time taken for the same flux change. Doubling time halves emf."
+          "explanation": "The SI unit of inductance is the henry (H).",
+          "source": "NED 2027 Electromagnetic Induction practice set"
         },
         {
-          "id": "physics-u19-q30",
-          "type": "Numerical",
-          "difficulty": "Foundation",
-          "question": "If the number of turns in a coil is doubled while the rate of flux change per turn remains the same, the induced emf magnitude:",
+          "id": "physics-u19-ned2027-09",
+          "type": "Entry Test MCQ",
+          "difficulty": "NED 2027 practice",
+          "question": "The SI unit of magnetic flux density is:",
           "choices": [
+            "Tesla",
+            "Weber",
+            "Henry",
+            "Ampere"
+          ],
+          "answer": "A",
+          "explanation": "The SI unit of magnetic flux density is the tesla (T).",
+          "source": "NED 2027 Electromagnetic Induction practice set"
+        },
+        {
+          "id": "physics-u19-ned2027-10",
+          "type": "Entry Test MCQ",
+          "difficulty": "NED 2027 practice",
+          "question": "Electromagnetic induction was discovered by:",
+          "choices": [
+            "Isaac Newton",
+            "Michael Faraday",
+            "James Watt",
+            "Charles Coulomb"
+          ],
+          "answer": "B",
+          "explanation": "Michael Faraday discovered electromagnetic induction.",
+          "source": "NED 2027 Electromagnetic Induction practice set"
+        },
+        {
+          "id": "physics-u19-ned2027-11",
+          "type": "Entry Test MCQ",
+          "difficulty": "NED 2027 practice",
+          "question": "A uniform magnetic field of 0.4 T passes perpendicularly through a coil of area 0.5 m². The magnetic flux is:",
+          "choices": [
+            "0.1 Wb",
+            "0.2 Wb",
+            "0.4 Wb",
+            "0.8 Wb"
+          ],
+          "answer": "B",
+          "explanation": "Phi = BA cos theta = 0.4 x 0.5 = 0.2 Wb.",
+          "source": "NED 2027 Electromagnetic Induction practice set"
+        },
+        {
+          "id": "physics-u19-ned2027-12",
+          "type": "Entry Test MCQ",
+          "difficulty": "NED 2027 practice",
+          "question": "A magnetic field makes an angle of 60° with the normal to a coil. If BA = 0.8 T m², the flux is:",
+          "choices": [
+            "0.8 Wb",
+            "0.6 Wb",
+            "0.4 Wb",
+            "0 Wb"
+          ],
+          "answer": "C",
+          "explanation": "Phi = BA cos 60 degrees = 0.8 x 0.5 = 0.4 Wb.",
+          "source": "NED 2027 Electromagnetic Induction practice set"
+        },
+        {
+          "id": "physics-u19-ned2027-13",
+          "type": "Entry Test MCQ",
+          "difficulty": "NED 2027 practice",
+          "question": "The magnetic flux through a flat coil is maximum when the magnetic field is:",
+          "choices": [
+            "Parallel to the plane of the coil",
+            "Perpendicular to the plane of the coil",
+            "At 45° to the plane of the coil",
+            "Zero"
+          ],
+          "answer": "B",
+          "explanation": "When the field is along the coil normal, theta = 0 degrees and flux is maximum.",
+          "source": "NED 2027 Electromagnetic Induction practice set"
+        },
+        {
+          "id": "physics-u19-ned2027-14",
+          "type": "Entry Test MCQ",
+          "difficulty": "NED 2027 practice",
+          "question": "The magnetic flux through a flat coil is zero when the magnetic field is:",
+          "choices": [
+            "Perpendicular to the plane of the coil",
+            "Parallel to the plane of the coil",
+            "Along the normal to the coil",
+            "At 0° to the normal"
+          ],
+          "answer": "B",
+          "explanation": "A field parallel to the coil plane is perpendicular to the normal, giving theta = 90 degrees and zero flux.",
+          "source": "NED 2027 Electromagnetic Induction practice set"
+        },
+        {
+          "id": "physics-u19-ned2027-15",
+          "type": "Entry Test MCQ",
+          "difficulty": "NED 2027 practice",
+          "question": "A 100-turn coil experiences a flux change of 0.02 Wb per turn in 0.1 s. The magnitude of induced EMF is:",
+          "choices": [
+            "2 V",
+            "10 V",
+            "20 V",
+            "200 V"
+          ],
+          "answer": "C",
+          "explanation": "Magnitude of emf = N Delta(Phi)/Delta(t) = 100 x 0.02/0.1 = 20 V.",
+          "source": "NED 2027 Electromagnetic Induction practice set"
+        },
+        {
+          "id": "physics-u19-ned2027-16",
+          "type": "Entry Test MCQ",
+          "difficulty": "NED 2027 practice",
+          "question": "A coil of 200 turns has its flux per turn reduced from 0.05 Wb to 0.01 Wb in 0.4 s. The magnitude of induced EMF is:",
+          "choices": [
+            "10 V",
+            "20 V",
+            "40 V",
+            "80 V"
+          ],
+          "answer": "B",
+          "explanation": "Emf = 200 x (0.05 - 0.01)/0.4 = 20 V.",
+          "source": "NED 2027 Electromagnetic Induction practice set"
+        },
+        {
+          "id": "physics-u19-ned2027-17",
+          "type": "Entry Test MCQ",
+          "difficulty": "NED 2027 practice",
+          "question": "If the number of turns in a coil is doubled while the rate of change of flux per turn remains the same, the induced EMF:",
+          "choices": [
+            "Becomes half",
             "Doubles",
-            "Halves",
             "Becomes four times",
-            "Does not change"
-          ],
-          "answer": "A",
-          "explanation": "The induced emf is proportional to the number of turns N for the same rate of change of flux per turn."
-        },
-        {
-          "id": "physics-u19-q31",
-          "type": "Application",
-          "difficulty": "Standard",
-          "question": "A north pole approaches the near face of a coil. To oppose the increasing flux, the near face of the coil becomes:",
-          "choices": [
-            "North",
-            "South",
-            "Neutral in all cases",
-            "Alternately north and south"
-          ],
-          "answer": "A",
-          "explanation": "The coil produces a north pole at its near face to repel the approaching north pole and oppose the increase in flux."
-        },
-        {
-          "id": "physics-u19-q32",
-          "type": "Application",
-          "difficulty": "Standard",
-          "question": "A north pole moves away from the near face of a coil. To oppose the decrease in flux, the near face becomes:",
-          "choices": [
-            "North",
-            "South",
-            "Neutral",
-            "It has no induced field"
+            "Remains unchanged"
           ],
           "answer": "B",
-          "explanation": "The near face becomes south and attracts the receding north pole, opposing the decrease in flux."
+          "explanation": "Faraday's law shows that induced emf is directly proportional to the number of turns.",
+          "source": "NED 2027 Electromagnetic Induction practice set"
         },
         {
-          "id": "physics-u19-q33",
-          "type": "Concept",
-          "difficulty": "Foundation",
-          "question": "What does Lenz's law oppose?",
+          "id": "physics-u19-ned2027-18",
+          "type": "Entry Test MCQ",
+          "difficulty": "NED 2027 practice",
+          "question": "A coil has 50 turns and area 0.02 m². A perpendicular magnetic field increases from 0.2 T to 0.6 T in 0.1 s. The induced EMF magnitude is:",
           "choices": [
-            "The change in magnetic flux",
-            "The magnetic field in every situation",
-            "The resistance of the circuit",
-            "The motion of all charges"
+            "2 V",
+            "4 V",
+            "8 V",
+            "20 V"
           ],
-          "answer": "A",
-          "explanation": "Lenz's law states that the induced magnetic effect opposes the change in flux that produces the induction."
+          "answer": "B",
+          "explanation": "Emf = NA Delta(B)/Delta(t) = 50 x 0.02 x 0.4/0.1 = 4 V.",
+          "source": "NED 2027 Electromagnetic Induction practice set"
         },
         {
-          "id": "physics-u19-q34",
-          "type": "Numerical",
-          "difficulty": "Foundation",
-          "question": "A straight rod moves parallel to a uniform magnetic field. For the usual motional-emf arrangement, what emf is induced along the rod?",
+          "id": "physics-u19-ned2027-19",
+          "type": "Entry Test MCQ",
+          "difficulty": "NED 2027 practice",
+          "question": "A straight conductor of length 0.5 m moves at 4 m/s perpendicular to a 0.2 T magnetic field. The induced EMF is:",
           "choices": [
+            "0.1 V",
+            "0.2 V",
+            "0.4 V",
+            "0.8 V"
+          ],
+          "answer": "C",
+          "explanation": "Emf = Blv = 0.2 x 0.5 x 4 = 0.4 V.",
+          "source": "NED 2027 Electromagnetic Induction practice set"
+        },
+        {
+          "id": "physics-u19-ned2027-20",
+          "type": "Entry Test MCQ",
+          "difficulty": "NED 2027 practice",
+          "question": "A conductor moves parallel to a uniform magnetic field. The motional EMF due to this motion is:",
+          "choices": [
+            "Maximum",
             "Zero",
-            "BLv",
-            "2BLv",
-            "B/(Lv)"
+            "Equal to Blv",
+            "Infinite"
           ],
-          "answer": "A",
-          "explanation": "A rod moving parallel to B does not cut magnetic field lines in this arrangement, so the motional emf is zero."
+          "answer": "B",
+          "explanation": "Motion parallel to the magnetic field gives no component of motion cutting the field, so motional emf is zero.",
+          "source": "NED 2027 Electromagnetic Induction practice set"
         },
         {
-          "id": "physics-u19-q35",
-          "type": "Concept",
-          "difficulty": "Foundation",
-          "question": "Which hand rule is used to find the direction of induced current in a moving conductor?",
+          "id": "physics-u19-ned2027-21",
+          "type": "Entry Test MCQ",
+          "difficulty": "NED 2027 practice",
+          "question": "A conductor of length 0.3 m moves at 10 m/s perpendicular to a magnetic field of 0.4 T. If its speed is doubled and all other quantities remain unchanged, the new induced EMF is:",
           "choices": [
-            "Fleming's right-hand rule",
-            "Fleming's left-hand rule",
-            "Right-hand grip rule only",
-            "Newton's third law"
+            "1.2 V",
+            "2.4 V",
+            "4.8 V",
+            "9.6 V"
           ],
-          "answer": "A",
-          "explanation": "Fleming's right-hand rule is the generator rule used for induced current direction."
+          "answer": "B",
+          "explanation": "Original emf = 0.4 x 0.3 x 10 = 1.2 V; doubling speed doubles it to 2.4 V.",
+          "source": "NED 2027 Electromagnetic Induction practice set"
         },
         {
-          "id": "physics-u19-q36",
-          "type": "Application",
-          "difficulty": "Standard",
-          "question": "Why does Lenz's law require an external agent to do work when a magnet is moved toward a coil?",
+          "id": "physics-u19-ned2027-22",
+          "type": "Entry Test MCQ",
+          "difficulty": "NED 2027 practice",
+          "question": "A conductor of length 0.2 m moves at 5 m/s in a 0.5 T field. Its velocity is perpendicular to the field. The induced EMF is:",
           "choices": [
-            "The induced magnetic effect resists the change causing the induction",
-            "The induced current removes the magnet's mass",
-            "The coil creates energy without input",
-            "The magnetic field disappears completely"
+            "0.1 V",
+            "0.25 V",
+            "0.5 V",
+            "1.0 V"
           ],
-          "answer": "A",
-          "explanation": "The induced effect opposes the flux change, so the external agent must do work; that work is transferred into electrical and other energy forms."
+          "answer": "C",
+          "explanation": "Emf = Blv = 0.5 x 0.2 x 5 = 0.5 V.",
+          "source": "NED 2027 Electromagnetic Induction practice set"
         },
         {
-          "id": "physics-u19-q37",
-          "type": "Application",
-          "difficulty": "Foundation",
-          "question": "Why do eddy currents heat a metal object?",
+          "id": "physics-u19-ned2027-23",
+          "type": "Entry Test MCQ",
+          "difficulty": "NED 2027 practice",
+          "question": "Self-induction occurs when a changing current in a coil induces EMF:",
           "choices": [
-            "The induced currents flow through the material's resistance",
-            "The metal becomes a permanent magnet",
-            "The magnetic field turns directly into sound",
-            "The conductor loses all its electrons"
+            "In the same coil",
+            "Only in a distant coil",
+            "In a resistor only",
+            "In a permanent magnet"
           ],
           "answer": "A",
-          "explanation": "Eddy currents circulate through a conductor with finite resistance and produce Joule heating."
+          "explanation": "Self-induction produces induced emf in the same coil whose current changes.",
+          "source": "NED 2027 Electromagnetic Induction practice set"
         },
         {
-          "id": "physics-u19-q38",
-          "type": "Application",
-          "difficulty": "Standard",
-          "question": "How does laminating a transformer core reduce eddy-current loss?",
+          "id": "physics-u19-ned2027-24",
+          "type": "Entry Test MCQ",
+          "difficulty": "NED 2027 practice",
+          "question": "Mutual induction occurs when a changing current in one coil induces EMF:",
           "choices": [
-            "It breaks large current loops into smaller paths with greater resistance",
-            "It increases the thickness of one solid conducting path",
-            "It removes the magnetic field from the core",
-            "It reduces the number of turns in the coils"
+            "In the same coil only",
+            "In another nearby coil",
+            "Only in a battery",
+            "Only in an open switch"
           ],
-          "answer": "A",
-          "explanation": "Thin insulated sheets interrupt large circulating-current paths and increase their resistance, reducing eddy currents."
+          "answer": "B",
+          "explanation": "Mutual induction is induction of emf between two nearby linked coils or circuits.",
+          "source": "NED 2027 Electromagnetic Induction practice set"
         },
         {
-          "id": "physics-u19-q39",
-          "type": "Numerical",
-          "difficulty": "Standard",
-          "question": "An inductor of 2.0 H has its current changing at 3.0 A s⁻¹. What is the induced emf magnitude?",
+          "id": "physics-u19-ned2027-25",
+          "type": "Entry Test MCQ",
+          "difficulty": "NED 2027 practice",
+          "question": "A coil has self-inductance 2 H. If its current changes at 3 A/s, the magnitude of induced EMF is:",
           "choices": [
             "1.5 V",
-            "3.0 V",
-            "6.0 V",
-            "9.0 V"
+            "3 V",
+            "5 V",
+            "6 V"
           ],
-          "answer": "C",
-          "explanation": "|ε| = L|dI/dt| = 2.0 × 3.0 = 6.0 V."
+          "answer": "D",
+          "explanation": "Emf = L(dI/dt) = 2 x 3 = 6 V.",
+          "source": "NED 2027 Electromagnetic Induction practice set"
         },
         {
-          "id": "physics-u19-q40",
-          "type": "Numerical",
-          "difficulty": "Standard",
-          "question": "The current through an ideal inductor is doubled while its inductance remains constant. Its stored magnetic energy becomes:",
+          "id": "physics-u19-ned2027-26",
+          "type": "Entry Test MCQ",
+          "difficulty": "NED 2027 practice",
+          "question": "A 4 H inductor carries a current of 2 A. The energy stored in its magnetic field is:",
           "choices": [
-            "Twice",
-            "Four times",
-            "Half",
-            "Unchanged"
-          ],
-          "answer": "B",
-          "explanation": "U = ½LI². Doubling I multiplies I² and therefore the stored energy by four."
-        },
-        {
-          "id": "physics-u19-q41",
-          "type": "Concept",
-          "difficulty": "Foundation",
-          "question": "One henry is the inductance that produces an induced emf of one volt when current changes at:",
-          "choices": [
-            "One ampere per second",
-            "One coulomb per second",
-            "One volt per second",
-            "One ohm per second"
-          ],
-          "answer": "A",
-          "explanation": "From |ε| = L|dI/dt|, 1 H produces 1 V for a current-change rate of 1 A s⁻¹."
-        },
-        {
-          "id": "physics-u19-q42",
-          "type": "Numerical",
-          "difficulty": "Challenge",
-          "question": "For a long air-core solenoid, inductance is proportional to N² when length and area are fixed. If the number of turns is doubled, inductance becomes:",
-          "choices": [
-            "Twice",
-            "Four times",
-            "Eight times",
-            "Half"
+            "4 J",
+            "8 J",
+            "16 J",
+            "32 J"
           ],
           "answer": "B",
-          "explanation": "L = μ₀N²A/l. Doubling N multiplies N² by four."
+          "explanation": "Energy stored is U = (1/2)LI^2 = (1/2) x 4 x 2^2 = 8 J.",
+          "source": "NED 2027 Electromagnetic Induction practice set"
         },
         {
-          "id": "physics-u19-q43",
-          "type": "Concept",
-          "difficulty": "Foundation",
-          "question": "Which situation produces mutual induction?",
+          "id": "physics-u19-ned2027-27",
+          "type": "Entry Test MCQ",
+          "difficulty": "NED 2027 practice",
+          "question": "An inductor opposes:",
           "choices": [
-            "A changing current in one coil induces emf in a nearby linked coil",
-            "A steady current flows in an isolated resistor",
-            "A coil is heated without a magnetic field",
-            "A magnet rests far from both coils"
+            "The existence of current under all conditions",
+            "Changes in current through it",
+            "The existence of magnetic fields",
+            "The flow of charge through every circuit"
           ],
-          "answer": "A",
-          "explanation": "Mutual induction occurs when changing current in one coil changes flux linked with another coil, inducing emf there."
+          "answer": "B",
+          "explanation": "An ideal inductor opposes changes in current, not the existence of current itself.",
+          "source": "NED 2027 Electromagnetic Induction practice set"
         },
         {
-          "id": "physics-u19-q44",
-          "type": "Numerical",
-          "difficulty": "Standard",
-          "question": "An ideal transformer has 100 primary turns and 500 secondary turns. If the primary voltage is 12 V, what is the secondary voltage?",
+          "id": "physics-u19-ned2027-28",
+          "type": "Entry Test MCQ",
+          "difficulty": "NED 2027 practice",
+          "question": "In a steady-state DC circuit, an ideal inductor behaves like:",
           "choices": [
-            "2.4 V",
-            "12 V",
+            "An open circuit",
+            "A short circuit",
+            "A capacitor",
+            "A battery"
+          ],
+          "answer": "B",
+          "explanation": "At steady DC, voltage across an ideal inductor is zero, so it behaves as a short circuit.",
+          "source": "NED 2027 Electromagnetic Induction practice set"
+        },
+        {
+          "id": "physics-u19-ned2027-29",
+          "type": "Entry Test MCQ",
+          "difficulty": "NED 2027 practice",
+          "question": "Eddy currents are:",
+          "choices": [
+            "Currents flowing only in superconductors",
+            "Circulating currents induced within a bulk conductor",
+            "Currents that flow only through electrolytes",
+            "Charges permanently stored in a conductor"
+          ],
+          "answer": "B",
+          "explanation": "Eddy currents are circulating currents induced inside a bulk conductor by changing magnetic flux.",
+          "source": "NED 2027 Electromagnetic Induction practice set"
+        },
+        {
+          "id": "physics-u19-ned2027-30",
+          "type": "Entry Test MCQ",
+          "difficulty": "NED 2027 practice",
+          "question": "Eddy-current losses in transformer cores are reduced by:",
+          "choices": [
+            "Using a solid thick iron block",
+            "Laminating the core with insulated sheets",
+            "Increasing the core's electrical conductivity",
+            "Removing all insulation between laminations"
+          ],
+          "answer": "B",
+          "explanation": "Insulated laminations interrupt large circulating paths and increase their resistance.",
+          "source": "NED 2027 Electromagnetic Induction practice set"
+        },
+        {
+          "id": "physics-u19-ned2027-31",
+          "type": "Entry Test MCQ",
+          "difficulty": "NED 2027 practice",
+          "question": "A transformer works on the principle of:",
+          "choices": [
+            "Self-induction only",
+            "Mutual induction",
+            "Electrostatic induction",
+            "Chemical induction"
+          ],
+          "answer": "B",
+          "explanation": "A transformer transfers energy through mutual induction between primary and secondary windings.",
+          "source": "NED 2027 Electromagnetic Induction practice set"
+        },
+        {
+          "id": "physics-u19-ned2027-32",
+          "type": "Entry Test MCQ",
+          "difficulty": "NED 2027 practice",
+          "question": "A transformer has 500 primary turns and 1000 secondary turns. If the primary voltage is 120 V, the ideal secondary voltage is:",
+          "choices": [
             "60 V",
-            "240 V"
+            "120 V",
+            "240 V",
+            "480 V"
           ],
           "answer": "C",
-          "explanation": "Vs/Vp = Ns/Np = 500/100 = 5, so Vs = 5 × 12 = 60 V."
+          "explanation": "Vs/Vp = Ns/Np = 1000/500 = 2, so Vs = 2 x 120 = 240 V.",
+          "source": "NED 2027 Electromagnetic Induction practice set"
         },
         {
-          "id": "physics-u19-q45",
-          "type": "Concept",
-          "difficulty": "Standard",
-          "question": "For an ideal step-down transformer, how does the secondary current compare with the primary current?",
+          "id": "physics-u19-ned2027-33",
+          "type": "Entry Test MCQ",
+          "difficulty": "NED 2027 practice",
+          "question": "A step-up transformer:",
           "choices": [
-            "It is greater",
-            "It is smaller",
-            "It is always zero",
-            "It is equal for every turns ratio"
-          ],
-          "answer": "A",
-          "explanation": "An ideal transformer conserves power. A lower secondary voltage requires a proportionally larger secondary current."
-        },
-        {
-          "id": "physics-u19-q46",
-          "type": "Concept",
-          "difficulty": "Foundation",
-          "question": "Why does a conventional transformer not continuously induce emf from steady DC after switching transients have ended?",
-          "choices": [
-            "The magnetic flux becomes constant",
-            "The primary coil has no resistance",
-            "The secondary coil has no turns",
-            "DC cannot produce a magnetic field"
-          ],
-          "answer": "A",
-          "explanation": "Steady DC produces steady flux after the switching transient. Without changing flux, there is no continuous induced secondary emf."
-        },
-        {
-          "id": "physics-u19-q47",
-          "type": "Application",
-          "difficulty": "Standard",
-          "question": "Which transformer loss is caused by resistance in the primary and secondary windings?",
-          "choices": [
-            "Copper loss",
-            "Hysteresis loss",
-            "Flux leakage",
-            "Eddy-current loss"
-          ],
-          "answer": "A",
-          "explanation": "Current through winding resistance produces I²R heating, commonly called copper loss."
-        },
-        {
-          "id": "physics-u19-q48",
-          "type": "Application",
-          "difficulty": "Standard",
-          "question": "Which core material property helps reduce transformer hysteresis loss?",
-          "choices": [
-            "A soft magnetic material with a narrow hysteresis loop",
-            "A material with high electrical resistance only",
-            "A material that cannot be magnetized",
-            "A material with a very wide hysteresis loop"
-          ],
-          "answer": "A",
-          "explanation": "Soft magnetic core materials with a narrow hysteresis loop require less energy per magnetization cycle."
-        },
-        {
-          "id": "physics-u19-q49",
-          "type": "Numerical",
-          "difficulty": "Standard",
-          "question": "A transformer takes 1,000 W input power and delivers 800 W output power. What is its efficiency?",
-          "choices": [
-            "20%",
-            "40%",
-            "80%",
-            "125%"
-          ],
-          "answer": "C",
-          "explanation": "η = (Pout/Pin) × 100% = (800/1,000) × 100% = 80%."
-        },
-        {
-          "id": "physics-u19-q50",
-          "type": "Numerical",
-          "difficulty": "Challenge",
-          "question": "Electric power of 100 kW is transmitted at 10 kV and then at 100 kV. For the same power, by what factor does the resistive line loss change if line resistance is unchanged?",
-          "choices": [
-            "It becomes 10 times larger",
-            "It becomes 10 times smaller",
-            "It becomes 100 times smaller",
-            "It remains unchanged"
-          ],
-          "answer": "C",
-          "explanation": "I = P/V. Raising voltage tenfold reduces current tenfold; since line loss is I²R, the loss becomes 1/100 of its former value."
-        },
-        {
-          "id": "physics-u19-q51",
-          "type": "Numerical",
-          "difficulty": "Standard",
-          "question": "An AC generator's rotation speed is doubled while N, B and A remain constant. Its peak emf becomes:",
-          "choices": [
-            "Half",
-            "Twice",
-            "Four times",
-            "Unchanged"
+            "Decreases voltage and increases current",
+            "Increases voltage and decreases current in an ideal transformer",
+            "Increases both voltage and current in an ideal transformer",
+            "Changes AC into DC"
           ],
           "answer": "B",
-          "explanation": "E₀ = NBAω, so peak emf is directly proportional to angular speed."
+          "explanation": "Ideal transformer power is conserved, so increased voltage corresponds to decreased current.",
+          "source": "NED 2027 Electromagnetic Induction practice set"
         },
         {
-          "id": "physics-u19-q52",
-          "type": "Concept",
-          "difficulty": "Standard",
-          "question": "Why does the emf of a simple rotating-coil AC generator alternate?",
+          "id": "physics-u19-ned2027-34",
+          "type": "Entry Test MCQ",
+          "difficulty": "NED 2027 practice",
+          "question": "A transformer cannot continuously transfer energy using a steady DC supply because:",
           "choices": [
-            "The rate and direction of flux change reverse during rotation",
-            "The number of turns changes every half-turn",
-            "The magnetic field becomes permanently zero",
-            "The coil resistance changes sign"
+            "DC cannot produce a magnetic field",
+            "Steady DC produces no continuously changing magnetic flux",
+            "DC has an extremely high frequency",
+            "The turns ratio becomes zero"
           ],
-          "answer": "A",
-          "explanation": "As the coil rotates, the rate of change of flux reverses direction every half rotation, so the induced emf changes sign."
+          "answer": "B",
+          "explanation": "After the switching transient, steady DC produces constant flux and therefore no continuous secondary emf.",
+          "source": "NED 2027 Electromagnetic Induction practice set"
         },
         {
-          "id": "physics-u19-q53",
-          "type": "Application",
-          "difficulty": "Foundation",
-          "question": "What is the purpose of slip rings in a simple AC generator?",
+          "id": "physics-u19-ned2027-35",
+          "type": "Entry Test MCQ",
+          "difficulty": "NED 2027 practice",
+          "question": "A basic AC generator uses:",
           "choices": [
-            "To maintain electrical connection with the rotating coil",
-            "To reverse the current mechanically every half-turn",
-            "To stop the coil from rotating",
-            "To increase the magnetic field strength"
+            "A split-ring commutator",
+            "Slip rings",
+            "A diode bridge as its defining output connection",
+            "A capacitor instead of a coil"
           ],
-          "answer": "A",
-          "explanation": "Slip rings rotate with the coil and maintain contact with stationary brushes while allowing continuous rotation."
+          "answer": "B",
+          "explanation": "A basic AC generator uses slip rings to connect the rotating coil to the external circuit.",
+          "source": "NED 2027 Electromagnetic Induction practice set"
         },
         {
-          "id": "physics-u19-q54",
-          "type": "Application",
-          "difficulty": "Standard",
-          "question": "Why can an electric motor draw a large current just after starting?",
+          "id": "physics-u19-ned2027-36",
+          "type": "Entry Test MCQ",
+          "difficulty": "NED 2027 tricky practice",
+          "question": "A magnetic field is parallel to the plane of a circular coil. What is the magnetic flux through the coil?",
           "choices": [
-            "Its back emf is initially very small",
-            "Its back emf is initially maximum",
-            "Its winding resistance becomes infinite",
-            "The supply voltage is automatically doubled"
+            "BA",
+            "BA/2",
+            "Zero",
+            "Maximum"
           ],
-          "answer": "A",
-          "explanation": "At startup the rotor is not yet turning, so back emf is small and little voltage is opposing the supply."
+          "answer": "C",
+          "explanation": "Field parallel to the coil plane means the angle with the normal is 90 degrees, so flux = BA cos 90 degrees = 0.",
+          "source": "NED 2027 Electromagnetic Induction tricky practice set"
         },
         {
-          "id": "physics-u19-q55",
-          "type": "Application",
-          "difficulty": "Standard",
-          "question": "A motor is loaded more heavily and slows down. What usually happens to its back emf and current?",
+          "id": "physics-u19-ned2027-37",
+          "type": "Entry Test MCQ",
+          "difficulty": "NED 2027 tricky practice",
+          "question": "The magnetic flux through each turn of a 10-turn coil changes from +0.04 Wb to −0.04 Wb in 0.2 seconds. What is the magnitude of induced EMF?",
           "choices": [
-            "Back emf decreases and current increases",
-            "Back emf increases and current decreases",
-            "Both become zero",
-            "Both remain fixed regardless of speed"
+            "2 V",
+            "4 V",
+            "0.4 V",
+            "8 V"
+          ],
+          "answer": "B",
+          "explanation": "The flux change is 0.08 Wb, so |emf| = N Delta(Phi)/Delta(t) = 10 x 0.08/0.2 = 4 V.",
+          "source": "NED 2027 Electromagnetic Induction tricky practice set"
+        },
+        {
+          "id": "physics-u19-ned2027-38",
+          "type": "Entry Test MCQ",
+          "difficulty": "NED 2027 tricky practice",
+          "question": "A coil moves completely inside a large, uniform magnetic field. Its speed and orientation remain constant. What happens to the magnetic flux?",
+          "choices": [
+            "It increases",
+            "It decreases",
+            "It remains constant",
+            "It becomes zero"
+          ],
+          "answer": "C",
+          "explanation": "The field, area and orientation are unchanged, so the magnetic flux remains constant.",
+          "source": "NED 2027 Electromagnetic Induction tricky practice set"
+        },
+        {
+          "id": "physics-u19-ned2027-39",
+          "type": "Entry Test MCQ",
+          "difficulty": "NED 2027 tricky practice",
+          "question": "A bar magnet's north pole approaches a closed coil. The near face of the coil behaves like:",
+          "choices": [
+            "A south pole",
+            "A north pole",
+            "A neutral surface",
+            "It depends only on the magnet's speed"
+          ],
+          "answer": "B",
+          "explanation": "The coil produces a north pole at the near face to oppose the approaching north pole.",
+          "source": "NED 2027 Electromagnetic Induction tricky practice set"
+        },
+        {
+          "id": "physics-u19-ned2027-40",
+          "type": "Entry Test MCQ",
+          "difficulty": "NED 2027 tricky practice",
+          "question": "A coil rotates in a uniform magnetic field. At the instant when magnetic flux is maximum, the induced EMF is:",
+          "choices": [
+            "Maximum",
+            "Zero",
+            "Half maximum",
+            "Infinite"
+          ],
+          "answer": "B",
+          "explanation": "At maximum flux the instantaneous rate of change of flux is zero, so the induced emf is zero.",
+          "source": "NED 2027 Electromagnetic Induction tricky practice set"
+        },
+        {
+          "id": "physics-u19-ned2027-41",
+          "type": "Entry Test MCQ",
+          "difficulty": "NED 2027 tricky practice",
+          "question": "If the same change in magnetic flux occurs in half the original time, the induced EMF becomes:",
+          "choices": [
+            "Half",
+            "Unchanged",
+            "Double",
+            "Four times"
+          ],
+          "answer": "C",
+          "explanation": "Induced emf is inversely proportional to time interval, so halving the time doubles it.",
+          "source": "NED 2027 Electromagnetic Induction tricky practice set"
+        },
+        {
+          "id": "physics-u19-ned2027-42",
+          "type": "Entry Test MCQ",
+          "difficulty": "NED 2027 tricky practice",
+          "question": "A conducting rod moves perpendicular to a magnetic field. The rod is parallel to its direction of motion. The EMF between its ends is:",
+          "choices": [
+            "Maximum",
+            "Zero",
+            "Blv",
+            "Depends only on resistance"
+          ],
+          "answer": "B",
+          "explanation": "The effective length between the ends does not cut field lines in the required direction, so the motional emf is zero.",
+          "source": "NED 2027 Electromagnetic Induction tricky practice set"
+        },
+        {
+          "id": "physics-u19-ned2027-43",
+          "type": "Entry Test MCQ",
+          "difficulty": "NED 2027 tricky practice",
+          "question": "An ideal transformer has 400 turns in its primary coil and 100 turns in its secondary coil. If the primary voltage is 240 V, the secondary voltage is:",
+          "choices": [
+            "60 V",
+            "120 V",
+            "480 V",
+            "960 V"
           ],
           "answer": "A",
-          "explanation": "Lower speed produces smaller back emf. The reduced opposition to the supply causes the motor current to rise."
+          "explanation": "Vs/Vp = Ns/Np = 100/400, so Vs = 240 x 1/4 = 60 V.",
+          "source": "NED 2027 Electromagnetic Induction tricky practice set"
+        },
+        {
+          "id": "physics-u19-ned2027-44",
+          "type": "Entry Test MCQ",
+          "difficulty": "NED 2027 tricky practice",
+          "question": "An ideal step-up transformer increases voltage by four times. Its secondary current is:",
+          "choices": [
+            "Four times the primary current",
+            "Equal to primary current",
+            "One-fourth of primary current",
+            "Sixteen times the primary current"
+          ],
+          "answer": "C",
+          "explanation": "Ideal transformer power is conserved, so secondary current is one-fourth of primary current.",
+          "source": "NED 2027 Electromagnetic Induction tricky practice set"
+        },
+        {
+          "id": "physics-u19-ned2027-45",
+          "type": "Entry Test MCQ",
+          "difficulty": "NED 2027 tricky practice",
+          "question": "A 2 H inductor carries a steady current of 3 A. What is the induced EMF?",
+          "choices": [
+            "6 V",
+            "3 V",
+            "Zero",
+            "2 V"
+          ],
+          "answer": "C",
+          "explanation": "Steady current means dI/dt = 0, so the self-induced emf is zero.",
+          "source": "NED 2027 Electromagnetic Induction tricky practice set"
+        },
+        {
+          "id": "physics-u19-ned2027-46",
+          "type": "Entry Test MCQ",
+          "difficulty": "NED 2027 tricky practice",
+          "question": "An inductor of 0.5 H has its current increased from 2 A to 8 A in 3 seconds. What is the magnitude of induced EMF?",
+          "choices": [
+            "0.5 V",
+            "1 V",
+            "2 V",
+            "3 V"
+          ],
+          "answer": "B",
+          "explanation": "|emf| = L|Delta(I)/Delta(t)| = 0.5 x 6/3 = 1 V.",
+          "source": "NED 2027 Electromagnetic Induction tricky practice set"
+        },
+        {
+          "id": "physics-u19-ned2027-47",
+          "type": "Entry Test MCQ",
+          "difficulty": "NED 2027 tricky practice",
+          "question": "Which action does NOT induce EMF in a stationary coil placed in a uniform magnetic field?",
+          "choices": [
+            "Rotating the coil",
+            "Increasing the magnetic field",
+            "Changing the coil's area",
+            "Moving the coil within the same uniform field without changing its orientation"
+          ],
+          "answer": "D",
+          "explanation": "Translating the whole coil without changing field, area or orientation does not change magnetic flux.",
+          "source": "NED 2027 Electromagnetic Induction tricky practice set"
+        },
+        {
+          "id": "physics-u19-ned2027-48",
+          "type": "Entry Test MCQ",
+          "difficulty": "NED 2027 tricky practice",
+          "question": "A magnet is moved towards a coil and then held stationary near it. What happens to the galvanometer?",
+          "choices": [
+            "It shows continuous deflection",
+            "It returns to zero after the magnet stops",
+            "Its deflection continuously increases",
+            "It shows maximum deflection permanently"
+          ],
+          "answer": "B",
+          "explanation": "The galvanometer deflects while flux changes; once the magnet stops, flux is constant and emf returns to zero.",
+          "source": "NED 2027 Electromagnetic Induction tricky practice set"
+        },
+        {
+          "id": "physics-u19-ned2027-49",
+          "type": "Entry Test MCQ",
+          "difficulty": "NED 2027 tricky practice",
+          "question": "A conducting loop moves completely through a uniform magnetic field while remaining entirely inside the field. Its orientation and area remain unchanged. The induced current is:",
+          "choices": [
+            "Maximum",
+            "Zero",
+            "Constant but non-zero",
+            "Continuously increasing"
+          ],
+          "answer": "B",
+          "explanation": "While entirely inside the uniform field with unchanged orientation and area, magnetic flux remains constant, so no induced current flows.",
+          "source": "NED 2027 Electromagnetic Induction tricky practice set"
+        },
+        {
+          "id": "physics-u19-ned2027-50",
+          "type": "Entry Test MCQ",
+          "difficulty": "NED 2027 tricky practice",
+          "question": "A coil has 200 turns. The magnetic flux through each turn decreases by 0.01 Wb in 0.02 seconds. What is the magnitude of induced EMF?",
+          "choices": [
+            "10 V",
+            "50 V",
+            "100 V",
+            "200 V"
+          ],
+          "answer": "C",
+          "explanation": "|emf| = N|Delta(Phi)|/Delta(t) = 200 x 0.01/0.02 = 100 V.",
+          "source": "NED 2027 Electromagnetic Induction tricky practice set"
         }
       ]
     },
