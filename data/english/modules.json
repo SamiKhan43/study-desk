@@ -1,0 +1,621 @@
+{
+  "modules": [
+    {
+      "id": "vocabulary",
+      "title": "Vocabulary",
+      "description": "Build word knowledge, use words in context, and practise the complete vocabulary collection from your supplied vocabulary source.",
+      "topics": [
+        {
+          "id": "synonyms",
+          "title": "Synonyms",
+          "lesson": "A synonym is a word with the same or a very similar meaning. Check the sentence before choosing one: two near-synonyms may not fit every context equally well. Example: concise and brief both describe something short."
+        },
+        {
+          "id": "antonyms",
+          "title": "Antonyms",
+          "lesson": "An antonym expresses the opposite meaning. Identify the sense used in the question first, then compare the options. Example: scarce is the opposite of abundant."
+        },
+        {
+          "id": "word-meanings",
+          "title": "Word meanings",
+          "lesson": "Learn a short definition and connect it to a familiar situation. Then cover the definition and recall it from the word alone. The 120 source words retain their PDF meanings, synonyms, and antonyms."
+        },
+        {
+          "id": "contextual-vocabulary",
+          "title": "Contextual vocabulary",
+          "lesson": "Use nearby clues such as contrast words, examples, and the sentence's overall idea to infer an unfamiliar word. Read the whole sentence before deciding; the story reader highlights target words and reveals definitions on demand."
+        },
+        {
+          "id": "one-word-substitution",
+          "title": "One-word substitution",
+          "lesson": "Replace a short description with the single word that expresses it most precisely. Pay attention to whether the description names a person, quality, action, or state."
+        },
+        {
+          "id": "sentence-completion",
+          "title": "Vocabulary sentence completion",
+          "lesson": "Recall a vocabulary word from a sentence clue rather than a definition alone. Read the whole sentence, check that the word fits grammatically, then confirm that its meaning matches the context."
+        },
+        {
+          "id": "commonly-confused",
+          "title": "Commonly confused words",
+          "lesson": "Compare each pair by meaning and grammatical role, not just spelling. The supplied vocabulary source's examples show how the correct choice changes with the sentence."
+        },
+        {
+          "id": "vocabulary-comprehension",
+          "title": "Vocabulary comprehension",
+          "lesson": "These 15 questions are preserved from the supplied vocabulary source. Answer from the word's meaning and the surrounding story context; explanations appear as soon as you check an answer."
+        }
+      ]
+    },
+    {
+      "id": "grammar",
+      "title": "Grammar",
+      "description": "Review the rules that make clear, correct English sentences.",
+      "topics": [
+        {
+          "id": "parts-of-speech",
+          "title": "Parts of speech",
+          "lesson": "A word's role in its sentence determines its part of speech. Nouns name people, places, things, or ideas; verbs express actions or states; adjectives describe nouns; adverbs modify verbs, adjectives, or other adverbs."
+        },
+        {
+          "id": "tenses",
+          "title": "Tenses",
+          "lesson": "Tense locates an action in time and shows whether it is simple, continuing, or completed. Keep the time marker and verb form consistent: 'yesterday' usually calls for a past form."
+        },
+        {
+          "id": "articles",
+          "title": "Articles",
+          "lesson": "Use a or an for a nonspecific singular count noun; choose by the following sound, not the written first letter. Use the for a specific or already identified noun."
+        },
+        {
+          "id": "prepositions",
+          "title": "Prepositions",
+          "lesson": "Prepositions show relationships such as place, time, direction, or association. Learn common combinations as phrases, and use context rather than translating word-for-word."
+        },
+        {
+          "id": "conjunctions",
+          "title": "Conjunctions",
+          "lesson": "Conjunctions connect words, phrases, or clauses. Coordinate equal ideas with and, but, or, or so; use subordinating conjunctions such as because and although to show a dependent relationship."
+        },
+        {
+          "id": "subject-verb-agreement",
+          "title": "Subject–verb agreement",
+          "lesson": "A verb agrees with its subject, not with a nearby noun in a phrase. Singular subjects generally take a singular verb; words between the subject and verb do not change that relationship."
+        },
+        {
+          "id": "pronouns",
+          "title": "Pronouns",
+          "lesson": "A pronoun replaces a noun phrase. Its form should fit its role (subject or object), and its reference should be clear and agree with the noun it replaces."
+        }
+      ],
+      "questions": [
+        {
+          "id": "grammar-pos-1",
+          "topicId": "parts-of-speech",
+          "question": "In “The diligent student reviewed her notes,” what part of speech is “diligent”?",
+          "choices": ["Noun", "Adjective", "Verb", "Adverb"],
+          "answer": "B",
+          "explanation": "Diligent describes the noun student, so it is an adjective."
+        },
+        {
+          "id": "grammar-pos-2",
+          "topicId": "parts-of-speech",
+          "question": "In “They answered confidently,” what part of speech is “confidently”?",
+          "choices": ["Pronoun", "Adjective", "Adverb", "Conjunction"],
+          "answer": "C",
+          "explanation": "Confidently modifies the verb answered and tells how they answered; it is an adverb."
+        },
+        {
+          "id": "grammar-tense-1",
+          "topicId": "tenses",
+          "question": "Choose the correct completion: “By the time we arrived, the lecture ___.”",
+          "choices": ["begins", "has begun", "had begun", "will begin"],
+          "answer": "C",
+          "explanation": "The lecture began before another past event, so the past perfect had begun is appropriate."
+        },
+        {
+          "id": "grammar-tense-2",
+          "topicId": "tenses",
+          "question": "Which sentence uses the present perfect correctly?",
+          "choices": ["She has completed the assignment.", "She have completed the assignment.", "She completed the assignment tomorrow.", "She is complete the assignment."],
+          "answer": "A",
+          "explanation": "The present perfect is formed with has or have plus a past participle; she takes has."
+        },
+        {
+          "id": "grammar-articles-1",
+          "topicId": "articles",
+          "question": "Choose the correct article: “He waited for ___ hour.”",
+          "choices": ["a", "an", "the", "no article"],
+          "answer": "B",
+          "explanation": "Hour begins with a vowel sound because its h is silent, so an is used."
+        },
+        {
+          "id": "grammar-articles-2",
+          "topicId": "articles",
+          "question": "Choose the best article: “Please close ___ door beside you.”",
+          "choices": ["a", "an", "the", "no article"],
+          "answer": "C",
+          "explanation": "The phrase identifies a particular door, so the definite article the is appropriate."
+        },
+        {
+          "id": "grammar-prepositions-1",
+          "topicId": "prepositions",
+          "question": "Choose the correct preposition: “The students arrived ___ the examination hall early.”",
+          "choices": ["at", "on", "by", "for"],
+          "answer": "A",
+          "explanation": "Arrive at is used for a specific place such as an examination hall."
+        },
+        {
+          "id": "grammar-prepositions-2",
+          "topicId": "prepositions",
+          "question": "Choose the correct completion: “She is interested ___ linguistics.”",
+          "choices": ["on", "at", "in", "for"],
+          "answer": "C",
+          "explanation": "The standard phrase is interested in something."
+        },
+        {
+          "id": "grammar-conjunctions-1",
+          "topicId": "conjunctions",
+          "question": "Choose the conjunction that shows contrast: “___ it was raining, the match continued.”",
+          "choices": ["Because", "Although", "Unless", "So"],
+          "answer": "B",
+          "explanation": "Although introduces a contrast between the rain and the match continuing."
+        },
+        {
+          "id": "grammar-conjunctions-2",
+          "topicId": "conjunctions",
+          "question": "Choose the best completion: “Hira revised carefully, ___ she felt prepared.”",
+          "choices": ["or", "but", "so", "although"],
+          "answer": "C",
+          "explanation": "So connects the preparation to its result."
+        },
+        {
+          "id": "grammar-agreement-1",
+          "topicId": "subject-verb-agreement",
+          "question": "Choose the correct verb: “Each of the answers ___ a clear explanation.”",
+          "choices": ["have", "has", "are having", "were"],
+          "answer": "B",
+          "explanation": "Each is singular, so it takes the singular verb has."
+        },
+        {
+          "id": "grammar-agreement-2",
+          "topicId": "subject-verb-agreement",
+          "question": "Choose the correct verb: “The list of required books ___ on the desk.”",
+          "choices": ["are", "were", "is", "have been"],
+          "answer": "C",
+          "explanation": "The subject is list, not books. List is singular, so use is."
+        },
+        {
+          "id": "grammar-pronouns-1",
+          "topicId": "pronouns",
+          "question": "Choose the correct pronoun: “The tutor spoke to Ayesha and ___ after class.”",
+          "choices": ["I", "me", "my", "mine"],
+          "answer": "B",
+          "explanation": "The pronoun is the object of the preposition to, so the object form me is needed."
+        },
+        {
+          "id": "grammar-pronouns-2",
+          "topicId": "pronouns",
+          "question": "Choose the clearest revision: “When Sara met Hina, she was carrying a folder.”",
+          "choices": ["When Sara met Hina, Sara was carrying a folder.", "When Sara met Hina, they was carrying a folder.", "When Sara met Hina, her was carrying a folder.", "When Sara met Hina, it was carrying a folder."],
+          "answer": "A",
+          "explanation": "Naming Sara removes the unclear pronoun reference while keeping the sentence grammatical."
+        }
+      ]
+    },
+    {
+      "id": "sentence-structure",
+      "title": "Sentence Structure",
+      "description": "Improve sentence accuracy, completion, and logical word order.",
+      "topics": [
+        {
+          "id": "sentence-correction",
+          "title": "Sentence correction",
+          "lesson": "Read the entire sentence before correcting it. Check agreement, tense, pronoun reference, and parallel structure, then choose the smallest change that makes the sentence correct."
+        },
+        {
+          "id": "error-detection",
+          "title": "Error detection",
+          "lesson": "Locate the part that breaks a grammar or usage rule. Separate the subject from intervening phrases, identify the main verb, and check that modifiers refer to the right word."
+        },
+        {
+          "id": "sentence-completion",
+          "title": "Sentence completion",
+          "lesson": "Use grammar and meaning together. Notice signal words such as although, therefore, and because, and make sure the completed sentence expresses a coherent relationship."
+        },
+        {
+          "id": "sentence-rearrangement",
+          "title": "Sentence rearrangement",
+          "lesson": "Find the subject–verb core first, then place modifiers near the words they describe. Put time or condition clauses where their relationship to the main clause is clear."
+        }
+      ],
+      "questions": [
+        {
+          "id": "structure-correction-1",
+          "topicId": "sentence-correction",
+          "question": "Choose the correct sentence.",
+          "choices": ["Neither of the plans are practical.", "Neither of the plans is practical.", "Neither plans is practical.", "Neither of plan are practical."],
+          "answer": "B",
+          "explanation": "Neither is singular in this construction and takes is."
+        },
+        {
+          "id": "structure-correction-2",
+          "topicId": "sentence-correction",
+          "question": "Choose the sentence with correct parallel structure.",
+          "choices": ["The course teaches reading, writing, and how to speak.", "The course teaches reading, writing, and speaking.", "The course teaches to read, writing, and speaking.", "The course teaches reading, to write, and speaking."],
+          "answer": "B",
+          "explanation": "All three items use the same -ing form, making the list parallel."
+        },
+        {
+          "id": "structure-error-1",
+          "topicId": "error-detection",
+          "question": "Which part contains the error? “Every student in the two classes have received a timetable.”",
+          "choices": ["Every student", "in the two classes", "have received", "a timetable"],
+          "answer": "C",
+          "explanation": "Every student is singular, so have received should be has received."
+        },
+        {
+          "id": "structure-error-2",
+          "topicId": "error-detection",
+          "question": "Which sentence is free of a dangling modifier?",
+          "choices": ["Walking to campus, the rain soaked my notes.", "Walking to campus, I protected my notes from the rain.", "While walking to campus, the notes got wet.", "To reach campus, the rain began."],
+          "answer": "B",
+          "explanation": "The opening phrase Walking to campus correctly describes the subject I."
+        },
+        {
+          "id": "structure-completion-1",
+          "topicId": "sentence-completion",
+          "question": "Complete the sentence logically: “The instructions were brief; ___, every step was clear.”",
+          "choices": ["nevertheless", "because", "unless", "before"],
+          "answer": "A",
+          "explanation": "Nevertheless signals a contrast: despite being brief, the instructions were clear."
+        },
+        {
+          "id": "structure-completion-2",
+          "topicId": "sentence-completion",
+          "question": "Complete the sentence: “The library was closed, ___ the students studied in the courtyard.”",
+          "choices": ["so", "although", "unless", "whereas"],
+          "answer": "A",
+          "explanation": "So introduces the result of the library being closed."
+        },
+        {
+          "id": "structure-rearrange-1",
+          "topicId": "sentence-rearrangement",
+          "question": "Choose the best order: (1) before the test began (2) the candidates checked their names (3) on the seating list",
+          "choices": ["1, 2, 3", "2, 3, 1", "3, 1, 2", "2, 1, 3"],
+          "answer": "B",
+          "explanation": "The subject and verb come first, the object phrase follows, and the time phrase completes the sentence."
+        },
+        {
+          "id": "structure-rearrange-2",
+          "topicId": "sentence-rearrangement",
+          "question": "Choose the clearest order: (1) because the road was flooded (2) the bus took another route (3) that morning",
+          "choices": ["1, 2, 3", "2, 1, 3", "3, 2, 1", "1, 3, 2"],
+          "answer": "B",
+          "explanation": "The main clause the bus took another route is followed by its reason and time."
+        }
+      ]
+    },
+    {
+      "id": "reading-comprehension",
+      "title": "Reading Comprehension",
+      "description": "Read for the central idea, evidence, implied meaning, vocabulary, and tone.",
+      "passage": {
+        "title": "A Room for Reading",
+        "source": "Supplementary reading passage, separate from the vocabulary PDF",
+        "paragraphs": [
+          "When a vacant shop near the bus stop became a small community library, residents expected a quiet room with shelves. They found more: volunteers catalogued donated books, students helped younger children with homework, and neighbours began exchanging practical skills. The collection was modest, but a notice board invited readers to request titles and suggest activities.",
+          "At first, the library opened only on Saturdays. After local shopkeepers offered spare tables and a retired teacher volunteered on weekdays, its hours expanded. The organisers did not measure success by the number of books alone. They watched for signs that people were using the room: a child returning to finish a story, a parent asking for help with a form, or a student explaining a difficult idea to a friend."
+        ]
+      },
+      "topics": [
+        {
+          "id": "main-idea",
+          "title": "Main idea",
+          "lesson": "The main idea is the passage's central point, not a single supporting example. Ask what the whole passage is mostly explaining, then eliminate choices that cover only one detail."
+        },
+        {
+          "id": "supporting-details",
+          "title": "Supporting details",
+          "lesson": "Supporting details are stated evidence that develops the main idea. Return to the passage and match each claim to the exact sentence or example that supports it."
+        },
+        {
+          "id": "inference",
+          "title": "Inference",
+          "lesson": "An inference is a reasonable conclusion drawn from clues in the text. It is not a guess: select the conclusion best supported by what the author says, even when it is not stated word-for-word."
+        },
+        {
+          "id": "contextual-meanings",
+          "title": "Contextual meanings",
+          "lesson": "Use the word's sentence and nearby details to choose the meaning that fits this passage. A familiar word can take a particular sense in context."
+        },
+        {
+          "id": "authors-tone",
+          "title": "Author's tone",
+          "lesson": "Tone is the author's attitude toward the subject. Look at the examples, descriptions, and word choices across the passage rather than relying on one adjective."
+        }
+      ],
+      "questions": [
+        {
+          "id": "reading-main-1",
+          "topicId": "main-idea",
+          "question": "Which statement best expresses the passage's main idea?",
+          "choices": ["A community library can become a place for learning and connection.", "Large libraries must always open every day.", "Residents prefer notices to books.", "Shopkeepers should manage all local services."],
+          "answer": "A",
+          "explanation": "Both paragraphs show that the library became a shared place for reading, help, and skill exchange."
+        },
+        {
+          "id": "reading-main-2",
+          "topicId": "main-idea",
+          "question": "What is the passage mainly concerned with?",
+          "choices": ["How a modest library grew through community participation.", "How to catalogue a large book collection.", "Why bus stops should have more shops.", "Why students should study only on Saturdays."],
+          "answer": "A",
+          "explanation": "The passage follows the library's development and the different ways residents contributed."
+        },
+        {
+          "id": "reading-details-1",
+          "topicId": "supporting-details",
+          "question": "What did the volunteers do with donated books?",
+          "choices": ["Sold them to shopkeepers.", "Catalogued them.", "Moved them to a school.", "Used them to make a notice board."],
+          "answer": "B",
+          "explanation": "The first paragraph states that volunteers catalogued donated books."
+        },
+        {
+          "id": "reading-details-2",
+          "topicId": "supporting-details",
+          "question": "What helped the library expand its opening hours?",
+          "choices": ["A larger collection alone.", "A new bus route.", "Shopkeepers' tables and a retired teacher's help.", "A school examination."],
+          "answer": "C",
+          "explanation": "The passage says shopkeepers offered tables and a retired teacher volunteered on weekdays."
+        },
+        {
+          "id": "reading-inference-1",
+          "topicId": "inference",
+          "question": "What can be inferred about the organisers' idea of success?",
+          "choices": ["It depended only on collecting many books.", "It included whether people found useful ways to use the space.", "It was measured by how quiet the room stayed.", "It depended on charging readers a fee."],
+          "answer": "B",
+          "explanation": "The organisers watched for people reading, asking for help, and sharing ideas rather than counting books alone."
+        },
+        {
+          "id": "reading-inference-2",
+          "topicId": "inference",
+          "question": "Why might the notice board have been useful?",
+          "choices": ["It let readers help shape the collection and activities.", "It replaced the need for volunteers.", "It listed the bus timetable.", "It restricted the library to children."],
+          "answer": "A",
+          "explanation": "Readers could request titles and suggest activities, giving the community a voice in the library."
+        },
+        {
+          "id": "reading-context-1",
+          "topicId": "contextual-meanings",
+          "question": "In the passage, “modest” most nearly means:",
+          "choices": ["small in size or amount", "extremely expensive", "carefully hidden", "very old"],
+          "answer": "A",
+          "explanation": "The modest collection is contrasted with the many useful activities, so modest means limited or small in size."
+        },
+        {
+          "id": "reading-context-2",
+          "topicId": "contextual-meanings",
+          "question": "In the passage, “expanded” most nearly means:",
+          "choices": ["became longer or greater", "was cancelled", "was hidden", "became quieter"],
+          "answer": "A",
+          "explanation": "The library's hours expanded after it gained weekday volunteer help, meaning they increased."
+        },
+        {
+          "id": "reading-tone-1",
+          "topicId": "authors-tone",
+          "question": "Which word best describes the author's tone?",
+          "choices": ["Encouraging", "Angry", "Sarcastic", "Indifferent"],
+          "answer": "A",
+          "explanation": "The author presents community cooperation and its benefits in a positive, encouraging way."
+        },
+        {
+          "id": "reading-tone-2",
+          "topicId": "authors-tone",
+          "question": "How does the author support the description of the library?",
+          "choices": ["By listing examples of how residents use and support it.", "By comparing it with a university.", "By criticising the donated books.", "By giving statistics about every reader."],
+          "answer": "A",
+          "explanation": "The passage gives concrete examples such as homework help, donated tables, and students explaining ideas."
+        }
+      ]
+    },
+    {
+      "id": "verbal-ability",
+      "title": "Verbal Ability",
+      "description": "Practise word relationships, analogies, and idiomatic expressions.",
+      "topics": [
+        {
+          "id": "analogies",
+          "title": "Analogies",
+          "lesson": "An analogy tests the relationship between two pairs. State the relationship in a short phrase first, then find the option that follows the same direction and pattern."
+        },
+        {
+          "id": "idioms-phrases",
+          "title": "Idioms and phrases",
+          "lesson": "An idiom has an established meaning that may differ from its literal words. Learn it as a phrase and use the surrounding sentence to identify the intended sense."
+        },
+        {
+          "id": "word-relationships",
+          "title": "Word relationships",
+          "lesson": "Word relationship questions may ask for opposites, categories, part-to-whole links, or cause and effect. Name the relationship before choosing."
+        }
+      ],
+      "questions": [
+        {
+          "id": "verbal-analogy-1",
+          "topicId": "analogies",
+          "question": "Book is to read as song is to:",
+          "choices": ["write", "listen", "draw", "count"],
+          "answer": "B",
+          "explanation": "Reading is the usual activity associated with a book; listening is associated with a song."
+        },
+        {
+          "id": "verbal-analogy-2",
+          "topicId": "analogies",
+          "question": "Generous is to stingy as optimistic is to:",
+          "choices": ["hopeful", "pessimistic", "confident", "careful"],
+          "answer": "B",
+          "explanation": "Generous and stingy are opposites; optimistic and pessimistic are opposites."
+        },
+        {
+          "id": "verbal-idiom-1",
+          "topicId": "idioms-phrases",
+          "question": "“Once in a blue moon” means:",
+          "choices": ["very often", "very rarely", "at sunrise", "without planning"],
+          "answer": "B",
+          "explanation": "The idiom means that something happens very rarely."
+        },
+        {
+          "id": "verbal-idiom-2",
+          "topicId": "idioms-phrases",
+          "question": "If a student “hits the books,” the student:",
+          "choices": ["begins studying", "damages books", "returns library books", "writes a story"],
+          "answer": "A",
+          "explanation": "Hit the books is an informal idiom meaning to begin studying seriously."
+        },
+        {
+          "id": "verbal-relations-1",
+          "topicId": "word-relationships",
+          "question": "Which word does not belong with the others?",
+          "choices": ["scarce", "rare", "limited", "abundant"],
+          "answer": "D",
+          "explanation": "Scarce, rare, and limited describe a small amount; abundant means available in large quantities."
+        },
+        {
+          "id": "verbal-relations-2",
+          "topicId": "word-relationships",
+          "question": "Choose the relationship shown by “seed : plant”.",
+          "choices": ["A seed can grow into a plant.", "A plant is a tool used by a seed.", "A seed is always larger than a plant.", "A plant is the opposite of a seed."],
+          "answer": "A",
+          "explanation": "The relationship is development: a seed can grow into a plant."
+        }
+      ]
+    },
+    {
+      "id": "english-usage",
+      "title": "English Usage",
+      "description": "Apply standard conventions for voice, reported speech, punctuation, and spelling.",
+      "topics": [
+        {
+          "id": "active-passive",
+          "title": "Active and passive voice",
+          "lesson": "In active voice, the subject performs the action. In passive voice, the receiver becomes the subject; use the appropriate form of be plus the past participle, and include the agent only when useful."
+        },
+        {
+          "id": "direct-indirect-speech",
+          "title": "Direct and indirect speech",
+          "lesson": "Direct speech quotes a speaker's exact words. Indirect speech reports the message without quotation marks; adjust pronouns and, when needed, tense and time expressions to fit the reporting context."
+        },
+        {
+          "id": "punctuation",
+          "title": "Punctuation",
+          "lesson": "Punctuation makes sentence boundaries and meaning clear. Use commas to separate items or introductory clauses, apostrophes for possession or contractions, and quotation marks around direct speech."
+        },
+        {
+          "id": "spelling",
+          "title": "Spelling",
+          "lesson": "Check the whole word rather than relying only on sound. Pay special attention to common letter patterns and easily confused forms such as their/there and principal/principle."
+        }
+      ],
+      "questions": [
+        {
+          "id": "usage-voice-1",
+          "topicId": "active-passive",
+          "question": "Choose the correct passive form of “The committee approved the proposal.”",
+          "choices": ["The proposal approved the committee.", "The proposal was approved by the committee.", "The committee was approved by the proposal.", "The proposal is approve by the committee."],
+          "answer": "B",
+          "explanation": "The object the proposal becomes the passive subject, followed by was approved."
+        },
+        {
+          "id": "usage-voice-2",
+          "topicId": "active-passive",
+          "question": "Which sentence is in active voice?",
+          "choices": ["The report was prepared by Ali.", "The results were announced yesterday.", "Ali prepared the report.", "The room is being cleaned."],
+          "answer": "C",
+          "explanation": "Ali, the subject, performs the action prepared."
+        },
+        {
+          "id": "usage-speech-1",
+          "topicId": "direct-indirect-speech",
+          "question": "Choose the correct reported form: Sara said, “I am ready.”",
+          "choices": ["Sara said that I am ready.", "Sara said that she was ready.", "Sara says that she were ready.", "Sara said that she is being ready."],
+          "answer": "B",
+          "explanation": "The pronoun changes to she, and in standard backshift the present am becomes was."
+        },
+        {
+          "id": "usage-speech-2",
+          "topicId": "direct-indirect-speech",
+          "question": "Choose the correct reported question: He asked, “Where is the library?”",
+          "choices": ["He asked where was the library.", "He asked where the library was.", "He asked where is the library?", "He asked that where the library was."],
+          "answer": "B",
+          "explanation": "An indirect question uses statement word order: subject before verb."
+        },
+        {
+          "id": "usage-punctuation-1",
+          "topicId": "punctuation",
+          "question": "Choose the correctly punctuated sentence.",
+          "choices": ["After the test, we reviewed our answers.", "After the test we, reviewed our answers.", "After, the test we reviewed our answers.", "After the test we reviewed, our answers."],
+          "answer": "A",
+          "explanation": "The introductory phrase is followed by a comma; no comma separates the verb from its object."
+        },
+        {
+          "id": "usage-punctuation-2",
+          "topicId": "punctuation",
+          "question": "Which sentence uses the apostrophe correctly for possession?",
+          "choices": ["The students notes were organised.", "The student's notes were organised.", "The students' notes were organised.", "The students's notes were organised."],
+          "answer": "C",
+          "explanation": "The notes belong to multiple students, so the plural possessive is students'."
+        },
+        {
+          "id": "usage-spelling-1",
+          "topicId": "spelling",
+          "question": "Choose the correctly spelled word.",
+          "choices": ["accomodate", "accommodate", "acommodate", "accomadate"],
+          "answer": "B",
+          "explanation": "Accommodate is spelled with double c and double m."
+        },
+        {
+          "id": "usage-spelling-2",
+          "topicId": "spelling",
+          "question": "Choose the correct word: “The school ___ addressed the assembly.”",
+          "choices": ["principle", "principal", "principel", "princpal"],
+          "answer": "B",
+          "explanation": "Principal means the head of a school; principle means a fundamental rule."
+        }
+      ]
+    }
+  ],
+  "vocabularyExtraQuestions": [
+    {
+      "id": "vocab-substitution-1",
+      "topicId": "one-word-substitution",
+      "question": "A person who is just beginning to learn a skill is a:",
+      "choices": ["novice", "expert", "critic", "leader"],
+      "answer": "A",
+      "explanation": "A novice is a beginner. This word is also included in the supplied 120-word list."
+    },
+    {
+      "id": "vocab-substitution-2",
+      "topicId": "one-word-substitution",
+      "question": "Something that can be put into practice successfully is:",
+      "choices": ["obsolete", "feasible", "vague", "hostile"],
+      "answer": "B",
+      "explanation": "Feasible means possible and practical; it is one of the source vocabulary words."
+    },
+    {
+      "id": "vocab-substitution-3",
+      "topicId": "one-word-substitution",
+      "question": "A person who produces a great deal of work is:",
+      "choices": ["reluctant", "prolific", "fragile", "inferior"],
+      "answer": "B",
+      "explanation": "Prolific describes producing a lot and appears in the supplied vocabulary list."
+    },
+    {
+      "id": "vocab-substitution-4",
+      "topicId": "one-word-substitution",
+      "question": "Something that is no longer in use is:",
+      "choices": ["genuine", "obsolete", "eager", "tranquil"],
+      "answer": "B",
+      "explanation": "Obsolete means no longer used or outdated."
+    }
+  ]
+}
