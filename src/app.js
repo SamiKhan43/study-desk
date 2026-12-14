@@ -11,8 +11,13 @@ const scrim = document.querySelector("#sidebar-scrim");
 const navButtons = [...document.querySelectorAll(".nav-link")];
 const stateResult = loadState();
 let state = stateResult.state;
-let data = { chapters: [], mcqs: [], mcqFacts: [], textbookMcqs: [], aptitudeMcqs: [], physics: [] };
+let data = { chapters: [], mcqs: [], mcqFacts: [], textbookMcqs: [], aptitudeMcqs: [], physics: [], english: null };
 let currentView = "dashboard";
+let englishScreen = "dashboard";
+let englishModuleId = null;
+let englishWordIndex = 0;
+let englishStoryChapter = 0;
+let revisionCard = null;
 let currentChapterId = null;
 let currentEntryId = null;
 let practice = null;
@@ -36,9 +41,11 @@ const physicsTextbookMcqs = () => physicsChapters().flatMap((chapter) =>
 const physicsAptitudeMcqs = () => physicsChapters().flatMap((chapter) =>
   chapter.questions.filter((question) => !isPhysicsTextbookMcq(question))
 );
-const allMcqs = () => [...data.mcqs, ...data.textbookMcqs, ...data.aptitudeMcqs, ...physicsMcqs()];
+const englishMcqs = () => data.english?.questions || [];
+const allMcqs = () => [...data.mcqs, ...data.textbookMcqs, ...data.aptitudeMcqs, ...physicsMcqs(), ...englishMcqs()];
 const findMcq = (id) => allMcqs().find((question) => question.id === id);
-const poolQuestions = (pool) => pool === "physics" ? physicsMcqs()
+const poolQuestions = (pool) => pool === "english" ? englishMcqs()
+  : pool === "physics" ? physicsMcqs()
   : pool === "physics-book" ? physicsTextbookMcqs()
     : pool === "physics-aptitude" ? physicsAptitudeMcqs()
       : pool === "aptitude" ? data.aptitudeMcqs
@@ -65,6 +72,7 @@ function updateBookmarkCount() {
 
 let lastScreen = "";
 function updateNav(view) {
+  document.documentElement.classList.toggle("english-theme", view === "english");
   const screen = `${view}|${currentView === view && (practice || activeTest) ? "run" : ""}|${view === "chapters" ? currentChapterId : ""}`;
   if (screen !== lastScreen) {
     lastScreen = screen;
@@ -79,6 +87,7 @@ function updateNav(view) {
     mcqs: ["Practice", "Chapter MCQs"],
     aptitude: ["Practice", "Aptitude"],
     physics: ["Study library", "Physics"],
+    english: ["Practice", "English Aptitude"],
     tests: ["Practice", "Practice Tests"],
     bookmarks: ["Your study", "Bookmarks"],
     progress: ["Your study", "Progress"]
@@ -148,6 +157,7 @@ function renderDashboard() {
       <button class="quick-tile" data-view="tests">${tileIcon('<circle cx="12" cy="13" r="7.5"/><path d="M12 9v4l2.5 2M9.5 3h5"/>')}<strong>Timed test</strong><small>Simulate the exam</small></button>
       <button class="quick-tile" data-view="aptitude">${tileIcon('<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3.5"/>')}<strong>Aptitude</strong><small>${data.aptitudeMcqs.length} entry-test MCQs</small></button>
       <button class="quick-tile" data-view="physics">${tileIcon('<path d="M12 3v18M3 12h18"/><circle cx="12" cy="12" r="8"/>')}<strong>Physics</strong><small>${physicsMcqs().length} Class 12 MCQs</small></button>
+      <button class="quick-tile" data-view="english">${tileIcon('<path d="M5 19V5l14 14V5M5 12h14"/>')}<strong>English Aptitude</strong><small>Vocabulary, lessons &amp; tests</small></button>
       <button class="quick-tile" data-view="bookmarks">${tileIcon('<path d="M7 4h10v16l-5-3.5L7 20z"/>')}<strong>Bookmarks</strong><small>${state.bookmarks.length} saved</small></button>
     </section>
     <section class="dash-stats">
@@ -341,6 +351,412 @@ function renderAptitude() {
   }));
 }
 
+function englishModule(id) {
+  return data.english?.modules.find((module) => module.id === id);
+}
+
+function englishTopicProgressId(moduleId, topicId) {
+  return `${moduleId}:${topicId}`;
+}
+
+function englishModuleQuestions(moduleId) {
+  return englishMcqs().filter((question) => question.moduleId === moduleId);
+}
+
+function englishQuestionStats() {
+  const ids = new Set(englishMcqs().map((question) => question.id));
+  const attempts = state.attempts.filter((attempt) => ids.has(attempt.questionId));
+  const correct = attempts.filter((attempt) => attempt.correct === true).length;
+  return {
+    attempts,
+    correct,
+    accuracy: attempts.length ? Math.round(correct / attempts.length * 100) : null
+  };
+}
+
+function englishOverallProgress() {
+  const progress = state.english;
+  const learned = new Set(progress.learnedWords).size;
+  const topics = data.english.topicCount;
+  const completedTopics = new Set(progress.completedTopics).size;
+  const readChapters = new Set(progress.storyChapters).size;
+  return Math.round((learned / 120 * 50) + (completedTopics / topics * 30) + (readChapters / 7 * 20));
+}
+
+function englishWeakTopics() {
+  const questions = new Map(englishMcqs().map((question) => [question.id, question]));
+  const latest = new Map();
+  for (const attempt of state.attempts) {
+    if (questions.has(attempt.questionId)) latest.set(attempt.questionId, attempt);
+  }
+  const topics = new Map();
+  for (const [questionId, attempt] of latest) {
+    const question = questions.get(questionId);
+    const result = topics.get(question.topicId) || {
+      moduleId: question.moduleId,
+      moduleTitle: question.moduleTitle,
+      topicId: question.topicId,
+      topicTitle: question.topicTitle,
+      total: 0,
+      correct: 0
+    };
+    result.total += 1;
+    if (attempt.correct) result.correct += 1;
+    topics.set(question.topicId, result);
+  }
+  return [...topics.values()]
+    .filter((topic) => topic.total && topic.correct / topic.total < 0.7)
+    .sort((left, right) => left.correct / left.total - right.correct / right.total)
+    .slice(0, 4);
+}
+
+function renderEnglish() {
+  englishScreen = "dashboard";
+  englishModuleId = null;
+  updateNav("english");
+  const progress = englishOverallProgress();
+  const questions = englishQuestionStats();
+  const englishTests = [...state.tests].filter((test) => test.pool === "english").slice(-3).reverse();
+  const weakTopics = englishWeakTopics();
+  const last = state.english.lastLearning;
+  const continueLabel = last?.screen === "vocabulary"
+    ? `Continue with ${data.english.words[last.wordIndex]?.word || "vocabulary"}`
+    : last?.screen === "story"
+      ? `Continue reading Chapter ${Number(last.chapterIndex || 0) + 1}`
+      : last?.moduleId
+        ? `Continue ${englishModule(last.moduleId)?.title || "English"}`
+        : "Start with Vocabulary";
+  const modules = data.english.modules.map((module, index) => {
+    const complete = module.topics.filter((topic) =>
+      state.english.completedTopics.includes(englishTopicProgressId(module.id, topic.id))).length;
+    return `<button class="english-module-row" data-english-module="${module.id}">
+      <span class="english-module-number">${String(index + 1).padStart(2, "0")}</span>
+      <span><strong>${escapeHtml(module.title)}</strong><small>${escapeHtml(module.description)}</small></span>
+      <span class="english-module-meta">${complete}/${module.topics.length} topics <span aria-hidden="true">→</span></span>
+    </button>`;
+  }).join("");
+  root.innerHTML = `<div class="page-heading english-heading"><div><p class="eyebrow">NED UNIVERSITY ENTRY TEST 2027</p><h1>English Aptitude</h1><p class="muted">Learn words, read them in context, practise by topic, and take timed tests.</p></div><span class="date-stamp">ENGLISH · 6 MODULES</span></div>
+    <section class="english-hero" style="background:#151716!important;color:#f1f2ef!important;border-color:#292d2a">
+      <div><p class="eyebrow">YOUR NEXT STEP</p><h2>${escapeHtml(continueLabel)}</h2><p>Pick up your vocabulary lesson, story, or module where you left off.</p><button class="button button-primary" id="english-continue">${last?.screen === "vocabulary" ? "Continue learning" : last?.screen === "story" ? "Continue reading" : last?.moduleId ? "Continue module" : "Learn vocabulary"} <span>→</span></button></div>
+      <div class="english-hero-progress"><span class="english-ring" style="--progress:${progress}%"><strong>${progress}%</strong></span><small>overall progress</small></div>
+    </section>
+    <section class="english-stats">
+      <article><span>Vocabulary learned</span><strong>${new Set(state.english.learnedWords).size}<small> / 120</small></strong></article>
+      <article><span>Topics completed</span><strong>${new Set(state.english.completedTopics).size}<small> / ${data.english.topicCount}</small></strong></article>
+      <article><span>Questions attempted</span><strong>${questions.attempts.length}</strong></article>
+      <article><span>Accuracy</span><strong>${questions.accuracy === null ? "—" : `${questions.accuracy}%`}</strong></article>
+    </section>
+    <section class="english-path">
+      <div class="section-heading"><div><p class="eyebrow">THE VOCABULARY PATH</p><h2>Learn → read → practise → revise</h2></div></div>
+      <div class="english-path-links">
+        <button data-english-vocabulary><span>01</span><strong>Learn words</strong><small>120 source words, meanings, synonyms, antonyms, and examples</small></button>
+        <button data-english-story><span>02</span><strong>Read the story</strong><small>Seven original chapters with vocabulary in context</small></button>
+        <button data-english-comprehension><span>03</span><strong>Check understanding</strong><small>15 source questions, with explanations</small></button>
+        <button data-english-revision><span>04</span><strong>Revise</strong><small>Recall, random review, missed words, and sentence practice</small></button>
+      </div>
+    </section>
+    <section class="english-modules-section">
+      <div class="section-heading"><div><p class="eyebrow">STUDY LIBRARY</p><h2>English modules</h2></div><button class="text-button" data-english-mixed>Start mixed practice →</button></div>
+      <div class="english-module-list">${modules}</div>
+    </section>
+    <section class="english-dashboard-bottom">
+      <div class="english-panel"><div class="section-heading"><div><p class="eyebrow">TIMED PRACTICE</p><h2>English mock test</h2></div></div><p class="muted">A mixed, timed test drawing from vocabulary, grammar, reading, and usage.</p><label class="field-label" for="english-mock-duration">Time limit</label><select id="english-mock-duration" class="select-control"><option value="20">20 minutes</option><option value="30" selected>30 minutes</option><option value="45">45 minutes</option></select><button class="button button-primary" id="english-mock-start">Start mixed mock →</button></div>
+      <div class="english-panel"><div class="section-heading"><div><p class="eyebrow">RECENT RESULTS</p><h2>Test history</h2></div></div>${englishTests.length ? englishTests.map((test) => `<div class="history-row"><div><strong>${test.score}/${test.total}</strong><small>${escapeHtml(test.title)} · ${new Date(test.date).toLocaleDateString()}</small></div><span class="history-percent">${Math.round(test.score / test.total * 100)}%</span></div>`).join("") : '<p class="muted history-empty">Completed English tests will appear here.</p>'}</div>
+    </section>
+    <section class="english-panel english-weak-panel"><div class="section-heading"><div><p class="eyebrow">FOCUS YOUR REVISION</p><h2>Weak topics</h2></div><button class="text-button" data-english-revision="incorrect">Review missed words →</button></div>${weakTopics.length ? `<div class="english-weak-list">${weakTopics.map((topic) => `<button data-english-topic-practice="${topic.moduleId}" data-english-topic="${topic.topicId}"><span><strong>${escapeHtml(topic.topicTitle)}</strong><small>${escapeHtml(topic.moduleTitle)} · ${topic.correct}/${topic.total} correct</small></span><b>${Math.round(topic.correct / topic.total * 100)}%</b></button>`).join("")}</div>` : '<p class="muted">Topics with lower accuracy will appear here after you practise.</p>'}</section>`;
+  root.querySelector("#english-continue").addEventListener("click", () => {
+    if (last?.screen === "vocabulary") renderEnglishVocabulary(last.wordIndex || 0);
+    else if (last?.screen === "story") renderEnglishStory(last.chapterIndex || 0);
+    else if (last?.moduleId) renderEnglishModule(last.moduleId);
+    else renderEnglishVocabulary(0);
+  });
+  root.querySelectorAll("[data-english-module]").forEach((button) =>
+    button.addEventListener("click", () => renderEnglishModule(button.dataset.englishModule)));
+  root.querySelector("[data-english-vocabulary]").addEventListener("click", () => renderEnglishVocabulary(0));
+  root.querySelector("[data-english-story]").addEventListener("click", () => renderEnglishStory(0));
+  root.querySelector("[data-english-comprehension]").addEventListener("click", () => startEnglishTopicPractice("vocabulary", "vocabulary-comprehension"));
+  root.querySelectorAll("[data-english-revision]").forEach((button) => button.addEventListener("click", () =>
+    renderEnglishRevision(button.dataset.englishRevision === "incorrect" ? "incorrect" : "random")));
+  root.querySelector("[data-english-mixed]").addEventListener("click", startEnglishMixedPractice);
+  root.querySelector("#english-mock-start").addEventListener("click", () =>
+    startTest("english", null, Number(root.querySelector("#english-mock-duration").value)));
+  root.querySelectorAll("[data-english-topic-practice]").forEach((button) =>
+    button.addEventListener("click", () => startEnglishTopicPractice(button.dataset.englishTopicPractice, button.dataset.englishTopic)));
+}
+
+function renderEnglishModule(moduleId) {
+  const module = englishModule(moduleId);
+  if (!module) return renderEnglish();
+  englishScreen = "module";
+  englishModuleId = module.id;
+  updateNav("english");
+  state.english.lastLearning = { screen: "module", moduleId: module.id };
+  persist();
+  const topics = module.topics.map((topic, index) => {
+    const progressId = englishTopicProgressId(module.id, topic.id);
+    const complete = state.english.completedTopics.includes(progressId);
+    const category = `English: ${module.title} / ${topic.title}`;
+    const count = englishMcqs().filter((question) => question.category === category).length;
+    return `<article class="english-topic-card ${complete ? "is-complete" : ""}">
+      <div class="english-topic-top"><span class="english-topic-number">${String(index + 1).padStart(2, "0")}</span><button class="english-topic-complete ${complete ? "is-complete" : ""}" data-english-complete="${escapeHtml(progressId)}">${complete ? "✓ Completed" : "Mark complete"}</button></div>
+      <h3>${escapeHtml(topic.title)}</h3><p>${escapeHtml(topic.lesson)}</p>
+      <div class="english-topic-actions"><span>${count} questions</span><button class="button button-secondary" data-english-topic-practice="${module.id}" data-english-topic="${topic.id}">Topic practice →</button></div>
+    </article>`;
+  }).join("");
+  const moduleQuestions = englishModuleQuestions(module.id).length;
+  const passage = module.passage ? `<section class="english-passage"><p class="eyebrow">${escapeHtml(module.passage.source)}</p><h2>${escapeHtml(module.passage.title)}</h2>${module.passage.paragraphs.map((paragraph) => `<p>${escapeHtml(paragraph)}</p>`).join("")}</section>` : "";
+  const isVocabulary = module.id === "vocabulary";
+  const completedTopicCount = module.topics.filter((topic) =>
+    state.english.completedTopics.includes(englishTopicProgressId(module.id, topic.id))).length;
+  root.innerHTML = `<div class="page-heading english-heading"><div><button class="back-link" data-english-home>← English Aptitude</button><p class="eyebrow">${escapeHtml(module.title.toUpperCase())} · NED 2027</p><h1>${escapeHtml(module.title)}</h1><p class="muted">${escapeHtml(module.description)}</p></div></div>
+    ${isVocabulary ? `<section class="english-vocab-tools"><button data-english-vocabulary><strong>Open the 120-word lesson</strong><small>Learn the exact PDF collection, one word at a time →</small></button><button data-english-story><strong>Read the seven-chapter story</strong><small>See vocabulary used naturally in context →</small></button><button data-english-revision><strong>Start vocabulary revision</strong><small>Recall meanings, practise pairs, and review misses →</small></button></section>` : ""}
+    ${passage}
+    <section class="english-module-summary"><div><span>TOPICS</span><strong>${module.topics.length}</strong></div><div><span>QUESTIONS</span><strong>${moduleQuestions}</strong></div><div><span>COMPLETED</span><strong>${module.topics.length ? Math.round(completedTopicCount / module.topics.length * 100) : 0}%</strong></div><button class="button button-primary" data-english-module-test="${module.id}">Take ${escapeHtml(module.title)} test · up to 20 Q</button></section>
+    <div class="english-topic-grid">${topics}</div>`;
+  root.querySelector("[data-english-home]").addEventListener("click", renderEnglish);
+  root.querySelectorAll("[data-english-complete]").forEach((button) => button.addEventListener("click", () => {
+    const id = button.dataset.englishComplete;
+    const completed = state.english.completedTopics.includes(id);
+    state.english.completedTopics = completed
+      ? state.english.completedTopics.filter((topicId) => topicId !== id)
+      : [...state.english.completedTopics, id];
+    persist();
+    renderEnglishModule(module.id);
+  }));
+  root.querySelectorAll("[data-english-topic-practice]").forEach((button) => button.addEventListener("click", () =>
+    startEnglishTopicPractice(button.dataset.englishTopicPractice, button.dataset.englishTopic)));
+  root.querySelector("[data-english-module-test]").addEventListener("click", () =>
+    startTest("english", module.id, 20));
+  root.querySelector("[data-english-vocabulary]")?.addEventListener("click", () => renderEnglishVocabulary(0));
+  root.querySelector("[data-english-story]")?.addEventListener("click", () => renderEnglishStory(0));
+  root.querySelectorAll("[data-english-revision]").forEach((button) => button.addEventListener("click", () => renderEnglishRevision("random")));
+}
+
+function renderEnglishVocabulary(wordIndex) {
+  const words = data.english.words;
+  englishScreen = "vocabulary";
+  englishWordIndex = Math.max(0, Math.min(Number(wordIndex) || 0, words.length - 1));
+  const word = words[englishWordIndex];
+  const sections = [
+    { title: "High-priority · 1–25", start: 0, end: 25 },
+    { title: "Synonyms & antonyms · 26–50", start: 25, end: 50 },
+    { title: "Advanced · 51–75", start: 50, end: 75 },
+    { title: "Frequently useful · 76–100", start: 75, end: 100 },
+    { title: "Additional · 101–120", start: 100, end: 120 }
+  ];
+  const wordLinks = sections.map((section) => `<div class="english-word-group"><strong>${section.title}</strong>${words.slice(section.start, section.end).map((item, index) => {
+    const actualIndex = section.start + index;
+    return `<button class="english-word-link ${actualIndex === englishWordIndex ? "selected" : ""} ${state.english.learnedWords.includes(item.id) ? "is-learned" : ""}" data-english-word-index="${actualIndex}"><span>${String(item.number).padStart(3, "0")}</span>${escapeHtml(item.word)}${state.english.learnedWords.includes(item.id) ? "<b>✓</b>" : ""}</button>`;
+  }).join("")}</div>`).join("");
+  const wordCards = words.map((item, index) => {
+    const learned = state.english.learnedWords.includes(item.id);
+    return `<article class="english-word-lesson" id="english-word-${item.id}" data-word-card="${item.id}">
+      <div class="english-word-meta"><span>WORD ${String(item.number).padStart(3, "0")} / 120</span><span>${learned ? "LEARNED" : "READY TO LEARN"}</span></div>
+      <h1>${escapeHtml(item.word)}</h1>
+      <section><span class="eyebrow">SIMPLE MEANING</span><p class="english-word-meaning">${escapeHtml(item.meaning)}</p></section>
+      <section><span class="eyebrow">MAKE THE CONNECTION</span><p>${escapeHtml(item.explanation)}</p></section>
+      <div class="english-word-pair"><section><span class="eyebrow">SYNONYM</span><strong>${escapeHtml(item.synonym)}</strong></section><section><span class="eyebrow">ANTONYM</span><strong>${escapeHtml(item.antonym)}</strong></section></div>
+      <section class="english-word-example"><span class="eyebrow">EXAMPLE · ${escapeHtml(item.exampleSource.toUpperCase())}</span><p>${escapeHtml(item.example)}</p></section>
+      <div class="english-word-controls"><button class="button ${learned ? "button-complete" : "button-primary"}" data-toggle-word-learned="${item.id}">${learned ? "✓ Learned · mark for review" : "Mark word learned"}</button></div>
+    </article>`;
+  }).join("");
+  root.innerHTML = `<div class="english-reader-actions"><button class="back-link" data-english-module-back>← Vocabulary module</button><div class="english-reader-links"><button class="text-button" data-english-story>Read story →</button><button class="text-button" data-english-revision>Revise words →</button></div></div>
+    <div class="english-reader-layout"><aside class="english-word-sidebar"><div class="english-word-sidebar-head"><strong>Vocabulary Mastery</strong><small>${new Set(state.english.learnedWords).size} / 120 learned</small></div>${wordLinks}</aside>
+      <div class="english-word-scroll"><div class="english-word-scroll-head"><span>SCROLL THROUGH ALL 120 WORDS</span><button class="text-button" data-english-comprehension>Try comprehension questions →</button></div>${wordCards}</div>
+    </div>`;
+  state.english.lastLearning = { screen: "vocabulary", wordIndex: englishWordIndex };
+  persist();
+  root.querySelector("[data-english-module-back]").addEventListener("click", () => renderEnglishModule("vocabulary"));
+  root.querySelectorAll("[data-english-word-index]").forEach((button) => button.addEventListener("click", () => {
+    const index = Number(button.dataset.englishWordIndex);
+    const item = words[index];
+    englishWordIndex = index;
+    root.querySelectorAll(".english-word-link").forEach((link) => link.classList.toggle("selected", link === button));
+    document.getElementById(`english-word-${item.id}`)?.scrollIntoView({ behavior: "smooth", block: "start" });
+  }));
+  root.querySelector("[data-english-story]").addEventListener("click", () => renderEnglishStory(0));
+  root.querySelector("[data-english-revision]").addEventListener("click", () => renderEnglishRevision("random"));
+  root.querySelector("[data-english-comprehension]").addEventListener("click", () =>
+    startEnglishTopicPractice("vocabulary", "vocabulary-comprehension"));
+  root.querySelectorAll("[data-toggle-word-learned]").forEach((button) => button.addEventListener("click", () => {
+    const id = button.dataset.toggleWordLearned;
+    const learned = state.english.learnedWords.includes(id);
+    state.english.learnedWords = learned
+      ? state.english.learnedWords.filter((wordId) => wordId !== id)
+      : [...state.english.learnedWords, id];
+    persist();
+    renderEnglishVocabulary(words.findIndex((item) => item.id === id));
+  }));
+}
+
+function highlightEnglishWords(text) {
+  const words = [...data.english.words].sort((left, right) => right.word.length - left.word.length);
+  const byLowerWord = new Map();
+  for (const word of words) {
+    if (!byLowerWord.has(word.word.toLowerCase())) byLowerWord.set(word.word.toLowerCase(), word);
+  }
+  const escapedWords = words.map((word) => word.word.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"));
+  const expression = new RegExp(`\\b(${escapedWords.join("|")})\\b`, "gi");
+  let html = "";
+  let previous = 0;
+  for (const match of text.matchAll(expression)) {
+    const word = byLowerWord.get(match[0].toLowerCase());
+    html += `${escapeHtml(text.slice(previous, match.index))}<button type="button" class="story-word" data-story-word="${word.id}" title="${escapeHtml(word.meaning)}">${escapeHtml(match[0])}</button>`;
+    previous = match.index + match[0].length;
+  }
+  return html + escapeHtml(text.slice(previous));
+}
+
+function renderEnglishStory(chapterIndex) {
+  englishScreen = "story";
+  englishStoryChapter = Math.max(0, Math.min(Number(chapterIndex) || 0, data.english.story.chapters.length - 1));
+  const chapter = data.english.story.chapters[englishStoryChapter];
+  const completed = state.english.storyChapters.includes(chapter.number);
+  state.english.lastLearning = { screen: "story", chapterIndex: englishStoryChapter };
+  persist();
+  root.innerHTML = `<div class="english-reader-actions"><button class="back-link" data-english-module-back>← Vocabulary module</button><div class="english-reader-links"><button class="text-button" data-english-vocabulary>Review words →</button><button class="text-button" data-english-revision>Revise →</button></div></div>
+    <article class="english-story-reader">
+      <header class="english-story-header"><p class="eyebrow">THE JOURNEY OF A DETERMINED STUDENT · CHAPTER ${chapter.number} OF 7</p><h1>${escapeHtml(data.english.story.title)}</h1><h2>${escapeHtml(chapter.title)}</h2><p>${escapeHtml(data.english.story.instructions)}</p></header>
+      <div class="english-story-prose">${chapter.paragraphs.map((paragraph) => `<p>${highlightEnglishWords(paragraph)}</p>`).join("")}</div>
+      <footer class="english-story-footer"><button class="button ${completed ? "button-complete" : "button-secondary"}" id="mark-story-read">${completed ? "✓ Chapter read" : "Mark chapter read"}</button><div><button class="button button-secondary" id="story-previous" ${englishStoryChapter === 0 ? "disabled" : ""}>← Previous</button><button class="button button-primary" id="story-next" ${englishStoryChapter === 6 ? "disabled" : ""}>${englishStoryChapter === 6 ? "Last chapter" : "Next chapter →"}</button></div></footer>
+      <p class="english-story-source">Original seven-chapter story from ${escapeHtml(data.english.source)}.</p>
+    </article>`;
+  root.querySelector("[data-english-module-back]").addEventListener("click", () => renderEnglishModule("vocabulary"));
+  root.querySelector("[data-english-vocabulary]").addEventListener("click", () => renderEnglishVocabulary(0));
+  root.querySelector("[data-english-revision]").addEventListener("click", () => renderEnglishRevision("random"));
+  root.querySelectorAll("[data-story-word]").forEach((button) => button.addEventListener("click", () => {
+    const word = data.english.wordById.get(button.dataset.storyWord);
+    const open = button.classList.toggle("meaning-open");
+    button.setAttribute("aria-expanded", String(open));
+    button.title = `${word.word}: ${word.meaning}`;
+  }));
+  root.querySelector("#mark-story-read").addEventListener("click", () => {
+    state.english.storyChapters = completed
+      ? state.english.storyChapters.filter((number) => number !== chapter.number)
+      : [...state.english.storyChapters, chapter.number];
+    persist();
+    renderEnglishStory(englishStoryChapter);
+  });
+  root.querySelector("#story-previous").addEventListener("click", () => renderEnglishStory(englishStoryChapter - 1));
+  root.querySelector("#story-next").addEventListener("click", () => renderEnglishStory(englishStoryChapter + 1));
+}
+
+function renderEnglishRevision(mode = "random", wordId = null, revealed = false) {
+  englishScreen = "revision";
+  const words = data.english.words;
+  const incorrectIds = new Set(state.english.wordAttempts.filter((attempt) => !attempt.correct).map((attempt) => attempt.wordId));
+  const questionById = new Map(englishMcqs().map((question) => [question.id, question]));
+  const wrongQuestions = incorrectQuestionIds("english").map((id) => questionById.get(id)).filter(Boolean);
+  const questionWordIds = new Set(wrongQuestions.map((question) => question.wordId).filter(Boolean));
+  const candidates = mode === "learned"
+    ? words.filter((word) => state.english.learnedWords.includes(word.id))
+    : mode === "incorrect"
+      ? words.filter((word) => incorrectIds.has(word.id) || questionWordIds.has(word.id))
+      : words;
+  if (!candidates.length && mode === "learned") {
+    root.innerHTML = `<div class="page-heading"><div><p class="eyebrow">VOCABULARY REVISION</p><h1>Review learned words</h1><p class="muted">Mark words learned in the vocabulary lessons to build a focused review set.</p></div></div><button class="button button-primary" data-english-vocabulary>Go to vocabulary lessons →</button>`;
+    root.querySelector("[data-english-vocabulary]").addEventListener("click", () => renderEnglishVocabulary(0));
+    return;
+  }
+  const word = candidates.find((item) => item.id === wordId) || candidates[Math.floor(Math.random() * candidates.length)];
+  revisionCard = { mode, wordId: word?.id || null, revealed };
+  const lastAttempt = word ? [...state.english.wordAttempts].reverse().find((attempt) => attempt.wordId === word.id) : null;
+  const missedWords = words.filter((item) => incorrectIds.has(item.id) || questionWordIds.has(item.id));
+  root.innerHTML = `<div class="page-heading english-heading"><div><button class="back-link" data-english-home>← English Aptitude</button><p class="eyebrow">VOCABULARY REVISION</p><h1>Recall, then check</h1><p class="muted">Use retrieval practice first. Reveal the answer only after you have tried to remember it.</p></div></div>
+    <div class="english-revision-layout">
+      <aside class="english-revision-sidebar"><p class="eyebrow">REVISION MODE</p>
+        <button data-revision-mode="random" class="${mode === "random" ? "selected" : ""}">Random words <span>${words.length}</span></button>
+        <button data-revision-mode="learned" class="${mode === "learned" ? "selected" : ""}">Previously learned <span>${state.english.learnedWords.length}</span></button>
+        <button data-revision-mode="incorrect" class="${mode === "incorrect" ? "selected" : ""}">Frequently missed <span>${missedWords.length}</span></button>
+        <button data-revision-mode="synonyms">Synonym practice <span>→</span></button>
+        <button data-revision-mode="antonyms">Antonym practice <span>→</span></button>
+        <button data-revision-mode="sentences">Sentence completion <span>→</span></button>
+      </aside>
+      ${word ? `<article class="english-recall-card"><div class="english-word-meta"><span>${mode === "incorrect" ? "REVIEW A MISSED WORD" : mode === "learned" ? "LEARNED WORD REVIEW" : "RANDOM RECALL"} · ${String(word.number).padStart(3, "0")} / 120</span><span>${lastAttempt ? `Last recall: ${lastAttempt.correct ? "got it" : "needs practice"}` : "New recall"}</span></div>
+        <h2>${escapeHtml(word.word)}</h2><p class="english-recall-prompt">Say the meaning aloud, then try to recall its synonym and antonym.</p>
+        ${revealed ? `<div class="english-recall-answer"><p><span class="eyebrow">MEANING</span>${escapeHtml(word.meaning)}</p><div><p><span class="eyebrow">SYNONYM</span><strong>${escapeHtml(word.synonym)}</strong></p><p><span class="eyebrow">ANTONYM</span><strong>${escapeHtml(word.antonym)}</strong></p></div><p class="english-recall-example">${escapeHtml(word.example)}</p></div>` : '<div class="english-recall-hidden">Meaning and word links are hidden. Give yourself a moment to recall them.</div>'}
+        <div class="english-recall-actions">${revealed ? `<button class="button button-secondary" data-recall-grade="false">Need more practice</button><button class="button button-primary" data-recall-grade="true">Got it · next word</button>` : '<button class="button button-primary" id="reveal-word">Reveal meaning</button>'}<button class="text-button" id="random-word">Choose another random word ↻</button></div>
+      </article>` : `<article class="english-recall-card"><h2>No missed vocabulary words yet</h2><p>Missed vocabulary recall cards will appear here. You can also review incorrect English questions.</p><button class="button button-primary" id="review-english-questions" ${wrongQuestions.length ? "" : "disabled"}>Review ${wrongQuestions.length} missed questions →</button></article>`}
+    </div>
+    <section class="english-revision-schedule"><div class="section-heading"><div><p class="eyebrow">FROM YOUR PDF</p><h2>Seven-day revision plan</h2></div><span>${data.english.revisionPlan.length} days</span></div><div class="english-schedule-grid">${data.english.revisionPlan.map((day) => `<article><span>DAY ${day.day}</span><strong>${escapeHtml(day.range)}</strong><small>${escapeHtml(day.task)}</small></article>`).join("")}</div></section>`;
+  root.querySelector("[data-english-home]").addEventListener("click", renderEnglish);
+  root.querySelectorAll("[data-revision-mode]").forEach((button) => button.addEventListener("click", () => {
+    const nextMode = button.dataset.revisionMode;
+    if (nextMode === "synonyms") return startEnglishTopicPractice("vocabulary", "synonyms");
+    if (nextMode === "antonyms") return startEnglishTopicPractice("vocabulary", "antonyms");
+    if (nextMode === "sentences") return startEnglishTopicPractice("vocabulary", "sentence-completion");
+    renderEnglishRevision(nextMode);
+  }));
+  root.querySelector("[data-english-vocabulary]")?.addEventListener("click", () => renderEnglishVocabulary(0));
+  root.querySelector("#review-english-questions")?.addEventListener("click", () => startPractice("incorrect", null, "english"));
+  root.querySelector("#reveal-word")?.addEventListener("click", () => renderEnglishRevision(mode, word.id, true));
+  root.querySelector("#random-word")?.addEventListener("click", () => renderEnglishRevision(mode));
+  root.querySelectorAll("[data-recall-grade]").forEach((button) => button.addEventListener("click", () => {
+    const correct = button.dataset.recallGrade === "true";
+    state.english.wordAttempts.push({ wordId: word.id, correct, mode, date: Date.now() });
+    if (correct && !state.english.learnedWords.includes(word.id)) state.english.learnedWords.push(word.id);
+    persist();
+    renderEnglishRevision(mode);
+  }));
+}
+
+function startEnglishTopicPractice(moduleId, topicId) {
+  const module = englishModule(moduleId);
+  const topic = module?.topics.find((item) => item.id === topicId);
+  if (!module || !topic) {
+    showNotice("That English practice topic could not be found.", true);
+    return;
+  }
+  startPractice("all", null, "english", `English: ${module.title} / ${topic.title}`);
+}
+
+function startEnglishMixedPractice() {
+  const questions = balancedEnglishQuestionSet(null, 25);
+  if (!questions.length) {
+    showNotice("English questions are not available yet.", true);
+    return;
+  }
+  practice = { mode: "all", pool: "english", category: null, questions, index: 0, selected: null, checked: false, results: {} };
+  renderPractice();
+}
+
+function shuffledItems(items) {
+  const result = [...items];
+  for (let index = result.length - 1; index > 0; index -= 1) {
+    const swapIndex = Math.floor(Math.random() * (index + 1));
+    [result[index], result[swapIndex]] = [result[swapIndex], result[index]];
+  }
+  return result;
+}
+
+function balancedEnglishQuestionSet(moduleId, limit) {
+  const modules = moduleId ? [englishModule(moduleId)].filter(Boolean) : data.english.modules;
+  const moduleGroups = modules.map((module) => {
+    const topicGroups = module.topics.map((topic) =>
+      shuffledItems(englishMcqs().filter((question) =>
+        question.moduleId === module.id && question.topicId === topic.id)));
+    const moduleQuestions = [];
+    while (topicGroups.some((group) => group.length)) {
+      for (const group of topicGroups) {
+        if (group.length) moduleQuestions.push(group.pop());
+      }
+    }
+    return moduleQuestions;
+  });
+  const selected = [];
+  while (selected.length < limit) {
+    let foundQuestion = false;
+    for (const group of moduleGroups) {
+      if (!group.length) continue;
+      selected.push(group.pop());
+      foundQuestion = true;
+      if (selected.length === limit) break;
+    }
+    if (!foundQuestion) break;
+  }
+  return selected;
+}
+
 function physicsTopicId(chapter, index) {
   if (chapter.lesson) {
     const topicKey = chapter.topics[index].title.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
@@ -523,6 +939,10 @@ function renderTests() {
   updateNav("tests");
   const questions = keyedMcqs();
   const mixedQuestions = data.aptitudeMcqs.filter((question) => question.category === "Mixed Test");
+  const englishTestCards = data.english.modules.map((module, index) => {
+    const count = englishModuleQuestions(module.id).length;
+    return `<article class="english-test-card"><span>ENGLISH · ${String(index + 1).padStart(2, "0")}</span><h3>${escapeHtml(module.title)}</h3><p>${count} keyed questions · up to 20 per test</p><button class="button button-secondary" data-english-module-test="${module.id}">Start module test →</button></article>`;
+  }).join("");
   const recentTests = [...state.tests].slice(-4).reverse();
   root.innerHTML = `<div class="page-heading"><div><p class="eyebrow">PRACTICE</p><h1>Practice tests</h1><p class="muted">Choose a timed chapter MCQ test or the supplied Class 12 mixed entry test.</p></div></div>
     <div class="test-dashboard-grid">
@@ -536,6 +956,7 @@ function renderTests() {
       </section>
       <section class="history-card"><p class="eyebrow">RECENT ATTEMPTS</p><h2>Test history</h2>${recentTests.length ? recentTests.map((test) => `<div class="history-row"><div><strong>${test.score}/${test.total}</strong><small>${escapeHtml(test.title || "Practice test")} · ${new Date(test.date).toLocaleDateString()}</small></div><span class="history-percent">${Math.round(test.score / test.total * 100)}%</span></div>`).join("") : `<p class="muted history-empty">Your completed tests will appear here.</p>`}</section>
     </div>
+    <section class="english-test-section"><div class="section-heading"><div><p class="eyebrow">NED ENGLISH APTITUDE</p><h2>English module tests</h2><p class="muted">Each module test draws from its actual topic question bank. The mixed mock draws across all six modules.</p></div><button class="button button-primary" id="english-mixed-test">Start English mixed mock · 30 min</button></div><div class="english-test-grid">${englishTestCards}</div></section>
     <section class="practice-section"><div class="section-heading"><div><p class="eyebrow">UNTIMED MODE</p><h2>Review individual questions</h2></div></div><div class="mode-grid">
       <button class="mode-card" data-start-practice="all"><span>01</span><strong>Practice</strong><small>Check each answer immediately.</small><b>${questions.length} questions →</b></button>
       <button class="mode-card" data-start-practice="incorrect"><span>02</span><strong>Incorrect</strong><small>Retry questions answered incorrectly.</small><b>${incorrectQuestionIds().length} to review →</b></button>
@@ -547,6 +968,9 @@ function renderTests() {
     const durationId = pool === "aptitude" ? "#mixed-test-duration" : "#chapter-test-duration";
     startTest(pool, button.dataset.testCategory || null, Number(document.querySelector(durationId).value));
   }));
+  root.querySelectorAll("[data-english-module-test]").forEach((button) =>
+    button.addEventListener("click", () => startTest("english", button.dataset.englishModuleTest, 20)));
+  root.querySelector("#english-mixed-test").addEventListener("click", () => startTest("english", null, 30));
   document.querySelectorAll("[data-start-practice]").forEach((button) => button.addEventListener("click", () => startPractice(button.dataset.startPractice)));
 }
 
@@ -570,7 +994,7 @@ function unansweredQuestionCount(pool = "chapter") {
 
 function startPractice(mode, questionId = null, pool = "chapter", category = null) {
   const all = poolQuestions(pool).filter((question) => !category || (
-    pool === "aptitude" ? question.category === category
+    pool === "english" || pool === "aptitude" ? question.category === category
       : pool === "book" ? question.unitId === category
         : question.chapterId === category
   ));
@@ -593,7 +1017,8 @@ function startPractice(mode, questionId = null, pool = "chapter", category = nul
 function renderPractice() {
   if (!practice) return renderTests();
   const question = practice.questions[practice.index];
-  updateNav(practice.pool === "physics" ? "physics"
+  updateNav(practice.pool === "english" ? "english"
+    : practice.pool === "physics" ? "physics"
     : practice.pool === "physics-aptitude" || practice.pool === "aptitude" ? "aptitude"
       : practice.pool === "physics-book" || practice.pool === "mcqs" || practice.pool === "book" ? "mcqs"
         : "tests");
@@ -607,24 +1032,27 @@ function renderPractice() {
     if (practice.checked && question.answer && practice.selected === choice.label && choice.label !== question.answer) classes += " option-wrong";
     return `<button class="${classes}" data-option="${choice.label}" ${practice.checked ? "disabled" : ""}><span class="option-key">${choice.label}</span><span>${escapeHtml(choice.text)}</span>${practice.checked && choice.label === question.answer ? '<span class="option-check">✓</span>' : ""}</button>`;
   }).join("");
-  const backLabel = practice.pool === "physics" ? "Physics"
+  const backLabel = practice.pool === "english" ? "English Aptitude"
+    : practice.pool === "physics" ? "Physics"
     : practice.pool === "physics-aptitude" || practice.pool === "aptitude" ? "aptitude"
       : practice.pool === "physics-book" || practice.pool === "mcqs" || practice.pool === "book" ? "chapter MCQs" : "practice tests";
-  const practiceLabel = practice.pool === "physics" ? "CLASS 12 PHYSICS "
+  const practiceLabel = practice.pool === "english" ? "NED ENGLISH APTITUDE "
+    : practice.pool === "physics" ? "CLASS 12 PHYSICS "
     : practice.pool === "physics-aptitude" ? "PHYSICS APTITUDE "
       : practice.pool === "physics-book" ? "PHYSICS TEXTBOOK MCQ "
         : practice.pool === "aptitude" ? "CLASS 12 ENTRY-TEST "
           : practice.pool === "book" || practice.pool === "mcqs" ? "CHAPTER MCQ " : "";
   root.innerHTML = `<div class="practice-shell"><button class="back-link" id="practice-back">← Back to ${backLabel}</button><div class="practice-heading"><div><p class="eyebrow">${practiceLabel}${escapeHtml(practice.mode === "all" ? "PRACTICE MODE" : `${practice.mode.toUpperCase()} REVIEW`)}</p><h1>Question ${practice.index + 1}<span class="muted"> of ${practice.questions.length}</span></h1></div><div class="question-progress"><span class="question-progress-label">Progress</span>${Math.round((practice.index + 1) / practice.questions.length * 100)}%<div class="progress-track"><span style="width:${Math.round((practice.index + 1) / practice.questions.length * 100)}%"></span></div></div></div>
       <div class="practice-grid"><aside class="question-map">${practice.questions.map((item, index) => `<button class="question-map-item ${index === practice.index ? "current" : ""} ${getLatestAttempts().get(item.id)?.correct === true ? "was-correct" : getLatestAttempts().get(item.id)?.correct === false ? "was-wrong" : ""}" data-practice-index="${index}">${String(index + 1).padStart(2, "0")}</button>`).join("")}</aside>
-      <article class="mcq-card"><div class="mcq-meta"><span>${escapeHtml(question.category)}${question.type ? ` · ${escapeHtml(question.type)} · ${escapeHtml(question.difficulty)}` : ""}</span>${question.pool === "physics" ? "" : `<button class="bookmark-inline ${bookmarked ? "bookmarked" : ""}" data-toggle-bookmark="${question.id}">${bookmarked ? "◆ Saved" : "◇ Save question"}</button>`}</div><h2>${escapeHtml(question.question)}</h2><div class="option-list">${options}</div>
+      <article class="mcq-card"><div class="mcq-meta"><span>${escapeHtml(question.category)}${question.type ? ` · ${escapeHtml(question.type)} · ${escapeHtml(question.difficulty)}` : ""}</span>${question.pool === "physics" ? "" : `<button class="bookmark-inline ${bookmarked ? "bookmarked" : ""}" data-toggle-bookmark="${question.id}">${bookmarked ? "◆ Saved" : "◇ Save question"}</button>`}</div>${question.passage ? `<aside class="english-question-passage"><p class="eyebrow">${escapeHtml(question.passage.source)}</p><h3>${escapeHtml(question.passage.title)}</h3>${question.passage.paragraphs.map((paragraph) => `<p>${escapeHtml(paragraph)}</p>`).join("")}</aside>` : ""}<h2>${escapeHtml(question.question)}</h2><div class="option-list">${options}</div>
       ${question.sourceHref ? `<p class="textbook-question-source"><a href="${escapeHtml(question.sourceHref)}" target="_blank" rel="noreferrer">Open this page in the textbook ↗</a></p>` : ""}
       ${practice.checked ? `<div class="feedback-box ${question.answer ? (practice.selected === question.answer ? "feedback-correct" : "feedback-wrong") : ""}"><strong>${question.answer ? (practice.selected === question.answer ? "Correct" : "Not quite") : "Answer unavailable"}</strong><p>${question.answer ? (practice.selected === question.answer ? "That matches the answer key." : `Correct answer: ${escapeHtml(correctLabel)}.`) : "An answer is not available for this question yet."}</p>${question.explanation ? `<p>${escapeHtml(question.explanation)}</p>` : ""}</div>` : ""}
       <div class="mcq-footer">${latest ? `<span class="muted">Previous attempt: ${latest.correct ? "correct" : "incorrect"}</span>` : "<span></span>"}<div><button class="button button-secondary" id="practice-prev" ${practice.index === 0 ? "disabled" : ""}>← Previous</button>${!practice.checked ? `<button class="button button-secondary" id="practice-skip">${practice.index === practice.questions.length - 1 ? "Finish &amp; see results" : "Skip →"}</button><button class="button button-primary" id="check-answer" ${practice.selected ? "" : "disabled"}>${question.answer ? "Check answer" : "Check key availability"}</button>` : `<button class="button button-primary" id="practice-next">${practice.index === practice.questions.length - 1 ? "Finish review" : "Next question"} <span>→</span></button>`}</div></div></article></div></div>`;
   document.querySelector("#practice-back").addEventListener("click", () => {
     const pool = practice.pool;
     practice = null;
-    if (pool === "physics") renderPhysics();
+    if (pool === "english") renderEnglish();
+    else if (pool === "physics") renderPhysics();
     else if (pool === "physics-aptitude" || pool === "aptitude") renderAptitude();
     else if (pool === "physics-book" || pool === "mcqs" || pool === "book") renderMcqs();
     else renderTests();
@@ -653,7 +1081,21 @@ function renderPractice() {
     if (!practice.selected) return;
     if (question.answer) {
       const correct = practice.selected === question.answer;
-      state.attempts.push({ questionId: question.id, selected: practice.selected, correct, date: Date.now(), mode: "practice" });
+      state.attempts.push({
+        questionId: question.id,
+        selected: practice.selected,
+        correct,
+        date: Date.now(),
+        mode: "practice",
+        ...(question.pool === "english" ? {
+          moduleId: question.moduleId,
+          topicId: question.topicId,
+          wordId: question.wordId
+        } : {})
+      });
+      if (question.pool === "english" && question.wordId) {
+        state.english.wordAttempts.push({ wordId: question.wordId, correct, mode: "practice", date: Date.now() });
+      }
       practice.results[question.id] = { selected: practice.selected, correct };
       persist();
     }
@@ -675,7 +1117,8 @@ function renderPractice() {
 function leavePractice() {
   const pool = practice?.pool;
   practice = null;
-  if (pool === "physics") renderPhysics();
+  if (pool === "english") renderEnglish();
+  else if (pool === "physics") renderPhysics();
   else if (pool === "physics-aptitude" || pool === "aptitude") renderAptitude();
   else if (pool === "physics-book" || pool === "mcqs" || pool === "book") renderMcqs();
   else renderTests();
@@ -690,14 +1133,15 @@ function renderPracticeSummary() {
   const percent = rows.length ? Math.round(correct / rows.length * 100) : 0;
   const isPhysicsPool = ["physics", "physics-book", "physics-aptitude"].includes(session.pool);
   const retryable = !isPhysicsPool && wrong + skipped > 0;
-  updateNav(session.pool === "physics" ? "physics"
+  updateNav(session.pool === "english" ? "english"
+    : session.pool === "physics" ? "physics"
     : session.pool === "physics-aptitude" || session.pool === "aptitude" ? "aptitude"
       : session.pool === "tests" ? "tests" : "mcqs");
   root.innerHTML = `<div class="result-shell"><div class="result-badge">${percent}%</div><p class="eyebrow">Set complete</p>
     <h1>${correct === rows.length ? "Perfect score." : `You got ${correct} of ${rows.length} right.`}</h1>
     <p class="muted">${wrong ? `${wrong} answer${wrong === 1 ? " was" : "s were"} wrong — review them below.` : skipped ? `${skipped} question${skipped === 1 ? " was" : "s were"} skipped.` : "Every answer was correct."}</p>
     <div class="result-stats"><div><span>Correct</span><strong class="correct-text">${correct}</strong></div><div><span>Wrong</span><strong class="wrong-text">${wrong}</strong></div><div><span>Skipped</span><strong>${skipped}</strong></div></div>
-    <div class="result-actions">${retryable ? '<button class="button button-primary" id="retry-missed">Retry wrong &amp; skipped</button>' : ""}<button class="button button-secondary" id="summary-done">Back to ${session.pool === "physics" ? "Physics" : session.pool === "physics-aptitude" || session.pool === "aptitude" ? "aptitude" : "chapter MCQs"}</button></div>
+    <div class="result-actions">${retryable ? '<button class="button button-primary" id="retry-missed">Retry wrong &amp; skipped</button>' : ""}<button class="button button-secondary" id="summary-done">Back to ${session.pool === "english" ? "English Aptitude" : session.pool === "physics" ? "Physics" : session.pool === "physics-aptitude" || session.pool === "aptitude" ? "aptitude" : "chapter MCQs"}</button></div>
     <div class="result-review" id="summary-review">${rows.map(({ question, result }, index) => {
       const answer = question.choices.find((choice) => choice.label === question.answer)?.text || question.answer;
       const picked = result ? question.choices.find((choice) => choice.label === result.selected)?.text || result.selected : null;
@@ -713,7 +1157,12 @@ function renderPracticeSummary() {
 }
 
 function startTest(pool = "chapter", category = null, durationMinutes = 20) {
-  const questions = poolQuestions(pool).filter((question) => !category || question.category === category);
+  const available = poolQuestions(pool).filter((question) => !category || (
+    pool === "english" ? question.moduleId === category : question.category === category
+  ));
+  const questions = pool === "english"
+    ? balancedEnglishQuestionSet(category, category ? 20 : 40)
+    : available;
   if (!questions.length) {
     showNotice("There are no keyed questions in this test set.");
     return;
@@ -721,7 +1170,9 @@ function startTest(pool = "chapter", category = null, durationMinutes = 20) {
   activeTest = {
     pool,
     category,
-    title: pool === "aptitude" ? (category || "Class 12 entry-test questions") : "Computer Science chapter MCQs",
+    title: pool === "english"
+      ? category ? `${englishModule(category)?.title || "English"} module test` : "English Aptitude mixed mock"
+      : pool === "aptitude" ? (category || "Class 12 entry-test questions") : "Computer Science chapter MCQs",
     questions,
     answers: {},
     marked: [],
@@ -746,14 +1197,14 @@ function formatTime(milliseconds) {
 
 function renderTestQuestion() {
   if (!activeTest) return;
-  updateNav(activeTest.pool === "aptitude" ? "aptitude" : "tests");
+  updateNav(activeTest.pool === "english" ? "english" : activeTest.pool === "aptitude" ? "aptitude" : "tests");
   const question = activeTest.questions[activeTest.index];
   const selected = activeTest.answers[question.id];
   const percentage = Math.round(Object.keys(activeTest.answers).length / activeTest.questions.length * 100);
   root.innerHTML = `<div class="test-shell"><div class="test-topline"><button class="back-link" id="exit-test">← Exit test</button><div class="test-clock"><span class="status-dot"></span><span id="test-timer">${formatTime(activeTest.endsAt - Date.now())}</span></div></div>
-    <div class="practice-heading"><div><p class="eyebrow">${escapeHtml(activeTest.pool === "aptitude" ? `CLASS 12 · ${activeTest.title.toUpperCase()}` : "CHAPTER MCQS · TIMED TEST")}</p><h1>Question ${activeTest.index + 1}<span class="muted"> / ${activeTest.questions.length}</span></h1></div><div class="question-progress">${percentage}% answered<div class="progress-track"><span style="width:${percentage}%"></span></div></div></div>
+    <div class="practice-heading"><div><p class="eyebrow">${escapeHtml(activeTest.pool === "english" ? `NED ENGLISH · ${activeTest.title.toUpperCase()}` : activeTest.pool === "aptitude" ? `CLASS 12 · ${activeTest.title.toUpperCase()}` : "CHAPTER MCQS · TIMED TEST")}</p><h1>Question ${activeTest.index + 1}<span class="muted"> / ${activeTest.questions.length}</span></h1></div><div class="question-progress">${percentage}% answered<div class="progress-track"><span style="width:${percentage}%"></span></div></div></div>
     <div class="practice-grid"><aside class="question-map">${activeTest.questions.map((item, index) => `<button class="question-map-item ${index === activeTest.index ? "current" : ""} ${activeTest.answers[item.id] ? "was-correct" : ""} ${activeTest.marked.includes(item.id) ? "is-marked" : ""}" data-test-index="${index}">${String(index + 1).padStart(2, "0")}</button>`).join("")}</aside>
-    <article class="mcq-card"><div class="mcq-meta"><span>${escapeHtml(question.category)}</span><button class="bookmark-inline ${activeTest.marked.includes(question.id) ? "bookmarked" : ""}" id="mark-for-review">${activeTest.marked.includes(question.id) ? "◆ Marked for review" : "◇ Mark for review"}</button></div><h2>${escapeHtml(question.question)}</h2><div class="option-list">${question.choices.map((choice) => `<button class="answer-option ${selected === choice.label ? "selected" : ""}" data-test-option="${choice.label}"><span class="option-key">${choice.label}</span><span>${escapeHtml(choice.text)}</span></button>`).join("")}</div>
+    <article class="mcq-card"><div class="mcq-meta"><span>${escapeHtml(question.category)}</span><button class="bookmark-inline ${activeTest.marked.includes(question.id) ? "bookmarked" : ""}" id="mark-for-review">${activeTest.marked.includes(question.id) ? "◆ Marked for review" : "◇ Mark for review"}</button></div>${question.passage ? `<aside class="english-question-passage"><p class="eyebrow">${escapeHtml(question.passage.source)}</p><h3>${escapeHtml(question.passage.title)}</h3>${question.passage.paragraphs.map((paragraph) => `<p>${escapeHtml(paragraph)}</p>`).join("")}</aside>` : ""}<h2>${escapeHtml(question.question)}</h2><div class="option-list">${question.choices.map((choice) => `<button class="answer-option ${selected === choice.label ? "selected" : ""}" data-test-option="${choice.label}"><span class="option-key">${choice.label}</span><span>${escapeHtml(choice.text)}</span></button>`).join("")}</div>
     <div class="mcq-footer"><button class="button button-secondary" id="test-prev" ${activeTest.index === 0 ? "disabled" : ""}>← Previous</button><div><button class="button button-secondary" id="test-next" ${activeTest.index === activeTest.questions.length - 1 ? "disabled" : ""}>Next →</button><button class="button button-primary" id="submit-test">Submit test</button></div></div></article></div></div>`;
   document.querySelector("#exit-test").addEventListener("click", () => {
     if (window.confirm("Exit this test? Your current answers will not be saved.")) stopTest();
@@ -775,10 +1226,12 @@ function renderTestQuestion() {
 }
 
 function stopTest() {
+  const pool = activeTest?.pool;
   clearInterval(testTimer);
   testTimer = null;
   activeTest = null;
-  renderTests();
+  if (pool === "english") renderEnglish();
+  else renderTests();
 }
 
 function submitTest(autoSubmitted) {
@@ -797,6 +1250,7 @@ function submitTest(autoSubmitted) {
     date: Date.now(),
     title: activeTest.title,
     pool: activeTest.pool,
+    moduleId: activeTest.pool === "english" ? activeTest.category : null,
     questionIds: activeTest.questions.map((question) => question.id),
     answers: { ...activeTest.answers }
   };
@@ -806,28 +1260,44 @@ function submitTest(autoSubmitted) {
     selected: activeTest.answers[question.id],
     correct: activeTest.answers[question.id] === question.answer,
     date: Date.now(),
-    mode: "test"
+    mode: "test",
+    ...(question.pool === "english" ? {
+      moduleId: question.moduleId,
+      topicId: question.topicId,
+      wordId: question.wordId
+    } : {})
   })));
+  activeTest.questions.filter((question) => question.pool === "english" && question.wordId && activeTest.answers[question.id])
+    .forEach((question) => state.english.wordAttempts.push({
+      wordId: question.wordId,
+      correct: activeTest.answers[question.id] === question.answer,
+      mode: "test",
+      date: Date.now()
+    }));
   activeTest = null;
   persist();
   renderTestResult(record, autoSubmitted);
 }
 
 function renderTestResult(record, autoSubmitted) {
-  updateNav("tests");
+  updateNav(record.pool === "english" ? "english" : "tests");
   const accuracy = Math.round(record.score / record.total * 100);
   const questions = (record.questionIds || []).map(findMcq).filter(Boolean);
   root.innerHTML = `<div class="result-shell"><div class="result-badge">${accuracy}%</div><p class="eyebrow">${autoSubmitted ? "TIME EXPIRED" : "TEST SUBMITTED"}</p><h1>Test complete.</h1><p class="muted">${escapeHtml(record.title || "Test")}: your answers have been saved on this device.</p><div class="result-stats"><div><span>SCORE</span><strong>${record.score}<small> / ${record.total}</small></strong></div><div><span>ANSWERED</span><strong>${record.attempted}<small> / ${record.total}</small></strong></div><div><span>ACCURACY</span><strong>${accuracy}<small>%</small></strong></div></div><div class="result-actions"><button class="button button-primary" id="review-test">Review answers</button><button class="button button-secondary" id="back-tests">Back to tests</button></div><div class="result-review" id="result-review" hidden>${questions.map((question, index) => {
     const selected = record.answers[question.id];
     const answer = question.choices.find((choice) => choice.label === question.answer)?.text || question.answer;
-    return `<div class="result-review-row"><span>${String(index + 1).padStart(2, "0")}</span><div><strong>${escapeHtml(question.question)}</strong><small>${selected ? `Your answer: ${escapeHtml(selected)} · ` : "Not answered · "}Correct answer: ${escapeHtml(answer)}</small></div><b class="${selected === question.answer ? "correct-text" : "wrong-text"}">${selected === question.answer ? "Correct" : "Review"}</b></div>`;
+    return `<div class="result-review-row"><span>${String(index + 1).padStart(2, "0")}</span><div><strong>${escapeHtml(question.question)}</strong><small>${selected ? `Your answer: ${escapeHtml(selected)} · ` : "Not answered · "}Correct answer: ${escapeHtml(answer)}</small>${question.explanation ? `<small>${escapeHtml(question.explanation)}</small>` : ""}</div><b class="${selected === question.answer ? "correct-text" : "wrong-text"}">${selected === question.answer ? "Correct" : "Review"}</b></div>`;
   }).join("")}</div></div>`;
   document.querySelector("#review-test").addEventListener("click", () => {
     const review = document.querySelector("#result-review");
     review.hidden = !review.hidden;
     document.querySelector("#review-test").textContent = review.hidden ? "Review answers" : "Hide answers";
   });
-  document.querySelector("#back-tests").addEventListener("click", renderTests);
+  document.querySelector("#back-tests").addEventListener("click", () => {
+    if (record.pool === "english" && record.moduleId) renderEnglishModule(record.moduleId);
+    else if (record.pool === "english") renderEnglish();
+    else renderTests();
+  });
 }
 
 function toggleBookmark(event) {
@@ -858,8 +1328,12 @@ function renderBookmarks() {
   document.querySelectorAll("[data-bookmark-entry]").forEach((button) => button.addEventListener("click", () => renderChapter(button.dataset.bookmarkEntry, button.dataset.entry)));
   document.querySelectorAll("[data-bookmark-mcq]").forEach((button) => button.addEventListener("click", () => {
     const question = findMcq(button.dataset.bookmarkMcq);
-    const pool = question?.pool === "aptitude" ? "aptitude" : question?.pool === "book" ? "book" : "mcqs";
-    const category = pool === "mcqs" ? question?.chapterId : pool === "book" ? question?.unitId : null;
+    const pool = question?.pool === "english" ? "english"
+      : question?.pool === "aptitude" ? "aptitude"
+        : question?.pool === "book" ? "book" : "mcqs";
+    const category = pool === "english" ? question?.category
+      : pool === "mcqs" ? question?.chapterId
+        : pool === "book" ? question?.unitId : null;
     startPractice("bookmarked", button.dataset.bookmarkMcq, pool, category);
   }));
 }
@@ -952,6 +1426,7 @@ function navigate(view) {
   else if (view === "mcqs") renderMcqs();
   else if (view === "aptitude") renderAptitude();
   else if (view === "physics") renderPhysics();
+  else if (view === "english") renderEnglish();
   else if (view === "tests") renderTests();
   else if (view === "bookmarks") renderBookmarks();
   else if (view === "progress") renderProgress();
@@ -1010,10 +1485,13 @@ function renderSearchMatches(query) {
     searchResults.hidden = true;
     searchInput.value = "";
     const question = findMcq(button.dataset.resultMcq);
-    const pool = question?.pool === "physics" ? "physics"
-      : question?.pool === "aptitude" ? "aptitude"
-        : question?.pool === "book" ? "book" : "mcqs";
-    const category = pool === "physics" || pool === "mcqs" ? question?.chapterId : pool === "book" ? question?.unitId : null;
+    const pool = question?.pool === "english" ? "english"
+      : question?.pool === "physics" ? "physics"
+        : question?.pool === "aptitude" ? "aptitude"
+          : question?.pool === "book" ? "book" : "mcqs";
+    const category = pool === "english" ? question?.category
+      : pool === "physics" || pool === "mcqs" ? question?.chapterId
+        : pool === "book" ? question?.unitId : null;
     startPractice("all", button.dataset.resultMcq, pool, category);
   }));
   searchResults.querySelectorAll("[data-result-fact]").forEach((button) => button.addEventListener("click", () => {
