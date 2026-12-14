@@ -9,6 +9,8 @@ const SOURCES = {
   textbookMcqs: "./data/extracted/textbook-mcqs.json",
   physics: "./data/physics/class-12.json",
   physicsTeacherGuides: "./data/physics/teacher-guides.json",
+  englishVocabulary: "./data/english/vocabulary.json",
+  englishModules: "./data/english/modules.json",
   physicsLessons: Array.from({ length: 9 }, (_, index) => `./data/physics/lessons/unit-${index + 20}.md`),
   physicsUnit18Revision: "./data/physics/revision/unit-18-magnetic-fields.md",
   physicsUnit19Revision: "./data/physics/revision/unit-19-electromagnetic-induction.md"
@@ -864,8 +866,184 @@ function parsePhysicsLesson(markdown) {
   };
 }
 
+function englishChoiceList(correct, distractors, answerIndex) {
+  const options = distractors.slice(0, 3);
+  options.splice(answerIndex, 0, correct);
+  return {
+    choices: options.map((text, index) => ({ label: "ABCD"[index], text })),
+    answer: "ABCD"[answerIndex]
+  };
+}
+
+function distinctDistractors(items, field, correct, startIndex) {
+  const selected = [];
+  for (let offset = 0; offset < items.length && selected.length < 3; offset += 1) {
+    const value = items[(startIndex + offset) % items.length][field];
+    if (value !== correct && !selected.includes(value)) selected.push(value);
+  }
+  if (selected.length !== 3) throw new Error(`English question bank has too few distinct ${field} choices.`);
+  return selected;
+}
+
+function parseEnglishContent(vocabularyBank, moduleBank) {
+  const words = vocabularyBank?.words;
+  const modules = moduleBank?.modules;
+  if (!Array.isArray(words) || words.length !== 120 ||
+    words.some((word, index) => !word.id || word.number !== index + 1 || !word.word ||
+      !word.meaning || !word.explanation || !word.synonym || !word.antonym || !word.example)) {
+    throw new Error("English vocabulary must contain all 120 complete, ordered source words.");
+  }
+  if (!Array.isArray(vocabularyBank.story?.chapters) || vocabularyBank.story.chapters.length !== 7 ||
+    vocabularyBank.story.chapters.some((chapter, index) =>
+      chapter.number !== index + 1 || !chapter.title || !Array.isArray(chapter.paragraphs) || !chapter.paragraphs.length)) {
+    throw new Error("The English vocabulary source must include all seven story chapters.");
+  }
+  if (!Array.isArray(vocabularyBank.comprehension) || vocabularyBank.comprehension.length !== 15 ||
+    !Array.isArray(vocabularyBank.confusedPairs) || !vocabularyBank.confusedPairs.length) {
+    throw new Error("The English vocabulary source must include its comprehension quiz and confused-word pairs.");
+  }
+  const requiredModules = ["vocabulary", "grammar", "sentence-structure", "reading-comprehension", "verbal-ability", "english-usage"];
+  if (!Array.isArray(modules) || modules.length !== requiredModules.length ||
+    requiredModules.some((id) => !modules.some((module) => module.id === id))) {
+    throw new Error("English learning content must provide all six required modules.");
+  }
+  const questions = [];
+  const addQuestion = (question, module, topic, index) => {
+    if (!question.id || !question.question || !Array.isArray(question.choices) ||
+      question.choices.length !== 4 || question.choices.some((choice) => !String(choice).trim()) ||
+      !["A", "B", "C", "D"].includes(question.answer) || !question.explanation) {
+      throw new Error(`English question ${question.id || "without an ID"} must have four choices, a keyed answer, and an explanation.`);
+    }
+    questions.push({
+      ...question,
+      id: `english-${question.id}`,
+      pool: "english",
+      level: "NED English Aptitude",
+      moduleId: module.id,
+      moduleTitle: module.title,
+      topicId: topic.id,
+      topicTitle: topic.title,
+      category: `English: ${module.title} / ${topic.title}`,
+      choices: question.choices.map((choice, choiceIndex) => ({
+        label: "ABCD"[choiceIndex],
+        text: typeof choice === "string" ? choice : choice.text
+      }))
+    });
+  };
+  const moduleById = new Map(modules.map((module) => [module.id, module]));
+  const topicById = new Map();
+  for (const module of modules) {
+    if (!module.id || !module.title || !Array.isArray(module.topics) || !module.topics.length) {
+      throw new Error("Each English module must provide topics and learning material.");
+    }
+    for (const topic of module.topics) {
+      if (!topic.id || !topic.title || !topic.lesson) {
+        throw new Error(`English module ${module.title} has an incomplete topic.`);
+      }
+      topicById.set(`${module.id}:${topic.id}`, topic);
+    }
+    for (const question of module.questions || []) {
+      const topic = topicById.get(`${module.id}:${question.topicId}`);
+      if (!topic) throw new Error(`English question ${question.id} refers to an unknown topic.`);
+      const normalized = { ...question };
+      if (module.passage) normalized.passage = module.passage;
+      addQuestion(normalized, module, topic, questions.length);
+    }
+  }
+  const vocabularyModule = moduleById.get("vocabulary");
+  const vocabularyTopics = new Map(vocabularyModule.topics.map((topic) => [topic.id, topic]));
+  const meaningTopic = vocabularyTopics.get("word-meanings");
+  const synonymTopic = vocabularyTopics.get("synonyms");
+  const antonymTopic = vocabularyTopics.get("antonyms");
+  const contextTopic = vocabularyTopics.get("contextual-vocabulary");
+  const sentenceTopic = vocabularyTopics.get("sentence-completion");
+  const confusedTopic = vocabularyTopics.get("commonly-confused");
+  const comprehensionTopic = vocabularyTopics.get("vocabulary-comprehension");
+  if (!meaningTopic || !synonymTopic || !antonymTopic || !contextTopic || !sentenceTopic || !confusedTopic || !comprehensionTopic) {
+    throw new Error("Vocabulary module is missing a required practice topic.");
+  }
+  const wordById = new Map(words.map((word) => [word.id, word]));
+  const answerFor = (correct, distractors, index) => englishChoiceList(correct, distractors, index % 4);
+  for (const [index, word] of words.entries()) {
+    for (const [suffix, topic, field, prompt] of [
+      ["meaning", meaningTopic, "meaning", `What does “${word.word}” mean?`],
+      ["synonym", synonymTopic, "synonym", `Choose the closest synonym for “${word.word}”.`],
+      ["antonym", antonymTopic, "antonym", `Choose the antonym of “${word.word}”.`]
+    ]) {
+      const options = answerFor(word[field], distinctDistractors(words, field, word[field], index * 7 + suffix.length), index + suffix.length);
+      addQuestion({
+        id: `vocab-${suffix}-${word.id}`,
+        wordId: word.id,
+        question: prompt,
+        choices: options.choices.map((choice) => choice.text),
+        answer: options.answer,
+        explanation: `${word.word} means “${word.meaning}.” Its synonym is ${word.synonym}; its antonym is ${word.antonym}.`
+      }, vocabularyModule, topic, questions.length);
+    }
+    const sentence = word.example.replace(new RegExp(word.word.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "i"), "_____");
+    const sentenceOptions = answerFor(word.word, distinctDistractors(words, "word", word.word, index * 11 + 5), index + 2);
+    addQuestion({
+      id: `vocab-sentence-${word.id}`,
+      wordId: word.id,
+      question: `Complete the sentence: ${sentence}`,
+      choices: sentenceOptions.choices.map((choice) => choice.text),
+      answer: sentenceOptions.answer,
+      explanation: `${word.word} fits the sentence: it means “${word.meaning}.”`
+    }, vocabularyModule, sentenceTopic, questions.length);
+    if (word.exampleSource === "PDF story") {
+      const contextOptions = answerFor(word.meaning, distinctDistractors(words, "meaning", word.meaning, index * 13 + 9), index + 3);
+      addQuestion({
+        id: `vocab-context-${word.id}`,
+        wordId: word.id,
+        question: `In this story sentence, what does “${word.word}” mean? “${word.example}”`,
+        choices: contextOptions.choices.map((choice) => choice.text),
+        answer: contextOptions.answer,
+        explanation: `In this context, ${word.word} means “${word.meaning}.” Its use in the sentence supports that sense.`
+      }, vocabularyModule, contextTopic, questions.length);
+    }
+  }
+  for (const [index, item] of vocabularyBank.confusedPairs.flatMap((pair) =>
+    pair.words.map((word) => ({ pair, word }))).entries()) {
+    const { pair, word } = item;
+    const pairWord = pair.words.find((candidate) => candidate.word !== word.word);
+    const distractors = [pairWord.word];
+    for (let offset = 0; offset < vocabularyBank.confusedPairs.length && distractors.length < 3; offset += 1) {
+      const candidate = vocabularyBank.confusedPairs[(index + offset) % vocabularyBank.confusedPairs.length]
+        .words.find((itemWord) => itemWord.word !== word.word && !distractors.includes(itemWord.word));
+      if (candidate) distractors.push(candidate.word);
+    }
+    const sentence = word.example.replace(new RegExp(word.word.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "i"), "_____");
+    const options = answerFor(word.word, distractors, index);
+    addQuestion({
+      id: `confused-${pair.id}-${word.word.toLowerCase().replace(/[^a-z]+/g, "-")}`,
+      question: `Choose the word that completes the example: ${sentence}`,
+      choices: options.choices.map((choice) => choice.text),
+      answer: options.answer,
+      explanation: `${word.word} means “${word.meaning}.” Its commonly confused partner, ${pairWord.word}, means “${pairWord.meaning}.”`
+    }, vocabularyModule, confusedTopic, questions.length);
+  }
+  for (const item of vocabularyBank.comprehension) {
+    const targetWord = words.find((word) =>
+      item.question.toLowerCase().includes(word.word.toLowerCase()))?.id;
+    addQuestion({ ...item, wordId: targetWord }, vocabularyModule, comprehensionTopic, questions.length);
+  }
+  for (const question of moduleBank.vocabularyExtraQuestions || []) {
+    const topic = vocabularyTopics.get(question.topicId);
+    if (!topic) throw new Error(`Vocabulary question ${question.id} refers to an unknown topic.`);
+    addQuestion(question, vocabularyModule, topic, questions.length);
+  }
+  return {
+    ...vocabularyBank,
+    modules,
+    questions,
+    wordById,
+    moduleCount: modules.length,
+    topicCount: modules.reduce((count, module) => count + module.topics.length, 0)
+  };
+}
+
 export async function loadStudyContent() {
-  const [chapter1Markdown, chapter2Markdown, chapter3Markdown, chapter4Markdown, chapter5Markdown, chapter6Markdown, aptitudeMarkdown, textbookMcqBank, physicsBank, physicsUnit18Revision, physicsUnit19Revision, physicsTeacherGuides, ...physicsLessonMarkdown] = await Promise.all([
+  const [chapter1Markdown, chapter2Markdown, chapter3Markdown, chapter4Markdown, chapter5Markdown, chapter6Markdown, aptitudeMarkdown, textbookMcqBank, physicsBank, physicsUnit18Revision, physicsUnit19Revision, physicsTeacherGuides, englishVocabularyBank, englishModuleBank, ...physicsLessonMarkdown] = await Promise.all([
     fetchText(SOURCES.chapter1),
     fetchText(SOURCES.chapter2),
     fetchText(SOURCES.chapter3),
@@ -878,6 +1056,8 @@ export async function loadStudyContent() {
     fetchText(SOURCES.physicsUnit18Revision),
     fetchText(SOURCES.physicsUnit19Revision),
     fetchJson(SOURCES.physicsTeacherGuides),
+    fetchJson(SOURCES.englishVocabulary),
+    fetchJson(SOURCES.englishModules),
     ...SOURCES.physicsLessons.map(fetchText)
   ]);
   const unitResults = [chapter1Markdown, chapter2Markdown, chapter3Markdown].map(parseUnits);
@@ -901,6 +1081,7 @@ export async function loadStudyContent() {
     mcqFacts,
     textbookMcqs,
     aptitudeMcqs: parseAptitudeMcqs(aptitudeMarkdown),
+    english: parseEnglishContent(englishVocabularyBank, englishModuleBank),
     physics: parsePhysicsBank(physicsBank).map((chapter) => {
       const lessonIndex = chapter.unit - 20;
       const lesson = lessonIndex >= 0 && lessonIndex < physicsLessonMarkdown.length
