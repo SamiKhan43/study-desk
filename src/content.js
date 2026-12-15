@@ -11,6 +11,10 @@ const SOURCES = {
   physicsTeacherGuides: "./data/physics/teacher-guides.json",
   englishVocabulary: "./data/english/vocabulary.json",
   englishModules: "./data/english/modules.json",
+  englishCourses: [
+    "./data/english/course/vocabulary.json",
+    "./data/english/course/enrichment.json"
+  ],
   physicsLessons: Array.from({ length: 9 }, (_, index) => `./data/physics/lessons/unit-${index + 20}.md`),
   physicsUnit18Revision: "./data/physics/revision/unit-18-magnetic-fields.md",
   physicsUnit19Revision: "./data/physics/revision/unit-19-electromagnetic-induction.md"
@@ -885,9 +889,39 @@ function distinctDistractors(items, field, correct, startIndex) {
   return selected;
 }
 
-function parseEnglishContent(vocabularyBank, moduleBank) {
+function parseEnglishContent(vocabularyBank, moduleBank, courseModules = []) {
   const words = vocabularyBank?.words;
-  const modules = moduleBank?.modules;
+  const baseModules = moduleBank?.modules;
+  const courseById = new Map();
+  for (const course of courseModules) {
+    if (!course?.id || courseById.has(course.id)) {
+      throw new Error(`English course content has a missing or duplicate module ID: ${course?.id || "unknown"}.`);
+    }
+    courseById.set(course.id, course);
+  }
+  const modules = baseModules?.map((baseModule) => {
+    const course = courseById.get(baseModule.id);
+    if (course) courseById.delete(baseModule.id);
+    const courseTopics = course?.topics || [];
+    const topicMap = new Map(baseModule.topics.map((topic) => [topic.id, topic]));
+    for (const topic of courseTopics) {
+      if (!topic.id || !topic.title || !topic.lesson) {
+        throw new Error(`English course module ${baseModule.title} has an incomplete topic.`);
+      }
+      const existing = topicMap.get(topic.id);
+      topicMap.set(topic.id, existing ? { ...existing, ...topic } : topic);
+    }
+    const originalPassages = baseModule.passage ? [baseModule.passage] : [];
+    return {
+      ...baseModule,
+      topics: [...topicMap.values()],
+      passages: [...originalPassages, ...(course?.passages || [])],
+      questions: [...(baseModule.questions || []), ...(course?.questions || [])]
+    };
+  });
+  if (courseById.size) {
+    throw new Error(`English course content refers to unknown module ${courseById.keys().next().value}.`);
+  }
   if (!Array.isArray(words) || words.length !== 120 ||
     words.some((word, index) => !word.id || word.number !== index + 1 || !word.word ||
       !word.meaning || !word.explanation || !word.synonym || !word.antonym || !word.example)) {
@@ -908,15 +942,25 @@ function parseEnglishContent(vocabularyBank, moduleBank) {
     throw new Error("English learning content must provide all six required modules.");
   }
   const questions = [];
+  const questionIds = new Set();
+  const questionStems = new Set();
   const addQuestion = (question, module, topic, index) => {
     if (!question.id || !question.question || !Array.isArray(question.choices) ||
       question.choices.length !== 4 || question.choices.some((choice) => !String(choice).trim()) ||
       !["A", "B", "C", "D"].includes(question.answer) || !question.explanation) {
       throw new Error(`English question ${question.id || "without an ID"} must have four choices, a keyed answer, and an explanation.`);
     }
+    const id = `english-${question.id}`;
+    const stem = question.question.toLowerCase().replace(/\s+/g, " ").trim();
+    const choices = question.choices.map((choice) => String(typeof choice === "string" ? choice : choice.text).trim().toLowerCase());
+    if (questionIds.has(id) || questionStems.has(stem) || new Set(choices).size !== 4) {
+      throw new Error(`English question ${question.id} has a duplicate ID/stem or repeated answer choices.`);
+    }
+    questionIds.add(id);
+    questionStems.add(stem);
     questions.push({
       ...question,
-      id: `english-${question.id}`,
+      id,
       pool: "english",
       level: "NED English Aptitude",
       moduleId: module.id,
@@ -940,13 +984,20 @@ function parseEnglishContent(vocabularyBank, moduleBank) {
       if (!topic.id || !topic.title || !topic.lesson) {
         throw new Error(`English module ${module.title} has an incomplete topic.`);
       }
+      if (typeof topic.lesson !== "string") {
+        throw new Error(`English lesson ${module.title} / ${topic.title} must be readable text.`);
+      }
+      topic.lessonHtml = markdownToHtml(topic.lesson);
       topicById.set(`${module.id}:${topic.id}`, topic);
     }
     for (const question of module.questions || []) {
       const topic = topicById.get(`${module.id}:${question.topicId}`);
       if (!topic) throw new Error(`English question ${question.id} refers to an unknown topic.`);
       const normalized = { ...question };
-      if (module.passage) normalized.passage = module.passage;
+      if (question.passageId) {
+        normalized.passage = module.passages.find((passage) => passage.id === question.passageId);
+        if (!normalized.passage) throw new Error(`English question ${question.id} refers to an unknown reading passage.`);
+      } else if (module.passage) normalized.passage = module.passage;
       addQuestion(normalized, module, topic, questions.length);
     }
   }
@@ -963,12 +1014,16 @@ function parseEnglishContent(vocabularyBank, moduleBank) {
     throw new Error("Vocabulary module is missing a required practice topic.");
   }
   const wordById = new Map(words.map((word) => [word.id, word]));
+  const headwordCounts = new Map();
+  words.forEach((word) => headwordCounts.set(word.word.toLowerCase(), (headwordCounts.get(word.word.toLowerCase()) || 0) + 1));
   const answerFor = (correct, distractors, index) => englishChoiceList(correct, distractors, index % 4);
   for (const [index, word] of words.entries()) {
+    const promptWord = headwordCounts.get(word.word.toLowerCase()) > 1
+      ? `${word.word} (entry ${word.number})` : word.word;
     for (const [suffix, topic, field, prompt] of [
-      ["meaning", meaningTopic, "meaning", `What does “${word.word}” mean?`],
-      ["synonym", synonymTopic, "synonym", `Choose the closest synonym for “${word.word}”.`],
-      ["antonym", antonymTopic, "antonym", `Choose the antonym of “${word.word}”.`]
+      ["meaning", meaningTopic, "meaning", `What does “${promptWord}” mean?`],
+      ["synonym", synonymTopic, "synonym", `Choose the closest synonym for “${promptWord}”.`],
+      ["antonym", antonymTopic, "antonym", `Choose the antonym of “${promptWord}”.`]
     ]) {
       const options = answerFor(word[field], distinctDistractors(words, field, word[field], index * 7 + suffix.length), index + suffix.length);
       addQuestion({
@@ -985,7 +1040,7 @@ function parseEnglishContent(vocabularyBank, moduleBank) {
     addQuestion({
       id: `vocab-sentence-${word.id}`,
       wordId: word.id,
-      question: `Complete the sentence: ${sentence}`,
+      question: `Complete the vocabulary ${headwordCounts.get(word.word.toLowerCase()) > 1 ? `entry ${word.number}: ` : ""}${sentence}`,
       choices: sentenceOptions.choices.map((choice) => choice.text),
       answer: sentenceOptions.answer,
       explanation: `${word.word} fits the sentence: it means “${word.meaning}.”`
@@ -995,7 +1050,7 @@ function parseEnglishContent(vocabularyBank, moduleBank) {
       addQuestion({
         id: `vocab-context-${word.id}`,
         wordId: word.id,
-        question: `In this story sentence, what does “${word.word}” mean? “${word.example}”`,
+        question: `In this story sentence, what does “${promptWord}” mean? “${word.example}”`,
         choices: contextOptions.choices.map((choice) => choice.text),
         answer: contextOptions.answer,
         explanation: `In this context, ${word.word} means “${word.meaning}.” Its use in the sentence supports that sense.`
@@ -1032,6 +1087,27 @@ function parseEnglishContent(vocabularyBank, moduleBank) {
     if (!topic) throw new Error(`Vocabulary question ${question.id} refers to an unknown topic.`);
     addQuestion(question, vocabularyModule, topic, questions.length);
   }
+  const minimumQuestionCounts = {
+    vocabulary: 150,
+    grammar: 150,
+    "sentence-structure": 100,
+    "reading-comprehension": 100,
+    "verbal-ability": 100,
+    "english-usage": 100
+  };
+  for (const [moduleId, minimum] of Object.entries(minimumQuestionCounts)) {
+    const count = questions.filter((question) => question.moduleId === moduleId).length;
+    if (count < minimum) {
+      throw new Error(`English module ${moduleId} has ${count} questions; at least ${minimum} are required.`);
+    }
+  }
+  for (const module of modules) {
+    for (const topic of module.topics) {
+      if (!questions.some((question) => question.moduleId === module.id && question.topicId === topic.id)) {
+        throw new Error(`English topic ${module.title} / ${topic.title} has no practice questions.`);
+      }
+    }
+  }
   return {
     ...vocabularyBank,
     modules,
@@ -1043,7 +1119,7 @@ function parseEnglishContent(vocabularyBank, moduleBank) {
 }
 
 export async function loadStudyContent() {
-  const [chapter1Markdown, chapter2Markdown, chapter3Markdown, chapter4Markdown, chapter5Markdown, chapter6Markdown, aptitudeMarkdown, textbookMcqBank, physicsBank, physicsUnit18Revision, physicsUnit19Revision, physicsTeacherGuides, englishVocabularyBank, englishModuleBank, ...physicsLessonMarkdown] = await Promise.all([
+  const [chapter1Markdown, chapter2Markdown, chapter3Markdown, chapter4Markdown, chapter5Markdown, chapter6Markdown, aptitudeMarkdown, textbookMcqBank, physicsBank, physicsUnit18Revision, physicsUnit19Revision, physicsTeacherGuides, englishVocabularyBank, englishModuleBank, ...remainingContent] = await Promise.all([
     fetchText(SOURCES.chapter1),
     fetchText(SOURCES.chapter2),
     fetchText(SOURCES.chapter3),
@@ -1058,8 +1134,11 @@ export async function loadStudyContent() {
     fetchJson(SOURCES.physicsTeacherGuides),
     fetchJson(SOURCES.englishVocabulary),
     fetchJson(SOURCES.englishModules),
+    ...SOURCES.englishCourses.map(fetchJson),
     ...SOURCES.physicsLessons.map(fetchText)
   ]);
+  const englishCourseBanks = remainingContent.slice(0, SOURCES.englishCourses.length);
+  const physicsLessonMarkdown = remainingContent.slice(SOURCES.englishCourses.length);
   const unitResults = [chapter1Markdown, chapter2Markdown, chapter3Markdown].map(parseUnits);
   const units = new Map(unitResults.flatMap((result) => [...result.units]));
   const unitMcqs = unitResults.flatMap((result) => result.mcqs);
@@ -1081,7 +1160,7 @@ export async function loadStudyContent() {
     mcqFacts,
     textbookMcqs,
     aptitudeMcqs: parseAptitudeMcqs(aptitudeMarkdown),
-    english: parseEnglishContent(englishVocabularyBank, englishModuleBank),
+    english: parseEnglishContent(englishVocabularyBank, englishModuleBank, englishCourseBanks.flatMap((bank) => bank.modules || [])),
     physics: parsePhysicsBank(physicsBank).map((chapter) => {
       const lessonIndex = chapter.unit - 20;
       const lesson = lessonIndex >= 0 && lessonIndex < physicsLessonMarkdown.length

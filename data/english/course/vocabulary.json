@@ -1,0 +1,162 @@
+{
+  "modules": [
+    {
+      "id": "vocabulary",
+      "topics": [
+        {
+          "id": "synonyms",
+          "title": "Synonyms",
+          "lesson": "# Introduction\nA synonym is a word with the same or a very similar meaning as another word. Synonyms help you understand a passage and choose precise words, but they are rarely interchangeable in every sentence.\n\n## Concept and rules\nFirst identify the exact sense and part of speech of the word in the question. Then compare each option in the sentence, not only in a dictionary list. A synonym for a verb should usually also be a verb; a noun should match a noun. Register and strength matter: *look* and *stare* are related, but *stare* is more intense.\n\n## Examples\n- *Concise* is close to *brief* when describing a short explanation. The sentence context confirms that both describe length.\n- *Impartial* is close to *unbiased* when describing a fair judge. Both describe a person who does not favour either side.\n\n## Common mistakes\nDo not choose a word merely because it has a positive or negative feeling in common. Avoid an option that is a related idea rather than a replacement. Check whether the candidate changes the sentence's intensity or grammar.\n\n## Entry-test tips\nCover the options and say a simple meaning first. Eliminate antonyms, wrong parts of speech, and words that do not fit the sentence. When two options look close, test both in context and choose the more precise one.\n\n## Solved MCQ\nChoose the closest synonym for *alleviate*: A) worsen B) relieve C) postpone D) conceal. **Answer: B.** *Alleviate* means to make something less severe; *relieve* preserves that meaning, while *worsen* is nearly its opposite."
+        },
+        {
+          "id": "antonyms",
+          "title": "Antonyms",
+          "lesson": "# Introduction\nAn antonym expresses an opposite meaning. Some words have one direct opposite, while others have different opposites depending on the sense used in a sentence.\n\n## Concept and rules\nIdentify the target word's meaning before searching for its opposite. Check whether the relation is a true opposite or a useful contrast. *Hot/cold* are gradable opposites; *alive/dead* are usually complementary; *buy/sell* are relational opposites. Prefixes such as *un-*, *in-*, and *dis-* can help, but they do not reliably produce every antonym.\n\n## Examples\n- *Scarce* contrasts with *abundant*: one means limited in amount and the other plentiful.\n- *Expand* contrasts with *contract* when describing something becoming larger or smaller.\n\n## Common mistakes\nDo not select a word that is merely unrelated. A word can have more than one sense, so an opposite that works for one meaning may fail in another. Do not assume that adding *un-* creates a standard word.\n\n## Entry-test tips\nReplace the target with a short definition, then reverse that definition. Read the full sentence to identify the relevant sense. Test the chosen option in the original grammatical position.\n\n## Solved MCQ\nWhich word is the antonym of *reluctant*? A) hesitant B) unwilling C) eager D) cautious. **Answer: C.** *Reluctant* means unwilling; *eager* means keen or willing, so it reverses the intended meaning."
+        },
+        {
+          "id": "word-meanings",
+          "title": "Word meanings",
+          "lesson": "# Introduction\nKnowing a word means more than memorising a translation. You should be able to explain it simply, recognise its grammatical role, and use it correctly in a new sentence.\n\n## Concept and rules\nLearn a word with a definition, a contrast, and a meaningful example. Notice common prefixes and roots, but treat them as clues rather than proof. A word's form can change its role: *decide* is a verb, *decision* a noun, and *decisive* an adjective.\n\n## Examples\n- *Feasible* means possible and practical. A feasible plan can actually be carried out with the available time and resources.\n- *Credible* means believable or trustworthy. A credible source gives reasons or evidence that support its claims.\n\n## Common mistakes\nDo not confuse a close synonym with the full definition. Avoid learning a word from one unusual sentence alone. Do not ignore a word's part of speech or positive/negative tone.\n\n## Entry-test tips\nUse spaced recall: look at the word, hide the meaning, explain it, then check. Return to missed words the next day. The supplied 120-word source list remains the primary vocabulary collection for this course.\n\n## Solved MCQ\nA *credible* explanation is one that is: A) believable B) lengthy C) hostile D) uncertain. **Answer: A.** *Credible* means capable of being believed; length alone does not establish credibility."
+        },
+        {
+          "id": "contextual-vocabulary",
+          "title": "Contextual vocabulary",
+          "lesson": "# Introduction\nContext clues help you infer a word's meaning from the surrounding sentence or passage. This is especially useful when an aptitude question includes a word you have not memorised.\n\n## Concept and rules\nLook for definition clues, examples, contrast markers (*although, unlike, however*), cause-and-effect clues, and the overall tone. Read the entire sentence before deciding. Substitute a candidate meaning and check that the sentence remains logical. Context narrows the likely sense; it does not license a guess unrelated to the text.\n\n## Examples\n- “The path was *arduous*; after climbing for hours, the group was exhausted.” The result suggests *arduous* means difficult or tiring.\n- “Unlike the abundant supply last year, water was scarce this summer.” The contrast explains *scarce* as limited.\n\n## Common mistakes\nDo not use only the words immediately beside the target. Avoid choosing a familiar meaning that does not fit this passage. Contrast words often reverse the direction of the clue.\n\n## Entry-test tips\nMark the clue phrase, state a simple substitute, and then compare the four options. If no direct definition appears, use the paragraph's main idea and evidence.\n\n## Solved MCQ\n“Unlike the *abundant* harvest of the previous season, this year's crop was meagre.” *Meagre* most nearly means: A) plentiful B) small in amount C) carefully stored D) expensive. **Answer: B.** The contrast with *abundant* signals a small or inadequate amount."
+        },
+        {
+          "id": "one-word-substitution",
+          "title": "One-word substitution",
+          "lesson": "# Introduction\nA one-word substitution replaces a phrase or description with one precise word. Questions may describe a person, a quality, a practice, or a situation.\n\n## Concept and rules\nIdentify the key features in the description: who or what is being described, what action or quality defines it, and whether the description is positive or negative. Match all essential features; a word that fits only part of the phrase is not exact enough. Many substitutions are nouns for people or concepts, but the grammatical role must fit the sentence.\n\n## Examples\n- “A person who begins learning a subject” is a *novice*. The word describes the person's level of experience.\n- “Something that can be put into practice” is *feasible*. It expresses possibility and practicality, not merely popularity.\n\n## Common mistakes\nDo not choose a near-synonym that omits an important condition. Check whether the requested answer describes a person, an action, or an abstract idea. Avoid confusing *anonymous* (identity not known) with *unanimous* (everyone agrees).\n\n## Entry-test tips\nReduce the definition to two or three decisive features before viewing the options. Eliminate words with the wrong part of speech and test the remaining word in the original sentence.\n\n## Solved MCQ\nA person who studies or collects books is a: A) bibliophile B) linguist C) novice D) biographer. **Answer: A.** A *bibliophile* loves or collects books; a biographer writes a person's life story."
+        },
+        {
+          "id": "sentence-completion",
+          "title": "Vocabulary sentence completion",
+          "lesson": "# Introduction\nVocabulary sentence completion tests meaning and grammar together. The correct word must make the whole sentence logical and fit the required grammatical form.\n\n## Concept and rules\nRead the sentence before looking at the options. Identify its subject, the relationship between clauses, and any clue words that indicate contrast, result, or cause. Predict a simple meaning, then select the option that fits both meaning and grammar. Check singular/plural forms and verb tense as well.\n\n## Examples\n- “The directions were ___, so every visitor reached the hall without confusion.” *Clear* fits the stated result.\n- “Although the first plan failed, the team remained ___ and tried again.” *Resilient* matches recovery after difficulty.\n\n## Common mistakes\nDo not choose a word only because it is grammatically possible. A sentence may accept many adjectives in form, but only one matches the clue. Watch for *although*, *despite*, and *therefore* because they shape the logic.\n\n## Entry-test tips\nSummarise the blank in your own words, check the sentence's logical connector, and read the completed sentence aloud mentally. Eliminate choices that reverse the meaning.\n\n## Solved MCQ\n“Water was ___ in the dry region, so residents stored every available litre.” A) abundant B) scarce C) artificial D) frequent. **Answer: B.** The need to store every litre signals a limited supply; *scarce* means available in small quantities."
+        },
+        {
+          "id": "commonly-confused",
+          "title": "Commonly confused words",
+          "lesson": "# Introduction\nCommonly confused words may sound alike, look alike, or share part of their meaning. Their spelling, grammatical role, or use in a phrase distinguishes them.\n\n## Concept and rules\nLearn each pair together with a short contrast and one example. *Affect* is usually a verb meaning influence; *effect* is usually a noun meaning result. *Advice* is a noun; *advise* is a verb. These are useful patterns, not absolute rules: *effect* can also be a verb in formal usage.\n\n## Examples\n- “The new schedule will *affect* attendance.” The blank needs an action verb meaning influence.\n- “The medicine had a calming *effect*.” The blank names a result, so the noun is needed.\n\n## Common mistakes\nDo not choose by sound alone. Check what part of speech the sentence requires and whether the intended meaning is a cause, result, action, or quality. Some pairs overlap in pronunciation but not meaning.\n\n## Entry-test tips\nRead the entire sentence, cover the options, and decide the required grammatical role first. Then state the distinction between the pair in one short phrase.\n\n## Solved MCQ\n“Please ___ the office of your arrival.” A) advice B) advise C) advised D) advising. **Answer: B.** The sentence needs a verb meaning to inform or recommend; *advice* is a noun."
+        },
+        {
+          "id": "vocabulary-comprehension",
+          "title": "Vocabulary comprehension",
+          "lesson": "# Introduction\nVocabulary comprehension combines word knowledge with evidence from a passage. The answer should fit the word's meaning and the way it is used in context.\n\n## Concept and rules\nFor a direct meaning question, recall the definition. For a synonym or antonym, identify the exact sense first. For a contextual question, return to the sentence and nearby clues. For a story question, distinguish what the passage states from what you infer.\n\n## Examples\n- If a character keeps working after a setback, the text supports *persistent* or *resilient*; it does not automatically mean successful.\n- If a narrator calls evidence *credible*, the idea is trustworthiness, not merely detail or length.\n\n## Common mistakes\nDo not answer from general knowledge when the question asks about the passage. Avoid choosing an option that is true in real life but unsupported by the text. Watch for words such as *not*, *except*, and *most nearly*.\n\n## Entry-test tips\nUnderline the key word in the question, locate its sentence, and use only enough context to resolve its sense. Re-read the question stem before choosing.\n\n## Solved MCQ\nA student checks two sources before accepting a claim. This behaviour is best described as: A) cautious B) hostile C) arrogant D) reluctant. **Answer: A.** *Cautious* means careful to avoid risk or error, which matches checking the evidence."
+        },
+        {
+          "id": "idioms-phrases",
+          "title": "Idioms and phrases",
+          "lesson": "# Introduction\nAn idiom is a fixed expression whose intended meaning is not always the literal meaning of its words. Phrasal verbs combine a verb with a particle or preposition and may have a special meaning.\n\n## Concept and rules\nLearn the whole phrase, its meaning, and the situations where it is appropriate. Preserve the wording and grammar: *look forward to* is followed by a noun or an -ing form. Context determines whether an expression is formal, neutral, or informal.\n\n## Examples\n- “After the break, the candidates *got down to work*.” This means they began working seriously.\n- “The editor *pointed out* a missing reference.” This means the editor drew attention to it.\n\n## Common mistakes\nDo not interpret every idiom literally. Avoid changing a fixed preposition (*depend on*, not *depend of*). Do not use a very informal idiom in a formal sentence unless the context permits it.\n\n## Entry-test tips\nParaphrase the whole expression in plain English. For phrasal verbs, check whether the object can separate the verb and particle; usage varies by expression.\n\n## Solved MCQ\n“If you *keep an eye on* the clock, you:” A) watch it carefully B) repair it C) hide it D) ignore it. **Answer: A.** The phrase means to watch or monitor something."
+        },
+        {
+          "id": "word-relationships",
+          "title": "Word relationships",
+          "lesson": "# Introduction\nWord-relationship questions ask how two words are connected. Common links include synonymy, opposition, part-to-whole, category, cause-and-effect, tool-and-user, and degree.\n\n## Concept and rules\nState the relationship in a short sentence before examining the options. Keep the direction consistent: a page is part of a book, while a book contains pages. Check whether the relation is exact or only loosely associated.\n\n## Examples\n- *Seed : plant* expresses development: a seed can grow into a plant.\n- *Thermometer : temperature* expresses instrument and measurement: a thermometer measures temperature.\n\n## Common mistakes\nDo not select an option that merely belongs to the same broad topic. Reversing the pair can change the relationship. For analogies, test the same sentence structure on both pairs.\n\n## Entry-test tips\nName the link, note its direction, and reject choices with a different relation. When several options seem related, ask which one reproduces the precise relationship.\n\n## Solved MCQ\n*Author : novel* is most like: A) composer : symphony B) reader : library C) paper : pencil D) actor : stage. **Answer: A.** An author creates a novel; a composer creates a symphony."
+        },
+        {
+          "id": "advanced-vocabulary",
+          "title": "Advanced vocabulary",
+          "lesson": "# Introduction\nAdvanced vocabulary questions test precision, shades of meaning, and the ability to reason from roots and context. The supplied source list includes challenging terms such as *impartial*, *coherent*, and *deteriorate*.\n\n## Concept and rules\nSeparate a word into a known root or affix when possible, but confirm the guess in context. Notice connotation and intensity: *concerned* is milder than *apprehensive*. Distinguish similar forms such as *credible* (believable) and *credulous* (too ready to believe).\n\n## Examples\n- *Deteriorate* means to become worse; the prefix-like form does not mean to repair or improve.\n- *Impartial* means fair and unbiased. It describes a decision-maker's approach, not the decision's popularity.\n\n## Common mistakes\nDo not over-rely on word parts, which may be misleading. Avoid choosing a technically related but grammatically wrong form. Check connotation and degree before selecting a close option.\n\n## Entry-test tips\nBuild a brief definition, identify the word's tone and part of speech, then test each option in the sentence. Mark unfamiliar words for spaced revision rather than guessing repeatedly.\n\n## Solved MCQ\nA *coherent* argument is: A) logically connected B) deliberately hidden C) extremely brief D) emotionally hostile. **Answer: A.** *Coherent* means logical and understandable; brevity alone does not guarantee coherence."
+        }
+      ],
+      "questions": [
+        {
+          "id": "vocab-idiom-01",
+          "topicId": "idioms-phrases",
+          "question": "If a student decides to “brush up on” grammar, the student plans to:",
+          "choices": ["review and improve it", "avoid studying it", "teach it to a class", "write it from memory"],
+          "answer": "A",
+          "explanation": "To brush up on a subject is to refresh and improve one's knowledge of it."
+        },
+        {
+          "id": "vocab-idiom-02",
+          "topicId": "idioms-phrases",
+          "question": "The phrase “to rule out an option” means to:",
+          "choices": ["exclude it from consideration", "choose it immediately", "write a rule about it", "compare it with every answer"],
+          "answer": "A",
+          "explanation": "To rule out something is to decide that it is not suitable or possible."
+        },
+        {
+          "id": "vocab-idiom-03",
+          "topicId": "idioms-phrases",
+          "question": "When the teacher “came up with” a new example, the teacher:",
+          "choices": ["thought of or devised one", "arrived late with one", "copied one exactly", "removed one from the lesson"],
+          "answer": "A",
+          "explanation": "Come up with means to produce or think of an idea."
+        },
+        {
+          "id": "vocab-idiom-04",
+          "topicId": "idioms-phrases",
+          "question": "If a candidate “runs out of time,” the candidate:",
+          "choices": ["has no time remaining", "finishes before the limit", "starts the test again", "chooses to wait"],
+          "answer": "A",
+          "explanation": "Run out of time means that the available time has been used up."
+        },
+        {
+          "id": "vocab-relations-01",
+          "topicId": "word-relationships",
+          "question": "Choose the pair with the same relationship as “thermometer : temperature”.",
+          "choices": ["barometer : air pressure", "calendar : appointment", "window : building", "author : reader"],
+          "answer": "A",
+          "explanation": "A thermometer measures temperature; a barometer measures air pressure."
+        },
+        {
+          "id": "vocab-relations-02",
+          "topicId": "word-relationships",
+          "question": "Choose the pair with the same relationship as “chapter : book”.",
+          "choices": ["page : novel", "library : reader", "pen : paragraph", "author : idea"],
+          "answer": "A",
+          "explanation": "A chapter is a part of a book; a page is a part of a novel."
+        },
+        {
+          "id": "vocab-relations-03",
+          "topicId": "word-relationships",
+          "question": "Choose the pair with the same relationship as “generous : stingy”.",
+          "choices": ["optimistic : pessimistic", "careful : cautious", "brief : concise", "scarce : rare"],
+          "answer": "A",
+          "explanation": "Generous and stingy are opposites; optimistic and pessimistic are opposites."
+        },
+        {
+          "id": "vocab-relations-04",
+          "topicId": "word-relationships",
+          "question": "Which word does not belong with “coherent,” “logical,” and “consistent”?",
+          "choices": ["reasonable", "connected", "incoherent", "clear"],
+          "answer": "C",
+          "explanation": "The first, second, and fourth words can describe ideas that make sense; incoherent means not logically connected."
+        },
+        {
+          "id": "vocab-advanced-01",
+          "topicId": "advanced-vocabulary",
+          "question": "Choose the closest meaning of “apprehensive” in “She felt apprehensive before the unfamiliar interview.”",
+          "choices": ["worried", "confident", "indifferent", "amused"],
+          "answer": "A",
+          "explanation": "Apprehensive means worried or anxious about something that may happen."
+        },
+        {
+          "id": "vocab-advanced-02",
+          "topicId": "advanced-vocabulary",
+          "question": "A decision made without favouring either side is:",
+          "choices": ["impartial", "arrogant", "hostile", "ambiguous"],
+          "answer": "A",
+          "explanation": "Impartial means fair and unbiased. Hostile is unfriendly, while ambiguous means open to more than one interpretation."
+        },
+        {
+          "id": "vocab-advanced-03",
+          "topicId": "advanced-vocabulary",
+          "question": "If a building begins to deteriorate, it begins to:",
+          "choices": ["become worse", "become larger", "become famous", "become invisible"],
+          "answer": "A",
+          "explanation": "Deteriorate means to become worse in condition or quality."
+        },
+        {
+          "id": "vocab-advanced-04",
+          "topicId": "advanced-vocabulary",
+          "question": "Which word describes someone who is too ready to believe what others say?",
+          "choices": ["credulous", "credible", "cautious", "candid"],
+          "answer": "A",
+          "explanation": "Credulous describes a person who is easily persuaded to believe. Credible means believable, often describing a claim or source."
+        }
+      ]
+    }
+  ]
+}

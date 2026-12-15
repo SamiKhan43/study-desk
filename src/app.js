@@ -499,18 +499,18 @@ function renderEnglishModule(moduleId) {
     const count = englishMcqs().filter((question) => question.category === category).length;
     return `<article class="english-topic-card ${complete ? "is-complete" : ""}">
       <div class="english-topic-top"><span class="english-topic-number">${String(index + 1).padStart(2, "0")}</span><button class="english-topic-complete ${complete ? "is-complete" : ""}" data-english-complete="${escapeHtml(progressId)}">${complete ? "✓ Completed" : "Mark complete"}</button></div>
-      <h3>${escapeHtml(topic.title)}</h3><p>${escapeHtml(topic.lesson)}</p>
+      <h3>${escapeHtml(topic.title)}</h3><div class="rich-content english-lesson">${topic.lessonHtml}</div>
       <div class="english-topic-actions"><span>${count} questions</span><button class="button button-secondary" data-english-topic-practice="${module.id}" data-english-topic="${topic.id}">Topic practice →</button></div>
     </article>`;
   }).join("");
   const moduleQuestions = englishModuleQuestions(module.id).length;
-  const passage = module.passage ? `<section class="english-passage"><p class="eyebrow">${escapeHtml(module.passage.source)}</p><h2>${escapeHtml(module.passage.title)}</h2>${module.passage.paragraphs.map((paragraph) => `<p>${escapeHtml(paragraph)}</p>`).join("")}</section>` : "";
+  const passages = (module.passages || []).map((passage) => `<section class="english-passage"><p class="eyebrow">${escapeHtml(passage.source)}</p><h2>${escapeHtml(passage.title)}</h2>${passage.paragraphs.map((paragraph) => `<p>${escapeHtml(paragraph)}</p>`).join("")}</section>`).join("");
   const isVocabulary = module.id === "vocabulary";
   const completedTopicCount = module.topics.filter((topic) =>
     state.english.completedTopics.includes(englishTopicProgressId(module.id, topic.id))).length;
-  root.innerHTML = `<div class="page-heading english-heading"><div><button class="back-link" data-english-home>← English Aptitude</button><p class="eyebrow">${escapeHtml(module.title.toUpperCase())} · NED 2027</p><h1>${escapeHtml(module.title)}</h1><p class="muted">${escapeHtml(module.description)}</p></div></div>
+  root.innerHTML = `<div class="page-heading english-heading"><div><button class="back-link" data-english-home>← English Aptitude</button><p class="eyebrow">${escapeHtml(module.title.toUpperCase())} · GENERAL PRACTICE</p><h1>${escapeHtml(module.title)}</h1><p class="muted">${escapeHtml(module.description)}</p><p class="muted">General English practice for entry-test preparation; not a verified NED 2027 syllabus.</p></div></div>
     ${isVocabulary ? `<section class="english-vocab-tools"><button data-english-vocabulary><strong>Open the 120-word lesson</strong><small>Learn the exact PDF collection, one word at a time →</small></button><button data-english-story><strong>Read the seven-chapter story</strong><small>See vocabulary used naturally in context →</small></button><button data-english-revision><strong>Start vocabulary revision</strong><small>Recall meanings, practise pairs, and review misses →</small></button></section>` : ""}
-    ${passage}
+    ${passages}
     <section class="english-module-summary"><div><span>TOPICS</span><strong>${module.topics.length}</strong></div><div><span>QUESTIONS</span><strong>${moduleQuestions}</strong></div><div><span>COMPLETED</span><strong>${module.topics.length ? Math.round(completedTopicCount / module.topics.length * 100) : 0}%</strong></div><button class="button button-primary" data-english-module-test="${module.id}">Take ${escapeHtml(module.title)} test · up to 20 Q</button></section>
     <div class="english-topic-grid">${topics}</div>`;
   root.querySelector("[data-english-home]").addEventListener("click", renderEnglish);
@@ -748,7 +748,7 @@ function balancedEnglishQuestionSet(moduleId, limit) {
     let foundQuestion = false;
     for (const group of moduleGroups) {
       if (!group.length) continue;
-      selected.push(group.pop());
+      selected.push(group.shift());
       foundQuestion = true;
       if (selected.length === limit) break;
     }
