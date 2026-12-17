@@ -5,7 +5,11 @@ const SOURCES = {
   chapter4: "./data/source/chapter-notes/chapter-4-notes.md",
   chapter5: "./data/source/chapter-notes/chapter-5-notes.md",
   chapter6: "./data/source/chapter-notes/chapter-6-notes.md",
-  aptitude: "./data/source/aptitude-mcq-bank.md",
+  aptitude: [
+    ...Array.from({ length: 6 }, (_, index) => `./data/source/aptitude/computer-science-unit-${index + 1}.md`),
+    "./data/source/aptitude/computer-science-mixed-test.md"
+  ],
+  physicsAptitude: Array.from({ length: 14 }, (_, index) => `./data/source/aptitude/physics-unit-${index + 15}.md`),
   textbookMcqs: "./data/extracted/textbook-mcqs.json",
   physics: "./data/physics/class-12.json",
   physicsTeacherGuides: "./data/physics/teacher-guides.json",
@@ -748,51 +752,95 @@ function parseChapter6Mcqs(markdown) {
   }).filter((question) => question.choices.length === 4);
 }
 
-function parseAptitudeMcqs(markdown) {
+function parseAptitudeMcqs(markdowns) {
   const result = [];
   let unitNumber = null;
   let category = "Mixed Test";
-  for (const line of markdown.split(/\r?\n/)) {
-    const unitHeading = line.match(/^# UNIT (\d+):\s*(.+)$/);
-    if (unitHeading) {
-      unitNumber = Number(unitHeading[1]);
-      category = `Unit ${unitNumber}: ${unitHeading[2].trim()}`;
-      continue;
-    }
-    if (/^# MIXED TEST\b/.test(line)) {
-      unitNumber = null;
-      category = "Mixed Test";
-      continue;
-    }
-    const questionMatch = line.match(/^\*\*(\d+)\.\*\*\s+(.+?)\s+\*\*Ans:\s*([A-D])\*\*\s*$/);
-    if (!questionMatch) continue;
+  for (const markdown of markdowns) {
+    for (const line of markdown.split(/\r?\n/)) {
+      const unitHeading = line.match(/^# UNIT (\d+):\s*(.+)$/);
+      if (unitHeading) {
+        unitNumber = Number(unitHeading[1]);
+        category = `Unit ${unitNumber}: ${unitHeading[2].trim()}`;
+        continue;
+      }
+      if (/^# MIXED TEST\b/.test(line)) {
+        unitNumber = null;
+        category = "Mixed Test";
+        continue;
+      }
+      const questionMatch = line.match(/^\*\*(\d+)\.\*\*\s+(.+?)\s+\*\*Ans:\s*([A-D])\*\*\s*$/);
+      if (!questionMatch) continue;
 
-    const body = questionMatch[2];
-    const options = [...body.matchAll(/(?:^|\s)([A-D])\)\s*/g)];
-    if (options.length !== 4 || options.map((option) => option[1]).join("") !== "ABCD") continue;
-    const question = body.slice(0, options[0].index).trim();
-    const choices = options.map((option, index) => {
-      const start = option.index + option[0].length;
-      const end = options[index + 1]?.index ?? body.length;
-      return { label: option[1], text: body.slice(start, end).trim() };
-    });
-    if (!question || choices.some((choice) => !choice.text)) continue;
-    const mixed = unitNumber === null;
-    result.push({
-      id: mixed
-        ? `aptitude-mixed-${questionMatch[1]}`
-        : `aptitude-unit-${unitNumber}-${questionMatch[1]}`,
-      pool: "aptitude",
-      level: "Class 12",
-      category,
-      question,
-      choices,
-      answer: questionMatch[3],
-      explanation: null,
-      source: "Computer Science Entry Test MCQ Bank (Units 1–6).md"
-    });
+      const body = questionMatch[2];
+      const options = [...body.matchAll(/(?:^|\s)([A-D])\)\s*/g)];
+      if (options.length !== 4 || options.map((option) => option[1]).join("") !== "ABCD") continue;
+      const question = body.slice(0, options[0].index).trim();
+      const choices = options.map((option, index) => {
+        const start = option.index + option[0].length;
+        const end = options[index + 1]?.index ?? body.length;
+        return { label: option[1], text: body.slice(start, end).trim() };
+      });
+      if (!question || choices.some((choice) => !choice.text)) continue;
+      const mixed = unitNumber === null;
+      result.push({
+        id: mixed
+          ? `aptitude-mixed-${questionMatch[1]}`
+          : `aptitude-unit-${unitNumber}-${questionMatch[1]}`,
+        pool: "aptitude",
+        level: "Class 12",
+        category,
+        question,
+        choices,
+        answer: questionMatch[3],
+        explanation: null,
+        source: "Computer Science Entry Test MCQ Bank (Units 1–6).md"
+      });
+    }
   }
   return result;
+}
+
+function parsePhysicsAptitudeMcqs(markdowns) {
+  const questionsByUnit = new Map();
+  const questionIds = new Set();
+  for (const markdown of markdowns) {
+    const unitMatch = markdown.match(/^# Physics Unit (\d+):/);
+    if (!unitMatch) throw new Error("A Physics aptitude Markdown file must start with its unit heading.");
+    const unit = Number(unitMatch[1]);
+    if (questionsByUnit.has(unit)) throw new Error(`Duplicate Physics aptitude file for Unit ${unit}.`);
+    const declaredUnit = markdown.match(/^- Unit: (\d+)$/m);
+    if (Number(declaredUnit?.[1]) !== unit) throw new Error(`Physics aptitude file for Unit ${unit} has a mismatched unit field.`);
+    const sections = [...markdown.matchAll(/^## `([^`]+)`\s*$/gm)];
+    if (!sections.length) throw new Error(`Physics aptitude file for Unit ${unit} has no questions.`);
+    const questions = sections.map((section, index) => {
+      const end = sections[index + 1]?.index ?? markdown.length;
+      const body = markdown.slice(section.index + section[0].length, end);
+      const field = (name) => body.match(new RegExp(`^- ${name}: (.*)$`, "m"))?.[1]?.trim() || "";
+      const choices = [..."ABCD"].map((label) => field(label));
+      const id = section[1];
+      const question = {
+        id,
+        type: field("Type"),
+        difficulty: field("Difficulty"),
+        question: field("Question"),
+        choices,
+        answer: field("Answer"),
+        explanation: field("Explanation")
+      };
+      const source = field("Source");
+      if (source) question.source = source;
+      if (!id || questionIds.has(id) || !question.type || !question.difficulty || !question.question ||
+        choices.some((choice) => !choice) || !["A", "B", "C", "D"].includes(question.answer) ||
+        !question.explanation) {
+        throw new Error(`Physics aptitude question ${id || `in Unit ${unit}`} is incomplete or has a duplicate ID.`);
+      }
+      questionIds.add(id);
+      return question;
+    });
+    questionsByUnit.set(unit, questions);
+  }
+  return questionsByUnit;
 }
 
 function parsePhysicsBank(bank) {
@@ -1043,14 +1091,15 @@ function parseEnglishContent(vocabularyBank, moduleBank) {
 }
 
 export async function loadStudyContent() {
-  const [chapter1Markdown, chapter2Markdown, chapter3Markdown, chapter4Markdown, chapter5Markdown, chapter6Markdown, aptitudeMarkdown, textbookMcqBank, physicsBank, physicsUnit18Revision, physicsUnit19Revision, physicsTeacherGuides, englishVocabularyBank, englishModuleBank, ...physicsLessonMarkdown] = await Promise.all([
+  const [chapter1Markdown, chapter2Markdown, chapter3Markdown, chapter4Markdown, chapter5Markdown, chapter6Markdown, aptitudeMarkdowns, physicsAptitudeMarkdowns, textbookMcqBank, physicsBank, physicsUnit18Revision, physicsUnit19Revision, physicsTeacherGuides, englishVocabularyBank, englishModuleBank, ...physicsLessonMarkdown] = await Promise.all([
     fetchText(SOURCES.chapter1),
     fetchText(SOURCES.chapter2),
     fetchText(SOURCES.chapter3),
     fetchText(SOURCES.chapter4),
     fetchText(SOURCES.chapter5),
     fetchText(SOURCES.chapter6),
-    fetchText(SOURCES.aptitude),
+    Promise.all(SOURCES.aptitude.map(fetchText)),
+    Promise.all(SOURCES.physicsAptitude.map(fetchText)),
     fetchJson(SOURCES.textbookMcqs),
     fetchJson(SOURCES.physics),
     fetchText(SOURCES.physicsUnit18Revision),
@@ -1067,6 +1116,14 @@ export async function loadStudyContent() {
   const chapter5Mcqs = parseChapter5Mcqs(chapter5Markdown);
   const chapter6Mcqs = parseChapter6Mcqs(chapter6Markdown);
   const textbookMcqs = parseTextbookMcqs(textbookMcqBank);
+  const physicsAptitudeByUnit = parsePhysicsAptitudeMcqs(physicsAptitudeMarkdowns);
+  const physicsBankWithAptitude = {
+    ...physicsBank,
+    chapters: physicsBank.chapters.map((chapter) => ({
+      ...chapter,
+      questions: [...chapter.questions, ...(physicsAptitudeByUnit.get(chapter.unit) || [])]
+    }))
+  };
   const chapters = [
     units.get(1),
     units.get(2),
@@ -1080,9 +1137,9 @@ export async function loadStudyContent() {
     mcqs: [...unitMcqs, ...chapter5Mcqs, ...chapter6Mcqs],
     mcqFacts,
     textbookMcqs,
-    aptitudeMcqs: parseAptitudeMcqs(aptitudeMarkdown),
+    aptitudeMcqs: parseAptitudeMcqs(aptitudeMarkdowns),
     english: parseEnglishContent(englishVocabularyBank, englishModuleBank),
-    physics: parsePhysicsBank(physicsBank).map((chapter) => {
+    physics: parsePhysicsBank(physicsBankWithAptitude).map((chapter) => {
       const lessonIndex = chapter.unit - 20;
       const lesson = lessonIndex >= 0 && lessonIndex < physicsLessonMarkdown.length
         ? parsePhysicsLesson(physicsLessonMarkdown[lessonIndex])
