@@ -4378,6 +4378,566 @@
           ],
           "answer": "A",
           "explanation": "A tuned circuit has a strong response near its resonant frequency, allowing selection of a desired broadcast frequency."
+        },
+        {
+          "id": "physics-u20-ned-ac-1",
+          "type": "NED Physics 2027",
+          "difficulty": "Easy",
+          "question": "The frequency of an AC supply is 50 Hz. Its time period is:",
+          "choices": [
+            "0.02 s",
+            "0.2 s",
+            "2 s",
+            "20 s"
+          ],
+          "answer": "A",
+          "explanation": "Time period is T = 1/f = 1/50 = 0.02 s."
+        },
+        {
+          "id": "physics-u20-ned-ac-2",
+          "type": "NED Physics 2027",
+          "difficulty": "Easy",
+          "question": "The angular frequency of a 50 Hz AC supply is:",
+          "choices": [
+            "50π rad/s",
+            "100π rad/s",
+            "25π rad/s",
+            "200π rad/s"
+          ],
+          "answer": "B",
+          "explanation": "Angular frequency is omega = 2πf = 2π(50) = 100π rad/s."
+        },
+        {
+          "id": "physics-u20-ned-ac-3",
+          "type": "NED Physics 2027",
+          "difficulty": "Easy",
+          "question": "The average value of sinusoidal AC over one complete cycle is:",
+          "choices": [
+            "Maximum",
+            "RMS value",
+            "Zero",
+            "Half of peak value"
+          ],
+          "answer": "C",
+          "explanation": "The positive and negative halves of a complete sine cycle cancel, giving an average of zero."
+        },
+        {
+          "id": "physics-u20-ned-ac-4",
+          "type": "NED Physics 2027",
+          "difficulty": "Easy",
+          "question": "If the peak voltage is 200 V, its RMS value is approximately:",
+          "choices": [
+            "200 V",
+            "141.4 V",
+            "100 V",
+            "282.8 V"
+          ],
+          "answer": "B",
+          "explanation": "Vrms = V0/sqrt(2) = 200/1.414 ≈ 141.4 V."
+        },
+        {
+          "id": "physics-u20-ned-ac-5",
+          "type": "NED Physics 2027",
+          "difficulty": "Easy",
+          "question": "The RMS value of AC is equal to:",
+          "choices": [
+            "0.5 times peak value",
+            "0.707 times peak value",
+            "1.414 times peak value",
+            "2 times peak value"
+          ],
+          "answer": "B",
+          "explanation": "For a sinusoidal AC quantity, RMS = peak/sqrt(2) ≈ 0.707 peak."
+        },
+        {
+          "id": "physics-u20-ned-ac-6",
+          "type": "NED Physics 2027",
+          "difficulty": "Easy",
+          "question": "In a pure resistive AC circuit, the phase difference between voltage and current is:",
+          "choices": [
+            "90°",
+            "180°",
+            "45°",
+            "0°"
+          ],
+          "answer": "D",
+          "explanation": "Voltage and current are in phase in a pure resistor."
+        },
+        {
+          "id": "physics-u20-ned-ac-7",
+          "type": "NED Physics 2027",
+          "difficulty": "Easy",
+          "question": "In a pure inductive circuit, current:",
+          "choices": [
+            "Leads voltage by 90°",
+            "Lags voltage by 90°",
+            "Is in phase with voltage",
+            "Leads voltage by 180°"
+          ],
+          "answer": "B",
+          "explanation": "An ideal inductor has current lagging voltage by 90°."
+        },
+        {
+          "id": "physics-u20-ned-ac-8",
+          "type": "NED Physics 2027",
+          "difficulty": "Easy",
+          "question": "In a pure capacitive circuit, current:",
+          "choices": [
+            "Lags voltage by 90°",
+            "Is in phase with voltage",
+            "Leads voltage by 90°",
+            "Lags voltage by 180°"
+          ],
+          "answer": "C",
+          "explanation": "An ideal capacitor has current leading voltage by 90°."
+        },
+        {
+          "id": "physics-u20-ned-ac-9",
+          "type": "NED Physics 2027",
+          "difficulty": "Easy",
+          "question": "Inductive reactance is given by:",
+          "choices": [
+            "XL = 1/(2πfL)",
+            "XL = 2πfL",
+            "XL = R/L",
+            "XL = 2πfC"
+          ],
+          "answer": "B",
+          "explanation": "Inductive reactance is XL = omega L = 2πfL."
+        },
+        {
+          "id": "physics-u20-ned-ac-10",
+          "type": "NED Physics 2027",
+          "difficulty": "Easy",
+          "question": "If frequency is doubled, inductive reactance becomes:",
+          "choices": [
+            "Half",
+            "Double",
+            "Four times",
+            "Unchanged"
+          ],
+          "answer": "B",
+          "explanation": "XL is directly proportional to frequency, so doubling f doubles XL."
+        },
+        {
+          "id": "physics-u20-ned-ac-11",
+          "type": "NED Physics 2027",
+          "difficulty": "Easy",
+          "question": "Capacitive reactance is:",
+          "choices": [
+            "2πfC",
+            "2πfL",
+            "1/(2πfC)",
+            "1/(2πfL)"
+          ],
+          "answer": "C",
+          "explanation": "Capacitive reactance is XC = 1/(omega C) = 1/(2πfC)."
+        },
+        {
+          "id": "physics-u20-ned-ac-12",
+          "type": "NED Physics 2027",
+          "difficulty": "Easy",
+          "question": "If frequency increases, capacitive reactance:",
+          "choices": [
+            "Increases",
+            "Decreases",
+            "Remains constant",
+            "Becomes infinite"
+          ],
+          "answer": "B",
+          "explanation": "XC is inversely proportional to frequency."
+        },
+        {
+          "id": "physics-u20-ned-ac-13",
+          "type": "NED Physics 2027",
+          "difficulty": "Moderate",
+          "question": "At DC steady state, an ideal capacitor behaves like:",
+          "choices": [
+            "Short circuit",
+            "Open circuit",
+            "Resistor",
+            "Inductor"
+          ],
+          "answer": "B",
+          "explanation": "A fully charged ideal capacitor blocks DC steady-state current."
+        },
+        {
+          "id": "physics-u20-ned-ac-14",
+          "type": "NED Physics 2027",
+          "difficulty": "Moderate",
+          "question": "At DC steady state, an ideal inductor behaves like:",
+          "choices": [
+            "Open circuit",
+            "Capacitor",
+            "Short circuit",
+            "Infinite resistance"
+          ],
+          "answer": "C",
+          "explanation": "An ideal inductor has no resistance, so its steady DC voltage is zero and it behaves as a short circuit."
+        },
+        {
+          "id": "physics-u20-ned-ac-15",
+          "type": "NED Physics 2027",
+          "difficulty": "Easy",
+          "question": "The impedance of an RL series circuit is:",
+          "choices": [
+            "R + XL",
+            "sqrt(R² + XL²)",
+            "R - XL",
+            "sqrt(R² - XL²)"
+          ],
+          "answer": "B",
+          "explanation": "Resistance and inductive reactance are perpendicular phasor components, so Z = sqrt(R² + XL²)."
+        },
+        {
+          "id": "physics-u20-ned-ac-16",
+          "type": "NED Physics 2027",
+          "difficulty": "Moderate",
+          "question": "An RL series circuit has R = 6 Ω and XL = 8 Ω. Its impedance is:",
+          "choices": [
+            "14 Ω",
+            "2 Ω",
+            "10 Ω",
+            "48 Ω"
+          ],
+          "answer": "C",
+          "explanation": "Z = sqrt(6² + 8²) = sqrt(100) = 10 Ω."
+        },
+        {
+          "id": "physics-u20-ned-ac-17",
+          "type": "NED Physics 2027",
+          "difficulty": "Easy",
+          "question": "In an RC series circuit, current:",
+          "choices": [
+            "Lags voltage",
+            "Leads voltage",
+            "Is always in phase with voltage",
+            "Has a phase difference of 180°"
+          ],
+          "answer": "B",
+          "explanation": "In a series RC circuit, capacitive reactance makes current lead voltage."
+        },
+        {
+          "id": "physics-u20-ned-ac-18",
+          "type": "NED Physics 2027",
+          "difficulty": "Easy",
+          "question": "The impedance of an RC series circuit is:",
+          "choices": [
+            "sqrt(R² + XC²)",
+            "R + XC",
+            "R - XC",
+            "sqrt(R² - XC²)"
+          ],
+          "answer": "A",
+          "explanation": "Resistance and capacitive reactance are combined as Z = sqrt(R² + XC²)."
+        },
+        {
+          "id": "physics-u20-ned-ac-19",
+          "type": "NED Physics 2027",
+          "difficulty": "Easy",
+          "question": "In an RL parallel circuit, which quantity is common to both branches?",
+          "choices": [
+            "Current",
+            "Resistance",
+            "Voltage",
+            "Reactance"
+          ],
+          "answer": "C",
+          "explanation": "Voltage is the common quantity across all branches in a parallel circuit."
+        },
+        {
+          "id": "physics-u20-ned-ac-20",
+          "type": "NED Physics 2027",
+          "difficulty": "Easy",
+          "question": "In an RC parallel circuit, the total current:",
+          "choices": [
+            "Lags voltage",
+            "Leads voltage",
+            "Is always zero",
+            "Is always in phase with voltage"
+          ],
+          "answer": "B",
+          "explanation": "The capacitive branch current leads voltage, while the resistive branch current is in phase, so the total current generally leads."
+        },
+        {
+          "id": "physics-u20-ned-ac-21",
+          "type": "NED Physics 2027",
+          "difficulty": "Moderate",
+          "question": "A parallel RL circuit has IR = 3 A and IL = 4 A. Its total current is:",
+          "choices": [
+            "7 A",
+            "1 A",
+            "5 A",
+            "12 A"
+          ],
+          "answer": "C",
+          "explanation": "The branch currents are 90° apart, so IT = sqrt(3² + 4²) = 5 A."
+        },
+        {
+          "id": "physics-u20-ned-ac-22",
+          "type": "NED Physics 2027",
+          "difficulty": "Moderate",
+          "question": "A parallel RC circuit has IR = 6 A and IC = 8 A. Its total current is:",
+          "choices": [
+            "14 A",
+            "2 A",
+            "10 A",
+            "48 A"
+          ],
+          "answer": "C",
+          "explanation": "The branch currents are perpendicular, so IT = sqrt(6² + 8²) = 10 A."
+        },
+        {
+          "id": "physics-u20-ned-ac-23",
+          "type": "NED Physics 2027",
+          "difficulty": "Easy",
+          "question": "The impedance of a series RLC circuit is:",
+          "choices": [
+            "sqrt(R² + (XL - XC)²)",
+            "R + XL + XC",
+            "sqrt(R² + XL² + XC²)",
+            "R - XL - XC"
+          ],
+          "answer": "A",
+          "explanation": "Net reactance is XL - XC, so Z = sqrt(R² + (XL - XC)²)."
+        },
+        {
+          "id": "physics-u20-ned-ac-24",
+          "type": "NED Physics 2027",
+          "difficulty": "Easy",
+          "question": "If XL > XC, the series RLC circuit behaves as:",
+          "choices": [
+            "Capacitive",
+            "Inductive",
+            "Purely resistive",
+            "Non-reactive"
+          ],
+          "answer": "B",
+          "explanation": "A positive net reactance XL - XC indicates an inductive circuit."
+        },
+        {
+          "id": "physics-u20-ned-ac-25",
+          "type": "NED Physics 2027",
+          "difficulty": "Moderate",
+          "question": "If XC > XL, the current:",
+          "choices": [
+            "Lags voltage",
+            "Leads voltage",
+            "Is in phase with voltage",
+            "Becomes zero"
+          ],
+          "answer": "B",
+          "explanation": "The net reactance is capacitive, so current leads voltage."
+        },
+        {
+          "id": "physics-u20-ned-ac-26",
+          "type": "NED Physics 2027",
+          "difficulty": "Easy",
+          "question": "Resonance in a series RLC circuit occurs when:",
+          "choices": [
+            "R = XL",
+            "R = XC",
+            "XL = XC",
+            "XL = R + XC"
+          ],
+          "answer": "C",
+          "explanation": "Series resonance occurs when XL = XC."
+        },
+        {
+          "id": "physics-u20-ned-ac-27",
+          "type": "NED Physics 2027",
+          "difficulty": "Easy",
+          "question": "At series resonance, impedance is:",
+          "choices": [
+            "Maximum",
+            "Minimum",
+            "Zero",
+            "Infinite"
+          ],
+          "answer": "B",
+          "explanation": "At resonance the reactances cancel, leaving Z = R, its minimum value."
+        },
+        {
+          "id": "physics-u20-ned-ac-28",
+          "type": "NED Physics 2027",
+          "difficulty": "Easy",
+          "question": "At series resonance, current is:",
+          "choices": [
+            "Minimum",
+            "Maximum",
+            "Zero",
+            "Unchanged at all frequencies"
+          ],
+          "answer": "B",
+          "explanation": "Minimum impedance at fixed voltage gives maximum current."
+        },
+        {
+          "id": "physics-u20-ned-ac-29",
+          "type": "NED Physics 2027",
+          "difficulty": "Easy",
+          "question": "At resonance, the power factor is:",
+          "choices": [
+            "Zero",
+            "0.5",
+            "1",
+            "Infinite"
+          ],
+          "answer": "C",
+          "explanation": "At resonance voltage and current are in phase, so cos(phi) = 1."
+        },
+        {
+          "id": "physics-u20-ned-ac-30",
+          "type": "NED Physics 2027",
+          "difficulty": "Easy",
+          "question": "The resonant frequency is:",
+          "choices": [
+            "2πsqrt(LC)",
+            "1/(2πsqrt(LC))",
+            "2πLC",
+            "1/(LC)"
+          ],
+          "answer": "B",
+          "explanation": "Resonant frequency is f0 = 1/(2πsqrt(LC))."
+        },
+        {
+          "id": "physics-u20-ned-ac-31",
+          "type": "NED Physics 2027",
+          "difficulty": "Moderate",
+          "question": "If inductance increases while capacitance remains constant, resonant frequency:",
+          "choices": [
+            "Increases",
+            "Decreases",
+            "Remains constant",
+            "Becomes zero"
+          ],
+          "answer": "B",
+          "explanation": "f0 is inversely proportional to sqrt(LC), so increasing L decreases f0."
+        },
+        {
+          "id": "physics-u20-ned-ac-32",
+          "type": "NED Physics 2027",
+          "difficulty": "Tricky",
+          "question": "Below the resonant frequency, a series RLC circuit behaves as:",
+          "choices": [
+            "Inductive",
+            "Capacitive",
+            "Resistive",
+            "Purely resistive at every frequency"
+          ],
+          "answer": "B",
+          "explanation": "Below resonance XC > XL, so the net circuit behaviour is capacitive."
+        },
+        {
+          "id": "physics-u20-ned-ac-33",
+          "type": "NED Physics 2027",
+          "difficulty": "Tricky",
+          "question": "Above the resonant frequency, a series RLC circuit behaves as:",
+          "choices": [
+            "Capacitive",
+            "Inductive",
+            "Resistive",
+            "Non-reactive"
+          ],
+          "answer": "B",
+          "explanation": "Above resonance XL > XC, so the net circuit behaviour is inductive."
+        },
+        {
+          "id": "physics-u20-ned-ac-34",
+          "type": "NED Physics 2027",
+          "difficulty": "Moderate",
+          "question": "At ideal parallel resonance, the circuit impedance is:",
+          "choices": [
+            "Minimum",
+            "Maximum",
+            "Zero",
+            "Equal to inductive reactance"
+          ],
+          "answer": "B",
+          "explanation": "Ideal parallel resonance produces minimum source current and hence maximum parallel impedance."
+        },
+        {
+          "id": "physics-u20-ned-ac-35",
+          "type": "NED Physics 2027",
+          "difficulty": "Easy",
+          "question": "The average power in an AC circuit is:",
+          "choices": [
+            "VI sin(phi)",
+            "VI cos(phi)",
+            "VI tan(phi)",
+            "V/I"
+          ],
+          "answer": "B",
+          "explanation": "Average AC power is P = Vrms Irms cos(phi)."
+        },
+        {
+          "id": "physics-u20-ned-ac-36",
+          "type": "NED Physics 2027",
+          "difficulty": "Easy",
+          "question": "The power consumed by an ideal inductor over a complete cycle is:",
+          "choices": [
+            "Maximum",
+            "Zero",
+            "Infinite",
+            "Equal to VI"
+          ],
+          "answer": "B",
+          "explanation": "An ideal inductor stores and returns energy, giving zero net average power."
+        },
+        {
+          "id": "physics-u20-ned-ac-37",
+          "type": "NED Physics 2027",
+          "difficulty": "Moderate",
+          "question": "A circuit has RMS voltage 220 V, RMS current 5 A and power factor 0.8. Average power is:",
+          "choices": [
+            "1100 W",
+            "880 W",
+            "440 W",
+            "1760 W"
+          ],
+          "answer": "B",
+          "explanation": "P = 220 × 5 × 0.8 = 880 W."
+        },
+        {
+          "id": "physics-u20-ned-ac-38",
+          "type": "NED Physics 2027",
+          "difficulty": "Moderate",
+          "question": "A series RL circuit has R = 8 Ω and XL = 6 Ω. If applied voltage is 100 V, current is:",
+          "choices": [
+            "5 A",
+            "10 A",
+            "12.5 A",
+            "20 A"
+          ],
+          "answer": "B",
+          "explanation": "Z = sqrt(8² + 6²) = 10 Ω, so I = V/Z = 100/10 = 10 A."
+        },
+        {
+          "id": "physics-u20-ned-ac-39",
+          "type": "NED Physics 2027",
+          "difficulty": "Moderate",
+          "question": "In a series RLC circuit, R = 3 Ω, XL = 10 Ω, and XC = 6 Ω. Impedance is:",
+          "choices": [
+            "5 Ω",
+            "9 Ω",
+            "13 Ω",
+            "4 Ω"
+          ],
+          "answer": "A",
+          "explanation": "Z = sqrt(3² + (10 - 6)²) = sqrt(9 + 16) = 5 Ω."
+        },
+        {
+          "id": "physics-u20-ned-ac-40",
+          "type": "NED Physics 2027",
+          "difficulty": "Moderate",
+          "question": "A series RLC circuit has R = 5 Ω, XL = 12 Ω, and XC = 12 Ω. If applied voltage is 100 V, current is:",
+          "choices": [
+            "5 A",
+            "10 A",
+            "20 A",
+            "25 A"
+          ],
+          "answer": "C",
+          "explanation": "At resonance XL = XC, so Z = R = 5 Ω and I = 100/5 = 20 A."
         }
       ]
     },
