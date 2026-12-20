@@ -744,6 +744,15 @@ function englishVariantKey(question) {
     if (number >= 31 && number <= 38) return "Future tense";
     if (number >= 39 && number <= 50) return "Mixed tense logic";
   }
+  if (question.moduleId === "grammar" && question.topicId === "subject-verb-agreement") {
+    const match = question.id.match(/(\d+)$/);
+    const number = match ? Number(match[1]) : 0;
+    if (number >= 1 && number <= 6) return "SVA finding the subject";
+    if (number >= 7 && number <= 12) return "SVA distributive quantities";
+    if (number >= 13 && number <= 17) return "SVA compound subjects";
+    if (number >= 18 && number <= 24) return "SVA common traps";
+    if (number >= 25 && number <= 30) return "SVA mixed challenging";
+  }
   return `${question.moduleId}:${question.topicId}`;
 }
 
