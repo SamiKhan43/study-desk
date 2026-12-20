@@ -933,7 +933,7 @@ function distinctDistractors(items, field, correct, startIndex) {
   return selected;
 }
 
-function parseEnglishContent(vocabularyBank, moduleBank) {
+function parseEnglishContent(vocabularyBank, moduleBank, topicQuestionBanks) {
   const words = vocabularyBank?.words;
   const modules = moduleBank?.modules;
   if (!Array.isArray(words) || words.length !== 120 ||
@@ -954,6 +954,9 @@ function parseEnglishContent(vocabularyBank, moduleBank) {
   if (!Array.isArray(modules) || modules.length !== requiredModules.length ||
     requiredModules.some((id) => !modules.some((module) => module.id === id))) {
     throw new Error("English learning content must provide all six required modules.");
+  }
+  if (!Array.isArray(topicQuestionBanks)) {
+    throw new Error("English topic question banks must be provided as a list.");
   }
   const questions = [];
   const addQuestion = (question, module, topic, index) => {
@@ -990,13 +993,31 @@ function parseEnglishContent(vocabularyBank, moduleBank) {
       }
       topicById.set(`${module.id}:${topic.id}`, topic);
     }
-    for (const question of module.questions || []) {
-      const topic = topicById.get(`${module.id}:${question.topicId}`);
-      if (!topic) throw new Error(`English question ${question.id} refers to an unknown topic.`);
+  }
+  const loadedTopicBanks = new Set();
+  for (const bank of topicQuestionBanks) {
+    const bankKey = `${bank.moduleId}:${bank.topicId}`;
+    const module = moduleById.get(bank.moduleId);
+    const topic = topicById.get(bankKey);
+    if (!module || !topic || !Array.isArray(bank.questions)) {
+      throw new Error(`English topic question bank ${bankKey} is malformed or refers to an unknown topic.`);
+    }
+    if (loadedTopicBanks.has(bankKey)) {
+      throw new Error(`English topic question bank ${bankKey} was loaded more than once.`);
+    }
+    loadedTopicBanks.add(bankKey);
+    for (const question of bank.questions) {
+      if (question.topicId !== topic.id) {
+        throw new Error(`English question ${question.id || "without an ID"} is in the wrong topic bank.`);
+      }
       const normalized = { ...question };
       if (module.passage) normalized.passage = module.passage;
       addQuestion(normalized, module, topic, questions.length);
     }
+  }
+  if (loadedTopicBanks.size !== topicById.size) {
+    const missingTopic = [...topicById.keys()].find((key) => !loadedTopicBanks.has(key));
+    throw new Error(`English topic question bank ${missingTopic} is missing.`);
   }
   const vocabularyModule = moduleById.get("vocabulary");
   const vocabularyTopics = new Map(vocabularyModule.topics.map((topic) => [topic.id, topic]));
@@ -1075,11 +1096,6 @@ function parseEnglishContent(vocabularyBank, moduleBank) {
       item.question.toLowerCase().includes(word.word.toLowerCase()))?.id;
     addQuestion({ ...item, wordId: targetWord }, vocabularyModule, comprehensionTopic, questions.length);
   }
-  for (const question of moduleBank.vocabularyExtraQuestions || []) {
-    const topic = vocabularyTopics.get(question.topicId);
-    if (!topic) throw new Error(`Vocabulary question ${question.id} refers to an unknown topic.`);
-    addQuestion(question, vocabularyModule, topic, questions.length);
-  }
   return {
     ...vocabularyBank,
     modules,
@@ -1109,6 +1125,9 @@ export async function loadStudyContent() {
     fetchJson(SOURCES.englishModules),
     ...SOURCES.physicsLessons.map(fetchText)
   ]);
+  const englishTopicBanks = await Promise.all(englishModuleBank.modules.flatMap((module) =>
+    module.topics.map((topic) =>
+      fetchJson(`./data/english/topics/${module.id}/${topic.id}.json`))));
   const unitResults = [chapter1Markdown, chapter2Markdown, chapter3Markdown].map(parseUnits);
   const units = new Map(unitResults.flatMap((result) => [...result.units]));
   const unitMcqs = unitResults.flatMap((result) => result.mcqs);
@@ -1138,7 +1157,7 @@ export async function loadStudyContent() {
     mcqFacts,
     textbookMcqs,
     aptitudeMcqs: parseAptitudeMcqs(aptitudeMarkdowns),
-    english: parseEnglishContent(englishVocabularyBank, englishModuleBank),
+    english: parseEnglishContent(englishVocabularyBank, englishModuleBank, englishTopicBanks),
     physics: parsePhysicsBank(physicsBankWithAptitude).map((chapter) => {
       const lessonIndex = chapter.unit - 20;
       const lesson = lessonIndex >= 0 && lessonIndex < physicsLessonMarkdown.length

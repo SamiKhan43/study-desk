@@ -54,7 +54,12 @@ study-desk/
 │   ├── english/
 │   │   ├── vocabulary-master.md
 │   │   ├── vocabulary.json
-│   │   └── modules.json
+│   │   ├── modules.json
+│   │   └── topics/
+│   │       ├── grammar/
+│   │       │   ├── parts-of-speech.json
+│   │       │   └── tenses.json
+│   │       └── ...
 │   └── source/
 │       ├── aptitude/
 │       │   ├── computer-science-unit-1.md

@@ -1,0 +1,32 @@
+{
+  "moduleId": "sentence-structure",
+  "topicId": "sentence-correction",
+  "questions": [
+    {
+      "id": "structure-correction-1",
+      "topicId": "sentence-correction",
+      "question": "Choose the correct sentence.",
+      "choices": [
+        "Neither of the plans are practical.",
+        "Neither of the plans is practical.",
+        "Neither plans is practical.",
+        "Neither of plan are practical."
+      ],
+      "answer": "B",
+      "explanation": "Neither is singular in this construction and takes is."
+    },
+    {
+      "id": "structure-correction-2",
+      "topicId": "sentence-correction",
+      "question": "Choose the sentence with correct parallel structure.",
+      "choices": [
+        "The course teaches reading, writing, and how to speak.",
+        "The course teaches reading, writing, and speaking.",
+        "The course teaches to read, writing, and speaking.",
+        "The course teaches reading, to write, and speaking."
+      ],
+      "answer": "B",
+      "explanation": "All three items use the same -ing form, making the list parallel."
+    }
+  ]
+}

@@ -1,0 +1,682 @@
+{
+  "moduleId": "grammar",
+  "topicId": "tenses",
+  "questions": [
+    {
+      "id": "grammar-tense-1",
+      "topicId": "tenses",
+      "question": "Choose the correct completion: “By the time we arrived, the lecture ___.”",
+      "choices": [
+        "begins",
+        "has begun",
+        "had begun",
+        "will begin"
+      ],
+      "answer": "C",
+      "explanation": "The lecture began before another past event, so the past perfect had begun is appropriate."
+    },
+    {
+      "id": "grammar-tense-2",
+      "topicId": "tenses",
+      "question": "Which sentence uses the present perfect correctly?",
+      "choices": [
+        "She has completed the assignment.",
+        "She have completed the assignment.",
+        "She completed the assignment tomorrow.",
+        "She is complete the assignment."
+      ],
+      "answer": "A",
+      "explanation": "The present perfect is formed with has or have plus a past participle; she takes has."
+    },
+    {
+      "id": "grammar-tense-pasted-01",
+      "topicId": "tenses",
+      "question": "She ______ to university by bus, but this week she ______ with her brother.",
+      "choices": [
+        "travels / is going",
+        "is travelling / goes",
+        "has travelled / went",
+        "travelled / has gone"
+      ],
+      "answer": "A",
+      "explanation": "Travels describes her usual routine; is going describes a temporary arrangement this week."
+    },
+    {
+      "id": "grammar-tense-pasted-02",
+      "topicId": "tenses",
+      "question": "I ______ this author for years, but I ______ any of his latest novels yet.",
+      "choices": [
+        "follow / don't read",
+        "have followed / haven't read",
+        "am following / didn't read",
+        "had followed / wasn't reading"
+      ],
+      "answer": "B",
+      "explanation": "Have followed describes a continuing situation; haven't read yet describes experience up to now."
+    },
+    {
+      "id": "grammar-tense-pasted-03",
+      "topicId": "tenses",
+      "question": "The Earth ______ around the Sun, while the Moon ______ around the Earth.",
+      "choices": [
+        "is moving / is revolving",
+        "moved / revolved",
+        "moves / revolves",
+        "has moved / has revolved"
+      ],
+      "answer": "C",
+      "explanation": "Scientific facts use the simple present."
+    },
+    {
+      "id": "grammar-tense-pasted-04",
+      "topicId": "tenses",
+      "question": "Please be quiet. The candidates ______ their examination.",
+      "choices": [
+        "take",
+        "have taken",
+        "are taking",
+        "took"
+      ],
+      "answer": "C",
+      "explanation": "Please be quiet refers to an action in progress now."
+    },
+    {
+      "id": "grammar-tense-pasted-05",
+      "topicId": "tenses",
+      "question": "He ______ in Karachi since 2021.",
+      "choices": [
+        "lives",
+        "is living",
+        "has lived",
+        "lived"
+      ],
+      "answer": "C",
+      "explanation": "Since 2021 marks a starting point continuing to the present."
+    },
+    {
+      "id": "grammar-tense-pasted-06",
+      "topicId": "tenses",
+      "question": "It ______ for three hours, and the streets are still flooded.",
+      "choices": [
+        "rains",
+        "has been raining",
+        "had rained",
+        "is rained"
+      ],
+      "answer": "B",
+      "explanation": "The rain began in the past and continues, so present perfect continuous is used."
+    },
+    {
+      "id": "grammar-tense-pasted-07",
+      "topicId": "tenses",
+      "question": "I ______ what you mean, but I ______ with your conclusion.",
+      "choices": [
+        "am understanding / am not agreeing",
+        "understand / do not agree",
+        "have understood / am not agree",
+        "understood / did not agreed"
+      ],
+      "answer": "B",
+      "explanation": "Understand and agree are stative verbs here, so simple present is natural."
+    },
+    {
+      "id": "grammar-tense-pasted-08",
+      "topicId": "tenses",
+      "question": "The professor ______ the same concept every year, but this semester he ______ a new approach.",
+      "choices": [
+        "teaches / is trying",
+        "is teaching / tries",
+        "has taught / tried",
+        "taught / has tried"
+      ],
+      "answer": "A",
+      "explanation": "Teaches shows a regular practice; is trying shows a temporary current change."
+    },
+    {
+      "id": "grammar-tense-pasted-09",
+      "topicId": "tenses",
+      "question": "How long ______ you ______ for the admission test?",
+      "choices": [
+        "do / prepare",
+        "are / preparing",
+        "have / been preparing",
+        "did / prepared"
+      ],
+      "answer": "C",
+      "explanation": "How long asks about duration continuing to now, so present perfect continuous is used."
+    },
+    {
+      "id": "grammar-tense-pasted-10",
+      "topicId": "tenses",
+      "question": "The train ______ at 6:30 tomorrow morning, so we need to leave early.",
+      "choices": [
+        "will leave",
+        "leaves",
+        "has left",
+        "was leaving"
+      ],
+      "answer": "B",
+      "explanation": "Timetabled future events commonly use the simple present."
+    },
+    {
+      "id": "grammar-tense-pasted-11",
+      "topicId": "tenses",
+      "question": "I ______ my wallet yesterday, but fortunately someone ______ it and returned it this morning.",
+      "choices": [
+        "have lost / has found",
+        "lost / found",
+        "had lost / finds",
+        "lose / had found"
+      ],
+      "answer": "B",
+      "explanation": "Yesterday and this morning indicate finished past events."
+    },
+    {
+      "id": "grammar-tense-pasted-12",
+      "topicId": "tenses",
+      "question": "She ______ three chapters so far, and she ______ the fourth one now.",
+      "choices": [
+        "completed / reads",
+        "has completed / is reading",
+        "had completed / read",
+        "has been completing / read"
+      ],
+      "answer": "B",
+      "explanation": "So far calls for present perfect; now calls for present continuous."
+    },
+    {
+      "id": "grammar-tense-pasted-13",
+      "topicId": "tenses",
+      "question": "We ______ each other since we were children.",
+      "choices": [
+        "know",
+        "are knowing",
+        "have known",
+        "had known"
+      ],
+      "answer": "C",
+      "explanation": "Since gives a starting point for a relationship continuing to the present."
+    },
+    {
+      "id": "grammar-tense-pasted-14",
+      "topicId": "tenses",
+      "question": "He ______ for the same company for ten years and still enjoys his job.",
+      "choices": [
+        "worked",
+        "has been working",
+        "is worked",
+        "had worked"
+      ],
+      "answer": "B",
+      "explanation": "The action began ten years ago and continues, so present perfect continuous emphasizes duration."
+    },
+    {
+      "id": "grammar-tense-pasted-15",
+      "topicId": "tenses",
+      "question": "I ______ that film twice, but I ______ it last night.",
+      "choices": [
+        "saw / have watched",
+        "have seen / watched",
+        "had seen / watch",
+        "have been seeing / watched"
+      ],
+      "answer": "B",
+      "explanation": "Have seen describes experience up to now; last night requires simple past."
+    },
+    {
+      "id": "grammar-tense-pasted-16",
+      "topicId": "tenses",
+      "question": "The students ______ the assignment yet.",
+      "choices": [
+        "did not submit",
+        "have not submitted",
+        "had not submit",
+        "are not submitted"
+      ],
+      "answer": "B",
+      "explanation": "Yet commonly accompanies a negative present perfect."
+    },
+    {
+      "id": "grammar-tense-pasted-17",
+      "topicId": "tenses",
+      "question": "She ______ all morning; that is why she is exhausted.",
+      "choices": [
+        "has been studying",
+        "studies",
+        "had studied",
+        "is studied"
+      ],
+      "answer": "A",
+      "explanation": "The continuing activity explains the present result of exhaustion."
+    },
+    {
+      "id": "grammar-tense-pasted-18",
+      "topicId": "tenses",
+      "question": "When ______ you ______ your current laptop?",
+      "choices": [
+        "have / bought",
+        "did / buy",
+        "do / bought",
+        "had / buy"
+      ],
+      "answer": "B",
+      "explanation": "Asking when a completed purchase happened requires did plus the base verb."
+    },
+    {
+      "id": "grammar-tense-pasted-19",
+      "topicId": "tenses",
+      "question": "This is the first time I ______ such a difficult grammar question.",
+      "choices": [
+        "solve",
+        "solved",
+        "have solved",
+        "had solved"
+      ],
+      "answer": "C",
+      "explanation": "The first-time construction normally uses the present perfect."
+    },
+    {
+      "id": "grammar-tense-pasted-20",
+      "topicId": "tenses",
+      "question": "He ______ in this neighbourhood for five years before he moved to Lahore.",
+      "choices": [
+        "has lived",
+        "lives",
+        "had lived",
+        "has been living"
+      ],
+      "answer": "C",
+      "explanation": "Past perfect marks the earlier residence before he moved."
+    },
+    {
+      "id": "grammar-tense-pasted-21",
+      "topicId": "tenses",
+      "question": "When we reached the cinema, the film ______.",
+      "choices": [
+        "already started",
+        "has already started",
+        "had already started",
+        "was already start"
+      ],
+      "answer": "C",
+      "explanation": "The film started before we reached, so past perfect shows the earlier event."
+    },
+    {
+      "id": "grammar-tense-pasted-22",
+      "topicId": "tenses",
+      "question": "While I ______ to the lecture, my phone suddenly ______.",
+      "choices": [
+        "listened / was ringing",
+        "was listening / rang",
+        "had listened / rings",
+        "am listening / rang"
+      ],
+      "answer": "B",
+      "explanation": "Listening was in progress when the phone rang and interrupted it."
+    },
+    {
+      "id": "grammar-tense-pasted-23",
+      "topicId": "tenses",
+      "question": "The road was wet because it ______ heavily during the night.",
+      "choices": [
+        "rained",
+        "has rained",
+        "had been raining",
+        "is raining"
+      ],
+      "answer": "C",
+      "explanation": "Past perfect continuous emphasizes ongoing rain before the later past condition."
+    },
+    {
+      "id": "grammar-tense-pasted-24",
+      "topicId": "tenses",
+      "question": "By the time the police arrived, the crowd ______.",
+      "choices": [
+        "disperses",
+        "had dispersed",
+        "has dispersed",
+        "was disperse"
+      ],
+      "answer": "B",
+      "explanation": "The crowd dispersed before the police arrived."
+    },
+    {
+      "id": "grammar-tense-pasted-25",
+      "topicId": "tenses",
+      "question": "She ______ dinner when the guests arrived unexpectedly.",
+      "choices": [
+        "prepared",
+        "has prepared",
+        "was preparing",
+        "had prepare"
+      ],
+      "answer": "C",
+      "explanation": "Preparing was in progress when the guests arrived."
+    },
+    {
+      "id": "grammar-tense-pasted-26",
+      "topicId": "tenses",
+      "question": "He ______ the report before he submitted it to the manager.",
+      "choices": [
+        "checked",
+        "had checked",
+        "has checked",
+        "was checking"
+      ],
+      "answer": "B",
+      "explanation": "Checking was completed before submission."
+    },
+    {
+      "id": "grammar-tense-pasted-27",
+      "topicId": "tenses",
+      "question": "I ______ him at the conference last year, but I ______ his name.",
+      "choices": [
+        "met / have forgotten",
+        "have met / forgot",
+        "had met / forget",
+        "meet / had forgotten"
+      ],
+      "answer": "A",
+      "explanation": "Met is tied to last year; have forgotten describes the present result."
+    },
+    {
+      "id": "grammar-tense-pasted-28",
+      "topicId": "tenses",
+      "question": "They ______ for nearly an hour when the bus finally arrived.",
+      "choices": [
+        "waited",
+        "have waited",
+        "had been waiting",
+        "are waiting"
+      ],
+      "answer": "C",
+      "explanation": "Waiting continued for a duration before the bus arrived."
+    },
+    {
+      "id": "grammar-tense-pasted-29",
+      "topicId": "tenses",
+      "question": "When I entered the classroom, the teacher ______ the lesson and the students ______ notes.",
+      "choices": [
+        "explained / took",
+        "was explaining / were taking",
+        "has explained / have taken",
+        "had explain / were took"
+      ],
+      "answer": "B",
+      "explanation": "Both activities were in progress when the speaker entered."
+    },
+    {
+      "id": "grammar-tense-pasted-30",
+      "topicId": "tenses",
+      "question": "He did not recognise me because I ______ a lot since our last meeting.",
+      "choices": [
+        "changed",
+        "have changed",
+        "had changed",
+        "am changing"
+      ],
+      "answer": "C",
+      "explanation": "Past perfect describes the earlier change before the past meeting."
+    },
+    {
+      "id": "grammar-tense-pasted-31",
+      "topicId": "tenses",
+      "question": "By the end of this month, she ______ the entire course.",
+      "choices": [
+        "completes",
+        "will complete",
+        "will have completed",
+        "has completed"
+      ],
+      "answer": "C",
+      "explanation": "The future deadline calls for future perfect."
+    },
+    {
+      "id": "grammar-tense-pasted-32",
+      "topicId": "tenses",
+      "question": "This time next week, we ______ our final examination.",
+      "choices": [
+        "will sit",
+        "will be sitting",
+        "have sat",
+        "are sat"
+      ],
+      "answer": "B",
+      "explanation": "This time next week describes an action in progress at a future point."
+    },
+    {
+      "id": "grammar-tense-pasted-33",
+      "topicId": "tenses",
+      "question": "By 2030, he ______ at this institution for fifteen years.",
+      "choices": [
+        "will teach",
+        "will be teaching",
+        "will have been teaching",
+        "has taught"
+      ],
+      "answer": "C",
+      "explanation": "Future perfect continuous emphasizes duration up to a future point."
+    },
+    {
+      "id": "grammar-tense-pasted-34",
+      "topicId": "tenses",
+      "question": "I will inform you as soon as I ______ the result.",
+      "choices": [
+        "will receive",
+        "received",
+        "receive",
+        "am received"
+      ],
+      "answer": "C",
+      "explanation": "Future time clauses introduced by as soon as use present simple."
+    },
+    {
+      "id": "grammar-tense-pasted-35",
+      "topicId": "tenses",
+      "question": "Do not start the experiment until the instructor ______ permission.",
+      "choices": [
+        "will give",
+        "gives",
+        "gave",
+        "will have given"
+      ],
+      "answer": "B",
+      "explanation": "A time clause after until normally uses present simple for future meaning."
+    },
+    {
+      "id": "grammar-tense-pasted-36",
+      "topicId": "tenses",
+      "question": "Look at those dark clouds. It ______.",
+      "choices": [
+        "rains",
+        "is going to rain",
+        "has rained",
+        "had rained"
+      ],
+      "answer": "B",
+      "explanation": "Visible evidence supports a going-to prediction."
+    },
+    {
+      "id": "grammar-tense-pasted-37",
+      "topicId": "tenses",
+      "question": "I think the university ______ the admission list next week.",
+      "choices": [
+        "publishes",
+        "published",
+        "will publish",
+        "has published"
+      ],
+      "answer": "C",
+      "explanation": "I think introduces a prediction, so simple future is appropriate."
+    },
+    {
+      "id": "grammar-tense-pasted-38",
+      "topicId": "tenses",
+      "question": "By the time you get home, I ______ dinner.",
+      "choices": [
+        "will have prepared",
+        "prepare",
+        "prepared",
+        "am preparing"
+      ],
+      "answer": "A",
+      "explanation": "Preparation will be complete before you get home."
+    },
+    {
+      "id": "grammar-tense-pasted-39",
+      "topicId": "tenses",
+      "question": "Choose the grammatically correct sentence.",
+      "choices": [
+        "I am living here since 2022.",
+        "I have been living here since 2022.",
+        "I live here since 2022.",
+        "I had been living here since 2022 and still live here."
+      ],
+      "answer": "B",
+      "explanation": "Present perfect continuous links an action begun in 2022 to the present."
+    },
+    {
+      "id": "grammar-tense-pasted-40",
+      "topicId": "tenses",
+      "question": "Choose the grammatically correct sentence.",
+      "choices": [
+        "When he will arrive, we will begin the meeting.",
+        "When he arrives, we will begin the meeting.",
+        "When he arrived, we will begin the meeting.",
+        "When he is arrive, we begin the meeting."
+      ],
+      "answer": "B",
+      "explanation": "The future time clause after when uses present simple."
+    },
+    {
+      "id": "grammar-tense-pasted-41",
+      "topicId": "tenses",
+      "question": "Choose the sentence that describes an action completed before another past action.",
+      "choices": [
+        "After she had locked the door, she left.",
+        "After she has locked the door, she left.",
+        "After she locks the door, she had left.",
+        "After she was locking the door, she has left."
+      ],
+      "answer": "A",
+      "explanation": "Had locked marks the earlier completed action."
+    },
+    {
+      "id": "grammar-tense-pasted-42",
+      "topicId": "tenses",
+      "question": "Which sentence contains an incorrect tense form?",
+      "choices": [
+        "I have known her since 2019.",
+        "He was sleeping when I called.",
+        "They had finished before we arrived.",
+        "She has visited us last Sunday."
+      ],
+      "answer": "D",
+      "explanation": "Last Sunday is finished past time, so visited is required."
+    },
+    {
+      "id": "grammar-tense-pasted-43",
+      "topicId": "tenses",
+      "question": "Choose the best completion: “If he ______ harder, he would have passed the examination.”",
+      "choices": [
+        "studies",
+        "studied",
+        "had studied",
+        "has studied"
+      ],
+      "answer": "C",
+      "explanation": "This is a third conditional: if plus past perfect."
+    },
+    {
+      "id": "grammar-tense-pasted-44",
+      "topicId": "tenses",
+      "question": "Choose the best completion: “If I ______ enough time tomorrow, I will help you.”",
+      "choices": [
+        "had",
+        "have",
+        "will have",
+        "would have"
+      ],
+      "answer": "B",
+      "explanation": "This is a first conditional: if plus present simple."
+    },
+    {
+      "id": "grammar-tense-pasted-45",
+      "topicId": "tenses",
+      "question": "Which sentence uses present continuous for a future arrangement?",
+      "choices": [
+        "Water is boiling at 100°C at sea level.",
+        "I am meeting the admissions adviser tomorrow.",
+        "I meet my adviser every month.",
+        "I have met the adviser twice."
+      ],
+      "answer": "B",
+      "explanation": "Present continuous can describe a definite personal future arrangement."
+    },
+    {
+      "id": "grammar-tense-pasted-46",
+      "topicId": "tenses",
+      "question": "Which sentence uses simple present for a scheduled future event?",
+      "choices": [
+        "The bus leaves at 7:00 tomorrow morning.",
+        "The bus is leaving yesterday.",
+        "The bus has left tomorrow.",
+        "The bus will have leave at 7:00."
+      ],
+      "answer": "A",
+      "explanation": "Fixed schedules and timetables commonly use simple present."
+    },
+    {
+      "id": "grammar-tense-pasted-47",
+      "topicId": "tenses",
+      "question": "Choose the best completion: “No sooner ______ the lecture begun than the electricity went out.”",
+      "choices": [
+        "has",
+        "had",
+        "did",
+        "was"
+      ],
+      "answer": "B",
+      "explanation": "The inversion pattern is no sooner had subject plus past participle."
+    },
+    {
+      "id": "grammar-tense-pasted-48",
+      "topicId": "tenses",
+      "question": "Choose the best completion: “Hardly ______ we reached the station when the train departed.”",
+      "choices": [
+        "have",
+        "did",
+        "had",
+        "were"
+      ],
+      "answer": "C",
+      "explanation": "The inversion pattern is hardly had subject plus past participle."
+    },
+    {
+      "id": "grammar-tense-pasted-49",
+      "topicId": "tenses",
+      "question": "Choose the sentence that correctly uses a stative verb.",
+      "choices": [
+        "I am believing every word he says.",
+        "I believe every word he says.",
+        "I have been believing every word he says.",
+        "I was believe every word he says."
+      ],
+      "answer": "B",
+      "explanation": "Believe is normally used in simple present when it expresses a state."
+    },
+    {
+      "id": "grammar-tense-pasted-50",
+      "topicId": "tenses",
+      "question": "Choose the best completion: “By the time the semester ends, we ______ all the major grammar topics.”",
+      "choices": [
+        "cover",
+        "covered",
+        "will have covered",
+        "had covered"
+      ],
+      "answer": "C",
+      "explanation": "By the time establishes a future completion deadline, so future perfect is used."
+    }
+  ]
+}

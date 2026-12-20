@@ -1,0 +1,32 @@
+{
+  "moduleId": "grammar",
+  "topicId": "articles",
+  "questions": [
+    {
+      "id": "grammar-articles-1",
+      "topicId": "articles",
+      "question": "Choose the correct article: “He waited for ___ hour.”",
+      "choices": [
+        "a",
+        "an",
+        "the",
+        "no article"
+      ],
+      "answer": "B",
+      "explanation": "Hour begins with a vowel sound because its h is silent, so an is used."
+    },
+    {
+      "id": "grammar-articles-2",
+      "topicId": "articles",
+      "question": "Choose the best article: “Please close ___ door beside you.”",
+      "choices": [
+        "a",
+        "an",
+        "the",
+        "no article"
+      ],
+      "answer": "C",
+      "explanation": "The phrase identifies a particular door, so the definite article the is appropriate."
+    }
+  ]
+}

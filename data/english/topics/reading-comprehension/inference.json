@@ -1,0 +1,32 @@
+{
+  "moduleId": "reading-comprehension",
+  "topicId": "inference",
+  "questions": [
+    {
+      "id": "reading-inference-1",
+      "topicId": "inference",
+      "question": "What can be inferred about the organisers' idea of success?",
+      "choices": [
+        "It depended only on collecting many books.",
+        "It included whether people found useful ways to use the space.",
+        "It was measured by how quiet the room stayed.",
+        "It depended on charging readers a fee."
+      ],
+      "answer": "B",
+      "explanation": "The organisers watched for people reading, asking for help, and sharing ideas rather than counting books alone."
+    },
+    {
+      "id": "reading-inference-2",
+      "topicId": "inference",
+      "question": "Why might the notice board have been useful?",
+      "choices": [
+        "It let readers help shape the collection and activities.",
+        "It replaced the need for volunteers.",
+        "It listed the bus timetable.",
+        "It restricted the library to children."
+      ],
+      "answer": "A",
+      "explanation": "Readers could request titles and suggest activities, giving the community a voice in the library."
+    }
+  ]
+}

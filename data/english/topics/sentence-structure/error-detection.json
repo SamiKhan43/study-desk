@@ -1,0 +1,32 @@
+{
+  "moduleId": "sentence-structure",
+  "topicId": "error-detection",
+  "questions": [
+    {
+      "id": "structure-error-1",
+      "topicId": "error-detection",
+      "question": "Which part contains the error? “Every student in the two classes have received a timetable.”",
+      "choices": [
+        "Every student",
+        "in the two classes",
+        "have received",
+        "a timetable"
+      ],
+      "answer": "C",
+      "explanation": "Every student is singular, so have received should be has received."
+    },
+    {
+      "id": "structure-error-2",
+      "topicId": "error-detection",
+      "question": "Which sentence is free of a dangling modifier?",
+      "choices": [
+        "Walking to campus, the rain soaked my notes.",
+        "Walking to campus, I protected my notes from the rain.",
+        "While walking to campus, the notes got wet.",
+        "To reach campus, the rain began."
+      ],
+      "answer": "B",
+      "explanation": "The opening phrase Walking to campus correctly describes the subject I."
+    }
+  ]
+}

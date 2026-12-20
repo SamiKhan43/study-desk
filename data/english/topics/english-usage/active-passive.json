@@ -1,0 +1,32 @@
+{
+  "moduleId": "english-usage",
+  "topicId": "active-passive",
+  "questions": [
+    {
+      "id": "usage-voice-1",
+      "topicId": "active-passive",
+      "question": "Choose the correct passive form of “The committee approved the proposal.”",
+      "choices": [
+        "The proposal approved the committee.",
+        "The proposal was approved by the committee.",
+        "The committee was approved by the proposal.",
+        "The proposal is approve by the committee."
+      ],
+      "answer": "B",
+      "explanation": "The object the proposal becomes the passive subject, followed by was approved."
+    },
+    {
+      "id": "usage-voice-2",
+      "topicId": "active-passive",
+      "question": "Which sentence is in active voice?",
+      "choices": [
+        "The report was prepared by Ali.",
+        "The results were announced yesterday.",
+        "Ali prepared the report.",
+        "The room is being cleaned."
+      ],
+      "answer": "C",
+      "explanation": "Ali, the subject, performs the action prepared."
+    }
+  ]
+}

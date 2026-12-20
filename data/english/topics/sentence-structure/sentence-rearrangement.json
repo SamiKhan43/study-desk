@@ -1,0 +1,32 @@
+{
+  "moduleId": "sentence-structure",
+  "topicId": "sentence-rearrangement",
+  "questions": [
+    {
+      "id": "structure-rearrange-1",
+      "topicId": "sentence-rearrangement",
+      "question": "Choose the best order: (1) before the test began (2) the candidates checked their names (3) on the seating list",
+      "choices": [
+        "1, 2, 3",
+        "2, 3, 1",
+        "3, 1, 2",
+        "2, 1, 3"
+      ],
+      "answer": "B",
+      "explanation": "The subject and verb come first, the object phrase follows, and the time phrase completes the sentence."
+    },
+    {
+      "id": "structure-rearrange-2",
+      "topicId": "sentence-rearrangement",
+      "question": "Choose the clearest order: (1) because the road was flooded (2) the bus took another route (3) that morning",
+      "choices": [
+        "1, 2, 3",
+        "2, 1, 3",
+        "3, 2, 1",
+        "1, 3, 2"
+      ],
+      "answer": "B",
+      "explanation": "The main clause the bus took another route is followed by its reason and time."
+    }
+  ]
+}

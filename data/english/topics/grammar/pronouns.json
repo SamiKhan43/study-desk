@@ -1,0 +1,32 @@
+{
+  "moduleId": "grammar",
+  "topicId": "pronouns",
+  "questions": [
+    {
+      "id": "grammar-pronouns-1",
+      "topicId": "pronouns",
+      "question": "Choose the correct pronoun: “The tutor spoke to Ayesha and ___ after class.”",
+      "choices": [
+        "I",
+        "me",
+        "my",
+        "mine"
+      ],
+      "answer": "B",
+      "explanation": "The pronoun is the object of the preposition to, so the object form me is needed."
+    },
+    {
+      "id": "grammar-pronouns-2",
+      "topicId": "pronouns",
+      "question": "Choose the clearest revision: “When Sara met Hina, she was carrying a folder.”",
+      "choices": [
+        "When Sara met Hina, Sara was carrying a folder.",
+        "When Sara met Hina, they was carrying a folder.",
+        "When Sara met Hina, her was carrying a folder.",
+        "When Sara met Hina, it was carrying a folder."
+      ],
+      "answer": "A",
+      "explanation": "Naming Sara removes the unclear pronoun reference while keeping the sentence grammatical."
+    }
+  ]
+}

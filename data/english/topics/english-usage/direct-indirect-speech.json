@@ -1,0 +1,32 @@
+{
+  "moduleId": "english-usage",
+  "topicId": "direct-indirect-speech",
+  "questions": [
+    {
+      "id": "usage-speech-1",
+      "topicId": "direct-indirect-speech",
+      "question": "Choose the correct reported form: Sara said, “I am ready.”",
+      "choices": [
+        "Sara said that I am ready.",
+        "Sara said that she was ready.",
+        "Sara says that she were ready.",
+        "Sara said that she is being ready."
+      ],
+      "answer": "B",
+      "explanation": "The pronoun changes to she, and in standard backshift the present am becomes was."
+    },
+    {
+      "id": "usage-speech-2",
+      "topicId": "direct-indirect-speech",
+      "question": "Choose the correct reported question: He asked, “Where is the library?”",
+      "choices": [
+        "He asked where was the library.",
+        "He asked where the library was.",
+        "He asked where is the library?",
+        "He asked that where the library was."
+      ],
+      "answer": "B",
+      "explanation": "An indirect question uses statement word order: subject before verb."
+    }
+  ]
+}

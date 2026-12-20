@@ -1,0 +1,32 @@
+{
+  "moduleId": "reading-comprehension",
+  "topicId": "contextual-meanings",
+  "questions": [
+    {
+      "id": "reading-context-1",
+      "topicId": "contextual-meanings",
+      "question": "In the passage, “modest” most nearly means:",
+      "choices": [
+        "small in size or amount",
+        "extremely expensive",
+        "carefully hidden",
+        "very old"
+      ],
+      "answer": "A",
+      "explanation": "The modest collection is contrasted with the many useful activities, so modest means limited or small in size."
+    },
+    {
+      "id": "reading-context-2",
+      "topicId": "contextual-meanings",
+      "question": "In the passage, “expanded” most nearly means:",
+      "choices": [
+        "became longer or greater",
+        "was cancelled",
+        "was hidden",
+        "became quieter"
+      ],
+      "answer": "A",
+      "explanation": "The library's hours expanded after it gained weekday volunteer help, meaning they increased."
+    }
+  ]
+}

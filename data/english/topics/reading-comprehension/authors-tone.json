@@ -1,0 +1,32 @@
+{
+  "moduleId": "reading-comprehension",
+  "topicId": "authors-tone",
+  "questions": [
+    {
+      "id": "reading-tone-1",
+      "topicId": "authors-tone",
+      "question": "Which word best describes the author's tone?",
+      "choices": [
+        "Encouraging",
+        "Angry",
+        "Sarcastic",
+        "Indifferent"
+      ],
+      "answer": "A",
+      "explanation": "The author presents community cooperation and its benefits in a positive, encouraging way."
+    },
+    {
+      "id": "reading-tone-2",
+      "topicId": "authors-tone",
+      "question": "How does the author support the description of the library?",
+      "choices": [
+        "By listing examples of how residents use and support it.",
+        "By comparing it with a university.",
+        "By criticising the donated books.",
+        "By giving statistics about every reader."
+      ],
+      "answer": "A",
+      "explanation": "The passage gives concrete examples such as homework help, donated tables, and students explaining ideas."
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "moduleId": "english-usage",
+  "topicId": "punctuation",
+  "questions": [
+    {
+      "id": "usage-punctuation-1",
+      "topicId": "punctuation",
+      "question": "Choose the correctly punctuated sentence.",
+      "choices": [
+        "After the test, we reviewed our answers.",
+        "After the test we, reviewed our answers.",
+        "After, the test we reviewed our answers.",
+        "After the test we reviewed, our answers."
+      ],
+      "answer": "A",
+      "explanation": "The introductory phrase is followed by a comma; no comma separates the verb from its object."
+    },
+    {
+      "id": "usage-punctuation-2",
+      "topicId": "punctuation",
+      "question": "Which sentence uses the apostrophe correctly for possession?",
+      "choices": [
+        "The students notes were organised.",
+        "The student's notes were organised.",
+        "The students' notes were organised.",
+        "The students's notes were organised."
+      ],
+      "answer": "C",
+      "explanation": "The notes belong to multiple students, so the plural possessive is students'."
+    }
+  ]
+}

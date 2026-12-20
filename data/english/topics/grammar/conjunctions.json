@@ -1,0 +1,32 @@
+{
+  "moduleId": "grammar",
+  "topicId": "conjunctions",
+  "questions": [
+    {
+      "id": "grammar-conjunctions-1",
+      "topicId": "conjunctions",
+      "question": "Choose the conjunction that shows contrast: “___ it was raining, the match continued.”",
+      "choices": [
+        "Because",
+        "Although",
+        "Unless",
+        "So"
+      ],
+      "answer": "B",
+      "explanation": "Although introduces a contrast between the rain and the match continuing."
+    },
+    {
+      "id": "grammar-conjunctions-2",
+      "topicId": "conjunctions",
+      "question": "Choose the best completion: “Hira revised carefully, ___ she felt prepared.”",
+      "choices": [
+        "or",
+        "but",
+        "so",
+        "although"
+      ],
+      "answer": "C",
+      "explanation": "So connects the preparation to its result."
+    }
+  ]
+}

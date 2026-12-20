@@ -1,0 +1,32 @@
+{
+  "moduleId": "verbal-ability",
+  "topicId": "analogies",
+  "questions": [
+    {
+      "id": "verbal-analogy-1",
+      "topicId": "analogies",
+      "question": "Book is to read as song is to:",
+      "choices": [
+        "write",
+        "listen",
+        "draw",
+        "count"
+      ],
+      "answer": "B",
+      "explanation": "Reading is the usual activity associated with a book; listening is associated with a song."
+    },
+    {
+      "id": "verbal-analogy-2",
+      "topicId": "analogies",
+      "question": "Generous is to stingy as optimistic is to:",
+      "choices": [
+        "hopeful",
+        "pessimistic",
+        "confident",
+        "careful"
+      ],
+      "answer": "B",
+      "explanation": "Generous and stingy are opposites; optimistic and pessimistic are opposites."
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "moduleId": "reading-comprehension",
+  "topicId": "supporting-details",
+  "questions": [
+    {
+      "id": "reading-details-1",
+      "topicId": "supporting-details",
+      "question": "What did the volunteers do with donated books?",
+      "choices": [
+        "Sold them to shopkeepers.",
+        "Catalogued them.",
+        "Moved them to a school.",
+        "Used them to make a notice board."
+      ],
+      "answer": "B",
+      "explanation": "The first paragraph states that volunteers catalogued donated books."
+    },
+    {
+      "id": "reading-details-2",
+      "topicId": "supporting-details",
+      "question": "What helped the library expand its opening hours?",
+      "choices": [
+        "A larger collection alone.",
+        "A new bus route.",
+        "Shopkeepers' tables and a retired teacher's help.",
+        "A school examination."
+      ],
+      "answer": "C",
+      "explanation": "The passage says shopkeepers offered tables and a retired teacher volunteered on weekdays."
+    }
+  ]
+}

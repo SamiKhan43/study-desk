@@ -1,0 +1,422 @@
+{
+  "moduleId": "grammar",
+  "topicId": "subject-verb-agreement",
+  "questions": [
+    {
+      "id": "grammar-agreement-1",
+      "topicId": "subject-verb-agreement",
+      "question": "Choose the correct verb: “Each of the answers ___ a clear explanation.”",
+      "choices": [
+        "have",
+        "has",
+        "are having",
+        "were"
+      ],
+      "answer": "B",
+      "explanation": "Each is singular, so it takes the singular verb has."
+    },
+    {
+      "id": "grammar-agreement-2",
+      "topicId": "subject-verb-agreement",
+      "question": "Choose the correct verb: “The list of required books ___ on the desk.”",
+      "choices": [
+        "are",
+        "were",
+        "is",
+        "have been"
+      ],
+      "answer": "C",
+      "explanation": "The subject is list, not books. List is singular, so use is."
+    },
+    {
+      "id": "grammar-agreement-pasted-01",
+      "topicId": "subject-verb-agreement",
+      "question": "The quality of the products manufactured by these companies ___ improved significantly.",
+      "choices": [
+        "have",
+        "are",
+        "has",
+        "were"
+      ],
+      "answer": "C",
+      "explanation": "The main subject is quality, not products or companies."
+    },
+    {
+      "id": "grammar-agreement-pasted-02",
+      "topicId": "subject-verb-agreement",
+      "question": "The list of items required for the experiment ___ on the teacher's desk.",
+      "choices": [
+        "are",
+        "is",
+        "have",
+        "were"
+      ],
+      "answer": "B",
+      "explanation": "The subject is list, which is singular."
+    },
+    {
+      "id": "grammar-agreement-pasted-03",
+      "topicId": "subject-verb-agreement",
+      "question": "The students who attend the evening classes ___ usually punctual.",
+      "choices": [
+        "is",
+        "has",
+        "are",
+        "was"
+      ],
+      "answer": "C",
+      "explanation": "The main subject is students, which is plural."
+    },
+    {
+      "id": "grammar-agreement-pasted-04",
+      "topicId": "subject-verb-agreement",
+      "question": "The introduction to the books on these shelves ___ useful information about the authors.",
+      "choices": [
+        "provide",
+        "provides",
+        "have provided",
+        "are providing"
+      ],
+      "answer": "B",
+      "explanation": "The subject is introduction, not books or shelves."
+    },
+    {
+      "id": "grammar-agreement-pasted-05",
+      "topicId": "subject-verb-agreement",
+      "question": "The captain, along with several experienced players, ___ responsible for the team's performance.",
+      "choices": [
+        "are",
+        "were",
+        "have",
+        "is"
+      ],
+      "answer": "D",
+      "explanation": "Along with does not make the captain plural."
+    },
+    {
+      "id": "grammar-agreement-pasted-06",
+      "topicId": "subject-verb-agreement",
+      "question": "The effects of the new policy on small businesses ___ still unclear.",
+      "choices": [
+        "remains",
+        "is",
+        "remain",
+        "has remained"
+      ],
+      "answer": "C",
+      "explanation": "Effects is plural, so the verb remain is used."
+    },
+    {
+      "id": "grammar-agreement-pasted-07",
+      "topicId": "subject-verb-agreement",
+      "question": "Each of the candidates ___ required to bring an identity document.",
+      "choices": [
+        "are",
+        "have",
+        "is",
+        "were"
+      ],
+      "answer": "C",
+      "explanation": "Each takes a singular verb."
+    },
+    {
+      "id": "grammar-agreement-pasted-08",
+      "topicId": "subject-verb-agreement",
+      "question": "Neither of the explanations ___ convincing.",
+      "choices": [
+        "seem",
+        "seems",
+        "are",
+        "have"
+      ],
+      "answer": "B",
+      "explanation": "Neither is singular in this construction."
+    },
+    {
+      "id": "grammar-agreement-pasted-09",
+      "topicId": "subject-verb-agreement",
+      "question": "Every student and every teacher ___ informed about the schedule change.",
+      "choices": [
+        "were",
+        "have been",
+        "are",
+        "was"
+      ],
+      "answer": "D",
+      "explanation": "Every before each member makes the compound subject singular."
+    },
+    {
+      "id": "grammar-agreement-pasted-10",
+      "topicId": "subject-verb-agreement",
+      "question": "Everyone in the two departments ___ received the announcement.",
+      "choices": [
+        "have",
+        "has",
+        "are",
+        "were"
+      ],
+      "answer": "B",
+      "explanation": "Everyone is grammatically singular."
+    },
+    {
+      "id": "grammar-agreement-pasted-11",
+      "topicId": "subject-verb-agreement",
+      "question": "Both of the proposed solutions ___ practical.",
+      "choices": [
+        "is",
+        "has",
+        "are",
+        "was"
+      ],
+      "answer": "C",
+      "explanation": "Both takes a plural verb."
+    },
+    {
+      "id": "grammar-agreement-pasted-12",
+      "topicId": "subject-verb-agreement",
+      "question": "Few of the participants ___ able to explain the final result.",
+      "choices": [
+        "was",
+        "is",
+        "has",
+        "were"
+      ],
+      "answer": "D",
+      "explanation": "Few takes a plural verb."
+    },
+    {
+      "id": "grammar-agreement-pasted-13",
+      "topicId": "subject-verb-agreement",
+      "question": "Neither the principal nor the teachers ___ willing to postpone the examination.",
+      "choices": [
+        "is",
+        "was",
+        "are",
+        "has"
+      ],
+      "answer": "C",
+      "explanation": "With neither...nor, the verb agrees with the nearest subject, teachers."
+    },
+    {
+      "id": "grammar-agreement-pasted-14",
+      "topicId": "subject-verb-agreement",
+      "question": "Either the laboratory assistants or the supervisor ___ responsible for locking the laboratory.",
+      "choices": [
+        "are",
+        "is",
+        "have",
+        "were"
+      ],
+      "answer": "B",
+      "explanation": "The nearest subject is supervisor, which is singular."
+    },
+    {
+      "id": "grammar-agreement-pasted-15",
+      "topicId": "subject-verb-agreement",
+      "question": "Neither the students nor their class representative ___ aware of the revised timetable.",
+      "choices": [
+        "were",
+        "are",
+        "have",
+        "was"
+      ],
+      "answer": "D",
+      "explanation": "The nearest subject is class representative, which is singular."
+    },
+    {
+      "id": "grammar-agreement-pasted-16",
+      "topicId": "subject-verb-agreement",
+      "question": "The researcher and the laboratory technician ___ submitted their reports.",
+      "choices": [
+        "has",
+        "is",
+        "have",
+        "was"
+      ],
+      "answer": "C",
+      "explanation": "Two different people joined by and form a plural subject."
+    },
+    {
+      "id": "grammar-agreement-pasted-17",
+      "topicId": "subject-verb-agreement",
+      "question": "Bread and butter ___ often served for breakfast.",
+      "choices": [
+        "are",
+        "is",
+        "have",
+        "were"
+      ],
+      "answer": "B",
+      "explanation": "Bread and butter is treated as one combined meal here."
+    },
+    {
+      "id": "grammar-agreement-pasted-18",
+      "topicId": "subject-verb-agreement",
+      "question": "A number of applicants ___ waiting outside the examination hall.",
+      "choices": [
+        "is",
+        "has",
+        "are",
+        "was"
+      ],
+      "answer": "C",
+      "explanation": "A number of means several and takes a plural verb."
+    },
+    {
+      "id": "grammar-agreement-pasted-19",
+      "topicId": "subject-verb-agreement",
+      "question": "The number of applicants ___ increased considerably this year.",
+      "choices": [
+        "have",
+        "are",
+        "has",
+        "were"
+      ],
+      "answer": "C",
+      "explanation": "The number of refers to one numerical quantity."
+    },
+    {
+      "id": "grammar-agreement-pasted-20",
+      "topicId": "subject-verb-agreement",
+      "question": "There ___ several reasons why the project was delayed.",
+      "choices": [
+        "is",
+        "are",
+        "has",
+        "was"
+      ],
+      "answer": "B",
+      "explanation": "The actual subject after there is reasons, which is plural."
+    },
+    {
+      "id": "grammar-agreement-pasted-21",
+      "topicId": "subject-verb-agreement",
+      "question": "The news about the examination results ___ surprising.",
+      "choices": [
+        "are",
+        "have",
+        "were",
+        "is"
+      ],
+      "answer": "D",
+      "explanation": "News is grammatically singular."
+    },
+    {
+      "id": "grammar-agreement-pasted-22",
+      "topicId": "subject-verb-agreement",
+      "question": "The equipment in these laboratories ___ regularly inspected.",
+      "choices": [
+        "are",
+        "is",
+        "have",
+        "were"
+      ],
+      "answer": "B",
+      "explanation": "Equipment is an uncountable noun and takes a singular verb."
+    },
+    {
+      "id": "grammar-agreement-pasted-23",
+      "topicId": "subject-verb-agreement",
+      "question": "Ten kilometres ___ a long distance to walk in hot weather.",
+      "choices": [
+        "are",
+        "have",
+        "is",
+        "were"
+      ],
+      "answer": "C",
+      "explanation": "A distance considered as one unit takes a singular verb."
+    },
+    {
+      "id": "grammar-agreement-pasted-24",
+      "topicId": "subject-verb-agreement",
+      "question": "The committee ___ reached its final decision.",
+      "choices": [
+        "have",
+        "are",
+        "has",
+        "were"
+      ],
+      "answer": "C",
+      "explanation": "The committee is treated as one unit."
+    },
+    {
+      "id": "grammar-agreement-pasted-25",
+      "topicId": "subject-verb-agreement",
+      "question": "One of the students who ___ selected for the scholarship ___ from my college.",
+      "choices": [
+        "was / are",
+        "were / is",
+        "was / is",
+        "were / are"
+      ],
+      "answer": "B",
+      "explanation": "Who refers to students, which is plural, while the main subject one is singular."
+    },
+    {
+      "id": "grammar-agreement-pasted-26",
+      "topicId": "subject-verb-agreement",
+      "question": "The only one of the students who ___ completed all the assignments ___ absent today.",
+      "choices": [
+        "have / are",
+        "has / is",
+        "have / is",
+        "has / are"
+      ],
+      "answer": "B",
+      "explanation": "Who refers to the only one, so has is used; the main subject is also singular."
+    },
+    {
+      "id": "grammar-agreement-pasted-27",
+      "topicId": "subject-verb-agreement",
+      "question": "More than one student ___ complained about the difficult question.",
+      "choices": [
+        "have",
+        "are",
+        "has",
+        "were"
+      ],
+      "answer": "C",
+      "explanation": "More than one normally takes a singular verb."
+    },
+    {
+      "id": "grammar-agreement-pasted-28",
+      "topicId": "subject-verb-agreement",
+      "question": "Many a student ___ this rule difficult at first.",
+      "choices": [
+        "find",
+        "finds",
+        "have found",
+        "are finding"
+      ],
+      "answer": "B",
+      "explanation": "Many a plus a singular noun takes a singular verb."
+    },
+    {
+      "id": "grammar-agreement-pasted-29",
+      "topicId": "subject-verb-agreement",
+      "question": "What she says and what she does ___ often different.",
+      "choices": [
+        "is",
+        "was",
+        "are",
+        "has been"
+      ],
+      "answer": "C",
+      "explanation": "Two clauses joined by and form a plural subject."
+    },
+    {
+      "id": "grammar-agreement-pasted-30",
+      "topicId": "subject-verb-agreement",
+      "question": "The teacher, as well as the students, ___ expected to attend the meeting.",
+      "choices": [
+        "are",
+        "have",
+        "were",
+        "is"
+      ],
+      "answer": "D",
+      "explanation": "As well as does not change the number of the main subject, teacher."
+    }
+  ]
+}

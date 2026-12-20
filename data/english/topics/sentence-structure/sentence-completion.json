@@ -1,0 +1,32 @@
+{
+  "moduleId": "sentence-structure",
+  "topicId": "sentence-completion",
+  "questions": [
+    {
+      "id": "structure-completion-1",
+      "topicId": "sentence-completion",
+      "question": "Complete the sentence logically: “The instructions were brief; ___, every step was clear.”",
+      "choices": [
+        "nevertheless",
+        "because",
+        "unless",
+        "before"
+      ],
+      "answer": "A",
+      "explanation": "Nevertheless signals a contrast: despite being brief, the instructions were clear."
+    },
+    {
+      "id": "structure-completion-2",
+      "topicId": "sentence-completion",
+      "question": "Complete the sentence: “The library was closed, ___ the students studied in the courtyard.”",
+      "choices": [
+        "so",
+        "although",
+        "unless",
+        "whereas"
+      ],
+      "answer": "A",
+      "explanation": "So introduces the result of the library being closed."
+    }
+  ]
+}

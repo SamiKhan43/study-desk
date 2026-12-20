@@ -1,0 +1,32 @@
+{
+  "moduleId": "reading-comprehension",
+  "topicId": "main-idea",
+  "questions": [
+    {
+      "id": "reading-main-1",
+      "topicId": "main-idea",
+      "question": "Which statement best expresses the passage's main idea?",
+      "choices": [
+        "A community library can become a place for learning and connection.",
+        "Large libraries must always open every day.",
+        "Residents prefer notices to books.",
+        "Shopkeepers should manage all local services."
+      ],
+      "answer": "A",
+      "explanation": "Both paragraphs show that the library became a shared place for reading, help, and skill exchange."
+    },
+    {
+      "id": "reading-main-2",
+      "topicId": "main-idea",
+      "question": "What is the passage mainly concerned with?",
+      "choices": [
+        "How a modest library grew through community participation.",
+        "How to catalogue a large book collection.",
+        "Why bus stops should have more shops.",
+        "Why students should study only on Saturdays."
+      ],
+      "answer": "A",
+      "explanation": "The passage follows the library's development and the different ways residents contributed."
+    }
+  ]
+}

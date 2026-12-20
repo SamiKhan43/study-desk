@@ -1,0 +1,32 @@
+{
+  "moduleId": "english-usage",
+  "topicId": "spelling",
+  "questions": [
+    {
+      "id": "usage-spelling-1",
+      "topicId": "spelling",
+      "question": "Choose the correctly spelled word.",
+      "choices": [
+        "accomodate",
+        "accommodate",
+        "acommodate",
+        "accomadate"
+      ],
+      "answer": "B",
+      "explanation": "Accommodate is spelled with double c and double m."
+    },
+    {
+      "id": "usage-spelling-2",
+      "topicId": "spelling",
+      "question": "Choose the correct word: “The school ___ addressed the assembly.”",
+      "choices": [
+        "principle",
+        "principal",
+        "principel",
+        "princpal"
+      ],
+      "answer": "B",
+      "explanation": "Principal means the head of a school; principle means a fundamental rule."
+    }
+  ]
+}

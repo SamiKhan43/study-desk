@@ -1,0 +1,32 @@
+{
+  "moduleId": "verbal-ability",
+  "topicId": "word-relationships",
+  "questions": [
+    {
+      "id": "verbal-relations-1",
+      "topicId": "word-relationships",
+      "question": "Which word does not belong with the others?",
+      "choices": [
+        "scarce",
+        "rare",
+        "limited",
+        "abundant"
+      ],
+      "answer": "D",
+      "explanation": "Scarce, rare, and limited describe a small amount; abundant means available in large quantities."
+    },
+    {
+      "id": "verbal-relations-2",
+      "topicId": "word-relationships",
+      "question": "Choose the relationship shown by “seed : plant”.",
+      "choices": [
+        "A seed can grow into a plant.",
+        "A plant is a tool used by a seed.",
+        "A seed is always larger than a plant.",
+        "A plant is the opposite of a seed."
+      ],
+      "answer": "A",
+      "explanation": "The relationship is development: a seed can grow into a plant."
+    }
+  ]
+}

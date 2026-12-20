@@ -1,0 +1,682 @@
+{
+  "moduleId": "grammar",
+  "topicId": "parts-of-speech",
+  "questions": [
+    {
+      "id": "grammar-pos-1",
+      "topicId": "parts-of-speech",
+      "question": "In “The diligent student reviewed her notes,” what part of speech is “diligent”?",
+      "choices": [
+        "Noun",
+        "Adjective",
+        "Verb",
+        "Adverb"
+      ],
+      "answer": "B",
+      "explanation": "Diligent describes the noun student, so it is an adjective."
+    },
+    {
+      "id": "grammar-pos-2",
+      "topicId": "parts-of-speech",
+      "question": "In “They answered confidently,” what part of speech is “confidently”?",
+      "choices": [
+        "Pronoun",
+        "Adjective",
+        "Adverb",
+        "Conjunction"
+      ],
+      "answer": "C",
+      "explanation": "Confidently modifies the verb answered and tells how they answered; it is an adverb."
+    },
+    {
+      "id": "grammar-pos-pasted-01",
+      "topicId": "parts-of-speech",
+      "question": "In the sentence “Everyone except Hamza submitted the assignment,” the word except is a:",
+      "choices": [
+        "Conjunction",
+        "Preposition",
+        "Adverb",
+        "Adjective"
+      ],
+      "answer": "B",
+      "explanation": "Except means “apart from” and takes the noun phrase Hamza; it is a preposition."
+    },
+    {
+      "id": "grammar-pos-pasted-02",
+      "topicId": "parts-of-speech",
+      "question": "In “I had barely entered the room when the lights went out,” barely is an:",
+      "choices": [
+        "Adjective",
+        "Adverb",
+        "Conjunction",
+        "Preposition"
+      ],
+      "answer": "B",
+      "explanation": "Barely modifies the verb phrase “had entered”; it is an adverb of degree/frequency-like limitation."
+    },
+    {
+      "id": "grammar-pos-pasted-03",
+      "topicId": "parts-of-speech",
+      "question": "In “The answer seems reasonable,” reasonable functions as a:",
+      "choices": [
+        "Predicate adjective",
+        "Predicate noun",
+        "Adverb",
+        "Direct object"
+      ],
+      "answer": "A",
+      "explanation": "Reasonable describes the subject after the linking verb “seems”; it is a predicate adjective."
+    },
+    {
+      "id": "grammar-pos-pasted-04",
+      "topicId": "parts-of-speech",
+      "question": "In “She bought a rather expensive laptop,” rather is an:",
+      "choices": [
+        "Adjective modifying laptop",
+        "Adverb modifying expensive",
+        "Pronoun",
+        "Preposition"
+      ],
+      "answer": "B",
+      "explanation": "Rather modifies the adjective “expensive”; it is an adverb of degree."
+    },
+    {
+      "id": "grammar-pos-pasted-05",
+      "topicId": "parts-of-speech",
+      "question": "In “The students who arrived late missed the announcement,” who is a:",
+      "choices": [
+        "Personal pronoun",
+        "Relative pronoun",
+        "Demonstrative pronoun",
+        "Interrogative adjective"
+      ],
+      "answer": "B",
+      "explanation": "Who introduces a relative clause and refers back to “students.”"
+    },
+    {
+      "id": "grammar-pos-pasted-06",
+      "topicId": "parts-of-speech",
+      "question": "In “I wonder how she solved the problem,” how is an:",
+      "choices": [
+        "Adjective",
+        "Relative pronoun",
+        "Interrogative adverb",
+        "Conjunction of coordination"
+      ],
+      "answer": "C",
+      "explanation": "How asks about the manner of solving inside an embedded question; it is an interrogative adverb."
+    },
+    {
+      "id": "grammar-pos-pasted-07",
+      "topicId": "parts-of-speech",
+      "question": "In “The committee considered the proposal carefully,” carefully modifies:",
+      "choices": [
+        "Committee",
+        "Proposal",
+        "Considered",
+        "The whole noun phrase"
+      ],
+      "answer": "C",
+      "explanation": "Carefully tells how the committee considered the proposal; it modifies “considered.”"
+    },
+    {
+      "id": "grammar-pos-pasted-08",
+      "topicId": "parts-of-speech",
+      "question": "In “The proposal that you submitted was accepted,” that is a:",
+      "choices": [
+        "Demonstrative adjective",
+        "Relative pronoun",
+        "Subordinating conjunction",
+        "Adverb"
+      ],
+      "answer": "B",
+      "explanation": "That refers to “proposal” and is the object of “submitted” in the relative clause."
+    },
+    {
+      "id": "grammar-pos-pasted-09",
+      "topicId": "parts-of-speech",
+      "question": "In “She said that the results were incorrect,” that is a:",
+      "choices": [
+        "Relative pronoun",
+        "Demonstrative pronoun",
+        "Subordinating conjunction / complementizer",
+        "Adjective"
+      ],
+      "answer": "C",
+      "explanation": "That introduces a content clause; it does not replace a noun inside that clause."
+    },
+    {
+      "id": "grammar-pos-pasted-10",
+      "topicId": "parts-of-speech",
+      "question": "In “That book belongs to my brother,” That is a:",
+      "choices": [
+        "Demonstrative determiner",
+        "Relative pronoun",
+        "Personal pronoun",
+        "Conjunction"
+      ],
+      "answer": "A",
+      "explanation": "That points out the noun “book,” so it is a demonstrative determiner."
+    },
+    {
+      "id": "grammar-pos-pasted-11",
+      "topicId": "parts-of-speech",
+      "question": "In which sentence is fast used as an adverb?",
+      "choices": [
+        "The fast train arrived early.",
+        "He is a fast learner.",
+        "The athlete ran fast.",
+        "They bought a fast car."
+      ],
+      "answer": "C",
+      "explanation": "Fast modifies the verb “ran,” so it is an adverb."
+    },
+    {
+      "id": "grammar-pos-pasted-12",
+      "topicId": "parts-of-speech",
+      "question": "In which sentence is well an adjective?",
+      "choices": [
+        "She sings well.",
+        "He performed well in the test.",
+        "The patient is well now.",
+        "They know the subject well."
+      ],
+      "answer": "C",
+      "explanation": "Well describes the condition/state of the patient, so it is an adjective here."
+    },
+    {
+      "id": "grammar-pos-pasted-13",
+      "topicId": "parts-of-speech",
+      "question": "In “We walked round the old fort,” round is a:",
+      "choices": [
+        "Adjective",
+        "Preposition",
+        "Conjunction",
+        "Interjection"
+      ],
+      "answer": "B",
+      "explanation": "Round is followed by the noun phrase “the old fort”; it is a preposition."
+    },
+    {
+      "id": "grammar-pos-pasted-14",
+      "topicId": "parts-of-speech",
+      "question": "In “The earth goes round,” round is an:",
+      "choices": [
+        "Adverb",
+        "Preposition",
+        "Adjective",
+        "Conjunction"
+      ],
+      "answer": "A",
+      "explanation": "Round has no object and modifies “goes”; it is an adverb."
+    },
+    {
+      "id": "grammar-pos-pasted-15",
+      "topicId": "parts-of-speech",
+      "question": "In “I have known her since childhood,” since is a:",
+      "choices": [
+        "Conjunction",
+        "Preposition",
+        "Adverb",
+        "Pronoun"
+      ],
+      "answer": "B",
+      "explanation": "Since is followed by the noun phrase “childhood”; it is a preposition."
+    },
+    {
+      "id": "grammar-pos-pasted-16",
+      "topicId": "parts-of-speech",
+      "question": "In “I have known her since she was a child,” since is a:",
+      "choices": [
+        "Preposition",
+        "Adjective",
+        "Subordinating conjunction",
+        "Adverb of manner"
+      ],
+      "answer": "C",
+      "explanation": "Since introduces the clause “she was a child”; it is a subordinating conjunction."
+    },
+    {
+      "id": "grammar-pos-pasted-17",
+      "topicId": "parts-of-speech",
+      "question": "In “He works hard,” hard is an:",
+      "choices": [
+        "Adjective",
+        "Adverb",
+        "Noun",
+        "Preposition"
+      ],
+      "answer": "B",
+      "explanation": "Hard modifies the verb “works”; it is an adverb."
+    },
+    {
+      "id": "grammar-pos-pasted-18",
+      "topicId": "parts-of-speech",
+      "question": "In “The test was hard,” hard is an:",
+      "choices": [
+        "Adjective",
+        "Adverb",
+        "Verb",
+        "Conjunction"
+      ],
+      "answer": "A",
+      "explanation": "Hard describes the test; it is an adjective."
+    },
+    {
+      "id": "grammar-pos-pasted-19",
+      "topicId": "parts-of-speech",
+      "question": "In “There is little hope of success,” little is a:",
+      "choices": [
+        "Pronoun",
+        "Adverb",
+        "Determiner",
+        "Conjunction"
+      ],
+      "answer": "C",
+      "explanation": "Little quantifies the uncountable noun “hope”; it is a determiner."
+    },
+    {
+      "id": "grammar-pos-pasted-20",
+      "topicId": "parts-of-speech",
+      "question": "In “Little did he know what was coming,” Little functions as an:",
+      "choices": [
+        "Adjective",
+        "Adverb",
+        "Noun",
+        "Preposition"
+      ],
+      "answer": "B",
+      "explanation": "Little modifies the clause/verb phrase and contributes to the inverted structure; it is an adverb."
+    },
+    {
+      "id": "grammar-pos-pasted-21",
+      "topicId": "parts-of-speech",
+      "question": "In “The poor deserve equal opportunities,” poor is best described as:",
+      "choices": [
+        "An adverb",
+        "An adjective used substantively as a plural noun",
+        "A personal pronoun",
+        "A collective noun"
+      ],
+      "answer": "B",
+      "explanation": "Poor is an adjective used as a plural human noun: “poor people.”"
+    },
+    {
+      "id": "grammar-pos-pasted-22",
+      "topicId": "parts-of-speech",
+      "question": "In “Several of the applicants were shortlisted,” Several is a:",
+      "choices": [
+        "Demonstrative pronoun",
+        "Indefinite pronoun",
+        "Relative pronoun",
+        "Reflexive pronoun"
+      ],
+      "answer": "B",
+      "explanation": "Several stands alone in place of “several applicants”; it is an indefinite pronoun."
+    },
+    {
+      "id": "grammar-pos-pasted-23",
+      "topicId": "parts-of-speech",
+      "question": "In “Each student must submit his or her form,” Each is functioning as a:",
+      "choices": [
+        "Determiner",
+        "Adverb",
+        "Conjunction",
+        "Verb"
+      ],
+      "answer": "A",
+      "explanation": "Each comes before and determines “student”; it is a distributive determiner."
+    },
+    {
+      "id": "grammar-pos-pasted-24",
+      "topicId": "parts-of-speech",
+      "question": "In “The book is yours, not mine,” yours is a:",
+      "choices": [
+        "Possessive determiner",
+        "Possessive pronoun",
+        "Reflexive pronoun",
+        "Relative pronoun"
+      ],
+      "answer": "B",
+      "explanation": "Yours stands independently in place of “your book”; it is a possessive pronoun."
+    },
+    {
+      "id": "grammar-pos-pasted-25",
+      "topicId": "parts-of-speech",
+      "question": "In “Neither of the explanations is convincing,” Neither is a:",
+      "choices": [
+        "Distributive/indefinite pronoun",
+        "Personal pronoun",
+        "Demonstrative adjective",
+        "Adverb"
+      ],
+      "answer": "A",
+      "explanation": "Neither stands for neither one of the explanations; it is an indefinite/distributive pronoun."
+    },
+    {
+      "id": "grammar-pos-pasted-26",
+      "topicId": "parts-of-speech",
+      "question": "In “What surprised me was his calmness,” What is best classified as a:",
+      "choices": [
+        "Interrogative adjective",
+        "Fused relative pronoun",
+        "Demonstrative determiner",
+        "Relative adverb"
+      ],
+      "answer": "B",
+      "explanation": "What means “the thing that”; it introduces a fused relative clause."
+    },
+    {
+      "id": "grammar-pos-pasted-27",
+      "topicId": "parts-of-speech",
+      "question": "In “The two old buildings were demolished,” two is a:",
+      "choices": [
+        "Numeral determiner",
+        "Adverb",
+        "Pronoun",
+        "Conjunction"
+      ],
+      "answer": "A",
+      "explanation": "Two specifies the number of buildings; it is a numeral determiner."
+    },
+    {
+      "id": "grammar-pos-pasted-28",
+      "topicId": "parts-of-speech",
+      "question": "In “He gave me a little advice,” little indicates:",
+      "choices": [
+        "A small amount; it is a quantifying determiner",
+        "A small physical size; it is an adjective",
+        "A degree of an adjective; it is an adverb",
+        "A person; it is a pronoun"
+      ],
+      "answer": "A",
+      "explanation": "A little expresses a small quantity of uncountable “advice”; “little” is a quantifying determiner."
+    },
+    {
+      "id": "grammar-pos-pasted-29",
+      "topicId": "parts-of-speech",
+      "question": "In “Reading improves concentration,” Reading is a:",
+      "choices": [
+        "Present participle functioning as an adjective",
+        "Gerund functioning as the subject",
+        "Finite verb",
+        "Adverb"
+      ],
+      "answer": "B",
+      "explanation": "Reading names an activity and acts as the subject; it is a gerund."
+    },
+    {
+      "id": "grammar-pos-pasted-30",
+      "topicId": "parts-of-speech",
+      "question": "In “The reading student ignored the noise,” reading is a:",
+      "choices": [
+        "Gerund",
+        "Present participle used adjectivally",
+        "Finite verb",
+        "Preposition"
+      ],
+      "answer": "B",
+      "explanation": "Reading describes the student; it is a participial adjective."
+    },
+    {
+      "id": "grammar-pos-pasted-31",
+      "topicId": "parts-of-speech",
+      "question": "In “I saw the child crossing the road,” crossing is a:",
+      "choices": [
+        "Gerund functioning as object",
+        "Present participle in a participial construction",
+        "Finite verb",
+        "Infinitive"
+      ],
+      "answer": "B",
+      "explanation": "Crossing describes what the child was doing when seen; it is a present participle in an object-complement construction."
+    },
+    {
+      "id": "grammar-pos-pasted-32",
+      "topicId": "parts-of-speech",
+      "question": "In “Crossing the road without looking is dangerous,” Crossing is a:",
+      "choices": [
+        "Gerund phrase functioning as subject",
+        "Adjective",
+        "Finite verb",
+        "Adverb"
+      ],
+      "answer": "A",
+      "explanation": "Crossing the road without looking names an activity and functions as the subject; it is a gerund-participial phrase used nominally."
+    },
+    {
+      "id": "grammar-pos-pasted-33",
+      "topicId": "parts-of-speech",
+      "question": "In “They stopped to discuss the problem,” to discuss is an:",
+      "choices": [
+        "Infinitive expressing purpose",
+        "Gerund",
+        "Prepositional phrase",
+        "Finite verb"
+      ],
+      "answer": "A",
+      "explanation": "To discuss explains the purpose of stopping; it is an infinitive of purpose."
+    },
+    {
+      "id": "grammar-pos-pasted-34",
+      "topicId": "parts-of-speech",
+      "question": "In “They stopped discussing the problem,” discussing is a:",
+      "choices": [
+        "Present participle modifying they",
+        "Gerund functioning as the complement of stopped",
+        "Finite verb",
+        "Adjective"
+      ],
+      "answer": "B",
+      "explanation": "Discussing is the activity that they stopped; it is a gerund-participial complement."
+    },
+    {
+      "id": "grammar-pos-pasted-35",
+      "topicId": "parts-of-speech",
+      "question": "In “The broken window was replaced,” broken is a:",
+      "choices": [
+        "Past participle used adjectivally",
+        "Finite verb",
+        "Gerund",
+        "Adverb"
+      ],
+      "answer": "A",
+      "explanation": "Broken describes the window; it is a past participle used adjectivally."
+    },
+    {
+      "id": "grammar-pos-pasted-36",
+      "topicId": "parts-of-speech",
+      "question": "In “The window was broken by the strong wind,” was broken is:",
+      "choices": [
+        "A linking verb followed by an adjective only",
+        "A passive verb phrase",
+        "A gerund phrase",
+        "An infinitive phrase"
+      ],
+      "answer": "B",
+      "explanation": "“Was broken” describes an action done to the window, with the agent “by the strong wind”; it is passive voice."
+    },
+    {
+      "id": "grammar-pos-pasted-37",
+      "topicId": "parts-of-speech",
+      "question": "In “To forgive is sometimes difficult,” To forgive is an:",
+      "choices": [
+        "Infinitive phrase functioning as subject",
+        "Adverbial phrase",
+        "Prepositional phrase",
+        "Finite verb phrase"
+      ],
+      "answer": "A",
+      "explanation": "To forgive is an infinitive phrase functioning as the subject of “is.”"
+    },
+    {
+      "id": "grammar-pos-pasted-38",
+      "topicId": "parts-of-speech",
+      "question": "In “She is used to waking up early,” to is a:",
+      "choices": [
+        "Infinitive marker",
+        "Preposition",
+        "Conjunction",
+        "Adverb"
+      ],
+      "answer": "B",
+      "explanation": "In “be used to,” to is a preposition, so it is followed by the -ing form “waking.”"
+    },
+    {
+      "id": "grammar-pos-pasted-39",
+      "topicId": "parts-of-speech",
+      "question": "In “Although he was exhausted, he continued working,” Although is a:",
+      "choices": [
+        "Coordinating conjunction",
+        "Subordinating conjunction",
+        "Preposition",
+        "Relative pronoun"
+      ],
+      "answer": "B",
+      "explanation": "Although introduces a dependent clause; it is a subordinating conjunction."
+    },
+    {
+      "id": "grammar-pos-pasted-40",
+      "topicId": "parts-of-speech",
+      "question": "In “He is talented but careless,” but is a:",
+      "choices": [
+        "Preposition",
+        "Coordinating conjunction",
+        "Adverb",
+        "Pronoun"
+      ],
+      "answer": "B",
+      "explanation": "But connects two coordinated adjectives, “talented” and “careless”; it is a coordinating conjunction."
+    },
+    {
+      "id": "grammar-pos-pasted-41",
+      "topicId": "parts-of-speech",
+      "question": "In “Everyone but Sara agreed,” but is a:",
+      "choices": [
+        "Preposition",
+        "Coordinating conjunction",
+        "Subordinating conjunction",
+        "Adverb"
+      ],
+      "answer": "A",
+      "explanation": "But means “except” and takes “Sara” as its object; it is a preposition."
+    },
+    {
+      "id": "grammar-pos-pasted-42",
+      "topicId": "parts-of-speech",
+      "question": "In “Neither the teacher nor the students were informed,” nor is a:",
+      "choices": [
+        "Subordinating conjunction",
+        "Correlative coordinating conjunction",
+        "Preposition",
+        "Adverb"
+      ],
+      "answer": "B",
+      "explanation": "Nor pairs with “neither” to connect alternatives; it is a coordinating conjunction."
+    },
+    {
+      "id": "grammar-pos-pasted-43",
+      "topicId": "parts-of-speech",
+      "question": "In “He left before the meeting ended,” before is a:",
+      "choices": [
+        "Preposition",
+        "Subordinating conjunction",
+        "Adjective",
+        "Adverb"
+      ],
+      "answer": "B",
+      "explanation": "Before introduces the clause “the meeting ended”; it is a subordinating conjunction."
+    },
+    {
+      "id": "grammar-pos-pasted-44",
+      "topicId": "parts-of-speech",
+      "question": "In “He left before the meeting,” before is a:",
+      "choices": [
+        "Preposition",
+        "Subordinating conjunction",
+        "Relative pronoun",
+        "Adjective"
+      ],
+      "answer": "A",
+      "explanation": "Before is followed by the noun phrase “the meeting”; it is a preposition."
+    },
+    {
+      "id": "grammar-pos-pasted-45",
+      "topicId": "parts-of-speech",
+      "question": "In “Despite the heavy rain, the match continued,” Despite is a:",
+      "choices": [
+        "Conjunction",
+        "Preposition",
+        "Adverb",
+        "Pronoun"
+      ],
+      "answer": "B",
+      "explanation": "Despite takes the noun phrase “the heavy rain”; it is a preposition."
+    },
+    {
+      "id": "grammar-pos-pasted-46",
+      "topicId": "parts-of-speech",
+      "question": "In “The faster you type, the fewer errors you may make,” faster is functioning as a:",
+      "choices": [
+        "Comparative adjective",
+        "Comparative adverb",
+        "Noun",
+        "Preposition"
+      ],
+      "answer": "B",
+      "explanation": "Faster modifies the verb “type”; it is a comparative adverb."
+    },
+    {
+      "id": "grammar-pos-pasted-47",
+      "topicId": "parts-of-speech",
+      "question": "In “Only the manager knew the password,” Only modifies:",
+      "choices": [
+        "Knew",
+        "Password",
+        "The manager",
+        "The whole sentence as a conjunction"
+      ],
+      "answer": "C",
+      "explanation": "Only focuses on the noun phrase “the manager”; it limits who knew the password."
+    },
+    {
+      "id": "grammar-pos-pasted-48",
+      "topicId": "parts-of-speech",
+      "question": "In “She is too intelligent to believe that excuse,” too is an:",
+      "choices": [
+        "Adjective",
+        "Adverb of degree",
+        "Pronoun",
+        "Preposition"
+      ],
+      "answer": "B",
+      "explanation": "Too modifies the adjective “intelligent”; it is an adverb of degree."
+    },
+    {
+      "id": "grammar-pos-pasted-49",
+      "topicId": "parts-of-speech",
+      "question": "In “Alas! We have missed the final bus,” Alas is an:",
+      "choices": [
+        "Adverb",
+        "Interjection",
+        "Conjunction",
+        "Adjective"
+      ],
+      "answer": "B",
+      "explanation": "Alas expresses a feeling of sadness or regret; it is an interjection."
+    },
+    {
+      "id": "grammar-pos-pasted-50",
+      "topicId": "parts-of-speech",
+      "question": "In “The meeting ended; therefore, we went home,” therefore is a:",
+      "choices": [
+        "Coordinating conjunction",
+        "Conjunctive adverb",
+        "Preposition",
+        "Relative adverb"
+      ],
+      "answer": "B",
+      "explanation": "Therefore links the two independent clauses logically but does not grammatically coordinate them; it is a conjunctive adverb."
+    }
+  ]
+}

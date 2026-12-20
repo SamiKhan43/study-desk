@@ -1,0 +1,32 @@
+{
+  "moduleId": "grammar",
+  "topicId": "prepositions",
+  "questions": [
+    {
+      "id": "grammar-prepositions-1",
+      "topicId": "prepositions",
+      "question": "Choose the correct preposition: “The students arrived ___ the examination hall early.”",
+      "choices": [
+        "at",
+        "on",
+        "by",
+        "for"
+      ],
+      "answer": "A",
+      "explanation": "Arrive at is used for a specific place such as an examination hall."
+    },
+    {
+      "id": "grammar-prepositions-2",
+      "topicId": "prepositions",
+      "question": "Choose the correct completion: “She is interested ___ linguistics.”",
+      "choices": [
+        "on",
+        "at",
+        "in",
+        "for"
+      ],
+      "answer": "C",
+      "explanation": "The standard phrase is interested in something."
+    }
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "moduleId": "vocabulary",
+  "topicId": "one-word-substitution",
+  "questions": [
+    {
+      "id": "vocab-substitution-1",
+      "topicId": "one-word-substitution",
+      "question": "A person who is just beginning to learn a skill is a:",
+      "choices": [
+        "novice",
+        "expert",
+        "critic",
+        "leader"
+      ],
+      "answer": "A",
+      "explanation": "A novice is a beginner. This word is also included in the supplied 120-word list."
+    },
+    {
+      "id": "vocab-substitution-2",
+      "topicId": "one-word-substitution",
+      "question": "Something that can be put into practice successfully is:",
+      "choices": [
+        "obsolete",
+        "feasible",
+        "vague",
+        "hostile"
+      ],
+      "answer": "B",
+      "explanation": "Feasible means possible and practical; it is one of the source vocabulary words."
+    },
+    {
+      "id": "vocab-substitution-3",
+      "topicId": "one-word-substitution",
+      "question": "A person who produces a great deal of work is:",
+      "choices": [
+        "reluctant",
+        "prolific",
+        "fragile",
+        "inferior"
+      ],
+      "answer": "B",
+      "explanation": "Prolific describes producing a lot and appears in the supplied vocabulary list."
+    },
+    {
+      "id": "vocab-substitution-4",
+      "topicId": "one-word-substitution",
+      "question": "Something that is no longer in use is:",
+      "choices": [
+        "genuine",
+        "obsolete",
+        "eager",
+        "tranquil"
+      ],
+      "answer": "B",
+      "explanation": "Obsolete means no longer used or outdated."
+    }
+  ]
+}
