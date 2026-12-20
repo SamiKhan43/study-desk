@@ -716,7 +716,7 @@ function startEnglishTopicPractice(moduleId, topicId) {
 }
 
 function startEnglishMixedPractice() {
-  const questions = balancedEnglishQuestionSet(null, 25);
+  const questions = diversifyEnglishQuestions(balancedEnglishQuestionSet(null, 25)).map(randomizeEnglishQuestion);
   if (!questions.length) {
     showNotice("English questions are not available yet.", true);
     return;
@@ -730,6 +730,42 @@ function shuffledItems(items) {
   for (let index = result.length - 1; index > 0; index -= 1) {
     const swapIndex = Math.floor(Math.random() * (index + 1));
     [result[index], result[swapIndex]] = [result[swapIndex], result[index]];
+  }
+  return result;
+}
+
+function englishVariantKey(question) {
+  if (question.moduleId === "grammar" && question.topicId === "tenses") {
+    const match = question.id.match(/(\d+)$/);
+    const number = match ? Number(match[1]) : 0;
+    if (number >= 1 && number <= 10) return "Present tense";
+    if (number >= 11 && number <= 20) return "Present perfect and past";
+    if (number >= 21 && number <= 30) return "Past tense sequence";
+    if (number >= 31 && number <= 38) return "Future tense";
+    if (number >= 39 && number <= 50) return "Mixed tense logic";
+  }
+  return `${question.moduleId}:${question.topicId}`;
+}
+
+function diversifyEnglishQuestions(items) {
+  const groups = new Map();
+  for (const question of items) {
+    const key = englishVariantKey(question);
+    if (!groups.has(key)) groups.set(key, []);
+    groups.get(key).push(question);
+  }
+  const variantGroups = shuffledItems([...groups.entries()].map(([key, questions]) => ({
+    key,
+    questions: shuffledItems(questions)
+  })));
+  const result = [];
+  while (variantGroups.some((group) => group.questions.length)) {
+    for (let index = variantGroups.length - 1; index >= 0; index -= 1) {
+      const group = variantGroups[index];
+      if (!group.questions.length) continue;
+      result.push({ ...group.questions.pop(), tenseVariant: group.key });
+      if (result.length === items.length) break;
+    }
   }
   return result;
 }
@@ -774,7 +810,7 @@ function balancedEnglishQuestionSet(moduleId, limit) {
     }
     if (!foundQuestion) break;
   }
-  return selected;
+  return diversifyEnglishQuestions(selected);
 }
 
 function physicsTopicId(chapter, index) {
@@ -1023,7 +1059,7 @@ function startPractice(mode, questionId = null, pool = "chapter", category = nul
   if (mode === "incorrect") questions = all.filter((question) => incorrectQuestionIds(pool).includes(question.id));
   if (mode === "bookmarked") questions = all.filter((question) => state.bookmarks.includes(question.id));
   if (mode === "unanswered") questions = all.filter((question) => !latest.has(question.id));
-  if (pool === "english") questions = shuffledItems(questions).map(randomizeEnglishQuestion);
+  if (pool === "english") questions = diversifyEnglishQuestions(questions).map(randomizeEnglishQuestion);
   if (!questions.length) {
     showNotice(mode === "all" && pool === "book" ? "No textbook MCQs are available yet."
       : mode === "all" ? "No keyed MCQs are available yet."
@@ -1185,7 +1221,7 @@ function startTest(pool = "chapter", category = null, durationMinutes = 20) {
     ? balancedEnglishQuestionSet(category, category ? 20 : 40)
     : available;
   const randomizedQuestions = pool === "english"
-    ? questions.map(randomizeEnglishQuestion)
+    ? diversifyEnglishQuestions(questions).map(randomizeEnglishQuestion)
     : questions;
   if (!randomizedQuestions.length) {
     showNotice("There are no keyed questions in this test set.");
