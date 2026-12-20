@@ -28,6 +28,11 @@ let noticeTimer = null;
 const escapeHtml = (value = "") => String(value).replace(/[&<>"']/g, (character) => ({
   "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
 })[character]);
+const cleanTitle = (value = "") => {
+  const match = String(value).match(/\s+(?:—|–|-)\s+(.+)$/);
+  return (match ? match[1] : String(value)).trim();
+};
+const escapeTitleHtml = (value = "") => escapeHtml(cleanTitle(value));
 const allEntries = () => data.chapters.flatMap((chapter) => chapter.entries.map((entry) => ({ ...entry, chapter })));
 const findEntry = (id) => allEntries().find((item) => item.id === id);
 const findChapter = (id) => data.chapters.find((chapter) => chapter.id === id);
@@ -134,7 +139,7 @@ function renderDashboard() {
     const done = chapter.entries.filter((entry) => state.completed.includes(entry.id)).length;
     return `<button class="chapter-row" data-open-chapter="${chapter.id}">
       <span class="ring-wrap">${ringSvg(percent)}<b>${chapter.number}</b></span>
-      <span class="chapter-row-text"><strong>${escapeHtml(chapter.title)}</strong><small>${escapeHtml(chapter.subtitle)}</small></span>
+      <span class="chapter-row-text"><strong>${escapeTitleHtml(chapter.title)}</strong><small>${escapeHtml(chapter.subtitle)}</small></span>
       <span class="chapter-row-meta"><b>${percent}%</b><small>${done}/${chapter.entries.length} topics</small></span>
       <span class="chapter-row-go" aria-hidden="true">›</span>
     </button>`;
@@ -147,7 +152,7 @@ function renderDashboard() {
     <section class="hero-card">
       <div class="hero-copy">
         <p class="eyebrow">${recent ? "Continue learning" : "Get started"}</p>
-        ${recent ? `<h2>${escapeHtml(recent.title)}</h2><p>${escapeHtml(recent.chapter.title)} · ${escapeHtml(recent.section)}</p><button class="button button-primary" data-continue="${recent.chapter.id}" data-entry="${recent.id}">Continue reading <span>→</span></button>`
+        ${recent ? `<h2>${escapeTitleHtml(recent.title)}</h2><p>${escapeTitleHtml(recent.chapter.title)} · ${escapeTitleHtml(recent.section)}</p><button class="button button-primary" data-continue="${recent.chapter.id}" data-entry="${recent.id}">Continue reading <span>→</span></button>`
           : `<h2>Start with Chapter 1</h2><p>Your most recent topic will appear here so you can jump straight back in.</p><button class="button button-primary" data-open-chapter="chapter-1">Open Chapter 1 <span>→</span></button>`}
       </div>
       <div class="hero-ring">${ringSvg(overall, 132)}<div><strong>${overall}%</strong><small>notes covered</small></div></div>
@@ -185,7 +190,7 @@ function renderChapters() {
     const percent = chapterPercent(chapter);
     return `<article class="library-card">
       <div class="library-card-head"><span class="chapter-number">CHAPTER ${String(chapter.number).padStart(2, "0")}</span><span class="card-progress">${percent}%</span></div>
-      <h2>${escapeHtml(chapter.title)}</h2><p class="chapter-subtitle">${escapeHtml(chapter.subtitle)}</p>
+      <h2>${escapeTitleHtml(chapter.title)}</h2><p class="chapter-subtitle">${escapeHtml(chapter.subtitle)}</p>
       <p class="muted">${escapeHtml(chapter.description)}</p>
       <div class="library-card-bottom"><span>${chapter.entries.length} topics</span><span class="progress-track"><span style="width:${percent}%"></span></span><button class="button button-secondary" data-open-chapter="${chapter.id}">Open notes <span>→</span></button></div>
     </article>`;
@@ -203,11 +208,11 @@ function renderChapter(chapterId, entryId = null) {
   currentEntryId = initialEntry?.id || null;
   updateNav("chapters");
   if (!initialEntry) {
-    root.innerHTML = `<div class="empty-state"><p class="eyebrow">CHAPTER ${chapter.number}</p><h1>${escapeHtml(chapter.title)}</h1><p>The supplied source could not be indexed into topics.</p></div>`;
+    root.innerHTML = `<div class="empty-state"><p class="eyebrow">CHAPTER ${chapter.number}</p><h1>${escapeTitleHtml(chapter.title)}</h1><p>The supplied source could not be indexed into topics.</p></div>`;
     return;
   }
   const sections = [...new Set(entries.map((entry) => entry.section))];
-  const sidebarItems = sections.map((section) => `<div class="reader-group"><span>${escapeHtml(section)}</span>${entries.filter((entry) => entry.section === section).map((entry) => `<button class="reader-link ${entry.id === initialEntry.id ? "selected" : ""} ${state.completed.includes(entry.id) ? "is-done" : ""}" data-reader-entry="${entry.id}"><span class="reader-marker">${state.completed.includes(entry.id) ? "✓" : "○"}</span><span>${escapeHtml(entry.title)}</span></button>`).join("")}</div>`).join("");
+  const sidebarItems = sections.map((section) => `<div class="reader-group"><span>${escapeHtml(section)}</span>${entries.filter((entry) => entry.section === section).map((entry) => `<button class="reader-link ${entry.id === initialEntry.id ? "selected" : ""} ${state.completed.includes(entry.id) ? "is-done" : ""}" data-reader-entry="${entry.id}"><span class="reader-marker">${state.completed.includes(entry.id) ? "✓" : "○"}</span><span>${escapeTitleHtml(entry.title)}</span></button>`).join("")}</div>`).join("");
   const noteCards = entries.map((entry, index) => {
     const completed = state.completed.includes(entry.id);
     const bookmarked = state.bookmarks.includes(entry.id);
@@ -218,8 +223,8 @@ function renderChapter(chapterId, entryId = null) {
     const content = entry.html
       ? `<div class="rich-content">${entry.html}</div>`
       : `<div class="plain-content">${escapeHtml(entry.text || "No answer text was found in the supplied source.")}</div>`;
-    return `<article class="note-entry ${isLongQuestion ? "note-entry-long" : ""}" id="${entry.id}" data-note-entry="${entry.id}" data-note-title="${escapeHtml(entry.title)}">
-      <header class="note-entry-header"><div><div class="note-entry-meta"><span>${escapeHtml(entry.section)}</span>${entry.reference ? `<span class="note-reference">${escapeHtml(entry.reference)}</span>` : ""}</div><h2>${escapeHtml(entry.title)}</h2></div><button class="icon-button bookmark-button ${bookmarked ? "bookmarked" : ""}" data-toggle-bookmark="${entry.id}" aria-label="${bookmarked ? "Remove bookmark" : "Bookmark topic"}">${bookmarked ? "◆" : "◇"}</button></header>
+    return `<article class="note-entry ${isLongQuestion ? "note-entry-long" : ""}" id="${entry.id}" data-note-entry="${entry.id}" data-note-title="${escapeTitleHtml(entry.title)}">
+      <header class="note-entry-header"><div><div class="note-entry-meta"><span>${escapeHtml(entry.section)}</span>${entry.reference ? `<span class="note-reference">${escapeHtml(entry.reference)}</span>` : ""}</div><h2>${escapeTitleHtml(entry.title)}</h2></div><button class="icon-button bookmark-button ${bookmarked ? "bookmarked" : ""}" data-toggle-bookmark="${entry.id}" aria-label="${bookmarked ? "Remove bookmark" : "Bookmark topic"}">${bookmarked ? "◆" : "◇"}</button></header>
       <div class="note-answer-label ${isLongQuestion ? "note-answer-label-long" : ""}">${answerLabel}</div>${content}
       <footer class="note-entry-footer"><span>Topic ${index + 1} of ${entries.length}</span><button class="button ${completed ? "button-complete" : "button-secondary"}" data-complete="${entry.id}">${completed ? "✓ Completed" : "Mark complete"}</button></footer>
     </article>`;
@@ -499,16 +504,16 @@ function renderEnglishModule(moduleId) {
     const count = englishMcqs().filter((question) => question.category === category).length;
     return `<article class="english-topic-card ${complete ? "is-complete" : ""}">
       <div class="english-topic-top"><span class="english-topic-number">${String(index + 1).padStart(2, "0")}</span><button class="english-topic-complete ${complete ? "is-complete" : ""}" data-english-complete="${escapeHtml(progressId)}">${complete ? "✓ Completed" : "Mark complete"}</button></div>
-      <h3>${escapeHtml(topic.title)}</h3><p>${escapeHtml(topic.lesson)}</p>
+      <h3>${escapeTitleHtml(topic.title)}</h3><p>${escapeHtml(topic.lesson)}</p>
       <div class="english-topic-actions"><span>${count} questions</span><button class="button button-secondary" data-english-topic-practice="${module.id}" data-english-topic="${topic.id}">Topic practice →</button></div>
     </article>`;
   }).join("");
   const moduleQuestions = englishModuleQuestions(module.id).length;
-  const passage = module.passage ? `<section class="english-passage"><p class="eyebrow">${escapeHtml(module.passage.source)}</p><h2>${escapeHtml(module.passage.title)}</h2>${module.passage.paragraphs.map((paragraph) => `<p>${escapeHtml(paragraph)}</p>`).join("")}</section>` : "";
+  const passage = module.passage ? `<section class="english-passage"><p class="eyebrow">${escapeHtml(module.passage.source)}</p><h2>${escapeTitleHtml(module.passage.title)}</h2>${module.passage.paragraphs.map((paragraph) => `<p>${escapeHtml(paragraph)}</p>`).join("")}</section>` : "";
   const isVocabulary = module.id === "vocabulary";
   const completedTopicCount = module.topics.filter((topic) =>
     state.english.completedTopics.includes(englishTopicProgressId(module.id, topic.id))).length;
-  root.innerHTML = `<div class="page-heading english-heading"><div><button class="back-link" data-english-home>← English Aptitude</button><p class="eyebrow">${escapeHtml(module.title.toUpperCase())} · NED 2027</p><h1>${escapeHtml(module.title)}</h1><p class="muted">${escapeHtml(module.description)}</p></div></div>
+  root.innerHTML = `<div class="page-heading english-heading"><div><button class="back-link" data-english-home>← English Aptitude</button><p class="eyebrow">${escapeHtml(cleanTitle(module.title).toUpperCase())} · NED 2027</p><h1>${escapeTitleHtml(module.title)}</h1><p class="muted">${escapeHtml(module.description)}</p></div></div>
     ${isVocabulary ? `<section class="english-vocab-tools"><button data-english-vocabulary><strong>Open the 120-word lesson</strong><small>Learn the exact PDF collection, one word at a time →</small></button><button data-english-story><strong>Read the seven-chapter story</strong><small>See vocabulary used naturally in context →</small></button><button data-english-revision><strong>Start vocabulary revision</strong><small>Recall meanings, practise pairs, and review misses →</small></button></section>` : ""}
     ${passage}
     <section class="english-module-summary"><div><span>TOPICS</span><strong>${module.topics.length}</strong></div><div><span>QUESTIONS</span><strong>${moduleQuestions}</strong></div><div><span>COMPLETED</span><strong>${module.topics.length ? Math.round(completedTopicCount / module.topics.length * 100) : 0}%</strong></div><button class="button button-primary" data-english-module-test="${module.id}">Take ${escapeHtml(module.title)} test · up to 20 Q</button></section>
@@ -616,7 +621,7 @@ function renderEnglishStory(chapterIndex) {
   persist();
   root.innerHTML = `<div class="english-reader-actions"><button class="back-link" data-english-module-back>← Vocabulary module</button><div class="english-reader-links"><button class="text-button" data-english-vocabulary>Review words →</button><button class="text-button" data-english-revision>Revise →</button></div></div>
     <article class="english-story-reader">
-      <header class="english-story-header"><p class="eyebrow">THE JOURNEY OF A DETERMINED STUDENT · CHAPTER ${chapter.number} OF 7</p><h1>${escapeHtml(data.english.story.title)}</h1><h2>${escapeHtml(chapter.title)}</h2><p>${escapeHtml(data.english.story.instructions)}</p></header>
+      <header class="english-story-header"><p class="eyebrow">THE JOURNEY OF A DETERMINED STUDENT · CHAPTER ${chapter.number} OF 7</p>      <h1>${escapeTitleHtml(data.english.story.title)}</h1><h2>${escapeTitleHtml(chapter.title)}</h2><p>${escapeHtml(data.english.story.instructions)}</p></header>
       <div class="english-story-prose">${chapter.paragraphs.map((paragraph) => `<p>${highlightEnglishWords(paragraph)}</p>`).join("")}</div>
       <footer class="english-story-footer"><button class="button ${completed ? "button-complete" : "button-secondary"}" id="mark-story-read">${completed ? "✓ Chapter read" : "Mark chapter read"}</button><div><button class="button button-secondary" id="story-previous" ${englishStoryChapter === 0 ? "disabled" : ""}>← Previous</button><button class="button button-primary" id="story-next" ${englishStoryChapter === 6 ? "disabled" : ""}>${englishStoryChapter === 6 ? "Last chapter" : "Next chapter →"}</button></div></footer>
       <p class="english-story-source">Original seven-chapter story from ${escapeHtml(data.english.source)}.</p>
@@ -727,6 +732,21 @@ function shuffledItems(items) {
     [result[index], result[swapIndex]] = [result[swapIndex], result[index]];
   }
   return result;
+}
+
+function randomizeEnglishQuestion(question) {
+  const correctChoice = question.choices.find((choice) => choice.label === question.answer);
+  if (!correctChoice) return question;
+  const shuffledChoices = shuffledItems(question.choices);
+  const answer = shuffledChoices.findIndex((choice) => choice.text === correctChoice.text);
+  return {
+    ...question,
+    choices: shuffledChoices.map((choice, index) => ({
+      ...choice,
+      label: "ABCD"[index]
+    })),
+    answer: "ABCD"[answer]
+  };
 }
 
 function balancedEnglishQuestionSet(moduleId, limit) {
@@ -879,7 +899,7 @@ function renderPhysicsChapter(chapterId) {
       ? `<aside class="think-about-it"><h3>Think About It</h3><div class="think-question"><strong>Question</strong>${teacherGuide.questionHtml}</div><p class="think-pause">Pause and reason it through before revealing the answer.</p><details><summary>Reveal the answer and reasoning</summary><div class="think-answer"><strong>Answer</strong>${teacherGuide.answerHtml}</div></details></aside>`
       : "";
     return `<article class="note-entry physics-topic-card" id="${topicId}" data-physics-topic-card="${topicId}">
-      <h2>${escapeHtml(topic.title)}</h2>${teachingLead}${explanation}${thinkAboutIt}
+      <h2>${escapeTitleHtml(topic.title)}</h2>${teachingLead}${explanation}${thinkAboutIt}
       <footer class="note-entry-footer"><span>Topic ${index + 1} of ${chapter.topics.length}</span><button class="button ${complete ? "button-complete" : "button-secondary"}" data-physics-complete="${topicId}">${complete ? "✓ Completed" : "Mark complete"}</button></footer>
     </article>`;
   }).join("");
@@ -893,7 +913,7 @@ function renderPhysicsChapter(chapterId) {
   );
   root.innerHTML = `<div class="physics-reader-actions"><button class="back-link" data-physics-back>← Physics library</button><button class="button button-primary" data-physics-practice="${chapter.id}">Practice ${chapter.questions.length} questions →</button></div>
     <div class="physics-reader-layout">
-      <aside class="reader-sidebar"><span class="chapter-number">UNIT ${chapter.unit}</span><h2>${escapeHtml(chapter.title)}</h2><div class="reader-progress-label"><span>Topics completed</span><strong data-physics-chapter-percent>${progress.percent}%</strong></div><div class="progress-track"><span data-physics-chapter-progress style="width:${progress.percent}%"></span></div><div class="reader-topic-list">${topicLinks}</div><button class="text-button physics-sidebar-formulas" data-physics-formulas>Open formula library →</button></aside>
+      <aside class="reader-sidebar"><span class="chapter-number">UNIT ${chapter.unit}</span><h2>${escapeTitleHtml(chapter.title)}</h2><div class="reader-progress-label"><span>Topics completed</span><strong data-physics-chapter-percent>${progress.percent}%</strong></div><div class="progress-track"><span data-physics-chapter-progress style="width:${progress.percent}%"></span></div><div class="reader-topic-list">${topicLinks}</div><button class="text-button physics-sidebar-formulas" data-physics-formulas>Open formula library →</button></aside>
       <div class="reader-main">
         <header class="reader-main-header"><p class="eyebrow">CLASS XII PHYSICS · TEXTBOOK PAGES ${escapeHtml(chapter.pages)}</p><h1>${escapeHtml(chapter.title)}</h1><p>${lesson ? "Learn each textbook concept from its foundations, then practise with worked examples and entry-test checkpoints." : "Start with the chapter introduction, follow the concepts in order, and use the examples to build the understanding needed for aptitude MCQs."}</p><div class="reader-topline"><span>${hasDetailedExplanations ? "Detailed explanations" : "Chapter overview"}</span><span>${chapter.topics.length} topics</span></div></header>
         ${lessonPanel("START HERE", "Chapter introduction", lesson?.introductionHtml)}
@@ -1003,6 +1023,7 @@ function startPractice(mode, questionId = null, pool = "chapter", category = nul
   if (mode === "incorrect") questions = all.filter((question) => incorrectQuestionIds(pool).includes(question.id));
   if (mode === "bookmarked") questions = all.filter((question) => state.bookmarks.includes(question.id));
   if (mode === "unanswered") questions = all.filter((question) => !latest.has(question.id));
+  if (pool === "english") questions = shuffledItems(questions).map(randomizeEnglishQuestion);
   if (!questions.length) {
     showNotice(mode === "all" && pool === "book" ? "No textbook MCQs are available yet."
       : mode === "all" ? "No keyed MCQs are available yet."
@@ -1163,7 +1184,10 @@ function startTest(pool = "chapter", category = null, durationMinutes = 20) {
   const questions = pool === "english"
     ? balancedEnglishQuestionSet(category, category ? 20 : 40)
     : available;
-  if (!questions.length) {
+  const randomizedQuestions = pool === "english"
+    ? questions.map(randomizeEnglishQuestion)
+    : questions;
+  if (!randomizedQuestions.length) {
     showNotice("There are no keyed questions in this test set.");
     return;
   }
@@ -1173,7 +1197,7 @@ function startTest(pool = "chapter", category = null, durationMinutes = 20) {
     title: pool === "english"
       ? category ? `${englishModule(category)?.title || "English"} module test` : "English Aptitude mixed mock"
       : pool === "aptitude" ? (category || "Class 12 entry-test questions") : "Computer Science chapter MCQs",
-    questions,
+    questions: randomizedQuestions,
     answers: {},
     marked: [],
     index: 0,

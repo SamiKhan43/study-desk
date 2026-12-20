@@ -508,7 +508,7 @@ function parseChapter4(markdown) {
       entries.push({
         id: `c4-${entries.length + 1}`,
         section,
-        title: isOverview ? `${sectionTitle} — overview` : title,
+        title: isOverview ? "Overview" : title.replace(/^.*?\s+(?:—|–|-)\s+/, "").trim(),
         html,
         text: block.replace(/```[\s\S]*?```/g, " ").replace(/[#*`|]/g, " ").replace(/\s+/g, " ").trim()
       });
