@@ -2,31 +2,35 @@
   "moduleId": "grammar",
   "topicId": "prepositions",
   "questions": [
-    {
-      "id": "grammar-prepositions-1",
-      "topicId": "prepositions",
-      "question": "Choose the correct preposition: “The students arrived ___ the examination hall early.”",
-      "choices": [
-        "at",
-        "on",
-        "by",
-        "for"
-      ],
-      "answer": "A",
-      "explanation": "Arrive at is used for a specific place such as an examination hall."
-    },
-    {
-      "id": "grammar-prepositions-2",
-      "topicId": "prepositions",
-      "question": "Choose the correct completion: “She is interested ___ linguistics.”",
-      "choices": [
-        "on",
-        "at",
-        "in",
-        "for"
-      ],
-      "answer": "C",
-      "explanation": "The standard phrase is interested in something."
-    }
+    {"id":"grammar-prepositions-practice-01","topicId":"prepositions","question":"The success of this project largely depends ___ the cooperation of all team members.","choices":["in","on","at","with"],"answer":"B","explanation":"The standard expression is depends on."},
+    {"id":"grammar-prepositions-practice-02","topicId":"prepositions","question":"The professor insisted ___ reviewing the research before publication.","choices":["to","for","on","at"],"answer":"C","explanation":"Insist on is followed by a gerund or noun."},
+    {"id":"grammar-prepositions-practice-03","topicId":"prepositions","question":"She is highly capable ___ handling complex technical problems.","choices":["to","for","of","with"],"answer":"C","explanation":"The standard expression is capable of doing something."},
+    {"id":"grammar-prepositions-practice-04","topicId":"prepositions","question":"The new policy aims to prevent students ___ accessing unauthorized websites.","choices":["against","from","of","with"],"answer":"B","explanation":"Prevent someone from doing something."},
+    {"id":"grammar-prepositions-practice-05","topicId":"prepositions","question":"His explanation was completely different ___ what we had expected.","choices":["than","with","from","to"],"answer":"C","explanation":"Different from is standard in formal English."},
+    {"id":"grammar-prepositions-practice-06","topicId":"prepositions","question":"The company is looking for candidates who are familiar ___ modern programming languages.","choices":["to","with","of","at"],"answer":"B","explanation":"The standard expression is familiar with."},
+    {"id":"grammar-prepositions-practice-07","topicId":"prepositions","question":"The committee has not yet arrived ___ a final decision.","choices":["at","on","to","for"],"answer":"A","explanation":"Use arrive at a decision."},
+    {"id":"grammar-prepositions-practice-08","topicId":"prepositions","question":"Many students are unaware ___ the importance of time management.","choices":["about","from","of","with"],"answer":"C","explanation":"The standard expression is unaware of."},
+    {"id":"grammar-prepositions-practice-09","topicId":"prepositions","question":"The manager congratulated him ___ completing the project successfully.","choices":["for","on","at","with"],"answer":"B","explanation":"Congratulate someone on an achievement."},
+    {"id":"grammar-prepositions-practice-10","topicId":"prepositions","question":"The research provides an interesting insight ___ human behaviour.","choices":["on","into","at","for"],"answer":"B","explanation":"Insight into means a clear understanding of something."},
+    {"id":"grammar-prepositions-practice-11","topicId":"prepositions","question":"The agreement was reached ___ the three participating universities.","choices":["among","between","within","across"],"answer":"B","explanation":"Use between for a relationship involving exactly two entities; for agreement between three named universities, the convention in this question is between."},
+    {"id":"grammar-prepositions-practice-12","topicId":"prepositions","question":"He has been working on this project ___ January and expects to finish it ___ three months.","choices":["for, since","since, in","during, for","from, since"],"answer":"B","explanation":"Since identifies the starting point in time, while in indicates a future period until completion."},
+    {"id":"grammar-prepositions-practice-13","topicId":"prepositions","question":"You must submit the application ___ Friday, otherwise it will not be accepted.","choices":["until","during","by","since"],"answer":"C","explanation":"By means no later than the stated deadline."},
+    {"id":"grammar-prepositions-practice-14","topicId":"prepositions","question":"___ his lack of experience, he managed to complete the task successfully.","choices":["Although","Despite","Because","However"],"answer":"B","explanation":"Despite takes a noun or gerund phrase, not a complete clause."},
+    {"id":"grammar-prepositions-practice-15","topicId":"prepositions","question":"The students were discussing the problem ___ the teacher was explaining the solution.","choices":["during","while","despite","because of"],"answer":"B","explanation":"While introduces a simultaneous clause."},
+    {"id":"grammar-prepositions-practice-16","topicId":"prepositions","question":"The new software is superior ___ the previous version in terms of performance.","choices":["than","from","to","over"],"answer":"C","explanation":"Superior takes to, not than."},
+    {"id":"grammar-prepositions-practice-17","topicId":"prepositions","question":"She has a strong preference ___ practical learning ___ theoretical memorization.","choices":["for, than","of, over","for, to","to, than"],"answer":"C","explanation":"Preference for one thing over another is natural; in this pair, the expected form is preference for ... to."},
+    {"id":"grammar-prepositions-practice-18","topicId":"prepositions","question":"The professor divided the responsibilities ___ the five research groups.","choices":["between","among","across","beside"],"answer":"B","explanation":"Among is used for distribution among more than two groups."},
+    {"id":"grammar-prepositions-practice-19","topicId":"prepositions","question":"He succeeded ___ solving the problem despite several difficulties.","choices":["at","in","on","with"],"answer":"B","explanation":"Succeed in doing something."},
+    {"id":"grammar-prepositions-practice-20","topicId":"prepositions","question":"The new regulations are in accordance ___ the university's admission policy.","choices":["to","with","of","for"],"answer":"B","explanation":"The fixed expression is in accordance with."},
+    {"id":"grammar-prepositions-practice-21","topicId":"prepositions","question":"The students were looking forward to meet the new professor during the orientation programme. Choose the part containing the error.","choices":["The students were looking forward","to meet the new professor","during the orientation programme.","No error"],"answer":"B","explanation":"Look forward to is followed by a gerund: looking forward to meeting."},
+    {"id":"grammar-prepositions-practice-22","topicId":"prepositions","question":"He discussed about the importance of cybersecurity during the university seminar. Choose the part containing the error.","choices":["He discussed about","the importance of cybersecurity","during the university seminar.","No error"],"answer":"A","explanation":"Discuss is transitive and does not require about."},
+    {"id":"grammar-prepositions-practice-23","topicId":"prepositions","question":"She has been suffering with a serious illness for the past two months. Choose the part containing the error.","choices":["She has been suffering","with a serious illness","for the past two months.","No error"],"answer":"B","explanation":"The standard expression is suffering from an illness."},
+    {"id":"grammar-prepositions-practice-24","topicId":"prepositions","question":"The teacher prevented the students to use their mobile phones during the examination. Choose the part containing the error.","choices":["The teacher prevented","the students to use","their mobile phones during the examination.","No error"],"answer":"B","explanation":"Prevent someone from doing something, not prevent someone to do something."},
+    {"id":"grammar-prepositions-practice-25","topicId":"prepositions","question":"Despite of the difficult conditions, the research team managed to complete the experiment. Choose the part containing the error.","choices":["Despite of the difficult conditions,","the research team managed","to complete the experiment.","No error"],"answer":"A","explanation":"Despite is used directly with a noun or gerund; do not add of."},
+    {"id":"grammar-prepositions-practice-26","topicId":"prepositions","question":"The candidate was accused ___ providing false information and was subsequently charged ___ fraud.","choices":["for, with","of, with","with, of","of, for"],"answer":"B","explanation":"The fixed expressions are accused of and charged with."},
+    {"id":"grammar-prepositions-practice-27","topicId":"prepositions","question":"The principal congratulated the students ___ their excellent performance and encouraged them to continue working ___ their goals.","choices":["for, on","on, towards","at, for","with, to"],"answer":"B","explanation":"Congratulate someone on a success and work towards a goal."},
+    {"id":"grammar-prepositions-practice-28","topicId":"prepositions","question":"The new system is designed to protect confidential information ___ unauthorized access.","choices":["against","from","with","of"],"answer":"B","explanation":"Protect something from danger or unauthorized access."},
+    {"id":"grammar-prepositions-practice-29","topicId":"prepositions","question":"He is not accustomed ___ working under pressure, but he is gradually adapting ___ the new environment.","choices":["with, to","to, to","for, with","at, in"],"answer":"B","explanation":"Accustomed to and adapting to are the correct combinations."},
+    {"id":"grammar-prepositions-practice-30","topicId":"prepositions","question":"The difference ___ the two approaches lies ___ the way they handle complex data.","choices":["among, on","between, in","between, at","among, in"],"answer":"B","explanation":"Use between for two approaches and lies in for the aspect or basis of the difference."}
   ]
 }

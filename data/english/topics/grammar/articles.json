@@ -3,30 +3,274 @@
   "topicId": "articles",
   "questions": [
     {
-      "id": "grammar-articles-1",
+      "id": "grammar-articles-practice-01",
       "topicId": "articles",
-      "question": "Choose the correct article: “He waited for ___ hour.”",
-      "choices": [
-        "a",
-        "an",
-        "the",
-        "no article"
-      ],
-      "answer": "B",
-      "explanation": "Hour begins with a vowel sound because its h is silent, so an is used."
+      "question": "He was appointed ___ head of the department after ___ previous head retired.",
+      "choices": ["the, the", "a, the", "no article, the", "no article, a"],
+      "answer": "C",
+      "explanation": "Head of the department is used as an office or position, so no article is used; previous head refers to a specific former person."
     },
     {
-      "id": "grammar-articles-2",
+      "id": "grammar-articles-practice-02",
       "topicId": "articles",
-      "question": "Choose the best article: “Please close ___ door beside you.”",
+      "question": "She has been studying at ___ university for ___ last three years.",
+      "choices": ["a, the", "the, a", "an, the", "no article, the"],
+      "answer": "A",
+      "explanation": "University begins with a consonant sound, so a is used. The last three years identifies a definite period."
+    },
+    {
+      "id": "grammar-articles-practice-03",
+      "topicId": "articles",
+      "question": "___ knowledge he gained from experience was more valuable than ___ knowledge he acquired from books.",
+      "choices": ["A, the", "The, the", "The, no article", "No article, the"],
+      "answer": "C",
+      "explanation": "The knowledge gained from experience is specific, while knowledge acquired generally is uncountable and needs no article."
+    },
+    {
+      "id": "grammar-articles-practice-04",
+      "topicId": "articles",
+      "question": "He is ___ European researcher working on ___ artificial intelligence.",
+      "choices": ["an, the", "a, no article", "the, an", "a, an"],
+      "answer": "B",
+      "explanation": "European begins with a consonant sound, so a is used. Artificial intelligence is an uncountable general concept."
+    },
+    {
+      "id": "grammar-articles-practice-05",
+      "topicId": "articles",
+      "question": "She was elected ___ president of the society for ___ second consecutive year.",
+      "choices": ["the, a", "no article, the", "no article, a", "a, the"],
+      "answer": "C",
+      "explanation": "President of the society denotes a position and takes no article. A second consecutive year is one additional unspecified year in the sequence."
+    },
+    {
+      "id": "grammar-articles-practice-06",
+      "topicId": "articles",
+      "question": "___ more you practise, ___ better you become.",
+      "choices": ["A, a", "The, the", "No article, the", "The, a"],
+      "answer": "B",
+      "explanation": "In the correlative construction the more... the better..., both words are the."
+    },
+    {
+      "id": "grammar-articles-practice-07",
+      "topicId": "articles",
+      "question": "He was suffering from ___ serious illness and was admitted to ___ hospital.",
+      "choices": ["a, the", "the, a", "a, no article", "no article, the"],
+      "answer": "C",
+      "explanation": "Serious illness is a countable singular noun, while hospital is used institutionally with no article."
+    },
+    {
+      "id": "grammar-articles-practice-08",
+      "topicId": "articles",
+      "question": "She plays ___ violin but has never learned to play ___ piano.",
+      "choices": ["a, a", "the, the", "no article, the", "an, the"],
+      "answer": "B",
+      "explanation": "Musical instruments are conventionally introduced with the."
+    },
+    {
+      "id": "grammar-articles-practice-09",
+      "topicId": "articles",
+      "question": "We crossed ___ Arabian Sea before reaching ___ coast of Pakistan.",
+      "choices": ["the, the", "an, a", "no article, the", "the, no article"],
+      "answer": "A",
+      "explanation": "Most named seas take the, and coast of Pakistan refers to a specific geographical coast."
+    },
+    {
+      "id": "grammar-articles-practice-10",
+      "topicId": "articles",
+      "question": "He is ___ only person who has completed ___ entire assignment.",
+      "choices": ["a, an", "the, the", "an, the", "the, an"],
+      "answer": "B",
+      "explanation": "Only person and entire assignment identify specific or unique nouns, so both take the."
+    },
+    {
+      "id": "grammar-articles-practice-11",
+      "topicId": "articles",
+      "question": "___ honesty is ___ quality that everyone should possess.",
+      "choices": ["The, the", "An, a", "No article, a", "No article, the"],
+      "answer": "C",
+      "explanation": "Honesty is an abstract uncountable noun and needs no article; quality is countable singular."
+    },
+    {
+      "id": "grammar-articles-practice-12",
+      "topicId": "articles",
+      "question": "He was sent to ___ prison for his involvement in ___ robbery.",
+      "choices": ["the, the", "no article, a", "a, no article", "the, a"],
+      "answer": "B",
+      "explanation": "Prison is used institutionally with no article; robbery is a singular countable offense."
+    },
+    {
+      "id": "grammar-articles-practice-13",
+      "topicId": "articles",
+      "question": "___ Netherlands is situated in ___ western Europe.",
+      "choices": ["The, the", "No article, no article", "The, no article", "A, no article"],
+      "answer": "C",
+      "explanation": "Netherlands is a plural geographical name and takes the; regions such as western Europe generally take no article."
+    },
+    {
+      "id": "grammar-articles-practice-14",
+      "topicId": "articles",
+      "question": "She is ___ heir to ___ large fortune.",
+      "choices": ["a, a", "an, a", "the, the", "an, the"],
+      "answer": "B",
+      "explanation": "Heir begins with a vowel sound, so an is used; fortune is introduced with a."
+    },
+    {
+      "id": "grammar-articles-practice-15",
+      "topicId": "articles",
+      "question": "It was ___ most unusual decision that ___ committee had ever made.",
+      "choices": ["a, the", "the, a", "an, the", "the, the"],
+      "answer": "A",
+      "explanation": "With most unusual, a belongs to the spoken construction a most unusual decision; committee is a definite identifiable group."
+    },
+    {
+      "id": "grammar-articles-practice-16",
+      "topicId": "articles",
+      "question": "___ mathematics is considered ___ difficult subject by many students.",
+      "choices": ["The, a", "No article, a", "A, the", "No article, the"],
+      "answer": "B",
+      "explanation": "Academic subjects such as mathematics need no article; difficult subject is a singular countable noun."
+    },
+    {
+      "id": "grammar-articles-practice-17",
+      "topicId": "articles",
+      "question": "He travelled to ___ United Arab Emirates and then visited ___ Mount Everest region.",
+      "choices": ["the, the", "no article, no article", "the, no article", "a, the"],
+      "answer": "C",
+      "explanation": "United Arab Emirates is a plural collective country name and takes the; Mount Everest normally takes no article."
+    },
+    {
+      "id": "grammar-articles-practice-18",
+      "topicId": "articles",
+      "question": "I have never seen ___ such beautiful building in ___ entire city.",
+      "choices": ["a, the", "no article, the", "the, an", "an, the"],
+      "answer": "B",
+      "explanation": "According to the supplied answer key, no article is selected before the adjective phrase; entire city is definite and takes the."
+    },
+    {
+      "id": "grammar-articles-practice-19",
+      "topicId": "articles",
+      "question": "___ number of applicants has increased, but ___ number of available seats remains unchanged.",
+      "choices": ["A, a", "The, the", "A, the", "The, a"],
+      "answer": "C",
+      "explanation": "A number of applicants is plural in meaning, but the noun number itself is countable. The number of available seats identifies a specific quantity."
+    },
+    {
+      "id": "grammar-articles-practice-20",
+      "topicId": "articles",
+      "question": "He gave me ___ one-hour lecture about ___ importance of cybersecurity.",
+      "choices": ["an, the", "a, the", "the, an", "a, an"],
+      "answer": "B",
+      "explanation": "One-hour begins with a consonant sound, so a is used; importance of cybersecurity is a definite abstract concept."
+    },
+    {
+      "id": "grammar-articles-practice-21",
+      "topicId": "articles",
+      "question": "He is an honest and hardworking student who has always been a source of inspiration for others. Choose the part containing the error.",
       "choices": [
-        "a",
-        "an",
-        "the",
-        "no article"
+        "He is an honest and hardworking student",
+        "who has always been",
+        "a source of inspiration for others.",
+        "No error"
+      ],
+      "answer": "D",
+      "explanation": "The sentence is grammatically correct; an, the conjunction, and a source of inspiration are all appropriate."
+    },
+    {
+      "id": "grammar-articles-practice-22",
+      "topicId": "articles",
+      "question": "The education is essential for the development of any modern society. Choose the part containing the error.",
+      "choices": [
+        "The education is essential",
+        "for the development",
+        "of any modern society.",
+        "No error"
+      ],
+      "answer": "A",
+      "explanation": "Education is used generally here, so the definite article should be removed."
+    },
+    {
+      "id": "grammar-articles-practice-23",
+      "topicId": "articles",
+      "question": "She was appointed the principal of the college after the retirement of previous principal. Choose the part containing the error.",
+      "choices": [
+        "She was appointed",
+        "the principal of the college",
+        "after the retirement of previous principal.",
+        "No error"
       ],
       "answer": "C",
-      "explanation": "The phrase identifies a particular door, so the definite article the is appropriate."
+      "explanation": "The definite article the is needed before previous principal because it identifies a particular person."
+    },
+    {
+      "id": "grammar-articles-practice-24",
+      "topicId": "articles",
+      "question": "He prefers playing the cricket to watching the football on television. Choose the part containing the error.",
+      "choices": [
+        "He prefers playing",
+        "the cricket to watching",
+        "the football on television.",
+        "No error"
+      ],
+      "answer": "B",
+      "explanation": "Cricket is an academic or sports name used generally and does not need the."
+    },
+    {
+      "id": "grammar-articles-practice-25",
+      "topicId": "articles",
+      "question": "The information provided by the candidate was a useful for the investigation. Choose the part containing the error.",
+      "choices": [
+        "The information provided",
+        "by the candidate was",
+        "a useful for the investigation.",
+        "No error"
+      ],
+      "answer": "C",
+      "explanation": "The phrase should be useful rather than a useful before for the investigation."
+    },
+    {
+      "id": "grammar-articles-practice-26",
+      "topicId": "articles",
+      "question": "He is a most intelligent student in our entire class. Choose the part containing the error.",
+      "choices": [
+        "He is",
+        "a most intelligent student",
+        "in our entire class.",
+        "No error"
+      ],
+      "answer": "B",
+      "explanation": "According to the supplied answer key, the error is in the second part."
+    },
+    {
+      "id": "grammar-articles-practice-27",
+      "topicId": "articles",
+      "question": "After ___ university announced ___ new admission policy, ___ students began preparing for the entrance examination.",
+      "choices": ["the, a, the", "a, the, no article", "the, the, the", "a, a, the"],
+      "answer": "A",
+      "explanation": "The university is a specific institution, a new policy is introduced once, and the students refers to the group identified earlier."
+    },
+    {
+      "id": "grammar-articles-practice-28",
+      "topicId": "articles",
+      "question": "___ life of ___ average university student can be challenging.",
+      "choices": ["A, an", "The, an", "The, a", "No article, the"],
+      "answer": "C",
+      "explanation": "Life is used generally in a broad concept here with the; average student is one representative singular countable noun."
+    },
+    {
+      "id": "grammar-articles-practice-29",
+      "topicId": "articles",
+      "question": "He has ___ good command of English, but he still makes mistakes when speaking ___ language in formal situations.",
+      "choices": ["a, the", "the, a", "no article, the", "a, no article"],
+      "answer": "A",
+      "explanation": "Good command is a countable singular phrase using a; English identified as a language uses the."
+    },
+    {
+      "id": "grammar-articles-practice-30",
+      "topicId": "articles",
+      "question": "___ few students who attended ___ lecture understood ___ complicated concept.",
+      "choices": ["A, the, the", "The, a, a", "A, a, the", "The, the, the"],
+      "answer": "A",
+      "explanation": "A few means some, the lecture refers to a specific lecture, and the complicated concept refers to a specific concept."
     }
   ]
 }
