@@ -3,30 +3,254 @@
   "topicId": "pronouns",
   "questions": [
     {
-      "id": "grammar-pronouns-1",
+      "id": "grammar-pronouns-agreement-01",
       "topicId": "pronouns",
-      "question": "Choose the correct pronoun: “The tutor spoke to Ayesha and ___ after class.”",
+      "question": "Everyone in the classroom must submit ___ assignment before leaving.",
       "choices": [
-        "I",
-        "me",
-        "my",
-        "mine"
+        "their",
+        "his or her",
+        "them",
+        "theirs"
       ],
       "answer": "B",
-      "explanation": "The pronoun is the object of the preposition to, so the object form me is needed."
+      "explanation": "Everyone is traditionally singular in formal grammar."
     },
     {
-      "id": "grammar-pronouns-2",
+      "id": "grammar-pronouns-agreement-02",
       "topicId": "pronouns",
-      "question": "Choose the clearest revision: “When Sara met Hina, she was carrying a folder.”",
+      "question": "Neither of the two brothers remembered where ___ had parked the car.",
       "choices": [
-        "When Sara met Hina, Sara was carrying a folder.",
-        "When Sara met Hina, they was carrying a folder.",
-        "When Sara met Hina, her was carrying a folder.",
-        "When Sara met Hina, it was carrying a folder."
+        "they",
+        "their",
+        "he",
+        "them"
       ],
+      "answer": "C",
+      "explanation": "Neither is singular; the traditional pronoun is he."
+    },
+    {
+      "id": "grammar-pronouns-agreement-03",
+      "topicId": "pronouns",
+      "question": "Several of the applicants forgot to attach ___ certificates.",
+      "choices": ["his", "her", "their", "its"],
+      "answer": "C",
+      "explanation": "Several is plural, so their is correct."
+    },
+    {
+      "id": "grammar-pronouns-agreement-04",
+      "topicId": "pronouns",
+      "question": "Each of the machines has ___ own operating instructions.",
+      "choices": ["their", "its", "them", "theirs"],
+      "answer": "B",
+      "explanation": "Each is singular; its refers to machines individually."
+    },
+    {
+      "id": "grammar-pronouns-agreement-05",
+      "topicId": "pronouns",
+      "question": "Nobody should consider ___ opinions more important than the facts.",
+      "choices": ["their", "his or her", "them", "theirs"],
+      "answer": "B",
+      "explanation": "Nobody is traditionally singular."
+    },
+    {
+      "id": "grammar-pronouns-agreement-06",
+      "topicId": "pronouns",
+      "question": "Ali and Ahmed said that ___ would participate in the competition.",
+      "choices": ["he", "his", "they", "their"],
+      "answer": "C",
+      "explanation": "Ali and Ahmed form a plural antecedent."
+    },
+    {
+      "id": "grammar-pronouns-agreement-07",
+      "topicId": "pronouns",
+      "question": "Neither the teachers nor the principal remembered to bring ___ documents.",
+      "choices": ["their", "his or her", "them", "theirs"],
+      "answer": "B",
+      "explanation": "With neither...nor, the nearer antecedent is principal, which is singular."
+    },
+    {
+      "id": "grammar-pronouns-agreement-08",
+      "topicId": "pronouns",
+      "question": "Neither the principal nor the teachers remembered to bring ___ documents.",
+      "choices": ["his", "her", "their", "its"],
+      "answer": "C",
+      "explanation": "The nearer antecedent is teachers, which is plural."
+    },
+    {
+      "id": "grammar-pronouns-agreement-09",
+      "topicId": "pronouns",
+      "question": "Sara or her sisters will present ___ research findings tomorrow.",
+      "choices": ["her", "their", "its", "hers"],
+      "answer": "B",
+      "explanation": "The nearer antecedent is sisters, which is plural."
+    },
+    {
+      "id": "grammar-pronouns-agreement-10",
+      "topicId": "pronouns",
+      "question": "The manager and the accountant submitted ___ reports separately.",
+      "choices": ["his", "her", "their", "its"],
+      "answer": "C",
+      "explanation": "Two people joined by and take a plural pronoun."
+    },
+    {
+      "id": "grammar-pronouns-agreement-11",
+      "topicId": "pronouns",
+      "question": "The quality of these products has improved, and ___ is now considered excellent.",
+      "choices": ["they", "their", "it", "them"],
+      "answer": "C",
+      "explanation": "The pronoun refers to quality, not products."
+    },
+    {
+      "id": "grammar-pronouns-agreement-12",
+      "topicId": "pronouns",
+      "question": "The students in the advanced class completed ___ examination earlier than expected.",
+      "choices": ["his", "her", "their", "its"],
+      "answer": "C",
+      "explanation": "Students is plural."
+    },
+    {
+      "id": "grammar-pronouns-agreement-13",
+      "topicId": "pronouns",
+      "question": "The committee announced ___ final decision after a long discussion.",
+      "choices": ["their", "its", "them", "theirs"],
+      "answer": "B",
+      "explanation": "Committee is treated as a single unit here."
+    },
+    {
+      "id": "grammar-pronouns-agreement-14",
+      "topicId": "pronouns",
+      "question": "The owner of the two companies said that ___ would expand its operations.",
+      "choices": ["they", "them", "it", "their"],
+      "answer": "C",
+      "explanation": "The pronoun refers to owner, not the two companies."
+    },
+    {
+      "id": "grammar-pronouns-agreement-15",
+      "topicId": "pronouns",
+      "question": "The books on the table have lost ___ covers.",
+      "choices": ["its", "their", "his", "her"],
+      "answer": "B",
+      "explanation": "Books is plural."
+    },
+    {
+      "id": "grammar-pronouns-agreement-16",
+      "topicId": "pronouns",
+      "question": "She is one of the students who always submit ___ assignments on time.",
+      "choices": ["his", "her", "their", "its"],
+      "answer": "C",
+      "explanation": "Who refers to students, so their is plural."
+    },
+    {
+      "id": "grammar-pronouns-agreement-17",
+      "topicId": "pronouns",
+      "question": "He is the only one of the students who has submitted ___ project.",
+      "choices": ["their", "his", "them", "theirs"],
+      "answer": "B",
+      "explanation": "Who refers to the only one, which is singular."
+    },
+    {
+      "id": "grammar-pronouns-agreement-18",
+      "topicId": "pronouns",
+      "question": "The researchers, each of whom had completed ___ experiment, presented their results.",
+      "choices": ["their", "his or her", "them", "theirs"],
+      "answer": "B",
+      "explanation": "Each of whom is traditionally singular."
+    },
+    {
+      "id": "grammar-pronouns-agreement-19",
+      "topicId": "pronouns",
+      "question": "The teacher asked every student who had finished ___ work to leave quietly.",
+      "choices": ["their", "his or her", "them", "theirs"],
+      "answer": "B",
+      "explanation": "Every student is singular in traditional formal grammar."
+    },
+    {
+      "id": "grammar-pronouns-agreement-20",
+      "topicId": "pronouns",
+      "question": "The players who performed well received medals for ___ achievements.",
+      "choices": ["his", "her", "their", "its"],
+      "answer": "C",
+      "explanation": "Players is plural."
+    },
+    {
+      "id": "grammar-pronouns-agreement-21",
+      "topicId": "pronouns",
+      "question": "A person should always be careful when sharing ___ personal information online.",
+      "choices": ["their", "his or her", "them", "theirs"],
+      "answer": "B",
+      "explanation": "A person is grammatically singular in traditional formal grammar."
+    },
+    {
+      "id": "grammar-pronouns-agreement-22",
+      "topicId": "pronouns",
+      "question": "Neither of the solutions seems effective because ___ has several limitations.",
+      "choices": ["they", "their", "it", "them"],
+      "answer": "C",
+      "explanation": "Neither is singular; it refers to either solution individually."
+    },
+    {
+      "id": "grammar-pronouns-agreement-23",
+      "topicId": "pronouns",
+      "question": "The company changed ___ policies after receiving complaints from customers.",
+      "choices": ["their", "its", "them", "theirs"],
+      "answer": "B",
+      "explanation": "Company is a singular collective entity here."
+    },
+    {
+      "id": "grammar-pronouns-agreement-24",
+      "topicId": "pronouns",
+      "question": "Both the doctor and the nurse explained that ___ would review the patient's report.",
+      "choices": ["he", "she", "they", "it"],
+      "answer": "C",
+      "explanation": "Doctor and nurse together form a plural antecedent."
+    },
+    {
+      "id": "grammar-pronouns-agreement-25",
+      "topicId": "pronouns",
+      "question": "Many believe that a good leader should accept responsibility for ___ decisions.",
+      "choices": ["his or her", "their", "them", "its"],
+      "answer": "B",
+      "explanation": "Their is accepted as the singular they pronoun in modern English."
+    },
+    {
+      "id": "grammar-pronouns-agreement-26",
+      "topicId": "pronouns",
+      "question": "One of the main reasons for the delay was that the workers had forgotten to bring ___ tools.",
+      "choices": ["his", "her", "their", "its"],
+      "answer": "C",
+      "explanation": "The pronoun refers to workers, which is plural."
+    },
+    {
+      "id": "grammar-pronouns-agreement-27",
+      "topicId": "pronouns",
+      "question": "The number of students who passed the examination exceeded ___ expectations.",
+      "choices": ["its", "their", "them", "theirs"],
       "answer": "A",
-      "explanation": "Naming Sara removes the unclear pronoun reference while keeping the sentence grammatical."
+      "explanation": "The number is singular, so its is correct."
+    },
+    {
+      "id": "grammar-pronouns-agreement-28",
+      "topicId": "pronouns",
+      "question": "A number of employees have requested that ___ working hours be changed.",
+      "choices": ["its", "their", "his", "her"],
+      "answer": "B",
+      "explanation": "A number of employees is plural."
+    },
+    {
+      "id": "grammar-pronouns-agreement-29",
+      "topicId": "pronouns",
+      "question": "The university, together with its affiliated colleges, announced ___ new admission policy.",
+      "choices": ["their", "its", "them", "theirs"],
+      "answer": "B",
+      "explanation": "Together with does not change the subject; university is singular."
+    },
+    {
+      "id": "grammar-pronouns-agreement-30",
+      "topicId": "pronouns",
+      "question": "Every one of the applicants must ensure that ___ information is accurate.",
+      "choices": ["their", "his or her", "them", "theirs"],
+      "answer": "B",
+      "explanation": "Every one is singular in traditional formal grammar."
     }
   ]
 }
