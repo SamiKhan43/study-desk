@@ -502,9 +502,13 @@ function renderEnglishModule(moduleId) {
     const complete = state.english.completedTopics.includes(progressId);
     const category = `English: ${module.title} / ${topic.title}`;
     const count = englishMcqs().filter((question) => question.category === category).length;
+    const revisionGuide = topic.id === "prepositions" && module.id === "grammar"
+      ? '<button class="button button-secondary english-revision-link" data-open-preposition-guide>Open full revision page →</button>'
+      : "";
     return `<article class="english-topic-card ${complete ? "is-complete" : ""}">
       <div class="english-topic-top"><span class="english-topic-number">${String(index + 1).padStart(2, "0")}</span><button class="english-topic-complete ${complete ? "is-complete" : ""}" data-english-complete="${escapeHtml(progressId)}">${complete ? "✓ Completed" : "Mark complete"}</button></div>
       <h3>${escapeTitleHtml(topic.title)}</h3><p>${escapeHtml(topic.lesson)}</p>
+      ${revisionGuide}
       <div class="english-topic-actions"><span>${count} questions</span><button class="button button-secondary" data-english-topic-practice="${module.id}" data-english-topic="${topic.id}">Topic practice →</button></div>
     </article>`;
   }).join("");
@@ -530,11 +534,23 @@ function renderEnglishModule(moduleId) {
   }));
   root.querySelectorAll("[data-english-topic-practice]").forEach((button) => button.addEventListener("click", () =>
     startEnglishTopicPractice(button.dataset.englishTopicPractice, button.dataset.englishTopic)));
+  root.querySelector("[data-open-preposition-guide]")?.addEventListener("click", renderEnglishPrepositionGuide);
   root.querySelector("[data-english-module-test]").addEventListener("click", () =>
     startTest("english", module.id, 20));
   root.querySelector("[data-english-vocabulary]")?.addEventListener("click", () => renderEnglishVocabulary(0));
   root.querySelector("[data-english-story]")?.addEventListener("click", () => renderEnglishStory(0));
   root.querySelectorAll("[data-english-revision]").forEach((button) => button.addEventListener("click", () => renderEnglishRevision("random")));
+}
+
+function renderEnglishPrepositionGuide() {
+  englishScreen = "preposition-guide";
+  englishModuleId = "grammar";
+  updateNav("english");
+  state.english.lastLearning = { screen: "module", moduleId: "grammar" };
+  persist();
+  root.innerHTML = `<div class="page-heading english-heading"><div><button class="back-link" data-preposition-guide-back>← Grammar topics</button><p class="eyebrow">NED ADMISSION TEST 2027 · REVISION</p><h1>Preposition Cheat Sheet</h1><p class="muted">Review the rules, fixed combinations, phrasal verbs, and common exam traps.</p></div></div>
+    <article class="english-passage rich-content english-preposition-sheet">${data.english.prepositionGuideHtml}</article>`;
+  root.querySelector("[data-preposition-guide-back]").addEventListener("click", () => renderEnglishModule("grammar"));
 }
 
 function renderEnglishVocabulary(wordIndex) {

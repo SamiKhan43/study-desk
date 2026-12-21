@@ -15,6 +15,7 @@ const SOURCES = {
   physicsTeacherGuides: "./data/physics/teacher-guides.json",
   englishVocabulary: "./data/english/vocabulary.json",
   englishModules: "./data/english/modules.json",
+  englishPrepositionGuide: "./data/english/preposition-cheat-sheet.md",
   physicsLessons: Array.from({ length: 9 }, (_, index) => `./data/physics/lessons/unit-${index + 20}.md`),
   physicsUnit18Revision: "./data/physics/revision/unit-18-magnetic-fields.md",
   physicsUnit19Revision: "./data/physics/revision/unit-19-electromagnetic-induction.md"
@@ -991,6 +992,15 @@ function parseEnglishContent(vocabularyBank, moduleBank, topicQuestionBanks) {
       if (!topic.id || !topic.title || !topic.lesson) {
         throw new Error(`English module ${module.title} has an incomplete topic.`);
       }
+      if (topic.revisionGuide &&
+        (!topic.revisionGuide.title || !Array.isArray(topic.revisionGuide.sections) ||
+          topic.revisionGuide.sections.some((section) =>
+            !section.title || !Array.isArray(section.headers) || section.headers.length !== 2 ||
+            section.headers.some((header) => typeof header !== "string" || !header) ||
+            !Array.isArray(section.rows) || section.rows.some((row) =>
+              !Array.isArray(row) || row.length !== 2 || row.some((cell) => typeof cell !== "string" || !cell))))) {
+        throw new Error(`English revision guide for ${module.title} / ${topic.title} is malformed.`);
+      }
       topicById.set(`${module.id}:${topic.id}`, topic);
     }
   }
@@ -1107,7 +1117,7 @@ function parseEnglishContent(vocabularyBank, moduleBank, topicQuestionBanks) {
 }
 
 export async function loadStudyContent() {
-  const [chapter1Markdown, chapter2Markdown, chapter3Markdown, chapter4Markdown, chapter5Markdown, chapter6Markdown, aptitudeMarkdowns, physicsAptitudeMarkdowns, textbookMcqBank, physicsBank, physicsUnit18Revision, physicsUnit19Revision, physicsTeacherGuides, englishVocabularyBank, englishModuleBank, ...physicsLessonMarkdown] = await Promise.all([
+  const [chapter1Markdown, chapter2Markdown, chapter3Markdown, chapter4Markdown, chapter5Markdown, chapter6Markdown, aptitudeMarkdowns, physicsAptitudeMarkdowns, textbookMcqBank, physicsBank, physicsUnit18Revision, physicsUnit19Revision, physicsTeacherGuides, englishVocabularyBank, englishModuleBank, englishPrepositionGuideMarkdown, ...physicsLessonMarkdown] = await Promise.all([
     fetchText(SOURCES.chapter1),
     fetchText(SOURCES.chapter2),
     fetchText(SOURCES.chapter3),
@@ -1123,6 +1133,7 @@ export async function loadStudyContent() {
     fetchJson(SOURCES.physicsTeacherGuides),
     fetchJson(SOURCES.englishVocabulary),
     fetchJson(SOURCES.englishModules),
+    fetchText(SOURCES.englishPrepositionGuide),
     ...SOURCES.physicsLessons.map(fetchText)
   ]);
   const englishTopicBanks = await Promise.all(englishModuleBank.modules.flatMap((module) =>
@@ -1157,7 +1168,10 @@ export async function loadStudyContent() {
     mcqFacts,
     textbookMcqs,
     aptitudeMcqs: parseAptitudeMcqs(aptitudeMarkdowns),
-    english: parseEnglishContent(englishVocabularyBank, englishModuleBank, englishTopicBanks),
+    english: {
+      ...parseEnglishContent(englishVocabularyBank, englishModuleBank, englishTopicBanks),
+      prepositionGuideHtml: markdownToHtml(englishPrepositionGuideMarkdown)
+    },
     physics: parsePhysicsBank(physicsBankWithAptitude).map((chapter) => {
       const lessonIndex = chapter.unit - 20;
       const lesson = lessonIndex >= 0 && lessonIndex < physicsLessonMarkdown.length
