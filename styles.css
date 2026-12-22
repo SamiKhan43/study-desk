@@ -520,6 +520,11 @@ body{font-size:14.5px}h1,h2,h3{letter-spacing:-.03em}
 .english-preposition-sheet h4{margin:16px 0 7px;color:var(--accent-text);font-size:14px}
 .english-preposition-sheet .table-wrap{margin:10px 0 16px}
 .english-preposition-sheet table{min-width:560px}
+.english-active-passive-sheet{max-width:100%;padding:22px 26px}
+.english-active-passive-sheet h2{margin:0 0 12px;padding-bottom:7px;border-bottom:1px solid var(--line);font-size:20px}
+.english-active-passive-sheet h3{margin:22px 0 8px;padding-bottom:5px;border-bottom:1px solid var(--line);font-size:16px}
+.english-active-passive-sheet .table-wrap{margin:10px 0 16px}
+.english-active-passive-sheet table{min-width:560px}
 .english-topic-actions{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:auto;padding-top:10px;border-top:1px solid var(--line)}
 .english-topic-actions>span{color:var(--faint);font-size:11px}
 .english-passage{max-width:82ch;margin:12px 0 20px;padding:18px 20px;border-left:2px solid var(--accent);background:var(--surface)}
