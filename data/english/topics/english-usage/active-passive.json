@@ -5,15 +5,15 @@
     {
       "id": "usage-voice-1",
       "topicId": "active-passive",
-      "question": "Choose the correct passive form of “The committee approved the proposal.”",
+      "question": "Choose the passive form of: “The researchers have been testing the new software.”",
       "choices": [
-        "The proposal approved the committee.",
-        "The proposal was approved by the committee.",
-        "The committee was approved by the proposal.",
-        "The proposal is approve by the committee."
+        "The new software has being tested by the researchers.",
+        "The new software has been being tested by the researchers.",
+        "The new software is being tested by the researchers.",
+        "The new software had been tested by the researchers."
       ],
       "answer": "B",
-      "explanation": "The object the proposal becomes the passive subject, followed by was approved."
+      "explanation": "The rare present perfect continuous passive uses has/have been being + V3."
     },
     {
       "id": "usage-voice-2",
@@ -26,7 +26,436 @@
         "The room is being cleaned."
       ],
       "answer": "C",
-      "explanation": "Ali, the subject, performs the action prepared."
+      "explanation": "Ali is the subject and performs the action prepared."
+    },
+    {
+      "id": "usage-voice-3",
+      "topicId": "active-passive",
+      "question": "Choose the passive form of: “The guards did not close the gate.”",
+      "choices": [
+        "The gate did not closed.",
+        "The gate was not closed by the guards.",
+        "The gate has not been closed.",
+        "The gate not was closed."
+      ],
+      "answer": "B",
+      "explanation": "For did not + verb in passive, use was/were not + V3."
+    },
+    {
+      "id": "usage-voice-4",
+      "topicId": "active-passive",
+      "question": "Choose the passive form of: “The principal awarded Sara a scholarship.”",
+      "choices": [
+        "Sara awarded a scholarship by the principal.",
+        "The scholarship awarded Sara.",
+        "Sara was awarded a scholarship by the principal.",
+        "A scholarship was awarding Sara."
+      ],
+      "answer": "C",
+      "explanation": "When an indirect object is promoted, Sara becomes the subject: was awarded."
+    },
+    {
+      "id": "usage-voice-5",
+      "topicId": "active-passive",
+      "question": "Choose the passive form of: “They were repairing the bridge.”",
+      "choices": [
+        "The bridge is repairing.",
+        "The bridge was repaired.",
+        "The bridge was being repaired.",
+        "The bridge had being repaired."
+      ],
+      "answer": "C",
+      "explanation": "Past continuous passive: was/were + being + V3."
+    },
+    {
+      "id": "usage-voice-6",
+      "topicId": "active-passive",
+      "question": "Which is the correct passive form of “We must complete the assignment”?",
+      "choices": [
+        "The assignment completed.",
+        "The assignment must be completed.",
+        "The assignment must completed.",
+        "The assignment is completing."
+      ],
+      "answer": "B",
+      "explanation": "A modal is followed by be + V3 in passive voice."
+    },
+    {
+      "id": "usage-voice-7",
+      "topicId": "active-passive",
+      "question": "Choose the passive form of: “The team will have delivered the package.”",
+      "choices": [
+        "The package will deliver.",
+        "The package would have been delivered.",
+        "The package will have been delivered by the team.",
+        "The package is being delivered."
+      ],
+      "answer": "C",
+      "explanation": "Future perfect passive: will + have been + V3."
+    },
+    {
+      "id": "usage-voice-8",
+      "topicId": "active-passive",
+      "question": "Which passive sentence reports the current belief correctly?",
+      "choices": [
+        "People believe that Ahmad is honest.",
+        "It is believed that Ahmad is honest.",
+        "Ahmad is believed honest.",
+        "Ahmad believes to be honest."
+      ],
+      "answer": "B",
+      "explanation": "The impersonal reporting construction is It is believed that ..."
+    },
+    {
+      "id": "usage-voice-9",
+      "topicId": "active-passive",
+      "question": "Choose the most natural passive form of the imperative “Open the door.”",
+      "choices": [
+        "Let the door be opened.",
+        "The door opened.",
+        "Be opened the door.",
+        "The door has open."
+      ],
+      "answer": "A",
+      "explanation": "Imperatives can become Let + object + be + V3."
+    },
+    {
+      "id": "usage-voice-10",
+      "topicId": "active-passive",
+      "question": "Choose the passive form of: “Why did they cancel the meeting?”",
+      "choices": [
+        "Why did the meeting cancelled?",
+        "Why is the meeting cancelled?",
+        "Why was the meeting cancelled?",
+        "Why the meeting was cancel?"
+      ],
+      "answer": "C",
+      "explanation": "Move was before the passive subject and use V3: cancelled."
+    },
+    {
+      "id": "usage-voice-11",
+      "topicId": "active-passive",
+      "question": "Choose the correct passive form of: “They have dealt with the complaint.”",
+      "choices": [
+        "The complaint has dealt with.",
+        "The complaint has been dealt with.",
+        "The complaint dealt with.",
+        "The complaint is dealing with."
+      ],
+      "answer": "B",
+      "explanation": "Keep the preposition and use present perfect passive: has been dealt with."
+    },
+    {
+      "id": "usage-voice-12",
+      "topicId": "active-passive",
+      "question": "Choose the correct passive form of: “They should have completed the task.”",
+      "choices": [
+        "The task should complete.",
+        "The task should have been completed.",
+        "The task should been completed.",
+        "The task is should complete."
+      ],
+      "answer": "B",
+      "explanation": "Perfect modal passive: modal + have been + V3."
+    },
+    {
+      "id": "usage-voice-13",
+      "topicId": "active-passive",
+      "question": "Choose the passive form of: “She has written the report.”",
+      "choices": [
+        "The report wrote.",
+        "The report has been written.",
+        "The report is written.",
+        "The report had written."
+      ],
+      "answer": "B",
+      "explanation": "Present perfect passive: has/have + been + V3."
+    },
+    {
+      "id": "usage-voice-14",
+      "topicId": "active-passive",
+      "question": "Choose the best passive sentence.",
+      "choices": [
+        "The bicycle was stealing.",
+        "My bicycle was stolen.",
+        "My bicycle was stolen by someone unknown always.",
+        "Someone was stolen my bicycle."
+      ],
+      "answer": "B",
+      "explanation": "Omit by + agent when the agent is unknown or unimportant."
+    },
+    {
+      "id": "usage-voice-15",
+      "topicId": "active-passive",
+      "question": "Choose the passive form of: “The manager will announce the result tomorrow.”",
+      "choices": [
+        "The result was announced.",
+        "The result will be announced by the manager.",
+        "The result is announced.",
+        "The result will announced."
+      ],
+      "answer": "B",
+      "explanation": "Future simple passive: will + be + V3."
+    },
+    {
+      "id": "usage-voice-16",
+      "topicId": "active-passive",
+      "question": "Choose the passive form of: “The company had launched the product before August.”",
+      "choices": [
+        "The product had been launched by the company before August.",
+        "The product was launching.",
+        "The product has launched.",
+        "The product had launching."
+      ],
+      "answer": "A",
+      "explanation": "Past perfect passive: had + been + V3."
+    },
+    {
+      "id": "usage-voice-17",
+      "topicId": "active-passive",
+      "question": "Which is the correct passive form of “People speak English worldwide”?",
+      "choices": [
+        "English is spoken worldwide.",
+        "English spoke worldwide.",
+        "English has spoken worldwide.",
+        "English is speaking worldwide."
+      ],
+      "answer": "A",
+      "explanation": "People is an unknown general agent, so by people is omitted."
+    },
+    {
+      "id": "usage-voice-18",
+      "topicId": "active-passive",
+      "question": "Choose the passive form of: “A technician was checking the system.”",
+      "choices": [
+        "The system is checked.",
+        "The system was being checked by a technician.",
+        "The system had checked.",
+        "The system was check."
+      ],
+      "answer": "B",
+      "explanation": "Past continuous passive uses was/were + being + V3."
+    },
+    {
+      "id": "usage-voice-19",
+      "topicId": "active-passive",
+      "question": "Choose the passive form of the negative imperative “Do not touch the equipment.”",
+      "choices": [
+        "Do not let touch the equipment.",
+        "The equipment was not touching.",
+        "Let the equipment not be touched.",
+        "Let not the equipment be touching."
+      ],
+      "answer": "C",
+      "explanation": "The negative imperative follows Let + object + not + be + V3."
+    },
+    {
+      "id": "usage-voice-20",
+      "topicId": "active-passive",
+      "question": "Choose the passive form of: “You cannot solve this problem easily.”",
+      "choices": [
+        "This problem cannot be solved easily.",
+        "This problem can not solve easily.",
+        "This problem was not solved.",
+        "This problem cannot solving easily."
+      ],
+      "answer": "A",
+      "explanation": "A negative modal uses cannot + be + V3."
+    },
+    {
+      "id": "usage-voice-21",
+      "topicId": "active-passive",
+      "question": "People say that he stole the money. Which is a correct reported passive form?",
+      "choices": [
+        "He is said stealing the money.",
+        "He is said to have stolen the money.",
+        "He was said steal the money.",
+        "It says he stole the money."
+      ],
+      "answer": "B",
+      "explanation": "Use the perfect infinitive to show that the reported action happened earlier."
+    },
+    {
+      "id": "usage-voice-22",
+      "topicId": "active-passive",
+      "question": "Choose the passive form of: “Who designed this building?”",
+      "choices": [
+        "Who was designed this building?",
+        "This building designed who?",
+        "By whom was this building designed?",
+        "Whom was this building designed?"
+      ],
+      "answer": "C",
+      "explanation": "For a who-question asking about the agent, use By whom was + subject + V3."
+    },
+    {
+      "id": "usage-voice-23",
+      "topicId": "active-passive",
+      "question": "Which sentence uses passive voice?",
+      "choices": [
+        "The invitation was sent this morning.",
+        "Ali sent the invitation.",
+        "The guests arrived early.",
+        "She opened the letter."
+      ],
+      "answer": "A",
+      "explanation": "The invitation is the subject receiving the action and follows was sent."
+    },
+    {
+      "id": "usage-voice-24",
+      "topicId": "active-passive",
+      "question": "Choose the passive form of: “The workers are building the stadium.”",
+      "choices": [
+        "The stadium has built.",
+        "The stadium is being built by the workers.",
+        "The stadium was being built.",
+        "The stadium builds."
+      ],
+      "answer": "B",
+      "explanation": "Present continuous passive: is/am/are + being + V3."
+    },
+    {
+      "id": "usage-voice-25",
+      "topicId": "active-passive",
+      "question": "Choose the passive form of: “Someone has already checked the forms.”",
+      "choices": [
+        "The forms have already been checked.",
+        "The forms already checked.",
+        "The forms were already checking.",
+        "The forms are already checked."
+      ],
+      "answer": "A",
+      "explanation": "Present perfect passive: have + been + V3; the unknown agent is omitted."
+    },
+    {
+      "id": "usage-voice-26",
+      "topicId": "active-passive",
+      "question": "Choose the sentence that best follows the rule for omitting BY.",
+      "choices": [
+        "The decision was made.",
+        "The decision was made by it.",
+        "The decision is made by someone.",
+        "By the decision was made."
+      ],
+      "answer": "A",
+      "explanation": "An unspecified or obvious agent is not necessary in a passive sentence."
+    },
+    {
+      "id": "usage-voice-27",
+      "topicId": "active-passive",
+      "question": "Which active sentence can be converted to a grammatically correct passive sentence?",
+      "choices": [
+        "The baby slept peacefully.",
+        "The children played in the park.",
+        "The bird flew over the roof.",
+        "They laughed at him."
+      ],
+      "answer": "D",
+      "explanation": "Laugh at is a transitive prepositional verb here; he can become the passive subject."
+    },
+    {
+      "id": "usage-voice-28",
+      "topicId": "active-passive",
+      "question": "Which verb is normally intransitive and therefore cannot form the usual passive?",
+      "choices": [
+        "Teach",
+        "Arrive",
+        "Send",
+        "Award"
+      ],
+      "answer": "B",
+      "explanation": "Arrive does not normally take a direct object, so it has no receiver to become the subject."
+    },
+    {
+      "id": "usage-voice-29",
+      "topicId": "active-passive",
+      "question": "Choose a correct alternative passive form of: “She gave me a book.”",
+      "choices": [
+        "I was given a book by her.",
+        "I gave a book.",
+        "A book gave me.",
+        "She was given a book."
+      ],
+      "answer": "A",
+      "explanation": "The indirect object me can become the subject: I was given a book."
+    },
+    {
+      "id": "usage-voice-30",
+      "topicId": "active-passive",
+      "question": "Choose the passive form of: “The storm destroyed the village.”",
+      "choices": [
+        "The village destroyed.",
+        "The village was destroyed by the storm.",
+        "The village is destroyed.",
+        "The storm was destroyed."
+      ],
+      "answer": "B",
+      "explanation": "Past simple passive: was/were + V3."
+    },
+    {
+      "id": "usage-voice-31",
+      "topicId": "active-passive",
+      "question": "Which statement is most accurate for “will be writing”?",
+      "choices": [
+        "It has a standard passive form in every exercise.",
+        "Future continuous passive is generally avoided.",
+        "It becomes has been written.",
+        "It becomes will be written."
+      ],
+      "answer": "B",
+      "explanation": "Future continuous passive constructions are generally avoided in standard exercises."
+    },
+    {
+      "id": "usage-voice-32",
+      "topicId": "active-passive",
+      "question": "Identify the correct future perfect passive form.",
+      "choices": [
+        "The report will have been submitted.",
+        "The report will submitted.",
+        "The report has submitted.",
+        "The report is submitting."
+      ],
+      "answer": "A",
+      "explanation": "Future perfect passive uses will + have been + V3."
+    },
+    {
+      "id": "usage-voice-33",
+      "topicId": "active-passive",
+      "question": "People believe that the machine is reliable. Choose the second reported passive construction.",
+      "choices": [
+        "It believed the machine.",
+        "People are believed to be reliable.",
+        "The machine believes to be reliable.",
+        "The machine is believed to be reliable."
+      ],
+      "answer": "D",
+      "explanation": "A person or thing can be named as subject: The machine is believed to be reliable."
+    },
+    {
+      "id": "usage-voice-34",
+      "topicId": "active-passive",
+      "question": "Choose the passive form of: “The chef is preparing dinner.”",
+      "choices": [
+        "Dinner is being prepared by the chef.",
+        "Dinner was preparing.",
+        "Dinner has prepared.",
+        "Dinner prepared."
+      ],
+      "answer": "A",
+      "explanation": "Present continuous passive: is/am/are + being + V3."
+    },
+    {
+      "id": "usage-voice-35",
+      "topicId": "active-passive",
+      "question": "Which statement is most accurate for a past perfect continuous active sentence?",
+      "choices": [
+        "It always becomes was being written.",
+        "Past perfect continuous passive is generally avoided.",
+        "It becomes had written.",
+        "It has no passive auxiliary."
+      ],
+      "answer": "B",
+      "explanation": "Past perfect continuous passive forms are generally avoided in standard grammar exercises."
     }
   ]
 }
