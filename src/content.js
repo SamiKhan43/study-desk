@@ -16,6 +16,7 @@ const SOURCES = {
   englishVocabulary: "./data/english/vocabulary.json",
   englishModules: "./data/english/modules.json",
   englishPrepositionGuide: "./data/english/preposition-cheat-sheet.md",
+  englishActivePassiveGuide: "./data/english/active-passive-cheat-sheet.md",
   physicsLessons: Array.from({ length: 9 }, (_, index) => `./data/physics/lessons/unit-${index + 20}.md`),
   physicsUnit18Revision: "./data/physics/revision/unit-18-magnetic-fields.md",
   physicsUnit19Revision: "./data/physics/revision/unit-19-electromagnetic-induction.md"
@@ -1117,7 +1118,7 @@ function parseEnglishContent(vocabularyBank, moduleBank, topicQuestionBanks) {
 }
 
 export async function loadStudyContent() {
-  const [chapter1Markdown, chapter2Markdown, chapter3Markdown, chapter4Markdown, chapter5Markdown, chapter6Markdown, aptitudeMarkdowns, physicsAptitudeMarkdowns, textbookMcqBank, physicsBank, physicsUnit18Revision, physicsUnit19Revision, physicsTeacherGuides, englishVocabularyBank, englishModuleBank, englishPrepositionGuideMarkdown, ...physicsLessonMarkdown] = await Promise.all([
+  const [chapter1Markdown, chapter2Markdown, chapter3Markdown, chapter4Markdown, chapter5Markdown, chapter6Markdown, aptitudeMarkdowns, physicsAptitudeMarkdowns, textbookMcqBank, physicsBank, physicsUnit18Revision, physicsUnit19Revision, physicsTeacherGuides, englishVocabularyBank, englishModuleBank, englishPrepositionGuideMarkdown, englishActivePassiveGuideMarkdown, ...physicsLessonMarkdown] = await Promise.all([
     fetchText(SOURCES.chapter1),
     fetchText(SOURCES.chapter2),
     fetchText(SOURCES.chapter3),
@@ -1134,6 +1135,7 @@ export async function loadStudyContent() {
     fetchJson(SOURCES.englishVocabulary),
     fetchJson(SOURCES.englishModules),
     fetchText(SOURCES.englishPrepositionGuide),
+    fetchText(SOURCES.englishActivePassiveGuide),
     ...SOURCES.physicsLessons.map(fetchText)
   ]);
   const englishTopicBanks = await Promise.all(englishModuleBank.modules.flatMap((module) =>
@@ -1170,7 +1172,8 @@ export async function loadStudyContent() {
     aptitudeMcqs: parseAptitudeMcqs(aptitudeMarkdowns),
     english: {
       ...parseEnglishContent(englishVocabularyBank, englishModuleBank, englishTopicBanks),
-      prepositionGuideHtml: markdownToHtml(englishPrepositionGuideMarkdown)
+      prepositionGuideHtml: markdownToHtml(englishPrepositionGuideMarkdown),
+      activePassiveGuideHtml: markdownToHtml(englishActivePassiveGuideMarkdown)
     },
     physics: parsePhysicsBank(physicsBankWithAptitude).map((chapter) => {
       const lessonIndex = chapter.unit - 20;
