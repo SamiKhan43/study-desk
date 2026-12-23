@@ -27,6 +27,396 @@
       ],
       "answer": "B",
       "explanation": "An indirect question uses statement word order: subject before verb."
+    },
+    {
+      "id": "usage-speech-3",
+      "topicId": "direct-indirect-speech",
+      "question": "He said, “I have been waiting for you since morning.”",
+      "choices": [
+        "He said that he has been waiting for me since morning.",
+        "He said that he had been waiting for me since morning.",
+        "He said that he was waiting for me since morning.",
+        "He said that he had waited for me since morning."
+      ],
+      "answer": "B",
+      "explanation": "The present perfect continuous tense backshifts to past perfect continuous."
+    },
+    {
+      "id": "usage-speech-4",
+      "topicId": "direct-indirect-speech",
+      "question": "She said, “I would have helped you if I had known.”",
+      "choices": [
+        "She said that she will have helped me if she had known.",
+        "She said that she would have helped me if she had known.",
+        "She said that she would help me if she knew.",
+        "She said that she had helped me if she would have known."
+      ],
+      "answer": "B",
+      "explanation": "A past conditional referring to a past possibility normally remains unchanged."
+    },
+    {
+      "id": "usage-speech-5",
+      "topicId": "direct-indirect-speech",
+      "question": "The teacher said, “The Earth revolves around the Sun.”",
+      "choices": [
+        "The teacher said that the Earth revolved around the Sun.",
+        "The teacher said that the Earth had revolved around the Sun.",
+        "The teacher said that the Earth revolves around the Sun.",
+        "The teacher told that the Earth is revolving around the Sun."
+      ],
+      "answer": "C",
+      "explanation": "Universal truths and scientific facts do not require tense backshift."
+    },
+    {
+      "id": "usage-speech-6",
+      "topicId": "direct-indirect-speech",
+      "question": "He said, “I must finish this assignment tonight.”",
+      "choices": [
+        "He said that he must finish this assignment tonight.",
+        "He said that he had to finish that assignment that night.",
+        "He said that he must have finished that assignment that night.",
+        "He said that he would have to finish this assignment tonight."
+      ],
+      "answer": "B",
+      "explanation": "Must of necessity changes to had to, with this and tonight changing in indirect speech."
+    },
+    {
+      "id": "usage-speech-7",
+      "topicId": "direct-indirect-speech",
+      "question": "She said, “I may not attend the meeting tomorrow.”",
+      "choices": [
+        "She said that she might not attend the meeting the following day.",
+        "She said that she may not attend the meeting tomorrow.",
+        "She said that she would not attend the meeting the previous day.",
+        "She said that she might not have attended the meeting the following day."
+      ],
+      "answer": "A",
+      "explanation": "May backshifts to might, while tomorrow becomes the following day."
+    },
+    {
+      "id": "usage-speech-8",
+      "topicId": "direct-indirect-speech",
+      "question": "He said, “I had completed the project before the deadline.”",
+      "choices": [
+        "He said that he has completed the project before the deadline.",
+        "He said that he had completed the project before the deadline.",
+        "He said that he completed the project before the deadline.",
+        "He said that he was completing the project before the deadline."
+      ],
+      "answer": "B",
+      "explanation": "Past perfect tense already represents a completed earlier action and remains unchanged."
+    },
+    {
+      "id": "usage-speech-9",
+      "topicId": "direct-indirect-speech",
+      "question": "The teacher said to Ali, “Why did you not attend the previous lecture?”",
+      "choices": [
+        "The teacher asked Ali why he had not attended the previous lecture.",
+        "The teacher asked Ali why did he not attend the previous lecture.",
+        "The teacher told Ali why he had not attended the previous lecture.",
+        "The teacher asked Ali why he has not attended the previous lecture."
+      ],
+      "answer": "A",
+      "explanation": "Indirect questions use question words with statement word order and the verb backshifts."
+    },
+    {
+      "id": "usage-speech-10",
+      "topicId": "direct-indirect-speech",
+      "question": "She said to me, “Have you ever visited Lahore?”",
+      "choices": [
+        "She asked me had I ever visited Lahore.",
+        "She asked me if I had ever visited Lahore.",
+        "She asked me whether had I ever visited Lahore.",
+        "She asked me that I had ever visited Lahore."
+      ],
+      "answer": "B",
+      "explanation": "Yes/no questions use if or whether and statement word order."
+    },
+    {
+      "id": "usage-speech-11",
+      "topicId": "direct-indirect-speech",
+      "question": "He said to her, “What are you doing here now?”",
+      "choices": [
+        "He asked her what was she doing there then.",
+        "He asked her what she was doing there then.",
+        "He asked her what she is doing here now.",
+        "He told her what she had been doing there then."
+      ],
+      "answer": "B",
+      "explanation": "The pronoun, place, and time expressions change, and are becomes was."
+    },
+    {
+      "id": "usage-speech-12",
+      "topicId": "direct-indirect-speech",
+      "question": "The examiner said to the candidate, “Can you explain how this formula works?”",
+      "choices": [
+        "The examiner asked the candidate if he could explain how that formula worked.",
+        "The examiner asked the candidate could he explain how that formula worked.",
+        "The examiner asked the candidate if he can explain how this formula works.",
+        "The examiner told the candidate whether he could explain how did that formula work."
+      ],
+      "answer": "A",
+      "explanation": "Can becomes could, this becomes that, and the embedded clause uses statement order."
+    },
+    {
+      "id": "usage-speech-13",
+      "topicId": "direct-indirect-speech",
+      "question": "He said, “Who has taken my notebook?”",
+      "choices": [
+        "He asked who had taken his notebook.",
+        "He asked who has taken my notebook.",
+        "He asked who did take his notebook.",
+        "He asked who had took his notebook."
+      ],
+      "answer": "A",
+      "explanation": "Has becomes had and my changes to his."
+    },
+    {
+      "id": "usage-speech-14",
+      "topicId": "direct-indirect-speech",
+      "question": "She said to him, “Will you have finished the work by tomorrow?”",
+      "choices": [
+        "She asked him whether he would have finished the work by the following day.",
+        "She asked him whether would he have finished the work by tomorrow.",
+        "She asked him if he will have finished the work by the following day.",
+        "She told him whether he would finish the work by the previous day."
+      ],
+      "answer": "A",
+      "explanation": "The indirect question retains whether, backshifts will to would, and changes tomorrow."
+    },
+    {
+      "id": "usage-speech-15",
+      "topicId": "direct-indirect-speech",
+      "question": "The manager said to the employees, “Do not disclose this information to anyone.”",
+      "choices": [
+        "The manager advised the employees to not disclose this information to anyone.",
+        "The manager ordered the employees not to disclose that information to anyone.",
+        "The manager told that the employees did not disclose that information.",
+        "The manager requested the employees that they should not disclosed that information."
+      ],
+      "answer": "B",
+      "explanation": "Negative imperative sentences use an appropriate reporting verb followed by not to + base verb."
+    },
+    {
+      "id": "usage-speech-16",
+      "topicId": "direct-indirect-speech",
+      "question": "The doctor said to the patient, “Avoid eating too much sugar.”",
+      "choices": [
+        "The doctor ordered the patient that he avoided eating too much sugar.",
+        "The doctor advised the patient to avoid eating too much sugar.",
+        "The doctor suggested the patient avoiding too much sugar.",
+        "The doctor told the patient that avoid eating too much sugar."
+      ],
+      "answer": "B",
+      "explanation": "Advice is reported with advised followed by to + base verb."
+    },
+    {
+      "id": "usage-speech-17",
+      "topicId": "direct-indirect-speech",
+      "question": "He said, “What a magnificent performance it was!”",
+      "choices": [
+        "He exclaimed with admiration that it was a very magnificent performance.",
+        "He exclaimed with sorrow that it had been a magnificent performance.",
+        "He said that what a magnificent performance it was.",
+        "He exclaimed that what magnificent performance it had been."
+      ],
+      "answer": "A",
+      "explanation": "Exclamations of admiration are reported with exclaimed with admiration and that."
+    },
+    {
+      "id": "usage-speech-18",
+      "topicId": "direct-indirect-speech",
+      "question": "She said, “Alas! I have lost my favourite necklace.”",
+      "choices": [
+        "She exclaimed with joy that she had lost her favourite necklace.",
+        "She exclaimed with sorrow that she had lost her favourite necklace.",
+        "She exclaimed with surprise that she lost her favourite necklace.",
+        "She said with sorrow that I had lost my favourite necklace."
+      ],
+      "answer": "B",
+      "explanation": "Alas expresses sorrow, and present perfect backshifts to past perfect."
+    },
+    {
+      "id": "usage-speech-19",
+      "topicId": "direct-indirect-speech",
+      "question": "The captain said to the players, “Let us maintain our discipline.”",
+      "choices": [
+        "The captain ordered the players that they maintained their discipline.",
+        "The captain suggested that they should maintain their discipline.",
+        "The captain requested that let them maintain their discipline.",
+        "The captain told the players to maintained their discipline."
+      ],
+      "answer": "B",
+      "explanation": "Let us expresses a suggestion or proposal and is commonly reported with should."
+    },
+    {
+      "id": "usage-speech-20",
+      "topicId": "direct-indirect-speech",
+      "question": "He said to me, “I will never repeat this mistake.”",
+      "choices": [
+        "He told me that he would never repeat that mistake.",
+        "He said me that he would never repeat that mistake.",
+        "He told that he will never repeat this mistake.",
+        "He asked me that he would never repeat that mistake."
+      ],
+      "answer": "A",
+      "explanation": "Told is suitable for reporting to a listener; will becomes would and this becomes that."
+    },
+    {
+      "id": "usage-speech-21",
+      "topicId": "direct-indirect-speech",
+      "question": "She said, “I wish I were a doctor.”",
+      "choices": [
+        "She said that she wished she had been a doctor.",
+        "She said that she wishes she were a doctor.",
+        "She said that she wished she were a doctor.",
+        "She said that she had wished she would be a doctor."
+      ],
+      "answer": "C",
+      "explanation": "A wish in the direct sentence backshifts the reporting verb to wished; were remains for the unreal condition."
+    },
+    {
+      "id": "usage-speech-22",
+      "topicId": "direct-indirect-speech",
+      "question": "He said, “If I were rich, I would travel around the world.”",
+      "choices": [
+        "He said that if he had been rich, he would have travelled around the world.",
+        "He said that if he were rich, he would travel around the world.",
+        "He said that if he was rich, he will travel around the world.",
+        "He said that if he would be rich, he travelled around the world."
+      ],
+      "answer": "B",
+      "explanation": "A present unreal conditional with were and would normally does not backshift."
+    },
+    {
+      "id": "usage-speech-23",
+      "topicId": "direct-indirect-speech",
+      "question": "The teacher said to the students, “You should revise these chapters before the examination.”",
+      "choices": [
+        "The teacher advised the students that they should revise those chapters before the examination.",
+        "The teacher told the students that they should revised those chapters before the examination.",
+        "The teacher said the students to revise these chapters before the examination.",
+        "The teacher asked the students if they should revise those chapters."
+      ],
+      "answer": "A",
+      "explanation": "Should remains unchanged in this context, while these changes to those."
+    },
+    {
+      "id": "usage-speech-24",
+      "topicId": "direct-indirect-speech",
+      "question": "He said, “I used to play cricket when I was young.”",
+      "choices": [
+        "He said that he had used to play cricket when he had been young.",
+        "He said that he used to play cricket when he was young.",
+        "He said that he was used to playing cricket when he was young.",
+        "He said that he would play cricket when he was young."
+      ],
+      "answer": "B",
+      "explanation": "Used to describes a past habit and does not change under ordinary reported-speech backshift."
+    },
+    {
+      "id": "usage-speech-25",
+      "topicId": "direct-indirect-speech",
+      "question": "Choose the part containing the grammatical error: He asked me / where was I going / after the examination / that day.",
+      "choices": [
+        "He asked me",
+        "where was I going",
+        "after the examination",
+        "that day"
+      ],
+      "answer": "B",
+      "explanation": "Indirect questions require statement word order: “where I was going.”"
+    },
+    {
+      "id": "usage-speech-26",
+      "topicId": "direct-indirect-speech",
+      "question": "Choose the part containing the grammatical error: She told me / that she will complete / the assignment / the following day.",
+      "choices": [
+        "She told me",
+        "that she will complete",
+        "the assignment",
+        "the following day"
+      ],
+      "answer": "B",
+      "explanation": "After a past reporting verb, will normally backshifts to would."
+    },
+    {
+      "id": "usage-speech-27",
+      "topicId": "direct-indirect-speech",
+      "question": "Choose the part containing the grammatical error: The teacher asked / the students that / why they were making noise / during the lecture.",
+      "choices": [
+        "The teacher asked",
+        "the students that",
+        "why they were making noise",
+        "during the lecture"
+      ],
+      "answer": "B",
+      "explanation": "The word that is not used before a reported wh-question after ask."
+    },
+    {
+      "id": "usage-speech-28",
+      "topicId": "direct-indirect-speech",
+      "question": "Choose the part containing the grammatical error: He requested me / to not make / unnecessary noise / in the library.",
+      "choices": [
+        "He requested me",
+        "to not make",
+        "unnecessary noise",
+        "in the library"
+      ],
+      "answer": "B",
+      "explanation": "The natural negative infinitive is not to make."
+    },
+    {
+      "id": "usage-speech-29",
+      "topicId": "direct-indirect-speech",
+      "question": "Choose the part containing the grammatical error: She asked him / whether he had completed / his assignment or not / before the deadline.",
+      "choices": [
+        "She asked him",
+        "whether he had completed",
+        "his assignment or not",
+        "No error"
+      ],
+      "answer": "D",
+      "explanation": "The sentence is grammatically correct: whether ... or not is a valid indirect-choice construction."
+    },
+    {
+      "id": "usage-speech-30",
+      "topicId": "direct-indirect-speech",
+      "question": "He said to me, “Unless you work hard, you will not succeed.”",
+      "choices": [
+        "He told me that unless I worked hard, I would not succeed.",
+        "He told me that unless I had worked hard, I would not succeed.",
+        "He asked me unless I worked hard, I would not succeed.",
+        "He told me that unless I work hard, I will not succeed."
+      ],
+      "answer": "A",
+      "explanation": "Work and will backshift to worked and would in indirect speech."
+    },
+    {
+      "id": "usage-speech-31",
+      "topicId": "direct-indirect-speech",
+      "question": "The professor said, “Had I known about the problem, I would have solved it.”",
+      "choices": [
+        "The professor said that if he knew about the problem, he would solve it.",
+        "The professor said that if he had known about the problem, he would have solved it.",
+        "The professor said that had he known about the problem, he will solve it.",
+        "The professor said that if he would have known about the problem, he would solve it."
+      ],
+      "answer": "B",
+      "explanation": "The inverted past perfect conditional becomes if he had known, with would have solved unchanged."
+    },
+    {
+      "id": "usage-speech-32",
+      "topicId": "direct-indirect-speech",
+      "question": "She said to me, “Don't forget to submit the form before you leave.”",
+      "choices": [
+        "She reminded me not to forget to submit the form before I left.",
+        "She told me that I did not forget to submit the form before I left.",
+        "She reminded me to not forgot to submit the form before I leave.",
+        "She asked me whether I had forgotten to submit the form before leaving."
+      ],
+      "answer": "A",
+      "explanation": "Don't forget is reported naturally as reminded not to forget, with pronouns and tense adjusted."
     }
   ]
 }

@@ -1,0 +1,246 @@
+{
+  "moduleId": "grammar",
+  "topicId": "gerunds-infinitives-participles",
+  "questions": [
+    {
+      "id": "usage-gip-1",
+      "topicId": "gerunds-infinitives-participles",
+      "question": "She strongly objected to ___ extra charges for the service.",
+      "choices": ["pay", "paying", "have paid", "to pay"],
+      "answer": "B",
+      "explanation": "Objected to is followed by a gerund when it expresses opposition to an activity."
+    },
+    {
+      "id": "usage-gip-2",
+      "topicId": "gerunds-infinitives-participles",
+      "question": "I distinctly remember ___ this document before.",
+      "choices": ["to sign", "sign", "signing", "signed"],
+      "answer": "C",
+      "explanation": "Remember + gerund refers to a past action the speaker recalls."
+    },
+    {
+      "id": "usage-gip-3",
+      "topicId": "gerunds-infinitives-participles",
+      "question": "The manager refused ___ responsibility for the mistake.",
+      "choices": ["accepting", "accept", "to accepting", "to accept"],
+      "answer": "D",
+      "explanation": "Refuse is followed by a to-infinitive."
+    },
+    {
+      "id": "usage-gip-4",
+      "topicId": "gerunds-infinitives-participles",
+      "question": "He stopped ___ when the teacher entered the classroom.",
+      "choices": ["to talk", "talking", "talked", "talk"],
+      "answer": "B",
+      "explanation": "Stopped + gerund means he ended the activity of talking."
+    },
+    {
+      "id": "usage-gip-5",
+      "topicId": "gerunds-infinitives-participles",
+      "question": "We look forward to ___ from you soon.",
+      "choices": ["hear", "have heard", "hearing", "be hearing"],
+      "answer": "C",
+      "explanation": "Look forward to uses to as a preposition, so it takes a gerund."
+    },
+    {
+      "id": "usage-gip-6",
+      "topicId": "gerunds-infinitives-participles",
+      "question": "She was made ___ the entire assignment again.",
+      "choices": ["rewrite", "rewriting", "to rewrite", "rewritten"],
+      "answer": "C",
+      "explanation": "In the passive, make is followed by a to-infinitive."
+    },
+    {
+      "id": "usage-gip-7",
+      "topicId": "gerunds-infinitives-participles",
+      "question": "I regret ___ you that your application has been rejected.",
+      "choices": ["informing", "to inform", "inform", "informed"],
+      "answer": "B",
+      "explanation": "Regret + to-infinitive is used to introduce bad news or a present duty."
+    },
+    {
+      "id": "usage-gip-8",
+      "topicId": "gerunds-infinitives-participles",
+      "question": "The teacher suggested ___ the difficult question first.",
+      "choices": ["to solve", "solve", "solving", "solved"],
+      "answer": "C",
+      "explanation": "Suggest is commonly followed by a gerund."
+    },
+    {
+      "id": "usage-gip-9",
+      "topicId": "gerunds-infinitives-participles",
+      "question": "He tried ___ the heavy box, but it was too difficult.",
+      "choices": ["lifting", "to lift", "lifted", "lift"],
+      "answer": "B",
+      "explanation": "Tried + to-infinitive means he made an attempt to lift the box."
+    },
+    {
+      "id": "usage-gip-10",
+      "topicId": "gerunds-infinitives-participles",
+      "question": "Having ___ the instructions carefully, she began the experiment.",
+      "choices": ["read", "reading", "to read", "reads"],
+      "answer": "A",
+      "explanation": "Having + past participle forms a perfect participial clause showing an earlier completed action."
+    },
+    {
+      "id": "usage-gip-11",
+      "topicId": "gerunds-infinitives-participles",
+      "question": "The man denied ___ the confidential information.",
+      "choices": ["to reveal", "reveal", "revealing", "revealed"],
+      "answer": "C",
+      "explanation": "Denial of an action is followed by a gerund."
+    },
+    {
+      "id": "usage-gip-12",
+      "topicId": "gerunds-infinitives-participles",
+      "question": "I remember ___ him at the university last year.",
+      "choices": ["to meet", "meeting", "meet", "to meeting"],
+      "answer": "B",
+      "explanation": "Remember + gerund refers to recalling an action that happened in the past."
+    },
+    {
+      "id": "usage-gip-13",
+      "topicId": "gerunds-infinitives-participles",
+      "question": "The students were prevented from ___ the laboratory.",
+      "choices": ["enter", "to enter", "entered", "entering"],
+      "answer": "D",
+      "explanation": "Prevented from takes a gerund after the preposition from."
+    },
+    {
+      "id": "usage-gip-14",
+      "topicId": "gerunds-infinitives-participles",
+      "question": "She is accustomed to ___ early in the morning.",
+      "choices": ["wake up", "waking up", "woke up", "have woken up"],
+      "answer": "B",
+      "explanation": "Accustomed to uses to as a preposition, followed by a gerund."
+    },
+    {
+      "id": "usage-gip-15",
+      "topicId": "gerunds-infinitives-participles",
+      "question": "The instructions were so complicated that I could not help ___ confused.",
+      "choices": ["feel", "to feel", "feeling", "felt"],
+      "answer": "C",
+      "explanation": "Could not help is followed by a gerund."
+    },
+    {
+      "id": "usage-gip-16",
+      "topicId": "gerunds-infinitives-participles",
+      "question": "He stopped ___ some water because he was thirsty.",
+      "choices": ["drinking", "to drink", "drink", "drank"],
+      "answer": "B",
+      "explanation": "Stopped + to-infinitive indicates a purpose: he paused in order to drink."
+    },
+    {
+      "id": "usage-gip-17",
+      "topicId": "gerunds-infinitives-participles",
+      "question": "I would rather ___ at home than go out tonight.",
+      "choices": ["staying", "to stay", "stayed", "stay"],
+      "answer": "D",
+      "explanation": "Would rather is followed by the bare infinitive."
+    },
+    {
+      "id": "usage-gip-18",
+      "topicId": "gerunds-infinitives-participles",
+      "question": "The professor encouraged the students ___ critical questions.",
+      "choices": ["asking", "to ask", "ask", "asked"],
+      "answer": "B",
+      "explanation": "Encourage can take an object followed by a to-infinitive."
+    },
+    {
+      "id": "usage-gip-19",
+      "topicId": "gerunds-infinitives-participles",
+      "question": "___ by the sudden announcement, everyone remained silent.",
+      "choices": ["Surprising", "Having surprised", "Surprised", "To surprise"],
+      "answer": "C",
+      "explanation": "Surprised is a past participle describing how everyone was affected."
+    },
+    {
+      "id": "usage-gip-20",
+      "topicId": "gerunds-infinitives-participles",
+      "question": "She is interested in ___ how computer networks operate.",
+      "choices": ["understand", "understood", "to understand", "understanding"],
+      "answer": "D",
+      "explanation": "Interested in uses a gerund after the preposition in."
+    },
+    {
+      "id": "usage-gip-21",
+      "topicId": "gerunds-infinitives-participles",
+      "question": "He admitted ___ the confidential file without permission.",
+      "choices": ["to access", "accessing", "access", "accessed"],
+      "answer": "B",
+      "explanation": "Admit is followed by a gerund when reporting what someone accepted doing."
+    },
+    {
+      "id": "usage-gip-22",
+      "topicId": "gerunds-infinitives-participles",
+      "question": "I distinctly remember ___ the door, so someone else must have opened it.",
+      "choices": ["locking", "to lock", "lock", "to locking"],
+      "answer": "A",
+      "explanation": "Remember + gerund recalls a past completed action."
+    },
+    {
+      "id": "usage-gip-23",
+      "topicId": "gerunds-infinitives-participles",
+      "question": "The company expects its employees ___ professional at all times.",
+      "choices": ["remaining", "remain", "to remain", "remained"],
+      "answer": "C",
+      "explanation": "Expect takes an object followed by a to-infinitive."
+    },
+    {
+      "id": "usage-gip-24",
+      "topicId": "gerunds-infinitives-participles",
+      "question": "She had difficulty ___ the instructions because of the technical language.",
+      "choices": ["understand", "to understand", "understood", "understanding"],
+      "answer": "D",
+      "explanation": "Difficulty is followed by a gerund."
+    },
+    {
+      "id": "usage-gip-25",
+      "topicId": "gerunds-infinitives-participles",
+      "question": "The child was seen ___ across the road.",
+      "choices": ["ran", "running", "to ran", "runned"],
+      "answer": "B",
+      "explanation": "A perception verb such as see can be followed by a present participle or a bare infinitive."
+    },
+    {
+      "id": "usage-gip-26",
+      "topicId": "gerunds-infinitives-participles",
+      "question": "I regret ___ so much time on an unproductive activity.",
+      "choices": ["to waste", "wasted", "wasting", "waste"],
+      "answer": "C",
+      "explanation": "Regret + gerund refers to regretting an action that was already done."
+    },
+    {
+      "id": "usage-gip-27",
+      "topicId": "gerunds-infinitives-participles",
+      "question": "The teacher made the students ___ the incorrect sentences.",
+      "choices": ["correcting", "corrected", "to correct", "correct"],
+      "answer": "D",
+      "explanation": "In active voice, make + object uses the bare infinitive."
+    },
+    {
+      "id": "usage-gip-28",
+      "topicId": "gerunds-infinitives-participles",
+      "question": "Before ___ the final decision, consider all possible consequences.",
+      "choices": ["make", "making", "to make", "made"],
+      "answer": "B",
+      "explanation": "Before is a preposition here and is followed by a gerund."
+    },
+    {
+      "id": "usage-gip-29",
+      "topicId": "gerunds-infinitives-participles",
+      "question": "He is too intelligent ___ such an obvious mistake.",
+      "choices": ["making", "make", "to make", "made"],
+      "answer": "C",
+      "explanation": "The too ... to construction requires a to-infinitive."
+    },
+    {
+      "id": "usage-gip-30",
+      "topicId": "gerunds-infinitives-participles",
+      "question": "The old man walked slowly, ___ heavily on his walking stick.",
+      "choices": ["leaning", "leaned", "to lean", "lean"],
+      "answer": "A",
+      "explanation": "Leaning is a present participial phrase describing how the old man walked."
+    }
+  ]
+}
