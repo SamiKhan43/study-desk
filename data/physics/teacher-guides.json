@@ -422,239 +422,131 @@
   "21": [
     {
       "topic": "21.1 Classification of solids",
-      "leadIn": "Some solids have a repeating atomic arrangement, while others freeze into a structure without long-range order.",
-      "question": "Why can crystalline solids have a definite melting point while amorphous solids soften over a range?",
-      "answer": "A crystal has an ordered repeating structure that changes phase at a well-defined temperature. An amorphous solid lacks that long-range order and gradually softens."
+      "leadIn": "Solids differ in the regularity of their particle arrangement.",
+      "question": "Which solid type has long-range periodic order?",
+      "answer": "A crystalline solid. Amorphous solids lack long-range periodic order."
     },
     {
       "topic": "21.1.1 Deformation",
-      "leadIn": "Press a soft spring and it changes shape; release it and it may return, or it may keep some of the change.",
-      "question": "What distinguishes elastic deformation from plastic deformation?",
-      "answer": "Elastic deformation is substantially reversible when the load is removed; plastic deformation leaves a permanent change. The material's response depends on the stress range."
+      "leadIn": "Applied forces can stretch, compress or shear a solid.",
+      "question": "What is the difference between elastic and plastic deformation?",
+      "answer": "Elastic deformation disappears when the force is removed; plastic deformation leaves permanent change."
     },
     {
-      "topic": "21.2 Mechanical properties of solids",
-      "leadIn": "To compare materials fairly, we relate the applied force and shape change to the original dimensions.",
-      "question": "Why is stress defined using force per area rather than force alone?",
-      "answer": "The same force causes a greater effect on a smaller area. Stress, σ = F/A, accounts for how concentrated the load is."
+      "topic": "21.2 Mechanical properties",
+      "leadIn": "Stress and strain normalize force and deformation by size.",
+      "question": "Which quantity is dimensionless: stress or strain?",
+      "answer": "Strain is dimensionless because it is a ratio of lengths or volumes."
     },
     {
       "topic": "21.2.1 Young's modulus",
-      "leadIn": "A stretched wire's extension depends both on its material and on its length, area and applied force.",
-      "question": "For the same material and force, what happens to a wire's extension if its length doubles while area stays fixed?",
-      "answer": "It doubles. From ΔL = FL/(AY), extension is proportional to original length for a given load, area and Young's modulus."
+      "leadIn": "Young modulus compares longitudinal stress with longitudinal strain.",
+      "question": "How does doubling a wire length affect extension at constant force, area and material?",
+      "answer": "Extension doubles because Delta L is directly proportional to original length."
     },
     {
       "topic": "21.2.2 Shear modulus",
-      "leadIn": "A book pushed sideways at its top face changes shape even if its volume hardly changes.",
-      "question": "Which deformation does shear modulus describe?",
-      "answer": "It relates shear stress to shear strain: G = (F/A)/(x/L). It measures resistance to a change in shape caused by tangential force."
+      "leadIn": "Shape deformation is measured by shear stress and shear strain.",
+      "question": "Which modulus describes resistance to changing shape?",
+      "answer": "The shear modulus."
     },
     {
-      "topic": "21.2.3 Bulk modulus and compressibility",
-      "leadIn": "Press equally on all sides of a sample and its volume changes, unlike the shape change from a shear force.",
-      "question": "If a material has a large bulk modulus, is it easy or difficult to compress?",
-      "answer": "Difficult. Bulk modulus is pressure change divided by fractional volume decrease, so a large value means only a small volume change for a given pressure."
+      "topic": "21.2.3 Bulk modulus",
+      "leadIn": "Uniform pressure can reduce a solid volume.",
+      "question": "Why is bulk modulus negative in its defining expression?",
+      "answer": "It carries a minus sign because increased pressure produces a negative volume change."
     },
     {
-      "topic": "21.2.4–21.2.5 Force-extension graphs; elastic and plastic behaviour",
-      "leadIn": "A force-extension graph shows when a material follows a proportional response and when it begins to deform permanently.",
-      "question": "On a force-extension graph, what does the area under the curve represent?",
-      "answer": "It represents the work done in stretching the sample, stored as elastic energy when deformation is reversible. Beyond the elastic range, some energy can be dissipated."
+      "topic": "21.2.4 Force-extension graphs",
+      "leadIn": "A force-extension graph separates elastic and plastic material response.",
+      "question": "What does the area under a force-extension graph represent?",
+      "answer": "Work done or elastic energy stored in the linear region."
     },
     {
-      "topic": "21.3 Electrical properties of solids",
-      "leadIn": "A solid's electrical behaviour depends on which electron energy states are available and how easily electrons can move.",
-      "question": "Why are the energy bands more useful than isolated-atom energy levels when describing a solid?",
-      "answer": "In a solid, many neighbouring atoms interact and their closely spaced energy levels form bands. Band structure helps explain conductivity across the whole material."
+      "topic": "21.3 Electrical properties",
+      "leadIn": "Energy bands explain whether electrons can move under an electric field.",
+      "question": "How do conductors and insulators differ in band structure?",
+      "answer": "Conductors have overlapping or partly filled bands; insulators have a large forbidden gap."
     },
     {
-      "topic": "21.3.1 Energy bands in solids",
-      "leadIn": "When many atoms come together, their allowed electron energies spread into bands separated by forbidden gaps.",
-      "question": "What does a band gap represent?",
-      "answer": "It is an energy range with no allowed electron states in the ideal solid. Electrons need enough energy to cross a gap into a conducting band."
+      "topic": "21.3.1 Superconductivity",
+      "leadIn": "Below a critical temperature some materials enter a zero-resistance state.",
+      "question": "What is the Meissner effect?",
+      "answer": "The expulsion of magnetic flux from the interior of a superconductor."
     },
     {
-      "topic": "21.3.2 Classification of solids by energy bands",
-      "leadIn": "Compare the valence and conduction bands to predict whether electrons can respond to an applied electric field.",
-      "question": "Why can a metal conduct even when no energy is supplied to lift electrons across a large band gap?",
-      "answer": "In a metal, a band is partly filled or bands overlap, leaving nearby unoccupied states. Electrons can shift into them under an electric field."
+      "topic": "21.4 Magnetic properties",
+      "leadIn": "Magnetic susceptibility compares a material response with the applied field.",
+      "question": "Which magnetic class is strongly attracted and can retain magnetization?",
+      "answer": "Ferromagnetic materials."
     },
     {
-      "topic": "21.3.3–21.3.4 Superconductors and applications",
-      "leadIn": "Some materials undergo a dramatic change below a critical temperature: their electrical resistance falls to zero.",
-      "question": "Would a superconductor remain superconducting if its temperature rose above its critical temperature?",
-      "answer": "Not in the superconducting state; it returns to a resistive state. The transition also depends on staying below critical magnetic-field and current limits."
+      "topic": "21.4.1 Magnetic domains",
+      "leadIn": "Domains contain many aligned atomic magnetic moments.",
+      "question": "Why can an unmagnetized ferromagnet have no overall field?",
+      "answer": "Different domains point in different directions and their fields largely cancel."
     },
     {
-      "topic": "21.4.1 Magnetic properties of solids",
-      "leadIn": "Materials respond differently to a magnetic field because their electrons and magnetic moments interact in different ways.",
-      "question": "Do all materials become permanent magnets when placed in an external field?",
-      "answer": "No. Many materials are only weakly magnetized and lose most of that response when the field is removed. Ferromagnets can retain magnetization because domains align."
+      "topic": "21.4.2 Curie temperature",
+      "leadIn": "Heat can destroy the ordering of ferromagnetic domains.",
+      "question": "What happens above the Curie temperature?",
+      "answer": "Ferromagnetic order disappears and the material becomes paramagnetic."
     },
     {
-      "topic": "21.4.2 Magnetic domains",
-      "leadIn": "A ferromagnetic sample contains tiny regions whose atomic magnetic moments are aligned together.",
-      "question": "Why can an unmagnetized iron sample contain domains yet have little overall magnetic field?",
-      "answer": "The domains may point in different directions, so their magnetic effects largely cancel. Applying a field can grow and align domains to produce a net magnetization."
+      "topic": "21.4.3 Hard and soft magnetic materials",
+      "leadIn": "Retention and easy reversal are opposite magnetic priorities.",
+      "question": "Which material is preferred for transformer cores?",
+      "answer": "Soft magnetic material, because it reverses easily and has low hysteresis loss."
     },
     {
-      "topic": "21.4.3 Curie point",
-      "leadIn": "Heating a ferromagnet disrupts the alignment that allows its domains to produce strong magnetization.",
-      "question": "What happens to ferromagnetic order above the Curie temperature?",
-      "answer": "Thermal agitation destroys long-range domain alignment, and the material becomes paramagnetic. It can become ferromagnetic again on cooling below the Curie point."
-    },
-    {
-      "topic": "21.4.4 Hard and soft ferromagnets",
-      "leadIn": "A transformer core and a permanent magnet need opposite magnetic behaviours: one should magnetize and demagnetize easily, the other should retain its magnetization.",
-      "question": "Which type of ferromagnet is preferred for a transformer core?",
-      "answer": "A soft ferromagnet, because it is easy to magnetize and demagnetize each AC cycle and has low hysteresis loss."
-    },
-    {
-      "topic": "21.4.5 Hysteresis loss",
-      "leadIn": "When magnetization lags behind a changing applied field, energy is dissipated during each complete cycle.",
-      "question": "What does the area enclosed by a hysteresis loop tell us?",
-      "answer": "It gives the energy lost as heat per unit volume in one complete magnetization cycle. A narrower loop means lower hysteresis loss."
-    },
-    {
-      "topic": "21.4.6 Synthesis of the hysteresis loop",
-      "leadIn": "Trace the magnetization while increasing and then reversing the applied field; the material follows a path rather than retracing one line.",
-      "question": "Why does the magnetization not return along its original path when the applied field is reduced?",
-      "answer": "The domains do not instantly undo their changes; some remain aligned. This memory of the magnetic history produces remanence and the hysteresis loop."
-    },
-    {
-      "topic": "21.4.7 Hysteresis loops for permanent and temporary magnets",
-      "leadIn": "A loop's width and enclosed area reveal whether a material is suited to keep magnetism or switch repeatedly.",
-      "question": "Which has a wider hysteresis loop: a good permanent magnet or a soft temporary magnet?",
-      "answer": "A permanent magnet generally has a wider loop and large coercivity, so it resists demagnetization. A soft magnet has a narrow loop and low coercivity."
+      "topic": "21.4.4 Hysteresis",
+      "leadIn": "Magnetization follows a loop rather than a single reversible path.",
+      "question": "What does hysteresis-loop area represent?",
+      "answer": "Energy loss per unit volume per cycle."
     }
   ],
   "22": [
     {
       "topic": "22.1.1 Intrinsic and extrinsic semiconductors",
-      "leadIn": "Pure silicon conducts less than a metal, but its conductivity can be deliberately changed by adding a tiny amount of another element.",
-      "question": "In an intrinsic semiconductor, how are the numbers of free electrons and holes related?",
-      "answer": "They are equal. Each thermally created electron in the conduction band leaves behind one hole in the valence band."
+      "leadIn": "A semiconductor's conductivity changes sharply with temperature and doping.",
+      "question": "How many holes are produced for each electron created by thermal bond breaking in intrinsic silicon?",
+      "answer": "One hole. Thermal generation creates electron-hole pairs."
     },
     {
-      "topic": "22.1.2 Production of p-type and n-type semiconductors",
-      "leadIn": "Doping adds impurity atoms that provide either an extra mobile electron or an opportunity for a missing bond electron.",
-      "question": "Which dopant type creates an n-type semiconductor: a donor or an acceptor?",
-      "answer": "A donor impurity supplies an extra electron, making electrons the majority carriers. The material remains electrically neutral overall."
+      "topic": "22.1.2 N-type and P-type semiconductors",
+      "leadIn": "A few donor or acceptor atoms can make one carrier type dominate.",
+      "question": "Which majority carriers exist in phosphorus-doped silicon?",
+      "answer": "Electrons. Phosphorus is a pentavalent donor."
     },
     {
-      "topic": "22.1.3 Electrons and holes in a semiconductor",
-      "leadIn": "A hole is not a tiny positive particle moving through the crystal; it is a useful way to track a missing electron.",
-      "question": "Why can a hole behave as a positive charge carrier?",
-      "answer": "When neighbouring electrons fill a vacancy, the vacancy appears to move in the opposite direction. This motion is mathematically equivalent to a positive carrier."
+      "topic": "22.2 Formation of PN junction",
+      "leadIn": "Joining P and N regions immediately starts diffusion across the boundary.",
+      "question": "What fixed ions remain in the depletion region?",
+      "answer": "Negative acceptor ions on the P-side and positive donor ions on the N-side."
     },
     {
-      "topic": "22.2–22.2.1 Formation of a p–n junction",
-      "leadIn": "Join p-type and n-type materials and carriers diffuse across the boundary, leaving charged ions behind.",
-      "question": "Why does a depletion region form at the junction?",
-      "answer": "Electrons and holes diffuse and recombine near the boundary, leaving fixed ionized donors and acceptors. Their electric field opposes further diffusion."
+      "topic": "22.2.1 Forward and reverse biasing",
+      "leadIn": "Bias direction determines whether the external field helps or opposes the junction barrier.",
+      "question": "What happens to the depletion region under reverse bias?",
+      "answer": "It widens because the reverse external field strengthens the built-in barrier."
     },
     {
-      "topic": "22.2.2 P–N junction as a diode",
-      "leadIn": "The built-in electric field makes a p–n junction conduct much more readily in one direction than the other.",
-      "question": "Why is a diode called a one-way device even though reverse current is not always exactly zero?",
-      "answer": "Forward bias allows substantial majority-carrier current after the barrier is reduced. Reverse bias blocks most current, apart from a small leakage current before breakdown."
+      "topic": "22.2.2 V-I characteristics of PN junction",
+      "leadIn": "A diode conducts readily only after enough forward voltage reduces its barrier.",
+      "question": "What is the approximate knee voltage for silicon?",
+      "answer": "About 0.7 V."
     },
     {
-      "topic": "22.2.3 Diode biasing",
-      "leadIn": "A battery can either help carriers cross the junction barrier or strengthen the barrier, depending on how it is connected.",
-      "question": "What happens to the depletion layer in forward bias?",
-      "answer": "It becomes narrower because the applied voltage opposes the built-in potential barrier, allowing majority carriers to cross more easily."
+      "topic": "22.3 Half-wave rectifier",
+      "leadIn": "One diode can make AC pulsate in only one direction.",
+      "question": "How do half-wave input and output frequencies compare?",
+      "answer": "They are equal."
     },
     {
-      "topic": "22.2.4 I–V characteristics of a p–n junction",
-      "leadIn": "A diode's current-voltage graph is not a straight line because the junction barrier changes with applied voltage.",
-      "question": "Why does forward current rise rapidly after the turn-on region?",
-      "answer": "The forward voltage has sufficiently reduced the junction barrier, so many more carriers cross. The diode is therefore a nonlinear component."
-    },
-    {
-      "topic": "22.2.5 Rectification",
-      "leadIn": "A diode can turn an alternating current that reverses direction into a current that flows in only one direction.",
-      "question": "What is the key difference between half-wave and full-wave rectification?",
-      "answer": "Half-wave rectification uses one half-cycle and blocks the other. Full-wave rectification uses both half-cycles, reversing one so the output has the same polarity."
-    },
-    {
-      "topic": "22.2.6 LED, photodiode and photovoltaic cell",
-      "leadIn": "A semiconductor junction can convert electrical energy into light or light energy into electrical effects.",
-      "question": "In normal operation, does an LED emit light under forward or reverse bias?",
-      "answer": "Forward bias. Electrons and holes recombine near the junction, and the released energy can emerge as photons."
-    },
-    {
-      "topic": "22.3 Transistor structure",
-      "leadIn": "A transistor uses a thin central region between two semiconductor junctions to control a much larger current.",
-      "question": "Why is a transistor's base made thin and lightly doped?",
-      "answer": "So most carriers injected from the emitter pass through the base into the collector instead of recombining there. A small base current can then control a larger collector current."
-    },
-    {
-      "topic": "22.3.1 NPN and PNP comparison",
-      "leadIn": "NPN and PNP transistors have reversed semiconductor layers, so their conventional current directions and bias polarities also reverse.",
-      "question": "What does the emitter arrow on a transistor symbol indicate?",
-      "answer": "It indicates the direction of conventional current through the emitter when the transistor is operating. It points out for NPN and in for PNP."
-    },
-    {
-      "topic": "22.3.2 Operation of transistors",
-      "leadIn": "In the common-emitter active mode, the emitter-base junction injects carriers and the collector-base junction sweeps most of them into the collector.",
-      "question": "Why can a small change in base current produce a larger change in collector current?",
-      "answer": "The transistor's current gain β relates them by I_C ≈ βI_B in active operation. The base controls a much larger carrier flow supplied by the collector circuit."
-    },
-    {
-      "topic": "22.3.3 Transistor current equation",
-      "leadIn": "At the transistor, conventional current entering through the emitter divides between base and collector.",
-      "question": "If emitter current is 10 mA and base current is 0.2 mA, what is collector current?",
-      "answer": "I_C = I_E − I_B = 9.8 mA, using conservation of charge at the transistor terminals."
-    },
-    {
-      "topic": "22.3.4 Transistor characteristics and biasing",
-      "leadIn": "A transistor needs suitable junction biasing to work as an amplifier rather than being fully off or saturated.",
-      "question": "For common-emitter active operation, how are the two junctions normally biased?",
-      "answer": "The emitter-base junction is forward biased and the collector-base junction is reverse biased. This lets the emitter inject carriers while the collector gathers them."
-    },
-    {
-      "topic": "22.3.5 Transistor as switch and amplifier",
-      "leadIn": "The same transistor can either switch a load between two states or amplify a small changing signal.",
-      "question": "Which operating regions are used for a transistor switch's OFF and ON states?",
-      "answer": "Cutoff is the OFF state, with negligible collector current. Saturation is the ON state, where the transistor conducts strongly and the collector-emitter voltage is small."
-    },
-    {
-      "topic": "22.3.6 Common-collector and common-base configurations",
-      "leadIn": "The name of a transistor configuration tells us which terminal is shared by the input and output circuits.",
-      "question": "Which configuration is commonly used as a buffer because its voltage gain is near one and its input resistance is high?",
-      "answer": "The common-collector, or emitter-follower, configuration. It provides current gain and impedance matching without substantially changing signal voltage."
-    },
-    {
-      "topic": "22.4–22.4.1 Ideal operational amplifier",
-      "leadIn": "An ideal op-amp is a simplifying model that helps us reason about feedback circuits before considering real limitations.",
-      "question": "What ideal input-current assumption makes op-amp circuit analysis easier?",
-      "answer": "The input current is zero because ideal input resistance is infinite. No current enters either input terminal in the ideal model."
-    },
-    {
-      "topic": "22.4.2 Op-amp as a comparator",
-      "leadIn": "Without negative feedback, an op-amp can compare two input voltages and drive its output toward one supply rail.",
-      "question": "If the non-inverting input is slightly higher than the inverting input, which way does an ideal comparator output go?",
-      "answer": "It goes toward positive saturation. The open-loop gain is enormous, so even a small positive difference produces a large positive output."
-    },
-    {
-      "topic": "22.4.3 Negative feedback",
-      "leadIn": "Negative feedback returns part of an amplifier's output in a way that opposes changes at its input.",
-      "question": "Why does negative feedback usually make amplifier gain more stable?",
-      "answer": "It reduces the effect of internal gain variations by making the overall gain depend more on the feedback network. It also commonly improves bandwidth and linearity."
-    },
-    {
-      "topic": "22.4.4 Inverting and non-inverting amplifier circuits",
-      "leadIn": "The two basic op-amp amplifier arrangements differ in which input receives the signal and whether the output reverses its phase.",
-      "question": "Does an inverting amplifier reverse the signal's sign?",
-      "answer": "Yes. Its gain is −R_f/R_in, so the negative sign means the output is 180° out of phase with the input."
-    },
-    {
-      "topic": "22.4.5 Virtual earth approximation",
-      "leadIn": "With strong negative feedback, an op-amp can hold its two input voltages nearly equal even though they are not physically connected.",
-      "question": "If the non-inverting input is grounded, why is the inverting input called a virtual earth?",
-      "answer": "Feedback holds it near 0 V, but the node is not directly wired to ground. It is a virtual reference voltage, and ideally draws almost no input current."
+      "topic": "22.4 Full-wave rectifier",
+      "leadIn": "A full-wave circuit uses both half-cycles to produce DC pulses of one polarity.",
+      "question": "How do full-wave input and output frequencies compare?",
+      "answer": "The output ripple frequency is twice the input frequency."
     }
   ],
   "23": [

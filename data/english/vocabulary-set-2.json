@@ -1,0 +1,98 @@
+{
+  "id": "set-2",
+  "title": "Vocabulary Path: Set 2",
+  "description": "30 new words · 3 chapters · Learn → Read → Practise → Revise",
+  "source": "Vocabulary Path Set 2",
+  "chapters": [
+    {
+      "number": 1,
+      "title": "Words for Chapter 1",
+      "words": [
+        {"word":"reluctant","meaning":"not willing","synonym":"hesitant","antonym":"eager","example":"She was reluctant to speak."},
+        {"word":"diligent","meaning":"careful and hardworking","synonym":"industrious","antonym":"lazy","example":"A diligent student revises daily."},
+        {"word":"obscure","meaning":"not well known or clear","synonym":"unknown","antonym":"famous","example":"He found an obscure book."},
+        {"word":"scarce","meaning":"not enough","synonym":"rare","antonym":"plentiful","example":"Water was scarce in summer."},
+        {"word":"inquisitive","meaning":"eager to know","synonym":"curious","antonym":"indifferent","example":"The inquisitive child asked why."},
+        {"word":"dilapidated","meaning":"old and falling apart","synonym":"run-down","antonym":"well-kept","example":"They entered a dilapidated house."},
+        {"word":"hinder","meaning":"to slow or block","synonym":"obstruct","antonym":"assist","example":"Noise can hinder study."},
+        {"word":"meticulous","meaning":"very careful about details","synonym":"thorough","antonym":"careless","example":"She keeps meticulous notes."},
+        {"word":"bewildered","meaning":"very confused","synonym":"puzzled","antonym":"clear-headed","example":"He looked bewildered by the map."},
+        {"word":"persevere","meaning":"to keep trying","synonym":"persist","antonym":"give up","example":"Persevere until you succeed."}
+      ]
+    },
+    {
+      "number": 2,
+      "title": "Words for Chapter 2",
+      "words": [
+        {"word":"candid","meaning":"honest and direct","synonym":"frank","antonym":"evasive","example":"He gave a candid answer."},
+        {"word":"hostile","meaning":"unfriendly","synonym":"aggressive","antonym":"friendly","example":"The dog gave a hostile growl."},
+        {"word":"prudent","meaning":"wise and careful","synonym":"sensible","antonym":"reckless","example":"Saving money is prudent."},
+        {"word":"deceive","meaning":"to make someone believe a lie","synonym":"mislead","antonym":"enlighten","example":"Ads can deceive buyers."},
+        {"word":"lucrative","meaning":"making much money","synonym":"profitable","antonym":"unprofitable","example":"It became a lucrative business."},
+        {"word":"contempt","meaning":"a feeling that someone is worthless","synonym":"scorn","antonym":"respect","example":"He spoke with contempt."},
+        {"word":"vanish","meaning":"to disappear","synonym":"fade","antonym":"appear","example":"The clouds began to vanish."},
+        {"word":"conceal","meaning":"to hide","synonym":"cover","antonym":"reveal","example":"She tried to conceal her fear."},
+        {"word":"wary","meaning":"cautious about danger","synonym":"watchful","antonym":"trusting","example":"Be wary of strangers online."},
+        {"word":"resolute","meaning":"firmly decided","synonym":"determined","antonym":"wavering","example":"She remained resolute."}
+      ]
+    },
+    {
+      "number": 3,
+      "title": "Words for Chapter 3",
+      "words": [
+        {"word":"benevolent","meaning":"kind and generous","synonym":"charitable","antonym":"cruel","example":"A benevolent man paid the fees."},
+        {"word":"flourish","meaning":"to grow well","synonym":"thrive","antonym":"wither","example":"Plants flourish in sunlight."},
+        {"word":"arduous","meaning":"very difficult and tiring","synonym":"strenuous","antonym":"easy","example":"It was an arduous climb."},
+        {"word":"gratitude","meaning":"thankfulness","synonym":"appreciation","antonym":"ingratitude","example":"He showed gratitude to his teacher."},
+        {"word":"abandon","meaning":"to leave behind","synonym":"desert","antonym":"keep","example":"Never abandon your goals."},
+        {"word":"restore","meaning":"to bring back to good condition","synonym":"repair","antonym":"damage","example":"They will restore the old fort."},
+        {"word":"humble","meaning":"not proud","synonym":"modest","antonym":"arrogant","example":"The winner stayed humble."},
+        {"word":"tranquil","meaning":"calm and peaceful","synonym":"serene","antonym":"noisy","example":"The lake was tranquil."},
+        {"word":"vital","meaning":"very necessary","synonym":"essential","antonym":"unimportant","example":"Sleep is vital for memory."},
+        {"word":"legacy","meaning":"something left for later people","synonym":"inheritance","antonym":"none (no true opposite)","example":"Her school is her legacy."}
+      ]
+    }
+  ],
+  "story": {
+    "title": "The Locked Library",
+    "instructions": "Read the story and use the highlighted vocabulary in context. Select a highlighted word to reveal its meaning.",
+    "chapters": [
+      {
+        "number": 1,
+        "title": "The Door",
+        "paragraphs": [
+          "Sana was an inquisitive girl who could not walk past a closed door. At the end of her street stood a dilapidated library. Books were scarce in her town, yet nobody went inside. One evening, though she felt reluctant, she pushed the door open.",
+          "A broken shelf tried to hinder her, but she climbed over it. On a desk lay an obscure notebook filled with meticulous drawings and a strange map. Sana was bewildered. Still, she was a diligent reader, and she decided to persevere until she understood it."
+        ]
+      },
+      {
+        "number": 2,
+        "title": "The Stranger",
+        "paragraphs": [
+          "The next day a man named Rafiq stopped her. His voice was sweet, but Sana stayed wary. He said the library should be sold, because the land could become a lucrative market. When she refused to give him the notebook, he turned hostile and looked at the old building with contempt.",
+          "“Those books will vanish, and no one will care,” he said. Sana did not try to deceive him. She gave a candid reply: she would not conceal what she had found, and she would tell the whole town. It was not the most prudent moment to argue, but she was resolute."
+        ]
+      },
+      {
+        "number": 3,
+        "title": "The Light Returns",
+        "paragraphs": [
+          "The notebook showed that a benevolent teacher had built the library for poor children. It was her legacy. Sana told her neighbours, and they agreed not to abandon it. The work to restore it was arduous, but every hand was vital.",
+          "Months later, the once silent rooms began to flourish with readers. When people praised Sana, she stayed humble and spoke only of her gratitude. That evening she sat by the window in the tranquil library and opened a new book."
+        ]
+      }
+    ]
+  },
+  "comprehension": [
+    {"id":"set-2-comprehension-1","number":1,"question":"Why was Sana’s visit to the library unusual?","choices":["Nobody else went inside, although books were scarce.","The library was a new and popular place.","She had been asked to sell the building.","The notebook belonged to her teacher."],"answer":"A","explanation":"Nobody went inside the dilapidated library, even though books were scarce in town."},
+    {"id":"set-2-comprehension-2","number":2,"question":"What made the notebook hard to understand?","choices":["It was written in a foreign language.","It was obscure, with detailed drawings and a strange map.","It had no pages left.","Rafiq had hidden its title."],"answer":"B","explanation":"The notebook was obscure and contained meticulous drawings and a strange map."},
+    {"id":"set-2-comprehension-3","number":3,"question":"Why did Rafiq want the library sold?","choices":["He wanted to give its books to Sana.","He planned to restore it as a school.","The land could become a profitable market.","He wanted to preserve the teacher’s legacy."],"answer":"C","explanation":"Rafiq thought the land could be turned into a lucrative, profitable market."},
+    {"id":"set-2-comprehension-4","number":4,"question":"How did Sana answer Rafiq?","choices":["She concealed the notebook and left town.","She gave a candid reply and said she would tell the town.","She agreed to sell the library immediately.","She asked him to write a new map."],"answer":"B","explanation":"Sana answered candidly: she would conceal nothing and tell the whole town."},
+    {"id":"set-2-comprehension-5","number":5,"question":"Who built the library, and for whom?","choices":["Rafiq built it for merchants.","Sana built it for her neighbours.","A benevolent teacher built it for poor children.","The town built it for visitors."],"answer":"C","explanation":"The notebook revealed that a kind, benevolent teacher built the library for poor children."},
+    {"id":"set-2-comprehension-6","number":6,"question":"Which word means “very confused”?","choices":["Meticulous","Bewildered","Resolute","Tranquil"],"answer":"B","explanation":"Bewildered means very confused or puzzled."},
+    {"id":"set-2-comprehension-7","number":7,"question":"What is the opposite of “scarce”?","choices":["Obscure","Humble","Plentiful","Arduous"],"answer":"C","explanation":"Plentiful is the antonym of scarce."},
+    {"id":"set-2-comprehension-8","number":8,"question":"Which word is closest to “thrive”: hinder, flourish or conceal?","choices":["Hinder","Flourish","Conceal","Vanish"],"answer":"B","explanation":"Flourish means to grow well or thrive."},
+    {"id":"set-2-comprehension-9","number":9,"question":"Fill the blank: It is _____ to save some money for emergencies.","choices":["Hostile","Prudent","Reluctant","Obscure"],"answer":"B","explanation":"Prudent means wise and careful, so saving for emergencies is prudent."},
+    {"id":"set-2-comprehension-10","number":10,"question":"Fill the blank: The mountain path was long and _____.","choices":["Candid","Lucrative","Arduous","Benevolent"],"answer":"C","explanation":"Arduous means very difficult and tiring."}
+  ]
+}

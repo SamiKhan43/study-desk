@@ -1537,413 +1537,1240 @@
       "pages": "129-150",
       "topics": [
         {
-          "title": "Structure and deformation",
-          "body": "Solids differ in how their particles are arranged. A force can stretch, compress or shear a material, and the response depends on its structure and elastic properties.",
+          "title": "Classification of solids",
+          "body": "Crystalline, amorphous and polymeric solids differ in particle arrangement and melting behaviour.",
           "points": [
-            "Crystalline solids have long-range order; amorphous solids lack this repeating order.",
-            "Stress is force per unit area and strain is fractional deformation.",
-            "Within the elastic limit, deformation is reversible when the load is removed."
+            "Crystalline solids have long-range periodic order.",
+            "Amorphous solids soften over a range of temperatures.",
+            "Polymeric solids contain long molecular chains."
           ]
         },
         {
-          "title": "Elasticity and material response",
-          "body": "Elastic moduli compare stress with the corresponding strain. A force-extension graph shows stiffness and helps distinguish elastic, plastic and breaking behaviour.",
+          "title": "Mechanical properties and deformation",
+          "body": "Stress and strain describe how solids respond to tensile, compressive and shear forces.",
           "points": [
-            "Young's modulus applies to tensile or compressive deformation.",
-            "Bulk modulus describes response to uniform pressure; shear modulus describes shape change.",
-            "Ductile materials can undergo substantial plastic deformation before fracture; brittle materials cannot."
+            "Stress is force per area.",
+            "Strain is dimensionless.",
+            "Elastic deformation is reversible."
           ]
         },
         {
-          "title": "Magnetic and electrical properties",
-          "body": "Energy bands help explain whether a solid conducts electricity. Magnetic materials also differ in how their atomic moments respond to an applied field.",
+          "title": "Elastic moduli and force-extension behaviour",
+          "body": "Young, bulk and shear moduli measure resistance to length, volume and shape deformation.",
           "points": [
-            "A large forbidden energy gap is associated with insulators; overlapping bands or a partially filled band allow conduction.",
-            "Ferromagnets contain domains that can align; above the Curie temperature, long-range ferromagnetic order is lost.",
-            "A hysteresis loop records how magnetization lags behind a changing applied field."
+            "Young modulus concerns length.",
+            "Bulk modulus concerns volume.",
+            "Shear modulus concerns shape."
+          ]
+        },
+        {
+          "title": "Electrical properties and superconductivity",
+          "body": "Energy bands explain conductors, semiconductors and insulators; superconductors have zero resistance below a critical temperature.",
+          "points": [
+            "Conductors have overlapping or partially filled bands.",
+            "Insulators have large band gaps.",
+            "Semiconductors have relatively small band gaps."
+          ]
+        },
+        {
+          "title": "Magnetic properties of solids",
+          "body": "Diamagnetic, paramagnetic and ferromagnetic materials respond differently to applied magnetic fields.",
+          "points": [
+            "Diamagnetic susceptibility is negative.",
+            "Paramagnetic susceptibility is small and positive.",
+            "Ferromagnets contain aligned domains."
+          ]
+        },
+        {
+          "title": "Curie temperature and hard-soft magnets",
+          "body": "Heating disrupts ferromagnetic order at the Curie temperature; hard and soft materials have different coercivity and retention.",
+          "points": [
+            "Above Curie temperature, ferromagnets become paramagnetic.",
+            "Hard magnets suit permanent magnets.",
+            "Soft magnets suit transformer cores."
+          ]
+        },
+        {
+          "title": "Hysteresis and magnetic energy loss",
+          "body": "A hysteresis loop describes magnetic history and energy loss during repeated field cycles.",
+          "points": [
+            "Retentivity is retained magnetization.",
+            "Coercivity is the reverse field needed for zero residual magnetization.",
+            "Loop area represents energy loss per cycle."
           ]
         }
       ],
       "formulas": [
         {
-          "name": "Normal stress",
+          "name": "Stress",
           "equation": "stress = F / A",
-          "variables": "F force perpendicular to area A."
+          "variables": "F force; A cross-sectional area; unit Pa."
         },
         {
-          "name": "Longitudinal strain",
+          "name": "Strain",
           "equation": "strain = Delta L / L",
-          "variables": "Delta L change in length; L original length."
+          "variables": "Relative length change; dimensionless."
         },
         {
-          "name": "Young's modulus",
-          "equation": "Y = stress / strain = (F/A) / (Delta L/L)",
-          "variables": "Applies in the linear elastic region."
+          "name": "Young modulus",
+          "equation": "Y = FL / (A Delta L)",
+          "variables": "F force; L original length; A area; Delta L extension."
         },
         {
           "name": "Bulk modulus",
           "equation": "K = -Delta P / (Delta V / V)",
-          "variables": "The negative sign reflects volume decrease when pressure increases."
+          "variables": "Pressure change and fractional volume change."
+        },
+        {
+          "name": "Shear modulus",
+          "equation": "G = Shear stress / Shear strain",
+          "variables": "Resistance to shape change; unit Pa."
+        },
+        {
+          "name": "Hooke law",
+          "equation": "F = kx",
+          "variables": "Within the proportional limit."
+        },
+        {
+          "name": "Elastic work",
+          "equation": "W = Fx / 2",
+          "variables": "Work stored in the linear elastic region."
         }
       ],
       "questions": [
         {
-          "id": "physics-u21-tb-1",
-          "type": "Textbook MCQ",
-          "difficulty": "Exercise Q1",
-          "question": "The property of a body by virtue of which it tends to regain its original size and shape when the applied force is removed is called:",
+          "id": "physics-u21-q1",
+          "type": "NED Admission MCQ",
+          "difficulty": "Medium to Hard",
+          "question": "Which property distinguishes crystalline solids from amorphous solids?",
           "choices": [
-            "Elasticity",
-            "Plasticity",
-            "Rigidity",
-            "Compressibility"
+            "High density",
+            "Long-range periodic arrangement",
+            "Absence of atomic vibrations",
+            "Complete rigidity"
           ],
-          "answer": "A",
-          "explanation": "This is the definition of elasticity.",
-          "source": "Textbook exercise"
+          "answer": "B",
+          "explanation": "The correct answer is B: Long-range periodic arrangement.",
+          "source": "NED University BSCS Admission Test 2027"
         },
         {
-          "id": "physics-u21-tb-2",
-          "type": "Textbook MCQ",
-          "difficulty": "Exercise Q2",
-          "question": "Substances which can be stretched to cause large strains are called:",
+          "id": "physics-u21-q2",
+          "type": "NED Admission MCQ",
+          "difficulty": "Medium to Hard",
+          "question": "An amorphous solid generally differs from a crystalline solid because it:",
           "choices": [
-            "Brittle",
-            "Ductile",
-            "Plastic",
-            "Elastomer"
+            "Has a perfectly regular arrangement",
+            "Has a sharp melting point",
+            "Softens over a range of temperatures",
+            "Has no intermolecular forces"
           ],
-          "answer": "D",
-          "explanation": "Elastomers such as rubber undergo very large elastic strains for a given stress.",
-          "source": "Textbook exercise"
+          "answer": "C",
+          "explanation": "The correct answer is C: Softens over a range of temperatures.",
+          "source": "NED University BSCS Admission Test 2027"
         },
         {
-          "id": "physics-u21-tb-3",
-          "type": "Textbook MCQ",
-          "difficulty": "Exercise Q3",
-          "question": "If the load is increased beyond this point, the strain increases rapidly for even a small change in the stress:",
+          "id": "physics-u21-q3",
+          "type": "NED Admission MCQ",
+          "difficulty": "Medium to Hard",
+          "question": "Stress is defined as:",
           "choices": [
-            "Elastic point",
-            "Yield point",
-            "Plastic point",
+            "Force multiplied by area",
+            "Force per unit area",
+            "Change in length per unit force",
+            "Change in volume per unit area"
+          ],
+          "answer": "B",
+          "explanation": "The correct answer is B: Force per unit area.",
+          "source": "NED University BSCS Admission Test 2027"
+        },
+        {
+          "id": "physics-u21-q4",
+          "type": "NED Admission MCQ",
+          "difficulty": "Medium to Hard",
+          "question": "A wire experiences a force of 200 N over a cross-sectional area of 4 × 10⁻⁶ m². The stress is:",
+          "choices": [
+            "5 × 10⁷ Pa",
+            "5 × 10⁸ Pa",
+            "8 × 10⁷ Pa",
+            "8 × 10⁸ Pa"
+          ],
+          "answer": "B",
+          "explanation": "The correct answer is B: 5 × 10⁸ Pa.",
+          "source": "NED University BSCS Admission Test 2027"
+        },
+        {
+          "id": "physics-u21-q5",
+          "type": "NED Admission MCQ",
+          "difficulty": "Medium to Hard",
+          "question": "Which of the following is dimensionless?",
+          "choices": [
+            "Stress",
+            "Young's modulus",
+            "Strain",
+            "Pressure"
+          ],
+          "answer": "C",
+          "explanation": "The correct answer is C: Strain.",
+          "source": "NED University BSCS Admission Test 2027"
+        },
+        {
+          "id": "physics-u21-q6",
+          "type": "NED Admission MCQ",
+          "difficulty": "Medium to Hard",
+          "question": "A wire of original length 2 m extends by 1 mm. Its longitudinal strain is:",
+          "choices": [
+            "5 × 10⁻²",
+            "5 × 10⁻³",
+            "5 × 10⁻⁴",
+            "5 × 10⁻⁵"
+          ],
+          "answer": "C",
+          "explanation": "The correct answer is C: 5 × 10⁻⁴.",
+          "source": "NED University BSCS Admission Test 2027"
+        },
+        {
+          "id": "physics-u21-q7",
+          "type": "NED Admission MCQ",
+          "difficulty": "Medium to Hard",
+          "question": "According to Hooke's law, within the proportional limit:",
+          "choices": [
+            "Stress is inversely proportional to strain",
+            "Stress is directly proportional to strain",
+            "Stress is independent of strain",
+            "Strain is always zero"
+          ],
+          "answer": "B",
+          "explanation": "The correct answer is B: Stress is directly proportional to strain.",
+          "source": "NED University BSCS Admission Test 2027"
+        },
+        {
+          "id": "physics-u21-q8",
+          "type": "NED Admission MCQ",
+          "difficulty": "Medium to Hard",
+          "question": "The SI unit of Young's modulus is:",
+          "choices": [
+            "N",
+            "N/m",
+            "N/m²",
+            "N/m³"
+          ],
+          "answer": "C",
+          "explanation": "The correct answer is C: N/m².",
+          "source": "NED University BSCS Admission Test 2027"
+        },
+        {
+          "id": "physics-u21-q9",
+          "type": "NED Admission MCQ",
+          "difficulty": "Medium to Hard",
+          "question": "Young's modulus measures resistance to:",
+          "choices": [
+            "Change in volume",
+            "Change in shape",
+            "Change in length",
+            "Change in temperature"
+          ],
+          "answer": "C",
+          "explanation": "The correct answer is C: Change in length.",
+          "source": "NED University BSCS Admission Test 2027"
+        },
+        {
+          "id": "physics-u21-q10",
+          "type": "NED Admission MCQ",
+          "difficulty": "Medium to Hard",
+          "question": "If the length of a wire is doubled while its cross-sectional area, applied force and material remain unchanged, its extension becomes:",
+          "choices": [
+            "Half",
+            "Double",
+            "Four times",
+            "Unchanged"
+          ],
+          "answer": "B",
+          "explanation": "The correct answer is B: Double.",
+          "source": "NED University BSCS Admission Test 2027"
+        },
+        {
+          "id": "physics-u21-q11",
+          "type": "NED Admission MCQ",
+          "difficulty": "Medium to Hard",
+          "question": "Two wires have identical material and length. Wire A has twice the cross-sectional area of wire B. Under equal tensile forces, the ratio of their extensions (A:B) is:",
+          "choices": [
+            "2:1",
+            "1:2",
+            "4:1",
+            "1:4"
+          ],
+          "answer": "B",
+          "explanation": "The correct answer is B: 1:2.",
+          "source": "NED University BSCS Admission Test 2027"
+        },
+        {
+          "id": "physics-u21-q12",
+          "type": "NED Admission MCQ",
+          "difficulty": "Medium to Hard",
+          "question": "Bulk modulus describes resistance to:",
+          "choices": [
+            "Change in length",
+            "Change in volume",
+            "Change in shape",
+            "Change in mass"
+          ],
+          "answer": "B",
+          "explanation": "The correct answer is B: Change in volume.",
+          "source": "NED University BSCS Admission Test 2027"
+        },
+        {
+          "id": "physics-u21-q13",
+          "type": "NED Admission MCQ",
+          "difficulty": "Medium to Hard",
+          "question": "The negative sign in the expression for bulk modulus indicates that:",
+          "choices": [
+            "Pressure and volume changes have the same sign",
+            "Pressure and volume changes have opposite signs",
+            "Pressure is always negative",
+            "Volume is always negative"
+          ],
+          "answer": "B",
+          "explanation": "The correct answer is B: Pressure and volume changes have opposite signs.",
+          "source": "NED University BSCS Admission Test 2027"
+        },
+        {
+          "id": "physics-u21-q14",
+          "type": "NED Admission MCQ",
+          "difficulty": "Medium to Hard",
+          "question": "Shear modulus is associated with:",
+          "choices": [
+            "Longitudinal deformation",
+            "Volumetric deformation",
+            "Angular deformation",
+            "Thermal expansion"
+          ],
+          "answer": "C",
+          "explanation": "The correct answer is C: Angular deformation.",
+          "source": "NED University BSCS Admission Test 2027"
+        },
+        {
+          "id": "physics-u21-q15",
+          "type": "NED Admission MCQ",
+          "difficulty": "Medium to Hard",
+          "question": "A material that returns to its original shape after removal of the applied force has undergone:",
+          "choices": [
+            "Plastic deformation",
+            "Permanent deformation",
+            "Elastic deformation",
+            "Fracture"
+          ],
+          "answer": "C",
+          "explanation": "The correct answer is C: Elastic deformation.",
+          "source": "NED University BSCS Admission Test 2027"
+        },
+        {
+          "id": "physics-u21-q16",
+          "type": "NED Admission MCQ",
+          "difficulty": "Medium to Hard",
+          "question": "Which material generally breaks with very little plastic deformation?",
+          "choices": [
+            "Copper",
+            "Aluminium",
+            "Glass",
+            "Mild steel"
+          ],
+          "answer": "C",
+          "explanation": "The correct answer is C: Glass.",
+          "source": "NED University BSCS Admission Test 2027"
+        },
+        {
+          "id": "physics-u21-q17",
+          "type": "NED Admission MCQ",
+          "difficulty": "Medium to Hard",
+          "question": "Ductility is the ability of a material to:",
+          "choices": [
+            "Resist all deformation",
+            "Be drawn into wires",
+            "Break without deformation",
+            "Resist compression only"
+          ],
+          "answer": "B",
+          "explanation": "The correct answer is B: Be drawn into wires.",
+          "source": "NED University BSCS Admission Test 2027"
+        },
+        {
+          "id": "physics-u21-q18",
+          "type": "NED Admission MCQ",
+          "difficulty": "Medium to Hard",
+          "question": "Which material is generally considered brittle?",
+          "choices": [
+            "Copper",
+            "Aluminium",
+            "Glass",
+            "Gold"
+          ],
+          "answer": "C",
+          "explanation": "The correct answer is C: Glass.",
+          "source": "NED University BSCS Admission Test 2027"
+        },
+        {
+          "id": "physics-u21-q19",
+          "type": "NED Admission MCQ",
+          "difficulty": "Medium to Hard",
+          "question": "The area under a force-extension graph represents:",
+          "choices": [
+            "Pressure",
+            "Work done",
+            "Young's modulus",
+            "Strain"
+          ],
+          "answer": "B",
+          "explanation": "The correct answer is B: Work done.",
+          "source": "NED University BSCS Admission Test 2027"
+        },
+        {
+          "id": "physics-u21-q20",
+          "type": "NED Admission MCQ",
+          "difficulty": "Medium to Hard",
+          "question": "The slope of a force-extension graph in its linear region represents:",
+          "choices": [
+            "Stress",
+            "Strain",
+            "Spring constant",
+            "Bulk modulus"
+          ],
+          "answer": "C",
+          "explanation": "The correct answer is C: Spring constant.",
+          "source": "NED University BSCS Admission Test 2027"
+        },
+        {
+          "id": "physics-u21-q21",
+          "type": "NED Admission MCQ",
+          "difficulty": "Medium to Hard",
+          "question": "The point beyond which stress is no longer directly proportional to strain is called:",
+          "choices": [
+            "Breaking point",
+            "Proportional limit",
+            "Ultimate tensile point",
             "Fracture point"
           ],
           "answer": "B",
-          "explanation": "Beyond the yield point the material starts to deform plastically and the strain rises rapidly with little extra stress.",
-          "source": "Textbook exercise"
+          "explanation": "The correct answer is B: Proportional limit.",
+          "source": "NED University BSCS Admission Test 2027"
         },
         {
-          "id": "physics-u21-tb-4",
-          "type": "Textbook MCQ",
-          "difficulty": "Exercise Q4",
-          "question": "The reciprocal of the bulk modulus is called:",
+          "id": "physics-u21-q22",
+          "type": "NED Admission MCQ",
+          "difficulty": "Medium to Hard",
+          "question": "A ductile material differs from a brittle material because it:",
           "choices": [
-            "Compressibility",
-            "Volume stress",
-            "Modulus of rigidity",
-            "Volume strain"
+            "Cannot undergo elastic deformation",
+            "Shows considerable plastic deformation before fracture",
+            "Has no elastic limit",
+            "Always has a lower Young's modulus"
           ],
-          "answer": "A",
-          "explanation": "Compressibility = 1/K, where K is the bulk modulus.",
-          "source": "Textbook exercise"
+          "answer": "B",
+          "explanation": "The correct answer is B: Shows considerable plastic deformation before fracture.",
+          "source": "NED University BSCS Admission Test 2027"
         },
         {
-          "id": "physics-u21-tb-5",
-          "type": "Textbook MCQ",
-          "difficulty": "Exercise Q5",
-          "question": "Which of the following statements is/are wrong? (i) A hollow shaft is much stronger than a solid one of the same length and same mass. (ii) The reciprocal of the bulk modulus of elasticity is called compressibility. (iii) It is difficult to twist a long rod as compared to a small rod.",
+          "id": "physics-u21-q23",
+          "type": "NED Admission MCQ",
+          "difficulty": "Medium to Hard",
+          "question": "In a conductor, electrical conduction is possible mainly because:",
           "choices": [
-            "III only",
-            "I only",
-            "II and III",
-            "I and II"
+            "The forbidden energy gap is extremely large",
+            "The valence and conduction bands overlap or a band is partially filled",
+            "All electrons are tightly bound",
+            "There are no available energy states"
           ],
-          "answer": "A",
-          "explanation": "(i) is true: for equal mass and length a hollow shaft resists twisting and bending better. (ii) is true. (iii) is wrong: the twisting couple needed for a given twist is inversely proportional to the length, so a long rod is easier to twist than a short one. (The printed 'along rod' is read as 'a long rod'.)",
-          "source": "Textbook exercise"
+          "answer": "B",
+          "explanation": "The correct answer is B: The valence and conduction bands overlap or a band is partially filled.",
+          "source": "NED University BSCS Admission Test 2027"
         },
         {
-          "id": "physics-u21-tb-6",
-          "type": "Textbook MCQ",
-          "difficulty": "Exercise Q6",
-          "question": "Metals are good conductors of heat and electricity. This property is conferred by which bonding?",
+          "id": "physics-u21-q24",
+          "type": "NED Admission MCQ",
+          "difficulty": "Medium to Hard",
+          "question": "An insulator has very low electrical conductivity mainly because:",
           "choices": [
-            "Covalent",
-            "Ionic",
-            "Metallic",
-            "Hydrogen"
+            "Its conduction band is always partially filled",
+            "Its forbidden energy gap is large",
+            "Its valence band is absent",
+            "Its electrons have zero mass"
+          ],
+          "answer": "B",
+          "explanation": "The correct answer is B: Its forbidden energy gap is large.",
+          "source": "NED University BSCS Admission Test 2027"
+        },
+        {
+          "id": "physics-u21-q25",
+          "type": "NED Admission MCQ",
+          "difficulty": "Medium to Hard",
+          "question": "Which material has a relatively small forbidden energy gap?",
+          "choices": [
+            "Copper",
+            "Rubber",
+            "Silicon",
+            "Glass"
           ],
           "answer": "C",
-          "explanation": "In metallic bonding, delocalized electrons move freely through the lattice, carrying charge and heat.",
-          "source": "Textbook exercise"
+          "explanation": "The correct answer is C: Silicon.",
+          "source": "NED University BSCS Admission Test 2027"
         },
         {
-          "id": "physics-u21-tb-7",
-          "type": "Textbook MCQ",
-          "difficulty": "Exercise Q7",
-          "question": "For a metallic crystal, the band occupied by delocalized electrons is the:",
+          "id": "physics-u21-q26",
+          "type": "NED Admission MCQ",
+          "difficulty": "Medium to Hard",
+          "question": "When an electron moves from the valence band to the conduction band, it leaves behind:",
+          "choices": [
+            "A proton",
+            "A neutron",
+            "A hole",
+            "A new atom"
+          ],
+          "answer": "C",
+          "explanation": "The correct answer is C: A hole.",
+          "source": "NED University BSCS Admission Test 2027"
+        },
+        {
+          "id": "physics-u21-q27",
+          "type": "NED Admission MCQ",
+          "difficulty": "Medium to Hard",
+          "question": "The forbidden energy gap is the energy region:",
+          "choices": [
+            "Where electrons move freely",
+            "Between valence and conduction bands where no allowed states exist in an ideal crystal",
+            "Containing only protons",
+            "Where atomic nuclei are located"
+          ],
+          "answer": "B",
+          "explanation": "The correct answer is B: Between valence and conduction bands where no allowed states exist in an ideal crystal.",
+          "source": "NED University BSCS Admission Test 2027"
+        },
+        {
+          "id": "physics-u21-q28",
+          "type": "NED Admission MCQ",
+          "difficulty": "Medium to Hard",
+          "question": "In an intrinsic semiconductor, increasing temperature generally causes:",
+          "choices": [
+            "Conductivity to decrease",
+            "Conductivity to increase",
+            "The forbidden gap to become infinite",
+            "All electrons to become immobile"
+          ],
+          "answer": "B",
+          "explanation": "The correct answer is B: Conductivity to increase.",
+          "source": "NED University BSCS Admission Test 2027"
+        },
+        {
+          "id": "physics-u21-q29",
+          "type": "NED Admission MCQ",
+          "difficulty": "Medium to Hard",
+          "question": "Which of the following is an intrinsic semiconductor?",
+          "choices": [
+            "Pure silicon",
+            "Copper",
+            "Silver",
+            "Aluminium"
+          ],
+          "answer": "A",
+          "explanation": "The correct answer is A: Pure silicon.",
+          "source": "NED University BSCS Admission Test 2027"
+        },
+        {
+          "id": "physics-u21-q30",
+          "type": "NED Admission MCQ",
+          "difficulty": "Medium to Hard",
+          "question": "The electrical conductivity of a semiconductor is generally:",
+          "choices": [
+            "Higher than a good conductor",
+            "Lower than an insulator",
+            "Between that of a conductor and an insulator",
+            "Always zero"
+          ],
+          "answer": "C",
+          "explanation": "The correct answer is C: Between that of a conductor and an insulator.",
+          "source": "NED University BSCS Admission Test 2027"
+        },
+        {
+          "id": "physics-u21-q31",
+          "type": "NED Admission MCQ",
+          "difficulty": "Medium to Hard",
+          "question": "In an intrinsic semiconductor, the number of free electrons and holes is:",
+          "choices": [
+            "Always unequal",
+            "Equal",
+            "Always zero",
+            "Independent of temperature"
+          ],
+          "answer": "B",
+          "explanation": "The correct answer is B: Equal.",
+          "source": "NED University BSCS Admission Test 2027"
+        },
+        {
+          "id": "physics-u21-q32",
+          "type": "NED Admission MCQ",
+          "difficulty": "Medium to Hard",
+          "question": "Which band contains electrons involved in bonding in a typical semiconductor?",
           "choices": [
             "Conduction band",
             "Valence band",
-            "Conduction and valence bands",
-            "There are no delocalized electrons"
-          ],
-          "answer": "A",
-          "explanation": "In a metal the delocalized (free) electrons occupy the conduction band, which is partly filled.",
-          "source": "Textbook exercise"
-        },
-        {
-          "id": "physics-u21-tb-8",
-          "type": "Textbook MCQ",
-          "difficulty": "Exercise Q8",
-          "question": "Semiconductors have a resistivity:",
-          "choices": [
-            "Between conductors and insulators",
-            "More than insulators",
-            "Less than conductors",
-            "Depending upon the semiconductor material property"
-          ],
-          "answer": "A",
-          "explanation": "Semiconductors have resistivity greater than conductors but less than insulators.",
-          "source": "Textbook exercise"
-        },
-        {
-          "id": "physics-u21-tb-9",
-          "type": "Textbook MCQ",
-          "difficulty": "Exercise Q9",
-          "question": "A ferromagnetic substance becomes a permanent magnet when it is placed in a magnetic field because:",
-          "choices": [
-            "All the domains get oriented in the direction of the magnetic field",
-            "All the domains get oriented opposite to the direction of the magnetic field",
-            "Domains get oriented randomly",
-            "Domains are not affected by the magnetic field"
-          ],
-          "answer": "A",
-          "explanation": "In an external field the magnetic domains line up with the field. In a hard ferromagnet they stay aligned after the field is removed.",
-          "source": "Textbook exercise"
-        },
-        {
-          "id": "physics-u21-tb-10",
-          "type": "Textbook MCQ",
-          "difficulty": "Exercise Q10",
-          "question": "Identify the methods to demagnetize a ferromagnet:",
-          "choices": [
-            "By cooling, heating, or submerging in water",
-            "By heating, hammering, and spinning it in an external magnetic field",
-            "By hammering, heating, and rubbing with cloth",
-            "By cooling, submerging in water, or rubbing with cloth"
+            "Forbidden band",
+            "Magnetic band"
           ],
           "answer": "B",
-          "explanation": "Heating, hammering, and placing the magnet in an alternating (decreasing) field all disorder the domains and demagnetize it. Cooling, water and rubbing with cloth do not.",
-          "source": "Textbook exercise"
+          "explanation": "The correct answer is B: Valence band.",
+          "source": "NED University BSCS Admission Test 2027"
+        },
+        {
+          "id": "physics-u21-q33",
+          "type": "NED Admission MCQ",
+          "difficulty": "Medium to Hard",
+          "question": "Superconductivity is characterized by:",
+          "choices": [
+            "Infinite electrical resistance",
+            "Zero electrical resistance below critical temperature",
+            "Complete absence of electrons",
+            "Permanent thermal expansion"
+          ],
+          "answer": "B",
+          "explanation": "The correct answer is B: Zero electrical resistance below critical temperature.",
+          "source": "NED University BSCS Admission Test 2027"
+        },
+        {
+          "id": "physics-u21-q34",
+          "type": "NED Admission MCQ",
+          "difficulty": "Medium to Hard",
+          "question": "The temperature below which a material becomes superconducting is called:",
+          "choices": [
+            "Curie temperature",
+            "Critical temperature",
+            "Boiling temperature",
+            "Melting temperature"
+          ],
+          "answer": "B",
+          "explanation": "The correct answer is B: Critical temperature.",
+          "source": "NED University BSCS Admission Test 2027"
+        },
+        {
+          "id": "physics-u21-q35",
+          "type": "NED Admission MCQ",
+          "difficulty": "Medium to Hard",
+          "question": "The Meissner effect refers to:",
+          "choices": [
+            "Increase in electrical resistance",
+            "Expulsion of magnetic flux from a superconductor",
+            "Production of heat in a conductor",
+            "Increase in material density"
+          ],
+          "answer": "B",
+          "explanation": "The correct answer is B: Expulsion of magnetic flux from a superconductor.",
+          "source": "NED University BSCS Admission Test 2027"
+        },
+        {
+          "id": "physics-u21-q36",
+          "type": "NED Admission MCQ",
+          "difficulty": "Medium to Hard",
+          "question": "Which application uses superconducting magnets?",
+          "choices": [
+            "Ordinary household switches",
+            "MRI machines",
+            "Wooden structures",
+            "Plastic containers"
+          ],
+          "answer": "B",
+          "explanation": "The correct answer is B: MRI machines.",
+          "source": "NED University BSCS Admission Test 2027"
+        },
+        {
+          "id": "physics-u21-q37",
+          "type": "NED Admission MCQ",
+          "difficulty": "Medium to Hard",
+          "question": "Which statement about superconductivity is correct?",
+          "choices": [
+            "Every conductor becomes superconducting at room temperature",
+            "Superconductivity occurs only above critical temperature",
+            "Superconductivity is a distinct state with zero DC resistance",
+            "Superconductors cannot interact with magnetic fields"
+          ],
+          "answer": "C",
+          "explanation": "The correct answer is C: Superconductivity is a distinct state with zero DC resistance.",
+          "source": "NED University BSCS Admission Test 2027"
+        },
+        {
+          "id": "physics-u21-q38",
+          "type": "NED Admission MCQ",
+          "difficulty": "Medium to Hard",
+          "question": "Diamagnetic materials are:",
+          "choices": [
+            "Strongly attracted by a magnetic field",
+            "Weakly repelled by a magnetic field",
+            "Strongly repelled by all magnetic fields",
+            "Permanently magnetized"
+          ],
+          "answer": "B",
+          "explanation": "The correct answer is B: Weakly repelled by a magnetic field.",
+          "source": "NED University BSCS Admission Test 2027"
+        },
+        {
+          "id": "physics-u21-q39",
+          "type": "NED Admission MCQ",
+          "difficulty": "Medium to Hard",
+          "question": "Which material is diamagnetic?",
+          "choices": [
+            "Iron",
+            "Nickel",
+            "Bismuth",
+            "Cobalt"
+          ],
+          "answer": "C",
+          "explanation": "The correct answer is C: Bismuth.",
+          "source": "NED University BSCS Admission Test 2027"
+        },
+        {
+          "id": "physics-u21-q40",
+          "type": "NED Admission MCQ",
+          "difficulty": "Medium to Hard",
+          "question": "Paramagnetic materials have magnetic susceptibility that is:",
+          "choices": [
+            "Negative",
+            "Zero in all conditions",
+            "Small and positive",
+            "Always infinitely positive"
+          ],
+          "answer": "C",
+          "explanation": "The correct answer is C: Small and positive.",
+          "source": "NED University BSCS Admission Test 2027"
+        },
+        {
+          "id": "physics-u21-q41",
+          "type": "NED Admission MCQ",
+          "difficulty": "Medium to Hard",
+          "question": "Which of the following is ferromagnetic?",
+          "choices": [
+            "Copper",
+            "Bismuth",
+            "Iron",
+            "Silver"
+          ],
+          "answer": "C",
+          "explanation": "The correct answer is C: Iron.",
+          "source": "NED University BSCS Admission Test 2027"
+        },
+        {
+          "id": "physics-u21-q42",
+          "type": "NED Admission MCQ",
+          "difficulty": "Medium to Hard",
+          "question": "Ferromagnetic materials are strongly attracted to magnetic fields mainly because:",
+          "choices": [
+            "They have no magnetic moments",
+            "Their magnetic domains can align",
+            "Their electrons disappear",
+            "Their atoms are completely nonmagnetic"
+          ],
+          "answer": "B",
+          "explanation": "The correct answer is B: Their magnetic domains can align.",
+          "source": "NED University BSCS Admission Test 2027"
+        },
+        {
+          "id": "physics-u21-q43",
+          "type": "NED Admission MCQ",
+          "difficulty": "Medium to Hard",
+          "question": "Above the Curie temperature, a ferromagnetic material generally becomes:",
+          "choices": [
+            "Diamagnetic",
+            "Paramagnetic",
+            "Superconducting",
+            "Nonexistent"
+          ],
+          "answer": "B",
+          "explanation": "The correct answer is B: Paramagnetic.",
+          "source": "NED University BSCS Admission Test 2027"
+        },
+        {
+          "id": "physics-u21-q44",
+          "type": "NED Admission MCQ",
+          "difficulty": "Medium to Hard",
+          "question": "The Curie temperature of iron is approximately:",
+          "choices": [
+            "77°C",
+            "270°C",
+            "770°C",
+            "1770°C"
+          ],
+          "answer": "C",
+          "explanation": "The correct answer is C: 770°C.",
+          "source": "NED University BSCS Admission Test 2027"
+        },
+        {
+          "id": "physics-u21-q45",
+          "type": "NED Admission MCQ",
+          "difficulty": "Medium to Hard",
+          "question": "Which magnetic material is most suitable for making a permanent magnet?",
+          "choices": [
+            "Soft iron",
+            "Hard magnetic material",
+            "Diamagnetic material",
+            "Paramagnetic material"
+          ],
+          "answer": "B",
+          "explanation": "The correct answer is B: Hard magnetic material.",
+          "source": "NED University BSCS Admission Test 2027"
+        },
+        {
+          "id": "physics-u21-q46",
+          "type": "NED Admission MCQ",
+          "difficulty": "Medium to Hard",
+          "question": "Soft iron is preferred for transformer cores because it generally has:",
+          "choices": [
+            "High coercivity and large hysteresis loss",
+            "Low coercivity and low hysteresis loss",
+            "Zero magnetic permeability",
+            "No magnetic domains"
+          ],
+          "answer": "B",
+          "explanation": "The correct answer is B: Low coercivity and low hysteresis loss.",
+          "source": "NED University BSCS Admission Test 2027"
+        },
+        {
+          "id": "physics-u21-q47",
+          "type": "NED Admission MCQ",
+          "difficulty": "Medium to Hard",
+          "question": "Retentivity refers to the ability of a material to:",
+          "choices": [
+            "Resist electric current",
+            "Retain magnetization after removing the external magnetic field",
+            "Increase its temperature",
+            "Resist mechanical deformation"
+          ],
+          "answer": "B",
+          "explanation": "The correct answer is B: Retain magnetization after removing the external magnetic field.",
+          "source": "NED University BSCS Admission Test 2027"
+        },
+        {
+          "id": "physics-u21-q48",
+          "type": "NED Admission MCQ",
+          "difficulty": "Medium to Hard",
+          "question": "Coercivity is the reverse magnetic field required to:",
+          "choices": [
+            "Produce maximum saturation",
+            "Reduce residual magnetization to zero",
+            "Increase electrical conductivity",
+            "Increase the material's temperature"
+          ],
+          "answer": "B",
+          "explanation": "The correct answer is B: Reduce residual magnetization to zero.",
+          "source": "NED University BSCS Admission Test 2027"
+        },
+        {
+          "id": "physics-u21-q49",
+          "type": "NED Admission MCQ",
+          "difficulty": "Medium to Hard",
+          "question": "The area enclosed by a complete hysteresis loop represents:",
+          "choices": [
+            "Magnetic permeability",
+            "Energy loss per unit volume per cycle",
+            "Electrical resistance",
+            "Magnetic susceptibility"
+          ],
+          "answer": "B",
+          "explanation": "The correct answer is B: Energy loss per unit volume per cycle.",
+          "source": "NED University BSCS Admission Test 2027"
+        },
+        {
+          "id": "physics-u21-q50",
+          "type": "NED Admission MCQ",
+          "difficulty": "Medium to Hard",
+          "question": "Which statement correctly distinguishes hard and soft magnetic materials?",
+          "choices": [
+            "Hard materials have low coercivity; soft materials have high coercivity",
+            "Hard materials are used in transformer cores; soft materials are used in permanent magnets",
+            "Hard materials generally have high coercivity; soft materials generally have low coercivity",
+            "Both have identical hysteresis loops"
+          ],
+          "answer": "C",
+          "explanation": "The correct answer is C: Hard materials generally have high coercivity; soft materials generally have low coercivity.",
+          "source": "NED University BSCS Admission Test 2027"
         }
       ]
     },
     {
       "unit": 22,
-      "title": "Solid State Electronics",
+      "title": "Electronics",
       "pages": "151-177",
       "topics": [
         {
-          "title": "Semiconductors and p-n junctions",
-          "body": "Semiconductors have conductivity between that of conductors and insulators. Doping introduces charge carriers: electrons are majority carriers in n-type material, and holes are majority carriers in p-type material.",
+          "title": "Intrinsic and extrinsic semiconductors",
+          "body": "Intrinsic semiconductors are pure crystals in which thermal generation produces equal electron and hole concentrations. Extrinsic semiconductors are doped to increase one carrier type.",
           "points": [
-            "A p-n junction forms a depletion region near the boundary.",
-            "Forward bias reduces the junction barrier and allows substantial current after the turn-on region.",
-            "Reverse bias widens the depletion region and normally allows only a small leakage current."
+            "Thermal generation creates electron-hole pairs.",
+            "Donors produce n-type material.",
+            "Acceptors produce p-type material."
           ]
         },
         {
-          "title": "Diodes and transistors",
-          "body": "Diodes conduct preferentially in one direction and can rectify AC. Transistors use a small control signal to regulate a larger current and can operate as switches or amplifiers.",
+          "title": "N-type and P-type semiconductors",
+          "body": "Pentavalent donor doping creates n-type material with electrons as majority carriers. Trivalent acceptor doping creates p-type material with holes as majority carriers.",
           "points": [
-            "A full-wave rectifier uses both halves of an AC cycle.",
-            "For a transistor, emitter current equals collector current plus base current.",
-            "The common-emitter current gain beta is collector current divided by base current."
+            "N-type: donor atoms and majority electrons.",
+            "P-type: acceptor atoms and majority holes.",
+            "Both remain electrically neutral overall."
           ]
         },
         {
-          "title": "Operational amplifiers",
-          "body": "An ideal operational amplifier has very high open-loop gain, very high input resistance and low output resistance. Negative feedback sets a stable closed-loop gain.",
+          "title": "Formation of PN junction",
+          "body": "At a PN junction, carriers diffuse across the boundary and recombine. Fixed donor and acceptor ions form a depletion region with a built-in barrier.",
           "points": [
-            "An ideal op-amp draws negligible current at its inputs.",
-            "An inverting amplifier produces an output opposite in phase to its input.",
-            "A non-inverting amplifier preserves the input phase."
+            "Diffusion creates the depletion region.",
+            "Fixed acceptor ions are negative on the P-side.",
+            "Fixed donor ions are positive on the N-side."
+          ]
+        },
+        {
+          "title": "Forward and reverse biasing",
+          "body": "Forward bias opposes the built-in barrier and narrows the depletion region. Reverse bias strengthens the barrier and widens the depletion region.",
+          "points": [
+            "Forward: P positive, N negative.",
+            "Reverse: P negative, N positive.",
+            "Reverse current is mainly minority-carrier leakage before breakdown."
+          ]
+        },
+        {
+          "title": "V-I characteristics of PN junction",
+          "body": "A PN junction diode has nonlinear forward and reverse characteristics, with a forward knee voltage and a small reverse saturation current.",
+          "points": [
+            "Forward current rises rapidly after the knee.",
+            "Silicon knee voltage is approximately 0.7 V.",
+            "Germanium knee voltage is approximately 0.3 V."
+          ]
+        },
+        {
+          "title": "Half-wave rectifier",
+          "body": "A half-wave rectifier passes one half-cycle and blocks the other, producing pulsating DC with output frequency equal to input frequency.",
+          "points": [
+            "VDC = Vm/pi.",
+            "IDC = Im/pi.",
+            "fout = fin."
+          ]
+        },
+        {
+          "title": "Full-wave rectifier",
+          "body": "A full-wave rectifier uses both half-cycles and produces a higher average DC voltage. Output ripple frequency is twice the input frequency.",
+          "points": [
+            "VDC = 2Vm/pi.",
+            "IDC = 2Im/pi.",
+            "fout = 2fin."
           ]
         }
       ],
       "formulas": [
         {
-          "name": "Transistor current relation",
-          "equation": "IE = IC + IB",
-          "variables": "Emitter, collector and base currents respectively."
+          "name": "Half-wave average DC voltage",
+          "equation": "VDC = Vm / pi",
+          "variables": "Vm is peak input voltage; ideal diode and sinusoidal input."
         },
         {
-          "name": "Common-emitter current gain",
-          "equation": "beta = IC / IB",
-          "variables": "IC collector current; IB base current."
+          "name": "Full-wave average DC voltage",
+          "equation": "VDC = 2Vm / pi",
+          "variables": "Vm is peak output voltage; ideal diodes and sinusoidal input."
         },
         {
-          "name": "Inverting op-amp voltage gain",
-          "equation": "Av = -Rf / Rin",
-          "variables": "Rf feedback resistance; Rin input resistance; ideal op-amp with negative feedback."
+          "name": "Half-wave output frequency",
+          "equation": "fout = fin",
+          "variables": "Half-wave rectification retains the input ripple frequency."
         },
         {
-          "name": "Non-inverting op-amp voltage gain",
-          "equation": "Av = 1 + Rf / R1",
-          "variables": "Rf feedback resistance; R1 resistance from inverting input to ground."
+          "name": "Full-wave output frequency",
+          "equation": "fout = 2fin",
+          "variables": "Full-wave rectification produces twice the input ripple frequency."
         }
       ],
       "questions": [
         {
-          "id": "physics-u22-tb-1",
-          "type": "Textbook MCQ",
-          "difficulty": "Exercise Q1",
-          "question": "A semiconductor is an element with ______ valence electrons.",
+          "id": "physics-u22-q1",
+          "type": "Conceptual MCQ",
+          "difficulty": "Medium",
+          "question": "A pure silicon crystal is maintained at a temperature where some covalent bonds break due to thermal energy. Which statement correctly describes the resulting charge carriers?",
           "choices": [
-            "Four",
-            "Eight",
-            "Two",
-            "One"
+            "Electrons are produced without holes",
+            "Equal numbers of electrons and holes are produced",
+            "Holes are produced without electrons",
+            "The number of holes always exceeds electrons"
+          ],
+          "answer": "B",
+          "explanation": "Thermal bond breaking creates electron-hole pairs, so intrinsic electron and hole concentrations are equal.",
+          "source": "NED University BSCS Admission Test 2027"
+        },
+        {
+          "id": "physics-u22-q2",
+          "type": "Conceptual MCQ",
+          "difficulty": "Medium",
+          "question": "Silicon is doped with a small amount of phosphorus. Which description of the resulting semiconductor is correct?",
+          "choices": [
+            "P-type, with holes as majority carriers",
+            "N-type, with holes as majority carriers",
+            "N-type, with electrons as majority carriers",
+            "Intrinsic, with equal carrier concentrations"
+          ],
+          "answer": "C",
+          "explanation": "Phosphorus is a pentavalent donor, producing n-type silicon with electrons as majority carriers.",
+          "source": "NED University BSCS Admission Test 2027"
+        },
+        {
+          "id": "physics-u22-q3",
+          "type": "Conceptual MCQ",
+          "difficulty": "Medium",
+          "question": "Immediately after a PN junction is formed, which process mainly creates the depletion region?",
+          "choices": [
+            "Diffusion followed by recombination",
+            "Drift followed by ionization",
+            "Electron emission from both terminals",
+            "Continuous generation of electron-hole pairs only"
           ],
           "answer": "A",
-          "explanation": "Silicon and germanium, the common semiconductors, are in group IV and have four valence electrons.",
-          "source": "Textbook exercise"
+          "explanation": "Diffusion across the junction is followed by recombination, leaving fixed ions and a depletion region.",
+          "source": "NED University BSCS Admission Test 2027"
         },
         {
-          "id": "physics-u22-tb-2",
-          "type": "Textbook MCQ",
-          "difficulty": "Exercise Q2",
-          "question": "A pure semiconductor is known as:",
+          "id": "physics-u22-q4",
+          "type": "Conceptual MCQ",
+          "difficulty": "Medium",
+          "question": "A PN junction diode is connected with its P-side to the negative terminal and its N-side to the positive terminal of a battery. What happens to the depletion region?",
           "choices": [
-            "Extrinsic",
-            "Intrinsic",
-            "Transistor",
-            "Diode"
-          ],
-          "answer": "B",
-          "explanation": "A pure semiconductor with no doping is intrinsic. Doped semiconductors are extrinsic.",
-          "source": "Textbook exercise"
-        },
-        {
-          "id": "physics-u22-tb-3",
-          "type": "Textbook MCQ",
-          "difficulty": "Exercise Q3",
-          "question": "An acceptor atom is also called:",
-          "choices": [
-            "Penta-valent atom",
-            "Trivalent atom",
-            "Minority carrier",
-            "Majority carrier"
-          ],
-          "answer": "B",
-          "explanation": "An acceptor atom has three valence electrons (for example boron) and creates holes, producing p-type material.",
-          "source": "Textbook exercise"
-        },
-        {
-          "id": "physics-u22-tb-4",
-          "type": "Textbook MCQ",
-          "difficulty": "Exercise Q4",
-          "question": "With which one of the following elements should silicon be doped so as to give a p-type semiconductor?",
-          "choices": [
-            "Germanium",
-            "Arsenic",
-            "Selenium",
-            "Boron"
-          ],
-          "answer": "D",
-          "explanation": "Boron is trivalent. It leaves a hole in the silicon lattice, giving p-type material. Arsenic is pentavalent (n-type).",
-          "source": "Textbook exercise"
-        },
-        {
-          "id": "physics-u22-tb-5",
-          "type": "Textbook MCQ",
-          "difficulty": "Exercise Q5",
-          "question": "For a full-wave rectifier, the output frequency:",
-          "choices": [
-            "Equals one-half of the input frequency",
-            "Equals the line frequency",
-            "Equals two times the input frequency",
-            "Is three times the line frequency"
+            "It becomes narrower because the barrier decreases",
+            "It disappears immediately",
+            "It becomes wider because the barrier increases",
+            "Its width remains unchanged"
           ],
           "answer": "C",
-          "explanation": "A full-wave rectifier produces one output pulse per half-cycle, so the ripple frequency is twice the input (line) frequency.",
-          "source": "Textbook exercise"
+          "explanation": "This is reverse bias, which strengthens the built-in barrier and widens the depletion region.",
+          "source": "NED University BSCS Admission Test 2027"
         },
         {
-          "id": "physics-u22-tb-6",
-          "type": "Textbook MCQ",
-          "difficulty": "Exercise Q6",
-          "question": "LED construction needs a semiconductor material which is:",
+          "id": "physics-u22-q5",
+          "type": "Conceptual MCQ",
+          "difficulty": "Medium",
+          "question": "A silicon diode is forward biased. Its applied voltage is increased from 0.5 V to 0.8 V. Which statement best describes its typical V-I behaviour?",
           "choices": [
-            "Silicon",
-            "Germanium",
-            "Gallium",
-            "Gallium arsenide"
-          ],
-          "answer": "D",
-          "explanation": "Silicon and germanium have indirect band gaps and emit very little light. Direct-gap compounds such as gallium arsenide are used for LEDs.",
-          "source": "Textbook exercise"
-        },
-        {
-          "id": "physics-u22-tb-7",
-          "type": "Textbook MCQ",
-          "difficulty": "Exercise Q7",
-          "question": "The frequency of a half-wave rectified signal is:",
-          "choices": [
-            "Twice the line frequency",
-            "Equal to the line frequency",
-            "One-half of the line frequency",
-            "One-fourth the line frequency"
+            "Current remains almost zero throughout",
+            "Current rises rapidly after the knee region",
+            "Current decreases because the barrier increases",
+            "Current becomes constant at the knee voltage"
           ],
           "answer": "B",
-          "explanation": "A half-wave rectifier gives one pulse per input cycle, so the output frequency equals the input (line) frequency.",
-          "source": "Textbook exercise"
+          "explanation": "After the silicon knee region near 0.7 V, forward current rises rapidly as the barrier is overcome.",
+          "source": "NED University BSCS Admission Test 2027"
         },
         {
-          "id": "physics-u22-tb-8",
-          "type": "Textbook MCQ",
-          "difficulty": "Exercise Q8",
-          "question": "The voltage gain of an emitter follower circuit is:",
+          "id": "physics-u22-q6",
+          "type": "Numerical MCQ",
+          "difficulty": "Medium",
+          "question": "An ideal half-wave rectifier has a sinusoidal input with a peak voltage of 30 V. What is its average DC output voltage?",
           "choices": [
-            "High",
-            "Low",
-            "Very high",
-            "Moderate"
-          ],
-          "answer": "B",
-          "explanation": "An emitter follower (common-collector) has a voltage gain slightly less than 1, which is low compared with a common-emitter amplifier. It is used for its high input and low output impedance.",
-          "source": "Textbook exercise"
-        },
-        {
-          "id": "physics-u22-tb-9",
-          "type": "Textbook MCQ",
-          "difficulty": "Exercise Q9",
-          "question": "What is also called the conventional amplifier?",
-          "choices": [
-            "Common-collector circuit",
-            "Emitter follower circuit",
-            "Common base circuit",
-            "Common emitter circuit"
-          ],
-          "answer": "D",
-          "explanation": "The common-emitter configuration, with high voltage and current gain, is the standard (conventional) amplifier.",
-          "source": "Textbook exercise"
-        },
-        {
-          "id": "physics-u22-tb-10",
-          "type": "Textbook MCQ",
-          "difficulty": "Exercise Q10",
-          "question": "An op-amp with negative feedback provides _____ output parameter.",
-          "choices": [
-            "Gain",
-            "Bandwidth",
-            "Input-output impedance",
-            "Amplified"
+            "19.1 V",
+            "15.0 V",
+            "9.55 V",
+            "21.2 V"
           ],
           "answer": "C",
-          "explanation": "The sentence is incomplete in the book. Negative feedback is used to give a stable, predictable gain, wider bandwidth and improved impedances (higher input and lower output impedance), as the chapter lists. The keyed answer is the closest printed option.",
-          "source": "Textbook exercise"
+          "explanation": "VDC = Vm/pi = 30/pi ≈ 9.55 V.",
+          "source": "NED University BSCS Admission Test 2027"
+        },
+        {
+          "id": "physics-u22-q7",
+          "type": "Numerical MCQ",
+          "difficulty": "Medium",
+          "question": "A 50 Hz AC source is connected to an ideal full-wave bridge rectifier. What is the frequency of the pulsating DC output?",
+          "choices": [
+            "25 Hz",
+            "50 Hz",
+            "100 Hz",
+            "200 Hz"
+          ],
+          "answer": "C",
+          "explanation": "A full-wave rectifier uses both half-cycles, giving fout = 2fin = 100 Hz.",
+          "source": "NED University BSCS Admission Test 2027"
+        },
+        {
+          "id": "physics-u22-q8",
+          "type": "Numerical MCQ",
+          "difficulty": "Medium",
+          "question": "An ideal full-wave rectifier has a peak output voltage of 40 V. Its average DC output voltage is approximately:",
+          "choices": [
+            "12.73 V",
+            "25.46 V",
+            "28.28 V",
+            "40 V"
+          ],
+          "answer": "B",
+          "explanation": "VDC = 2Vm/pi = 80/pi ≈ 25.46 V.",
+          "source": "NED University BSCS Admission Test 2027"
+        },
+        {
+          "id": "physics-u22-q9",
+          "type": "Numerical MCQ",
+          "difficulty": "Medium",
+          "question": "A half-wave rectifier receives an AC input of 100 Hz. What is the frequency of its output?",
+          "choices": [
+            "50 Hz",
+            "100 Hz",
+            "200 Hz",
+            "400 Hz"
+          ],
+          "answer": "B",
+          "explanation": "The half-wave output contains one pulse per input cycle, so fout = fin = 100 Hz.",
+          "source": "NED University BSCS Admission Test 2027"
+        },
+        {
+          "id": "physics-u22-q10",
+          "type": "Numerical MCQ",
+          "difficulty": "Medium",
+          "question": "An ideal full-wave rectifier produces an average DC output voltage of approximately 15.9 V. What is its peak output voltage?",
+          "choices": [
+            "15 V",
+            "25 V",
+            "30 V",
+            "50 V"
+          ],
+          "answer": "B",
+          "explanation": "Vm = VDC × pi/2 ≈ 15.9 × pi/2 ≈ 25 V.",
+          "source": "NED University BSCS Admission Test 2027"
+        },
+        {
+          "id": "physics-u22-q11",
+          "type": "Advanced Conceptual MCQ",
+          "difficulty": "Hard",
+          "question": "Which statement correctly describes the fixed ions in the depletion region of a PN junction?",
+          "choices": [
+            "Positive ions are on the P-side and negative ions on the N-side",
+            "Negative acceptor ions are on the P-side and positive donor ions on the N-side",
+            "Both sides contain only positive ions",
+            "Both sides contain only negative ions"
+          ],
+          "answer": "B",
+          "explanation": "After recombination, fixed acceptor ions are negative on the P-side and fixed donor ions are positive on the N-side.",
+          "source": "NED University BSCS Admission Test 2027"
+        },
+        {
+          "id": "physics-u22-q12",
+          "type": "Advanced Conceptual MCQ",
+          "difficulty": "Hard",
+          "question": "In a forward-biased PN junction, the external electric field:",
+          "choices": [
+            "Supports the built-in electric field",
+            "Opposes the built-in electric field",
+            "Has no effect on the barrier potential",
+            "Increases the depletion width"
+          ],
+          "answer": "B",
+          "explanation": "Forward bias creates an external field opposite to the built-in field, reducing the barrier and depletion width.",
+          "source": "NED University BSCS Admission Test 2027"
+        },
+        {
+          "id": "physics-u22-q13",
+          "type": "Advanced Conceptual MCQ",
+          "difficulty": "Hard",
+          "question": "The small reverse saturation current in a PN junction diode is mainly caused by:",
+          "choices": [
+            "Majority carriers",
+            "Minority carriers",
+            "Donor ions",
+            "Acceptor ions"
+          ],
+          "answer": "B",
+          "explanation": "Reverse leakage current is mainly due to thermally generated minority carriers crossing the junction.",
+          "source": "NED University BSCS Admission Test 2027"
+        },
+        {
+          "id": "physics-u22-q14",
+          "type": "Advanced Conceptual MCQ",
+          "difficulty": "Hard",
+          "question": "Which statement about a bridge full-wave rectifier is correct?",
+          "choices": [
+            "It uses two diodes and requires a centre tap",
+            "It uses four diodes and does not require a centre tap",
+            "It uses one diode and a centre tap",
+            "It uses four diodes but only one conducts during each half-cycle"
+          ],
+          "answer": "B",
+          "explanation": "A bridge rectifier uses four diodes and does not require a centre-tapped transformer.",
+          "source": "NED University BSCS Admission Test 2027"
+        },
+        {
+          "id": "physics-u22-q15",
+          "type": "Advanced Conceptual MCQ",
+          "difficulty": "Hard",
+          "question": "Why does a full-wave rectifier produce a higher average DC output than a half-wave rectifier with the same ideal peak voltage?",
+          "choices": [
+            "It increases the input AC frequency",
+            "It uses both half-cycles of the input",
+            "It eliminates the negative half-cycle without using it",
+            "It increases the peak voltage of the transformer"
+          ],
+          "answer": "B",
+          "explanation": "Full-wave rectification uses both half-cycles, giving an average DC value of 2Vm/pi instead of Vm/pi.",
+          "source": "NED University BSCS Admission Test 2027"
+        },
+        {
+          "id": "physics-u22-q16",
+          "type": "True or False",
+          "difficulty": "Medium",
+          "question": "In an intrinsic semiconductor at thermal equilibrium, the number of free electrons is equal to the number of holes.",
+          "choices": [
+            "True",
+            "False"
+          ],
+          "answer": "A",
+          "explanation": "Each thermally generated conduction electron leaves one hole in the valence band.",
+          "source": "NED University BSCS Admission Test 2027"
+        },
+        {
+          "id": "physics-u22-q17",
+          "type": "True or False",
+          "difficulty": "Medium",
+          "question": "In a reverse-biased PN junction before breakdown, the reverse current is mainly due to majority carriers crossing the junction.",
+          "choices": [
+            "True",
+            "False"
+          ],
+          "answer": "B",
+          "explanation": "Reverse current is mainly due to minority carriers; majority carriers are prevented by the barrier.",
+          "source": "NED University BSCS Admission Test 2027"
+        },
+        {
+          "id": "physics-u22-q18",
+          "type": "True or False",
+          "difficulty": "Medium",
+          "question": "A bridge full-wave rectifier requires a centre-tapped transformer.",
+          "choices": [
+            "True",
+            "False"
+          ],
+          "answer": "B",
+          "explanation": "A bridge rectifier uses four diodes and works without a centre tap.",
+          "source": "NED University BSCS Admission Test 2027"
+        },
+        {
+          "id": "physics-u22-q19",
+          "type": "True or False",
+          "difficulty": "Medium",
+          "question": "In a half-wave rectifier, the output frequency is twice the input frequency.",
+          "choices": [
+            "True",
+            "False"
+          ],
+          "answer": "B",
+          "explanation": "A half-wave rectifier gives one output pulse per input cycle, so frequencies are equal.",
+          "source": "NED University BSCS Admission Test 2027"
+        },
+        {
+          "id": "physics-u22-q20",
+          "type": "True or False",
+          "difficulty": "Medium",
+          "question": "Both N-type and P-type semiconductors are electrically neutral overall.",
+          "choices": [
+            "True",
+            "False"
+          ],
+          "answer": "A",
+          "explanation": "Doping changes carrier concentrations but the crystal remains electrically neutral overall.",
+          "source": "NED University BSCS Admission Test 2027"
         }
       ]
     },
