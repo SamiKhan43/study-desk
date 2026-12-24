@@ -382,10 +382,12 @@ function englishQuestionStats() {
 function englishOverallProgress() {
   const progress = state.english;
   const learned = new Set(progress.learnedWords).size;
+  const totalWords = data.english.words.length + data.english.vocabularySet2.words.length;
   const topics = data.english.topicCount;
   const completedTopics = new Set(progress.completedTopics).size;
   const readChapters = new Set(progress.storyChapters).size;
-  return Math.round((learned / 120 * 50) + (completedTopics / topics * 30) + (readChapters / 7 * 20));
+  const totalStoryChapters = data.english.stories.reduce((count, story) => count + story.chapters.length, 0);
+  return Math.round((learned / totalWords * 50) + (completedTopics / topics * 30) + (readChapters / totalStoryChapters * 20));
 }
 
 function englishWeakTopics() {
@@ -425,9 +427,9 @@ function renderEnglish() {
   const weakTopics = englishWeakTopics();
   const last = state.english.lastLearning;
   const continueLabel = last?.screen === "vocabulary"
-    ? `Continue with ${data.english.words[last.wordIndex]?.word || "vocabulary"}`
+    ? `Continue with ${(last.setId === "set-2" ? data.english.vocabularySet2.words : data.english.words)[last.wordIndex]?.word || "vocabulary"}`
     : last?.screen === "story"
-      ? `Continue reading Chapter ${Number(last.chapterIndex || 0) + 1}`
+      ? `Continue ${last.storyId === "story-2" ? "Story 2 · " : ""}Chapter ${Number(last.chapterIndex || 0) + 1}`
       : last?.moduleId
         ? `Continue ${englishModule(last.moduleId)?.title || "English"}`
         : "Start with Vocabulary";
@@ -446,7 +448,7 @@ function renderEnglish() {
       <div class="english-hero-progress"><span class="english-ring" style="--progress:${progress}%"><strong>${progress}%</strong></span><small>overall progress</small></div>
     </section>
     <section class="english-stats">
-      <article><span>Vocabulary learned</span><strong>${new Set(state.english.learnedWords).size}<small> / 120</small></strong></article>
+      <article><span>Vocabulary learned</span><strong>${new Set(state.english.learnedWords).size}<small> / ${data.english.words.length + data.english.vocabularySet2.words.length}</small></strong></article>
       <article><span>Topics completed</span><strong>${new Set(state.english.completedTopics).size}<small> / ${data.english.topicCount}</small></strong></article>
       <article><span>Questions attempted</span><strong>${questions.attempts.length}</strong></article>
       <article><span>Accuracy</span><strong>${questions.accuracy === null ? "—" : `${questions.accuracy}%`}</strong></article>
@@ -454,10 +456,10 @@ function renderEnglish() {
     <section class="english-path">
       <div class="section-heading"><div><p class="eyebrow">THE VOCABULARY PATH</p><h2>Learn → read → practise → revise</h2></div></div>
       <div class="english-path-links">
-        <button data-english-vocabulary><span>01</span><strong>Learn words</strong><small>120 source words, meanings, synonyms, antonyms, and examples</small></button>
-        <button data-english-story><span>02</span><strong>Read the story</strong><small>Seven original chapters with vocabulary in context</small></button>
-        <button data-english-comprehension><span>03</span><strong>Check understanding</strong><small>15 source questions, with explanations</small></button>
-        <button data-english-revision><span>04</span><strong>Revise</strong><small>Recall, random review, missed words, and sentence practice</small></button>
+        <button data-english-vocabulary><span>01</span><strong>Learn words</strong><small>Choose Set 1 (120 words) or Set 2 (30 words)</small></button>
+        <button data-english-story><span>02</span><strong>Read a story</strong><small>Read the matching story for either vocabulary set</small></button>
+        <button data-english-comprehension><span>03</span><strong>Check understanding</strong><small>Practise the comprehension questions for each story</small></button>
+        <button data-english-revision><span>04</span><strong>Revise</strong><small>Recall words from either set and review missed words</small></button>
       </div>
     </section>
     <section class="english-modules-section">
@@ -470,18 +472,18 @@ function renderEnglish() {
     </section>
     <section class="english-panel english-weak-panel"><div class="section-heading"><div><p class="eyebrow">FOCUS YOUR REVISION</p><h2>Weak topics</h2></div><button class="text-button" data-english-revision="incorrect">Review missed words →</button></div>${weakTopics.length ? `<div class="english-weak-list">${weakTopics.map((topic) => `<button data-english-topic-practice="${topic.moduleId}" data-english-topic="${topic.topicId}"><span><strong>${escapeHtml(topic.topicTitle)}</strong><small>${escapeHtml(topic.moduleTitle)} · ${topic.correct}/${topic.total} correct</small></span><b>${Math.round(topic.correct / topic.total * 100)}%</b></button>`).join("")}</div>` : '<p class="muted">Topics with lower accuracy will appear here after you practise.</p>'}</section>`;
   root.querySelector("#english-continue").addEventListener("click", () => {
-    if (last?.screen === "vocabulary") renderEnglishVocabulary(last.wordIndex || 0);
-    else if (last?.screen === "story") renderEnglishStory(last.chapterIndex || 0);
+    if (last?.screen === "vocabulary") renderEnglishVocabulary(last.wordIndex || 0, last.setId || "set-1");
+    else if (last?.screen === "story") renderEnglishStory(last.chapterIndex || 0, last.storyId || "story-1");
     else if (last?.moduleId) renderEnglishModule(last.moduleId);
-    else renderEnglishVocabulary(0);
+    else renderEnglishVocabularySets();
   });
   root.querySelectorAll("[data-english-module]").forEach((button) =>
     button.addEventListener("click", () => renderEnglishModule(button.dataset.englishModule)));
-  root.querySelector("[data-english-vocabulary]").addEventListener("click", () => renderEnglishVocabulary(0));
-  root.querySelector("[data-english-story]").addEventListener("click", () => renderEnglishStory(0));
-  root.querySelector("[data-english-comprehension]").addEventListener("click", () => startEnglishTopicPractice("vocabulary", "vocabulary-comprehension"));
+  root.querySelector("[data-english-vocabulary]").addEventListener("click", renderEnglishVocabularySets);
+  root.querySelector("[data-english-story]").addEventListener("click", renderEnglishStories);
+  root.querySelector("[data-english-comprehension]").addEventListener("click", renderEnglishStories);
   root.querySelectorAll("[data-english-revision]").forEach((button) => button.addEventListener("click", () =>
-    renderEnglishRevision(button.dataset.englishRevision === "incorrect" ? "incorrect" : "random")));
+    button.dataset.englishRevision === "incorrect" ? renderEnglishRevision("incorrect") : renderEnglishRevisionSets()));
   root.querySelector("[data-english-mixed]").addEventListener("click", startEnglishMixedPractice);
   root.querySelector("#english-mock-start").addEventListener("click", () =>
     startTest("english", null, Number(root.querySelector("#english-mock-duration").value)));
@@ -520,7 +522,7 @@ function renderEnglishModule(moduleId) {
   const completedTopicCount = module.topics.filter((topic) =>
     state.english.completedTopics.includes(englishTopicProgressId(module.id, topic.id))).length;
   root.innerHTML = `<div class="page-heading english-heading"><div><button class="back-link" data-english-home>← English Aptitude</button><p class="eyebrow">${escapeHtml(cleanTitle(module.title).toUpperCase())} · NED 2027</p><h1>${escapeTitleHtml(module.title)}</h1><p class="muted">${escapeHtml(module.description)}</p></div></div>
-    ${isVocabulary ? `<section class="english-vocab-tools"><button data-english-vocabulary><strong>Open the 120-word lesson</strong><small>Learn the exact PDF collection, one word at a time →</small></button><button data-english-story><strong>Read the seven-chapter story</strong><small>See vocabulary used naturally in context →</small></button><button data-english-revision><strong>Start vocabulary revision</strong><small>Recall meanings, practise pairs, and review misses →</small></button></section>` : ""}
+    ${isVocabulary ? `<section class="english-vocab-tools"><button data-english-vocabulary><strong>Open Set 1 · 120 words</strong><small>Learn the original collection →</small></button><button data-english-set2-vocabulary><strong>Open Set 2 · 30 words</strong><small>Learn the new words and follow their three-chapter story →</small></button><button data-english-story><strong>Choose a vocabulary story</strong><small>Read a story with its comprehension questions →</small></button><button data-english-revision><strong>Start Set 1 revision</strong><small>Recall meanings, practise pairs, and review misses →</small></button><button data-english-set2-revision><strong>Revise Set 2</strong><small>Recall the 30 new words →</small></button></section>` : ""}
     ${passage}
     <section class="english-module-summary"><div><span>TOPICS</span><strong>${module.topics.length}</strong></div><div><span>QUESTIONS</span><strong>${moduleQuestions}</strong></div><div><span>COMPLETED</span><strong>${module.topics.length ? Math.round(completedTopicCount / module.topics.length * 100) : 0}%</strong></div><button class="button button-primary" data-english-module-test="${module.id}">Take ${escapeHtml(module.title)} test · up to 20 Q</button></section>
     <div class="english-topic-grid">${topics}</div>`;
@@ -541,8 +543,10 @@ function renderEnglishModule(moduleId) {
   root.querySelector("[data-english-module-test]").addEventListener("click", () =>
     startTest("english", module.id, 20));
   root.querySelector("[data-english-vocabulary]")?.addEventListener("click", () => renderEnglishVocabulary(0));
-  root.querySelector("[data-english-story]")?.addEventListener("click", () => renderEnglishStory(0));
+  root.querySelector("[data-english-set2-vocabulary]")?.addEventListener("click", () => renderEnglishVocabulary(0, "set-2"));
+  root.querySelector("[data-english-story]")?.addEventListener("click", renderEnglishStories);
   root.querySelectorAll("[data-english-revision]").forEach((button) => button.addEventListener("click", () => renderEnglishRevision("random")));
+  root.querySelector("[data-english-set2-revision]")?.addEventListener("click", () => renderEnglishRevision("random", null, false, "set-2"));
 }
 
 function renderEnglishPrepositionGuide() {
@@ -567,26 +571,69 @@ function renderEnglishActivePassiveGuide() {
   root.querySelector("[data-active-passive-guide-back]").addEventListener("click", () => renderEnglishModule("english-usage"));
 }
 
-function renderEnglishVocabulary(wordIndex) {
-  const words = data.english.words;
+function renderEnglishVocabularySets(action = "learn") {
+  englishScreen = action === "revise" ? "revision-sets" : "vocabulary-sets";
+  updateNav("english");
+  const actionTitle = action === "revise" ? "Choose words to revise" : "Choose a vocabulary set";
+  const actionLabel = action === "revise" ? "Revise" : "Learn";
+  const setCards = [
+    { id: "set-1", title: "Vocabulary Set 1", count: data.english.words.length, description: "The original 120-word collection and its seven-chapter story." },
+    { id: "set-2", title: data.english.vocabularySet2.title, count: data.english.vocabularySet2.words.length, description: data.english.vocabularySet2.description }
+  ].map((set, index) => `<article class="english-panel"><p class="eyebrow">SET ${index + 1} · ${set.count} WORDS</p><h2>${escapeHtml(set.title)}</h2><p class="muted">${escapeHtml(set.description)}</p><button class="button button-primary" data-open-vocabulary-set="${set.id}">${actionLabel} Set ${index + 1} →</button></article>`).join("");
+  root.innerHTML = `<div class="page-heading english-heading"><div><p class="eyebrow">VOCABULARY PATH</p><h1>${actionTitle}</h1><p class="muted">Each set has its own words, story, and comprehension practice.</p></div></div><div class="english-module-list">${setCards}</div>`;
+  root.querySelectorAll("[data-open-vocabulary-set]").forEach((button) => button.addEventListener("click", () => {
+    const setId = button.dataset.openVocabularySet;
+    if (action === "revise") renderEnglishRevision("random", null, false, setId);
+    else renderEnglishVocabulary(0, setId);
+  }));
+}
+
+function englishVocabularySet(setId) {
+  return setId === "set-2" ? data.english.vocabularySet2 : {
+    id: "set-1",
+    title: "Vocabulary Set 1",
+    words: data.english.words,
+    chapters: [
+      { number: 1, title: "High-priority · 1–25", start: 0, end: 25 },
+      { number: 2, title: "Synonyms & antonyms · 26–50", start: 25, end: 50 },
+      { number: 3, title: "Advanced · 51–75", start: 50, end: 75 },
+      { number: 4, title: "Frequently useful · 76–100", start: 75, end: 100 },
+      { number: 5, title: "Additional · 101–120", start: 100, end: 120 }
+    ]
+  };
+}
+
+function startEnglishSetComprehension(setId) {
+  if (setId === "set-2") {
+    startPractice("all", null, "english", "English: Vocabulary / Vocabulary comprehension · Set 2");
+    return;
+  }
+  startEnglishTopicPractice("vocabulary", "vocabulary-comprehension");
+}
+
+function renderEnglishVocabulary(wordIndex, setId = "set-1") {
+  const set = englishVocabularySet(setId);
+  const words = set.words;
+  const totalWords = words.length;
   englishScreen = "vocabulary";
   englishWordIndex = Math.max(0, Math.min(Number(wordIndex) || 0, words.length - 1));
   const word = words[englishWordIndex];
-  const sections = [
-    { title: "High-priority · 1–25", start: 0, end: 25 },
-    { title: "Synonyms & antonyms · 26–50", start: 25, end: 50 },
-    { title: "Advanced · 51–75", start: 50, end: 75 },
-    { title: "Frequently useful · 76–100", start: 75, end: 100 },
-    { title: "Additional · 101–120", start: 100, end: 120 }
-  ];
-  const wordLinks = sections.map((section) => `<div class="english-word-group"><strong>${section.title}</strong>${words.slice(section.start, section.end).map((item, index) => {
+  let wordOffset = 0;
+  const sections = set.chapters.map((chapter) => {
+    const start = chapter.start ?? wordOffset;
+    const end = chapter.end ?? start + chapter.words.length;
+    wordOffset = end;
+    return { title: chapter.title, start, end };
+  });
+  const storyId = setId === "set-2" ? "story-2" : "story-1";
+  const wordLinks = sections.map((section) => `<div class="english-word-group"><strong>${escapeHtml(section.title)}</strong>${words.slice(section.start, section.end).map((item, index) => {
     const actualIndex = section.start + index;
     return `<button class="english-word-link ${actualIndex === englishWordIndex ? "selected" : ""} ${state.english.learnedWords.includes(item.id) ? "is-learned" : ""}" data-english-word-index="${actualIndex}"><span>${String(item.number).padStart(3, "0")}</span>${escapeHtml(item.word)}${state.english.learnedWords.includes(item.id) ? "<b>✓</b>" : ""}</button>`;
   }).join("")}</div>`).join("");
   const wordCards = words.map((item, index) => {
     const learned = state.english.learnedWords.includes(item.id);
     return `<article class="english-word-lesson" id="english-word-${item.id}" data-word-card="${item.id}">
-      <div class="english-word-meta"><span>WORD ${String(item.number).padStart(3, "0")} / 120</span><span>${learned ? "LEARNED" : "READY TO LEARN"}</span></div>
+      <div class="english-word-meta"><span>WORD ${String(item.number).padStart(3, "0")} / ${totalWords}</span><span>${learned ? "LEARNED" : "READY TO LEARN"}</span></div>
       <h1>${escapeHtml(item.word)}</h1>
       <section><span class="eyebrow">SIMPLE MEANING</span><p class="english-word-meaning">${escapeHtml(item.meaning)}</p></section>
       <section><span class="eyebrow">MAKE THE CONNECTION</span><p>${escapeHtml(item.explanation)}</p></section>
@@ -595,13 +642,13 @@ function renderEnglishVocabulary(wordIndex) {
       <div class="english-word-controls"><button class="button ${learned ? "button-complete" : "button-primary"}" data-toggle-word-learned="${item.id}">${learned ? "✓ Learned · mark for review" : "Mark word learned"}</button></div>
     </article>`;
   }).join("");
-  root.innerHTML = `<div class="english-reader-actions"><button class="back-link" data-english-module-back>← Vocabulary module</button><div class="english-reader-links"><button class="text-button" data-english-story>Read story →</button><button class="text-button" data-english-revision>Revise words →</button></div></div>
-    <div class="english-reader-layout"><aside class="english-word-sidebar"><div class="english-word-sidebar-head"><strong>Vocabulary Mastery</strong><small>${new Set(state.english.learnedWords).size} / 120 learned</small></div>${wordLinks}</aside>
-      <div class="english-word-scroll"><div class="english-word-scroll-head"><span>SCROLL THROUGH ALL 120 WORDS</span><button class="text-button" data-english-comprehension>Try comprehension questions →</button></div>${wordCards}</div>
+  root.innerHTML = `<div class="english-reader-actions"><button class="back-link" data-vocabulary-sets>← Vocabulary sets</button><div class="english-reader-links"><button class="text-button" data-english-story>Read ${setId === "set-2" ? "The Locked Library" : "story"} →</button><button class="text-button" data-english-revision>Revise words →</button></div></div>
+    <div class="english-reader-layout"><aside class="english-word-sidebar"><div class="english-word-sidebar-head"><strong>${escapeHtml(set.title)}</strong><small>${words.filter((item) => state.english.learnedWords.includes(item.id)).length} / ${totalWords} learned</small></div>${wordLinks}</aside>
+      <div class="english-word-scroll"><div class="english-word-scroll-head"><span>SCROLL THROUGH ALL ${totalWords} WORDS</span><button class="text-button" data-english-comprehension>Try comprehension questions →</button></div>${wordCards}</div>
     </div>`;
-  state.english.lastLearning = { screen: "vocabulary", wordIndex: englishWordIndex };
+  state.english.lastLearning = { screen: "vocabulary", setId, wordIndex: englishWordIndex };
   persist();
-  root.querySelector("[data-english-module-back]").addEventListener("click", () => renderEnglishModule("vocabulary"));
+  root.querySelector("[data-vocabulary-sets]").addEventListener("click", () => renderEnglishVocabularySets());
   root.querySelectorAll("[data-english-word-index]").forEach((button) => button.addEventListener("click", () => {
     const index = Number(button.dataset.englishWordIndex);
     const item = words[index];
@@ -609,10 +656,9 @@ function renderEnglishVocabulary(wordIndex) {
     root.querySelectorAll(".english-word-link").forEach((link) => link.classList.toggle("selected", link === button));
     document.getElementById(`english-word-${item.id}`)?.scrollIntoView({ behavior: "smooth", block: "start" });
   }));
-  root.querySelector("[data-english-story]").addEventListener("click", () => renderEnglishStory(0));
-  root.querySelector("[data-english-revision]").addEventListener("click", () => renderEnglishRevision("random"));
-  root.querySelector("[data-english-comprehension]").addEventListener("click", () =>
-    startEnglishTopicPractice("vocabulary", "vocabulary-comprehension"));
+  root.querySelector("[data-english-story]").addEventListener("click", () => renderEnglishStory(0, storyId));
+  root.querySelector("[data-english-revision]").addEventListener("click", () => renderEnglishRevision("random", null, false, setId));
+  root.querySelector("[data-english-comprehension]").addEventListener("click", () => startEnglishSetComprehension(setId));
   root.querySelectorAll("[data-toggle-word-learned]").forEach((button) => button.addEventListener("click", () => {
     const id = button.dataset.toggleWordLearned;
     const learned = state.english.learnedWords.includes(id);
@@ -620,12 +666,12 @@ function renderEnglishVocabulary(wordIndex) {
       ? state.english.learnedWords.filter((wordId) => wordId !== id)
       : [...state.english.learnedWords, id];
     persist();
-    renderEnglishVocabulary(words.findIndex((item) => item.id === id));
+    renderEnglishVocabulary(words.findIndex((item) => item.id === id), setId);
   }));
 }
 
-function highlightEnglishWords(text) {
-  const words = [...data.english.words].sort((left, right) => right.word.length - left.word.length);
+function highlightEnglishWords(text, vocabulary = data.english.words) {
+  const words = [...vocabulary].sort((left, right) => right.word.length - left.word.length);
   const byLowerWord = new Map();
   for (const word of words) {
     if (!byLowerWord.has(word.word.toLowerCase())) byLowerWord.set(word.word.toLowerCase(), word);
@@ -642,43 +688,84 @@ function highlightEnglishWords(text) {
   return html + escapeHtml(text.slice(previous));
 }
 
-function renderEnglishStory(chapterIndex) {
+function renderEnglishStories() {
+  englishScreen = "story-picker";
+  updateNav("english");
+  const storyCards = data.english.stories.map((story, index) => {
+    const readCount = story.chapters.filter((chapter) =>
+      state.english.storyChapters.includes(story.id === "story-1" ? chapter.number : `${story.id}:${chapter.number}`)).length;
+    const setSummary = story.id === "story-2" ? "30 new words · 3 chapters · 10 comprehension questions" : "120 source words · 7 chapters · 15 comprehension questions";
+    return `<article class="english-panel"><p class="eyebrow">SET ${index + 1} · ${story.chapters.length} CHAPTERS</p><h2>${escapeHtml(story.title)}</h2><p class="muted">${escapeHtml(setSummary)} · ${readCount}/${story.chapters.length} chapters read.</p><button class="button button-primary" data-open-story="${story.id}">Read story →</button><button class="text-button" data-story-comprehension="${story.id}">Practise questions →</button><button class="text-button" data-story-vocabulary="${story.id}">Learn these words →</button><button class="text-button" data-story-revision="${story.id}">Revise these words →</button></article>`;
+  }).join("");
+  root.innerHTML = `<div class="page-heading english-heading"><div><p class="eyebrow">VOCABULARY IN CONTEXT</p><h1>Choose a set</h1><p class="muted">Each vocabulary set has its own story, comprehension practice, and revision cards.</p></div></div><div class="english-module-list">${storyCards}</div>`;
+  root.querySelectorAll("[data-open-story]").forEach((button) =>
+    button.addEventListener("click", () => renderEnglishStory(0, button.dataset.openStory)));
+  root.querySelectorAll("[data-story-comprehension]").forEach((button) =>
+    button.addEventListener("click", () => startEnglishSetComprehension(button.dataset.storyComprehension === "story-2" ? "set-2" : "set-1")));
+  root.querySelectorAll("[data-story-vocabulary]").forEach((button) =>
+    button.addEventListener("click", () => renderEnglishVocabulary(0, button.dataset.storyVocabulary === "story-2" ? "set-2" : "set-1")));
+  root.querySelectorAll("[data-story-revision]").forEach((button) =>
+    button.addEventListener("click", () => renderEnglishRevision("random", null, false, button.dataset.storyRevision === "story-2" ? "set-2" : "set-1")));
+}
+
+function renderEnglishStory(chapterIndex, storyId = "story-1") {
   englishScreen = "story";
-  englishStoryChapter = Math.max(0, Math.min(Number(chapterIndex) || 0, data.english.story.chapters.length - 1));
-  const chapter = data.english.story.chapters[englishStoryChapter];
-  const completed = state.english.storyChapters.includes(chapter.number);
-  state.english.lastLearning = { screen: "story", chapterIndex: englishStoryChapter };
+  const story = data.english.stories.find((item) => item.id === storyId) || data.english.stories[0];
+  englishStoryChapter = Math.max(0, Math.min(Number(chapterIndex) || 0, story.chapters.length - 1));
+  state.english.lastLearning = { screen: "story", storyId: story.id, chapterIndex: englishStoryChapter };
   persist();
-  root.innerHTML = `<div class="english-reader-actions"><button class="back-link" data-english-module-back>← Vocabulary module</button><div class="english-reader-links"><button class="text-button" data-english-vocabulary>Review words →</button><button class="text-button" data-english-revision>Revise →</button></div></div>
+  const chapters = story.chapters.map((chapter) => {
+    const progressId = story.id === "story-1" ? chapter.number : `${story.id}:${chapter.number}`;
+    const completed = state.english.storyChapters.includes(progressId);
+    return `<section class="english-story-chapter" id="english-story-${story.id}-chapter-${chapter.number}">
+      <h2>Chapter ${chapter.number}: ${escapeTitleHtml(chapter.title)}</h2>
+      <div class="english-story-prose">${chapter.paragraphs.map((paragraph) => `<p>${highlightEnglishWords(paragraph, story.words)}</p>`).join("")}</div>
+      <footer class="english-story-footer"><button class="button ${completed ? "button-complete" : "button-secondary"}" data-story-chapter-read="${chapter.number}">${completed ? "✓ Chapter read" : "Mark chapter read"}</button></footer>
+    </section>`;
+  }).join("");
+  const setId = story.id === "story-2" ? "set-2" : "set-1";
+  root.innerHTML = `<div class="english-reader-actions"><button class="back-link" data-story-list>← All sets</button><div class="english-reader-links"><button class="text-button" data-english-vocabulary>Review words →</button><button class="text-button" data-english-comprehension>Practise questions →</button><button class="text-button" data-english-revision>Revise →</button></div></div>
     <article class="english-story-reader">
-      <header class="english-story-header"><p class="eyebrow">THE JOURNEY OF A DETERMINED STUDENT · CHAPTER ${chapter.number} OF 7</p>      <h1>${escapeTitleHtml(data.english.story.title)}</h1><h2>${escapeTitleHtml(chapter.title)}</h2><p>${escapeHtml(data.english.story.instructions)}</p></header>
-      <div class="english-story-prose">${chapter.paragraphs.map((paragraph) => `<p>${highlightEnglishWords(paragraph)}</p>`).join("")}</div>
-      <footer class="english-story-footer"><button class="button ${completed ? "button-complete" : "button-secondary"}" id="mark-story-read">${completed ? "✓ Chapter read" : "Mark chapter read"}</button><div><button class="button button-secondary" id="story-previous" ${englishStoryChapter === 0 ? "disabled" : ""}>← Previous</button><button class="button button-primary" id="story-next" ${englishStoryChapter === 6 ? "disabled" : ""}>${englishStoryChapter === 6 ? "Last chapter" : "Next chapter →"}</button></div></footer>
-      <p class="english-story-source">Original seven-chapter story from ${escapeHtml(data.english.source)}.</p>
+      <header class="english-story-header"><p class="eyebrow">STORY ${story.id === "story-1" ? "1" : "2"} · ${story.chapters.length} CHAPTERS</p><h1>${escapeTitleHtml(story.title)}</h1><p>${escapeHtml(story.instructions)}</p><p>Scroll to continue reading; each chapter appears below.</p></header>
+      <div class="english-story-chapters">${chapters}</div>
+      <p class="english-story-source">Story and comprehension material from ${escapeHtml(story.source)}.</p>
     </article>`;
-  root.querySelector("[data-english-module-back]").addEventListener("click", () => renderEnglishModule("vocabulary"));
-  root.querySelector("[data-english-vocabulary]").addEventListener("click", () => renderEnglishVocabulary(0));
-  root.querySelector("[data-english-revision]").addEventListener("click", () => renderEnglishRevision("random"));
+  root.querySelector("[data-story-list]").addEventListener("click", renderEnglishStories);
+  root.querySelector("[data-english-vocabulary]").addEventListener("click", () => renderEnglishVocabulary(0, setId));
+  root.querySelector("[data-english-comprehension]").addEventListener("click", () => startEnglishSetComprehension(setId));
+  root.querySelector("[data-english-revision]").addEventListener("click", () => renderEnglishRevision("random", null, false, setId));
   root.querySelectorAll("[data-story-word]").forEach((button) => button.addEventListener("click", () => {
-    const word = data.english.wordById.get(button.dataset.storyWord);
+    const word = story.words.find((item) => item.id === button.dataset.storyWord);
     const open = button.classList.toggle("meaning-open");
     button.setAttribute("aria-expanded", String(open));
     button.title = `${word.word}: ${word.meaning}`;
   }));
-  root.querySelector("#mark-story-read").addEventListener("click", () => {
+  root.querySelectorAll("[data-story-chapter-read]").forEach((button) => button.addEventListener("click", () => {
+    const chapterNumber = Number(button.dataset.storyChapterRead);
+    const progressId = story.id === "story-1" ? chapterNumber : `${story.id}:${chapterNumber}`;
+    const completed = state.english.storyChapters.includes(progressId);
     state.english.storyChapters = completed
-      ? state.english.storyChapters.filter((number) => number !== chapter.number)
-      : [...state.english.storyChapters, chapter.number];
+      ? state.english.storyChapters.filter((id) => id !== progressId)
+      : [...state.english.storyChapters, progressId];
+    button.classList.toggle("button-complete", !completed);
+    button.classList.toggle("button-secondary", completed);
+    button.textContent = completed ? "Mark chapter read" : "✓ Chapter read";
     persist();
-    renderEnglishStory(englishStoryChapter);
-  });
-  root.querySelector("#story-previous").addEventListener("click", () => renderEnglishStory(englishStoryChapter - 1));
-  root.querySelector("#story-next").addEventListener("click", () => renderEnglishStory(englishStoryChapter + 1));
+  }));
+  if (englishStoryChapter > 0) {
+    requestAnimationFrame(() => root.querySelector(`#english-story-${story.id}-chapter-${englishStoryChapter + 1}`)?.scrollIntoView({ block: "start" }));
+  }
 }
 
-function renderEnglishRevision(mode = "random", wordId = null, revealed = false) {
+function renderEnglishRevisionSets() {
+  renderEnglishVocabularySets("revise");
+}
+
+function renderEnglishRevision(mode = "random", wordId = null, revealed = false, setId = "set-1") {
   englishScreen = "revision";
-  const words = data.english.words;
+  const set = englishVocabularySet(setId);
+  const words = set.words;
+  const totalWords = words.length;
   const incorrectIds = new Set(state.english.wordAttempts.filter((attempt) => !attempt.correct).map((attempt) => attempt.wordId));
   const questionById = new Map(englishMcqs().map((question) => [question.id, question]));
   const wrongQuestions = incorrectQuestionIds("english").map((id) => questionById.get(id)).filter(Boolean);
@@ -689,49 +776,56 @@ function renderEnglishRevision(mode = "random", wordId = null, revealed = false)
       ? words.filter((word) => incorrectIds.has(word.id) || questionWordIds.has(word.id))
       : words;
   if (!candidates.length && mode === "learned") {
-    root.innerHTML = `<div class="page-heading"><div><p class="eyebrow">VOCABULARY REVISION</p><h1>Review learned words</h1><p class="muted">Mark words learned in the vocabulary lessons to build a focused review set.</p></div></div><button class="button button-primary" data-english-vocabulary>Go to vocabulary lessons →</button>`;
-    root.querySelector("[data-english-vocabulary]").addEventListener("click", () => renderEnglishVocabulary(0));
+    root.innerHTML = `<div class="page-heading"><div><p class="eyebrow">${escapeHtml(set.title.toUpperCase())} · REVISION</p><h1>Review learned words</h1><p class="muted">Mark words learned in this set to build a focused review set.</p></div></div><button class="button button-primary" data-english-vocabulary>Go to vocabulary lessons →</button>`;
+    root.querySelector("[data-english-vocabulary]").addEventListener("click", () => renderEnglishVocabulary(0, setId));
     return;
   }
   const word = candidates.find((item) => item.id === wordId) || candidates[Math.floor(Math.random() * candidates.length)];
-  revisionCard = { mode, wordId: word?.id || null, revealed };
+  revisionCard = { mode, wordId: word?.id || null, revealed, setId };
   const lastAttempt = word ? [...state.english.wordAttempts].reverse().find((attempt) => attempt.wordId === word.id) : null;
   const missedWords = words.filter((item) => incorrectIds.has(item.id) || questionWordIds.has(item.id));
+  const revisionPlan = setId === "set-2"
+    ? [
+      { day: 1, range: "Words 1–30", task: "Recall the meanings, synonyms, and antonyms." },
+      { day: 2, range: "Missed words", task: "Review words you could not recall." },
+      { day: 4, range: "All 30 words", task: "Recall again and write your own examples." }
+    ]
+    : data.english.revisionPlan;
   root.innerHTML = `<div class="page-heading english-heading"><div><button class="back-link" data-english-home>← English Aptitude</button><p class="eyebrow">VOCABULARY REVISION</p><h1>Recall, then check</h1><p class="muted">Use retrieval practice first. Reveal the answer only after you have tried to remember it.</p></div></div>
     <div class="english-revision-layout">
       <aside class="english-revision-sidebar"><p class="eyebrow">REVISION MODE</p>
         <button data-revision-mode="random" class="${mode === "random" ? "selected" : ""}">Random words <span>${words.length}</span></button>
-        <button data-revision-mode="learned" class="${mode === "learned" ? "selected" : ""}">Previously learned <span>${state.english.learnedWords.length}</span></button>
+        <button data-revision-mode="learned" class="${mode === "learned" ? "selected" : ""}">Previously learned <span>${words.filter((item) => state.english.learnedWords.includes(item.id)).length}</span></button>
         <button data-revision-mode="incorrect" class="${mode === "incorrect" ? "selected" : ""}">Frequently missed <span>${missedWords.length}</span></button>
-        <button data-revision-mode="synonyms">Synonym practice <span>→</span></button>
-        <button data-revision-mode="antonyms">Antonym practice <span>→</span></button>
-        <button data-revision-mode="sentences">Sentence completion <span>→</span></button>
+        ${setId === "set-1" ? '<button data-revision-mode="synonyms">Synonym practice <span>→</span></button><button data-revision-mode="antonyms">Antonym practice <span>→</span></button><button data-revision-mode="sentences">Sentence completion <span>→</span></button>' : ""}
+        <button data-revision-sets>Switch vocabulary set →</button>
       </aside>
-      ${word ? `<article class="english-recall-card"><div class="english-word-meta"><span>${mode === "incorrect" ? "REVIEW A MISSED WORD" : mode === "learned" ? "LEARNED WORD REVIEW" : "RANDOM RECALL"} · ${String(word.number).padStart(3, "0")} / 120</span><span>${lastAttempt ? `Last recall: ${lastAttempt.correct ? "got it" : "needs practice"}` : "New recall"}</span></div>
+      ${word ? `<article class="english-recall-card"><div class="english-word-meta"><span>${escapeHtml(set.title.toUpperCase())} · ${mode === "incorrect" ? "REVIEW A MISSED WORD" : mode === "learned" ? "LEARNED WORD REVIEW" : "RANDOM RECALL"} · ${String(word.number).padStart(3, "0")} / ${totalWords}</span><span>${lastAttempt ? `Last recall: ${lastAttempt.correct ? "got it" : "needs practice"}` : "New recall"}</span></div>
         <h2>${escapeHtml(word.word)}</h2><p class="english-recall-prompt">Say the meaning aloud, then try to recall its synonym and antonym.</p>
         ${revealed ? `<div class="english-recall-answer"><p><span class="eyebrow">MEANING</span>${escapeHtml(word.meaning)}</p><div><p><span class="eyebrow">SYNONYM</span><strong>${escapeHtml(word.synonym)}</strong></p><p><span class="eyebrow">ANTONYM</span><strong>${escapeHtml(word.antonym)}</strong></p></div><p class="english-recall-example">${escapeHtml(word.example)}</p></div>` : '<div class="english-recall-hidden">Meaning and word links are hidden. Give yourself a moment to recall them.</div>'}
         <div class="english-recall-actions">${revealed ? `<button class="button button-secondary" data-recall-grade="false">Need more practice</button><button class="button button-primary" data-recall-grade="true">Got it · next word</button>` : '<button class="button button-primary" id="reveal-word">Reveal meaning</button>'}<button class="text-button" id="random-word">Choose another random word ↻</button></div>
       </article>` : `<article class="english-recall-card"><h2>No missed vocabulary words yet</h2><p>Missed vocabulary recall cards will appear here. You can also review incorrect English questions.</p><button class="button button-primary" id="review-english-questions" ${wrongQuestions.length ? "" : "disabled"}>Review ${wrongQuestions.length} missed questions →</button></article>`}
     </div>
-    <section class="english-revision-schedule"><div class="section-heading"><div><p class="eyebrow">FROM YOUR PDF</p><h2>Seven-day revision plan</h2></div><span>${data.english.revisionPlan.length} days</span></div><div class="english-schedule-grid">${data.english.revisionPlan.map((day) => `<article><span>DAY ${day.day}</span><strong>${escapeHtml(day.range)}</strong><small>${escapeHtml(day.task)}</small></article>`).join("")}</div></section>`;
+    <section class="english-revision-schedule"><div class="section-heading"><div><p class="eyebrow">${escapeHtml(set.title.toUpperCase())}</p><h2>Revision plan</h2></div><span>${revisionPlan.length} sessions</span></div><div class="english-schedule-grid">${revisionPlan.map((day) => `<article><span>DAY ${day.day}</span><strong>${escapeHtml(day.range)}</strong><small>${escapeHtml(day.task)}</small></article>`).join("")}</div></section>`;
   root.querySelector("[data-english-home]").addEventListener("click", renderEnglish);
   root.querySelectorAll("[data-revision-mode]").forEach((button) => button.addEventListener("click", () => {
     const nextMode = button.dataset.revisionMode;
     if (nextMode === "synonyms") return startEnglishTopicPractice("vocabulary", "synonyms");
     if (nextMode === "antonyms") return startEnglishTopicPractice("vocabulary", "antonyms");
     if (nextMode === "sentences") return startEnglishTopicPractice("vocabulary", "sentence-completion");
-    renderEnglishRevision(nextMode);
+    renderEnglishRevision(nextMode, null, false, setId);
   }));
-  root.querySelector("[data-english-vocabulary]")?.addEventListener("click", () => renderEnglishVocabulary(0));
+  root.querySelector("[data-revision-sets]").addEventListener("click", renderEnglishRevisionSets);
+  root.querySelector("[data-english-vocabulary]")?.addEventListener("click", () => renderEnglishVocabulary(0, setId));
   root.querySelector("#review-english-questions")?.addEventListener("click", () => startPractice("incorrect", null, "english"));
-  root.querySelector("#reveal-word")?.addEventListener("click", () => renderEnglishRevision(mode, word.id, true));
-  root.querySelector("#random-word")?.addEventListener("click", () => renderEnglishRevision(mode));
+  root.querySelector("#reveal-word")?.addEventListener("click", () => renderEnglishRevision(mode, word.id, true, setId));
+  root.querySelector("#random-word")?.addEventListener("click", () => renderEnglishRevision(mode, null, false, setId));
   root.querySelectorAll("[data-recall-grade]").forEach((button) => button.addEventListener("click", () => {
     const correct = button.dataset.recallGrade === "true";
     state.english.wordAttempts.push({ wordId: word.id, correct, mode, date: Date.now() });
     if (correct && !state.english.learnedWords.includes(word.id)) state.english.learnedWords.push(word.id);
     persist();
-    renderEnglishRevision(mode);
+    renderEnglishRevision(mode, null, false, setId);
   }));
 }
 

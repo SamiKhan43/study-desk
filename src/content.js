@@ -14,6 +14,7 @@ const SOURCES = {
   physics: "./data/physics/class-12.json",
   physicsTeacherGuides: "./data/physics/teacher-guides.json",
   englishVocabulary: "./data/english/vocabulary.json",
+  englishVocabularySet2: "./data/english/vocabulary-set-2.json",
   englishModules: "./data/english/modules.json",
   englishPrepositionGuide: "./data/english/preposition-cheat-sheet.md",
   englishActivePassiveGuide: "./data/english/active-passive-cheat-sheet.md",
@@ -814,7 +815,13 @@ function parsePhysicsAptitudeMcqs(markdowns) {
     const declaredUnit = markdown.match(/^- Unit: (\d+)$/m);
     if (Number(declaredUnit?.[1]) !== unit) throw new Error(`Physics aptitude file for Unit ${unit} has a mismatched unit field.`);
     const sections = [...markdown.matchAll(/^## `([^`]+)`\s*$/gm)];
-    if (!sections.length) throw new Error(`Physics aptitude file for Unit ${unit} has no questions.`);
+    if (!sections.length) {
+      if (!/The \d+ Chapter \d+ MCQs are maintained in `data\/physics\/class-12\.json`\./.test(markdown)) {
+        throw new Error(`Physics aptitude file for Unit ${unit} has no questions.`);
+      }
+      questionsByUnit.set(unit, []);
+      continue;
+    }
     const questions = sections.map((section, index) => {
       const end = sections[index + 1]?.index ?? markdown.length;
       const body = markdown.slice(section.index + section[0].length, end);
@@ -868,12 +875,16 @@ function parsePhysicsBank(bank) {
     if (chapterIds.has(chapterId)) throw new Error(`Duplicate Physics chapter: Unit ${chapter.unit}.`);
     chapterIds.add(chapterId);
     const questions = chapter.questions.map((question) => {
+      const validChoiceCount = question.choices?.length === 2 || question.choices?.length === 4;
       if (!question.id || questionIds.has(question.id) || !question.question ||
-        !Array.isArray(question.choices) || question.choices.length !== 4 ||
+        !Array.isArray(question.choices) || !validChoiceCount ||
         question.choices.some((choice) => typeof choice !== "string" || !choice.trim()) ||
         !["A", "B", "C", "D"].includes(question.answer) ||
         typeof question.explanation !== "string" || !question.explanation.trim()) {
-        throw new Error(`Physics question ${question.id || `in Unit ${chapter.unit}`} must have a unique ID, four choices, a keyed answer and an explanation.`);
+        throw new Error(`Physics question ${question.id || `in Unit ${chapter.unit}`} must have a unique ID, two or four choices, a keyed answer and an explanation.`);
+      }
+      if (question.choices.length === 2 && !["A", "B"].includes(question.answer)) {
+        throw new Error(`Physics question ${question.id} has a keyed answer outside its two choices.`);
       }
       questionIds.add(question.id);
       return {
@@ -935,8 +946,21 @@ function distinctDistractors(items, field, correct, startIndex) {
   return selected;
 }
 
-function parseEnglishContent(vocabularyBank, moduleBank, topicQuestionBanks) {
+function parseEnglishContent(vocabularyBank, vocabularySet2, moduleBank, topicQuestionBanks) {
   const words = vocabularyBank?.words;
+  const set2Chapters = vocabularySet2?.chapters;
+  const set2WordGroupsValid = Array.isArray(set2Chapters) && set2Chapters.every((chapter) =>
+    chapter && Array.isArray(chapter.words) && chapter.words.every((word) => word && typeof word.word === "string"));
+  const set2Words = set2WordGroupsValid
+    ? set2Chapters.flatMap((chapter) => chapter.words.map((word, index) => ({
+      ...word,
+      id: `set-2-${word.word.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`,
+      number: (chapter.number - 1) * 10 + index + 1,
+      chapterNumber: chapter.number,
+      explanation: `Connect it with its synonym, ${word.synonym}, and antonym, ${word.antonym}.`,
+      exampleSource: "Vocabulary Path Set 2"
+    })))
+    : [];
   const modules = moduleBank?.modules;
   if (!Array.isArray(words) || words.length !== 120 ||
     words.some((word, index) => !word.id || word.number !== index + 1 || !word.word ||
@@ -951,6 +975,19 @@ function parseEnglishContent(vocabularyBank, moduleBank, topicQuestionBanks) {
   if (!Array.isArray(vocabularyBank.comprehension) || vocabularyBank.comprehension.length !== 15 ||
     !Array.isArray(vocabularyBank.confusedPairs) || !vocabularyBank.confusedPairs.length) {
     throw new Error("The English vocabulary source must include its comprehension quiz and confused-word pairs.");
+  }
+  if (vocabularySet2?.id !== "set-2" || !Array.isArray(set2Chapters) || set2Chapters.length !== 3 ||
+    set2Chapters.some((chapter, index) =>
+      !chapter || chapter.number !== index + 1 || !chapter.title || !Array.isArray(chapter.words) || chapter.words.length !== 10) ||
+    !set2WordGroupsValid ||
+    set2Words.length !== 30 || set2Words.some((word) =>
+      !word.id || !word.word || !word.meaning || !word.synonym || !word.antonym || !word.example) ||
+    new Set(set2Words.map((word) => word.id)).size !== 30 ||
+    !Array.isArray(vocabularySet2.story?.chapters) || vocabularySet2.story.chapters.length !== 3 ||
+    vocabularySet2.story.chapters.some((chapter, index) =>
+      chapter.number !== index + 1 || !chapter.title || !Array.isArray(chapter.paragraphs) || !chapter.paragraphs.length) ||
+    !Array.isArray(vocabularySet2.comprehension) || vocabularySet2.comprehension.length !== 10) {
+    throw new Error("Vocabulary Path Set 2 must contain 30 words, three story chapters, and ten comprehension questions.");
   }
   const requiredModules = ["vocabulary", "grammar", "sentence-structure", "reading-comprehension", "verbal-ability", "english-usage"];
   if (!Array.isArray(modules) || modules.length !== requiredModules.length ||
@@ -976,7 +1013,7 @@ function parseEnglishContent(vocabularyBank, moduleBank, topicQuestionBanks) {
       moduleTitle: module.title,
       topicId: topic.id,
       topicTitle: topic.title,
-      category: `English: ${module.title} / ${topic.title}`,
+      category: question.category || `English: ${module.title} / ${topic.title}`,
       choices: question.choices.map((choice, choiceIndex) => ({
         label: "ABCD"[choiceIndex],
         text: typeof choice === "string" ? choice : choice.text
@@ -1107,8 +1144,23 @@ function parseEnglishContent(vocabularyBank, moduleBank, topicQuestionBanks) {
       item.question.toLowerCase().includes(word.word.toLowerCase()))?.id;
     addQuestion({ ...item, wordId: targetWord }, vocabularyModule, comprehensionTopic, questions.length);
   }
+  for (const item of vocabularySet2.comprehension) {
+    const targetWord = set2Words.find((word) =>
+      item.question.toLowerCase().includes(word.word.toLowerCase()))?.id;
+    addQuestion({
+      ...item,
+      wordId: targetWord,
+      setId: "set-2",
+      category: "English: Vocabulary / Vocabulary comprehension · Set 2"
+    }, vocabularyModule, comprehensionTopic, questions.length);
+  }
   return {
     ...vocabularyBank,
+    vocabularySet2: { ...vocabularySet2, words: set2Words },
+    stories: [
+      { id: "story-1", title: vocabularyBank.story.title, instructions: vocabularyBank.story.instructions, chapters: vocabularyBank.story.chapters, words, source: vocabularyBank.source },
+      { id: "story-2", title: vocabularySet2.story.title, instructions: vocabularySet2.story.instructions, chapters: vocabularySet2.story.chapters, words: set2Words, source: vocabularySet2.source }
+    ],
     modules,
     questions,
     wordById,
@@ -1118,7 +1170,7 @@ function parseEnglishContent(vocabularyBank, moduleBank, topicQuestionBanks) {
 }
 
 export async function loadStudyContent() {
-  const [chapter1Markdown, chapter2Markdown, chapter3Markdown, chapter4Markdown, chapter5Markdown, chapter6Markdown, aptitudeMarkdowns, physicsAptitudeMarkdowns, textbookMcqBank, physicsBank, physicsUnit18Revision, physicsUnit19Revision, physicsTeacherGuides, englishVocabularyBank, englishModuleBank, englishPrepositionGuideMarkdown, englishActivePassiveGuideMarkdown, ...physicsLessonMarkdown] = await Promise.all([
+  const [chapter1Markdown, chapter2Markdown, chapter3Markdown, chapter4Markdown, chapter5Markdown, chapter6Markdown, aptitudeMarkdowns, physicsAptitudeMarkdowns, textbookMcqBank, physicsBank, physicsUnit18Revision, physicsUnit19Revision, physicsTeacherGuides, englishVocabularyBank, englishVocabularySet2, englishModuleBank, englishPrepositionGuideMarkdown, englishActivePassiveGuideMarkdown, ...physicsLessonMarkdown] = await Promise.all([
     fetchText(SOURCES.chapter1),
     fetchText(SOURCES.chapter2),
     fetchText(SOURCES.chapter3),
@@ -1133,6 +1185,7 @@ export async function loadStudyContent() {
     fetchText(SOURCES.physicsUnit19Revision),
     fetchJson(SOURCES.physicsTeacherGuides),
     fetchJson(SOURCES.englishVocabulary),
+    fetchJson(SOURCES.englishVocabularySet2),
     fetchJson(SOURCES.englishModules),
     fetchText(SOURCES.englishPrepositionGuide),
     fetchText(SOURCES.englishActivePassiveGuide),
@@ -1171,7 +1224,7 @@ export async function loadStudyContent() {
     textbookMcqs,
     aptitudeMcqs: parseAptitudeMcqs(aptitudeMarkdowns),
     english: {
-      ...parseEnglishContent(englishVocabularyBank, englishModuleBank, englishTopicBanks),
+      ...parseEnglishContent(englishVocabularyBank, englishVocabularySet2, englishModuleBank, englishTopicBanks),
       prepositionGuideHtml: markdownToHtml(englishPrepositionGuideMarkdown),
       activePassiveGuideHtml: markdownToHtml(englishActivePassiveGuideMarkdown)
     },

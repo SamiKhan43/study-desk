@@ -54,6 +54,7 @@ study-desk/
 │   ├── english/
 │   │   ├── vocabulary-master.md
 │   │   ├── vocabulary.json
+│   │   ├── vocabulary-set-2.json
 │   │   ├── modules.json
 │   │   └── topics/
 │   │       ├── grammar/
