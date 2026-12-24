@@ -10,7 +10,7 @@ Study Desk is a static, browser-based study portal for Computer Science and Phys
 - **Computer Science MCQs** for keyed chapter questions and textbook exercise sets for Units 1-6.
 - **Aptitude practice** with the supplied Computer Science bank and Physics MCQs divided into chapters.
 - **Class 12 Physics preparation** for Units 15-28: textbook-aligned, chapter-length explanations for Units 20-28, with worked examples, formula sheets, chapter summaries and NED entry-test focus, alongside formula search and saved topic progress.
-- **English Aptitude preparation** with the supplied 120-word vocabulary source, the seven-chapter story, commonly confused words, comprehension questions, six English modules, topic/mixed practice and timed mock tests.
+- **English Aptitude preparation** with the supplied 120-word vocabulary collection and Vocabulary Path Set 2 (30 words, a three-chapter story and 10 comprehension questions), plus revision, six English modules, topic/mixed practice and timed mock tests.
 - **Timed practice tests** with answer selection and test-history summaries.
 - **Dashboard and progress tracking** for completed topics, recent study, answer accuracy, and test activity.
 - **Global search** across notes and available questions.
