@@ -5,8 +5,10 @@ const SOURCES = {
   chapter4: "./data/source/chapter-notes/chapter-4-notes.md",
   chapter5: "./data/source/chapter-notes/chapter-5-notes.md",
   chapter6: "./data/source/chapter-notes/chapter-6-notes.md",
+  chapter7: "./data/source/chapter-notes/chapter-7-notes.md",
   aptitude: [
     ...Array.from({ length: 6 }, (_, index) => `./data/source/aptitude/computer-science-unit-${index + 1}.md`),
+    "./data/source/aptitude/computer-science-ned-number-systems-digital-logic.md",
     "./data/source/aptitude/computer-science-mixed-test.md"
   ],
   physicsAptitude: Array.from({ length: 14 }, (_, index) => `./data/source/aptitude/physics-unit-${index + 15}.md`),
@@ -77,6 +79,15 @@ const CHAPTERS = [
     description: "Business ideas, prototypes, MVPs and early users.",
     source: "Unit-6-Entrepreneurship-in-the-Digital-Age.pdf",
     sourceHref: "./data/source/textbooks/Unit-6-Entrepreneurship-in-the-Digital-Age.pdf"
+  },
+  {
+    id: "chapter-7",
+    number: 7,
+    title: "Number Systems and Digital Logic",
+    subtitle: "NED BSCS 2027 Preparation",
+    description: "Number conversions, binary arithmetic, logic gates, Boolean algebra, adders, encoders and Karnaugh maps.",
+    source: "NED BSCS 2027 digital logic notes",
+    sourceHref: "./data/source/chapter-notes/chapter-7-notes.md"
   }
 ];
 
@@ -729,6 +740,43 @@ function parseChapter6(markdown) {
   return { ...CHAPTERS[5], entries };
 }
 
+function parseChapter7(markdown) {
+  const entries = [];
+  const headings = [...markdown.matchAll(/^#{1,2}\s+(.+)$/gm)];
+  let section = "Study roadmap";
+  for (let index = 0; index < headings.length; index += 1) {
+    const heading = headings[index];
+    if (/^# PART [A-H]\b/.test(heading[0])) {
+      section = heading[1].trim();
+    }
+    if (/^# (?:Study Roadmap|FINAL PREPARATION CHECKLIST)\b/.test(heading[0])) {
+      section = heading[1].trim();
+    }
+    if (!heading[0].startsWith("## ")) continue;
+    const next = headings[index + 1]?.index ?? markdown.length;
+    const block = markdown.slice(heading.index + heading[0].length, next).trim();
+    const title = heading[1].trim();
+    let html = markdownToHtml(block);
+    if (/Universal Gates|NAND Gate|NOR Gate|XOR Gate|XNOR Gate/i.test(title)) {
+      html += flowDiagramMarkup("Gate reminder", ["Input A", "Logic gate", "Output"], false);
+    }
+    if (/Half Adder|Full Adder/i.test(title)) {
+      html += flowDiagramMarkup(title, ["Input bits", "Logic circuit", "Sum + Carry"], false);
+    }
+    if (/Karnaugh Map|Multiplexer|Decoder|Encoder/i.test(title)) {
+      html += flowDiagramMarkup(title, ["Binary inputs", "Selection / grouping", "Required output"], false);
+    }
+    entries.push({
+      id: `c7-${entries.length + 1}`,
+      section,
+      title,
+      html,
+      text: block.replace(/```[\s\S]*?```/g, " ").replace(/[#*`|]/g, " ").replace(/\s+/g, " ").trim()
+    });
+  }
+  return { ...CHAPTERS[6], entries };
+}
+
 function parseChapter6Mcqs(markdown) {
   const section = markdown.match(/^# PART 5: MULTIPLE-CHOICE QUESTIONS \(MCQs\)([\s\S]*?)(?=^# PART 6:)/m)?.[1];
   if (!section) return [];
@@ -1170,13 +1218,14 @@ function parseEnglishContent(vocabularyBank, vocabularySet2, moduleBank, topicQu
 }
 
 export async function loadStudyContent() {
-  const [chapter1Markdown, chapter2Markdown, chapter3Markdown, chapter4Markdown, chapter5Markdown, chapter6Markdown, aptitudeMarkdowns, physicsAptitudeMarkdowns, textbookMcqBank, physicsBank, physicsUnit18Revision, physicsUnit19Revision, physicsTeacherGuides, englishVocabularyBank, englishVocabularySet2, englishModuleBank, englishPrepositionGuideMarkdown, englishActivePassiveGuideMarkdown, ...physicsLessonMarkdown] = await Promise.all([
+  const [chapter1Markdown, chapter2Markdown, chapter3Markdown, chapter4Markdown, chapter5Markdown, chapter6Markdown, chapter7Markdown, aptitudeMarkdowns, physicsAptitudeMarkdowns, textbookMcqBank, physicsBank, physicsUnit18Revision, physicsUnit19Revision, physicsTeacherGuides, englishVocabularyBank, englishVocabularySet2, englishModuleBank, englishPrepositionGuideMarkdown, englishActivePassiveGuideMarkdown, ...physicsLessonMarkdown] = await Promise.all([
     fetchText(SOURCES.chapter1),
     fetchText(SOURCES.chapter2),
     fetchText(SOURCES.chapter3),
     fetchText(SOURCES.chapter4),
     fetchText(SOURCES.chapter5),
     fetchText(SOURCES.chapter6),
+    fetchText(SOURCES.chapter7),
     Promise.all(SOURCES.aptitude.map(fetchText)),
     Promise.all(SOURCES.physicsAptitude.map(fetchText)),
     fetchJson(SOURCES.textbookMcqs),
@@ -1215,7 +1264,8 @@ export async function loadStudyContent() {
     units.get(3),
     parseChapter4(chapter4Markdown),
     parseChapter5(chapter5Markdown),
-    parseChapter6(chapter6Markdown)
+    parseChapter6(chapter6Markdown),
+    parseChapter7(chapter7Markdown)
   ].filter(Boolean);
   return {
     chapters,
