@@ -2486,291 +2486,751 @@
           "id": "physics-u22-q1",
           "type": "Conceptual MCQ",
           "difficulty": "Medium",
-          "question": "A pure silicon crystal is maintained at a temperature where some covalent bonds break due to thermal energy. Which statement correctly describes the resulting charge carriers?",
+          "question": "In a p--n junction, the potential barrier mainly opposes the flow of:",
           "choices": [
-            "Electrons are produced without holes",
-            "Equal numbers of electrons and holes are produced",
-            "Holes are produced without electrons",
-            "The number of holes always exceeds electrons"
+            "Majority carriers across the junction",
+            "Minority carriers only",
+            "Protons in both regions",
+            "Neutrons in the depletion region"
           ],
-          "answer": "B",
-          "explanation": "Thermal bond breaking creates electron-hole pairs, so intrinsic electron and hole concentrations are equal.",
-          "source": "NED University BSCS Admission Test 2027"
+          "answer": "A",
+          "explanation": "The correct answer is A.",
+          "source": "Solid-State Electronics - NED BSCS Admission Test 2027 practice set"
         },
         {
           "id": "physics-u22-q2",
           "type": "Conceptual MCQ",
           "difficulty": "Medium",
-          "question": "Silicon is doped with a small amount of phosphorus. Which description of the resulting semiconductor is correct?",
+          "question": "The depletion region of an unbiased p--n junction contains mainly:",
           "choices": [
-            "P-type, with holes as majority carriers",
-            "N-type, with holes as majority carriers",
-            "N-type, with electrons as majority carriers",
-            "Intrinsic, with equal carrier concentrations"
+            "Freely moving electrons and holes",
+            "Fixed positively and negatively charged ions",
+            "Only electrons",
+            "Only holes"
           ],
-          "answer": "C",
-          "explanation": "Phosphorus is a pentavalent donor, producing n-type silicon with electrons as majority carriers.",
-          "source": "NED University BSCS Admission Test 2027"
+          "answer": "B",
+          "explanation": "The correct answer is B.",
+          "source": "Solid-State Electronics - NED BSCS Admission Test 2027 practice set"
         },
         {
           "id": "physics-u22-q3",
           "type": "Conceptual MCQ",
           "difficulty": "Medium",
-          "question": "Immediately after a PN junction is formed, which process mainly creates the depletion region?",
+          "question": "The electric field in the depletion region of a p--n junction is directed:",
           "choices": [
-            "Diffusion followed by recombination",
-            "Drift followed by ionization",
-            "Electron emission from both terminals",
-            "Continuous generation of electron-hole pairs only"
+            "From p-side to n-side",
+            "From n-side to p-side",
+            "In both directions equally",
+            "There is no electric field"
           ],
-          "answer": "A",
-          "explanation": "Diffusion across the junction is followed by recombination, leaving fixed ions and a depletion region.",
-          "source": "NED University BSCS Admission Test 2027"
+          "answer": "B",
+          "explanation": "The correct answer is B.",
+          "source": "Solid-State Electronics - NED BSCS Admission Test 2027 practice set"
         },
         {
           "id": "physics-u22-q4",
           "type": "Conceptual MCQ",
           "difficulty": "Medium",
-          "question": "A PN junction diode is connected with its P-side to the negative terminal and its N-side to the positive terminal of a battery. What happens to the depletion region?",
+          "question": "The potential difference across the depletion region is called:",
           "choices": [
-            "It becomes narrower because the barrier decreases",
-            "It disappears immediately",
-            "It becomes wider because the barrier increases",
-            "Its width remains unchanged"
+            "Reverse voltage",
+            "Threshold current",
+            "Barrier potential",
+            "Output voltage"
           ],
           "answer": "C",
-          "explanation": "This is reverse bias, which strengthens the built-in barrier and widens the depletion region.",
-          "source": "NED University BSCS Admission Test 2027"
+          "explanation": "The correct answer is C.",
+          "source": "Solid-State Electronics - NED BSCS Admission Test 2027 practice set"
         },
         {
           "id": "physics-u22-q5",
           "type": "Conceptual MCQ",
           "difficulty": "Medium",
-          "question": "A silicon diode is forward biased. Its applied voltage is increased from 0.5 V to 0.8 V. Which statement best describes its typical V-I behaviour?",
+          "question": "The approximate barrier potential of a germanium p--n junction at room temperature is:",
           "choices": [
-            "Current remains almost zero throughout",
-            "Current rises rapidly after the knee region",
-            "Current decreases because the barrier increases",
-            "Current becomes constant at the knee voltage"
+            "0.3 V",
+            "0.7 V",
+            "1.0 V",
+            "2.0 V"
           ],
-          "answer": "B",
-          "explanation": "After the silicon knee region near 0.7 V, forward current rises rapidly as the barrier is overcome.",
-          "source": "NED University BSCS Admission Test 2027"
+          "answer": "A",
+          "explanation": "The correct answer is A.",
+          "source": "Solid-State Electronics - NED BSCS Admission Test 2027 practice set"
         },
         {
           "id": "physics-u22-q6",
-          "type": "Numerical MCQ",
+          "type": "Conceptual MCQ",
           "difficulty": "Medium",
-          "question": "An ideal half-wave rectifier has a sinusoidal input with a peak voltage of 30 V. What is its average DC output voltage?",
+          "question": "The approximate barrier potential of a silicon p--n junction at room temperature is:",
           "choices": [
-            "19.1 V",
-            "15.0 V",
-            "9.55 V",
-            "21.2 V"
+            "0.1 V",
+            "0.3 V",
+            "0.7 V",
+            "1.5 V"
           ],
           "answer": "C",
-          "explanation": "VDC = Vm/pi = 30/pi ≈ 9.55 V.",
-          "source": "NED University BSCS Admission Test 2027"
+          "explanation": "The correct answer is C.",
+          "source": "Solid-State Electronics - NED BSCS Admission Test 2027 practice set"
         },
         {
           "id": "physics-u22-q7",
-          "type": "Numerical MCQ",
+          "type": "Conceptual MCQ",
           "difficulty": "Medium",
-          "question": "A 50 Hz AC source is connected to an ideal full-wave bridge rectifier. What is the frequency of the pulsating DC output?",
+          "question": "When a p--n junction is forward biased, its depletion-region width:",
           "choices": [
-            "25 Hz",
-            "50 Hz",
-            "100 Hz",
-            "200 Hz"
+            "Increases",
+            "Decreases",
+            "Remains unchanged",
+            "Becomes infinite"
           ],
-          "answer": "C",
-          "explanation": "A full-wave rectifier uses both half-cycles, giving fout = 2fin = 100 Hz.",
-          "source": "NED University BSCS Admission Test 2027"
+          "answer": "B",
+          "explanation": "The correct answer is B.",
+          "source": "Solid-State Electronics - NED BSCS Admission Test 2027 practice set"
         },
         {
           "id": "physics-u22-q8",
-          "type": "Numerical MCQ",
+          "type": "Conceptual MCQ",
           "difficulty": "Medium",
-          "question": "An ideal full-wave rectifier has a peak output voltage of 40 V. Its average DC output voltage is approximately:",
+          "question": "When a p--n junction is reverse biased, its potential barrier:",
           "choices": [
-            "12.73 V",
-            "25.46 V",
-            "28.28 V",
-            "40 V"
+            "Decreases",
+            "Becomes zero",
+            "Increases",
+            "Changes polarity permanently"
           ],
-          "answer": "B",
-          "explanation": "VDC = 2Vm/pi = 80/pi ≈ 25.46 V.",
-          "source": "NED University BSCS Admission Test 2027"
+          "answer": "C",
+          "explanation": "The correct answer is C.",
+          "source": "Solid-State Electronics - NED BSCS Admission Test 2027 practice set"
         },
         {
           "id": "physics-u22-q9",
-          "type": "Numerical MCQ",
+          "type": "Conceptual MCQ",
           "difficulty": "Medium",
-          "question": "A half-wave rectifier receives an AC input of 100 Hz. What is the frequency of its output?",
+          "question": "A p--n junction diode offers relatively low resistance when it is:",
           "choices": [
-            "50 Hz",
-            "100 Hz",
-            "200 Hz",
-            "400 Hz"
+            "Reverse biased",
+            "Forward biased",
+            "Not connected to a circuit",
+            "At breakdown in every case"
           ],
           "answer": "B",
-          "explanation": "The half-wave output contains one pulse per input cycle, so fout = fin = 100 Hz.",
-          "source": "NED University BSCS Admission Test 2027"
+          "explanation": "The correct answer is B.",
+          "source": "Solid-State Electronics - NED BSCS Admission Test 2027 practice set"
         },
         {
           "id": "physics-u22-q10",
-          "type": "Numerical MCQ",
+          "type": "Conceptual MCQ",
           "difficulty": "Medium",
-          "question": "An ideal full-wave rectifier produces an average DC output voltage of approximately 15.9 V. What is its peak output voltage?",
-          "choices": [
-            "15 V",
-            "25 V",
-            "30 V",
-            "50 V"
-          ],
-          "answer": "B",
-          "explanation": "Vm = VDC × pi/2 ≈ 15.9 × pi/2 ≈ 25 V.",
-          "source": "NED University BSCS Admission Test 2027"
-        },
-        {
-          "id": "physics-u22-q11",
-          "type": "Advanced Conceptual MCQ",
-          "difficulty": "Hard",
-          "question": "Which statement correctly describes the fixed ions in the depletion region of a PN junction?",
-          "choices": [
-            "Positive ions are on the P-side and negative ions on the N-side",
-            "Negative acceptor ions are on the P-side and positive donor ions on the N-side",
-            "Both sides contain only positive ions",
-            "Both sides contain only negative ions"
-          ],
-          "answer": "B",
-          "explanation": "After recombination, fixed acceptor ions are negative on the P-side and fixed donor ions are positive on the N-side.",
-          "source": "NED University BSCS Admission Test 2027"
-        },
-        {
-          "id": "physics-u22-q12",
-          "type": "Advanced Conceptual MCQ",
-          "difficulty": "Hard",
-          "question": "In a forward-biased PN junction, the external electric field:",
-          "choices": [
-            "Supports the built-in electric field",
-            "Opposes the built-in electric field",
-            "Has no effect on the barrier potential",
-            "Increases the depletion width"
-          ],
-          "answer": "B",
-          "explanation": "Forward bias creates an external field opposite to the built-in field, reducing the barrier and depletion width.",
-          "source": "NED University BSCS Admission Test 2027"
-        },
-        {
-          "id": "physics-u22-q13",
-          "type": "Advanced Conceptual MCQ",
-          "difficulty": "Hard",
-          "question": "The small reverse saturation current in a PN junction diode is mainly caused by:",
+          "question": "The reverse current in a normally operating p--n junction diode is mainly due to:",
           "choices": [
             "Majority carriers",
             "Minority carriers",
-            "Donor ions",
-            "Acceptor ions"
+            "Protons",
+            "Fixed ions"
           ],
           "answer": "B",
-          "explanation": "Reverse leakage current is mainly due to thermally generated minority carriers crossing the junction.",
-          "source": "NED University BSCS Admission Test 2027"
+          "explanation": "The correct answer is B.",
+          "source": "Solid-State Electronics - NED BSCS Admission Test 2027 practice set"
+        },
+        {
+          "id": "physics-u22-q11",
+          "type": "Conceptual MCQ",
+          "difficulty": "Medium",
+          "question": "In a p-type semiconductor, the majority and minority charge carriers are respectively:",
+          "choices": [
+            "Electrons and holes",
+            "Holes and electrons",
+            "Protons and electrons",
+            "Electrons and protons"
+          ],
+          "answer": "B",
+          "explanation": "The correct answer is B.",
+          "source": "Solid-State Electronics - NED BSCS Admission Test 2027 practice set"
+        },
+        {
+          "id": "physics-u22-q12",
+          "type": "Conceptual MCQ",
+          "difficulty": "Medium",
+          "question": "In an n-type semiconductor, the majority charge carriers are:",
+          "choices": [
+            "Holes",
+            "Protons",
+            "Electrons",
+            "Neutrons"
+          ],
+          "answer": "C",
+          "explanation": "The correct answer is C.",
+          "source": "Solid-State Electronics - NED BSCS Admission Test 2027 practice set"
+        },
+        {
+          "id": "physics-u22-q13",
+          "type": "Conceptual MCQ",
+          "difficulty": "Medium",
+          "question": "A pure semiconductor is called:",
+          "choices": [
+            "An extrinsic semiconductor",
+            "An intrinsic semiconductor",
+            "A metallic conductor",
+            "An insulator under all conditions"
+          ],
+          "answer": "B",
+          "explanation": "The correct answer is B.",
+          "source": "Solid-State Electronics - NED BSCS Admission Test 2027 practice set"
         },
         {
           "id": "physics-u22-q14",
-          "type": "Advanced Conceptual MCQ",
-          "difficulty": "Hard",
-          "question": "Which statement about a bridge full-wave rectifier is correct?",
+          "type": "Conceptual MCQ",
+          "difficulty": "Medium",
+          "question": "In an intrinsic semiconductor, the number of free electrons is:",
           "choices": [
-            "It uses two diodes and requires a centre tap",
-            "It uses four diodes and does not require a centre tap",
-            "It uses one diode and a centre tap",
-            "It uses four diodes but only one conducts during each half-cycle"
+            "Greater than the number of holes",
+            "Less than the number of holes",
+            "Equal to the number of holes",
+            "Always zero"
           ],
-          "answer": "B",
-          "explanation": "A bridge rectifier uses four diodes and does not require a centre-tapped transformer.",
-          "source": "NED University BSCS Admission Test 2027"
+          "answer": "C",
+          "explanation": "The correct answer is C.",
+          "source": "Solid-State Electronics - NED BSCS Admission Test 2027 practice set"
         },
         {
           "id": "physics-u22-q15",
-          "type": "Advanced Conceptual MCQ",
-          "difficulty": "Hard",
-          "question": "Why does a full-wave rectifier produce a higher average DC output than a half-wave rectifier with the same ideal peak voltage?",
+          "type": "Conceptual MCQ",
+          "difficulty": "Medium",
+          "question": "The commonly used elemental semiconductor materials silicon and germanium belong to:",
           "choices": [
-            "It increases the input AC frequency",
-            "It uses both half-cycles of the input",
-            "It eliminates the negative half-cycle without using it",
-            "It increases the peak voltage of the transformer"
+            "Group II",
+            "Group III",
+            "Group IV",
+            "Group V"
           ],
-          "answer": "B",
-          "explanation": "Full-wave rectification uses both half-cycles, giving an average DC value of 2Vm/pi instead of Vm/pi.",
-          "source": "NED University BSCS Admission Test 2027"
+          "answer": "C",
+          "explanation": "The correct answer is C.",
+          "source": "Solid-State Electronics - NED BSCS Admission Test 2027 practice set"
         },
         {
           "id": "physics-u22-q16",
-          "type": "True or False",
+          "type": "Conceptual MCQ",
           "difficulty": "Medium",
-          "question": "In an intrinsic semiconductor at thermal equilibrium, the number of free electrons is equal to the number of holes.",
+          "question": "A p--n junction diode is commonly used as a:",
           "choices": [
-            "True",
-            "False"
+            "Rectifier",
+            "Transformer",
+            "Mechanical switch",
+            "Generator"
           ],
           "answer": "A",
-          "explanation": "Each thermally generated conduction electron leaves one hole in the valence band.",
-          "source": "NED University BSCS Admission Test 2027"
+          "explanation": "The correct answer is A.",
+          "source": "Solid-State Electronics - NED BSCS Admission Test 2027 practice set"
         },
         {
           "id": "physics-u22-q17",
-          "type": "True or False",
+          "type": "Conceptual MCQ",
           "difficulty": "Medium",
-          "question": "In a reverse-biased PN junction before breakdown, the reverse current is mainly due to majority carriers crossing the junction.",
+          "question": "A rectifier converts:",
           "choices": [
-            "True",
-            "False"
+            "DC into AC",
+            "AC into pulsating DC",
+            "Low frequency into high frequency",
+            "Electrical energy into chemical energy"
           ],
           "answer": "B",
-          "explanation": "Reverse current is mainly due to minority carriers; majority carriers are prevented by the barrier.",
-          "source": "NED University BSCS Admission Test 2027"
+          "explanation": "The correct answer is B.",
+          "source": "Solid-State Electronics - NED BSCS Admission Test 2027 practice set"
         },
         {
           "id": "physics-u22-q18",
-          "type": "True or False",
+          "type": "Conceptual MCQ",
           "difficulty": "Medium",
-          "question": "A bridge full-wave rectifier requires a centre-tapped transformer.",
+          "question": "In a half-wave rectifier, the load receives output current during:",
           "choices": [
-            "True",
-            "False"
+            "Both half-cycles of the AC input",
+            "Only one half-cycle of the AC input",
+            "Neither half-cycle",
+            "Only when the input is zero"
           ],
           "answer": "B",
-          "explanation": "A bridge rectifier uses four diodes and works without a centre tap.",
-          "source": "NED University BSCS Admission Test 2027"
+          "explanation": "The correct answer is B.",
+          "source": "Solid-State Electronics - NED BSCS Admission Test 2027 practice set"
         },
         {
           "id": "physics-u22-q19",
-          "type": "True or False",
+          "type": "Conceptual MCQ",
           "difficulty": "Medium",
-          "question": "In a half-wave rectifier, the output frequency is twice the input frequency.",
+          "question": "In an ideal half-wave rectifier, the diode conducts when it is:",
           "choices": [
-            "True",
-            "False"
+            "Reverse biased",
+            "Forward biased",
+            "Unbiased only",
+            "At zero potential difference only"
           ],
           "answer": "B",
-          "explanation": "A half-wave rectifier gives one output pulse per input cycle, so frequencies are equal.",
-          "source": "NED University BSCS Admission Test 2027"
+          "explanation": "The correct answer is B.",
+          "source": "Solid-State Electronics - NED BSCS Admission Test 2027 practice set"
         },
         {
           "id": "physics-u22-q20",
-          "type": "True or False",
+          "type": "Conceptual MCQ",
           "difficulty": "Medium",
-          "question": "Both N-type and P-type semiconductors are electrically neutral overall.",
+          "question": "When a diode is reverse biased, the current through an ideal diode is:",
           "choices": [
-            "True",
-            "False"
+            "Very large",
+            "Equal to the forward current",
+            "Zero",
+            "Infinite"
+          ],
+          "answer": "C",
+          "explanation": "The correct answer is C.",
+          "source": "Solid-State Electronics - NED BSCS Admission Test 2027 practice set"
+        },
+        {
+          "id": "physics-u22-q21",
+          "type": "Conceptual MCQ",
+          "difficulty": "Medium",
+          "question": "A practical diode differs from an ideal diode in forward bias because a practical diode:",
+          "choices": [
+            "Has a small forward voltage drop",
+            "Has infinite forward resistance",
+            "Always blocks current",
+            "Produces AC from DC"
           ],
           "answer": "A",
-          "explanation": "Doping changes carrier concentrations but the crystal remains electrically neutral overall.",
-          "source": "NED University BSCS Admission Test 2027"
+          "explanation": "The correct answer is A.",
+          "source": "Solid-State Electronics - NED BSCS Admission Test 2027 practice set"
+        },
+        {
+          "id": "physics-u22-q22",
+          "type": "Conceptual MCQ",
+          "difficulty": "Medium",
+          "question": "The approximate forward voltage drop of a conducting silicon diode is:",
+          "choices": [
+            "0.3 V",
+            "0.7 V",
+            "1.5 V",
+            "5 V"
+          ],
+          "answer": "B",
+          "explanation": "The correct answer is B.",
+          "source": "Solid-State Electronics - NED BSCS Admission Test 2027 practice set"
+        },
+        {
+          "id": "physics-u22-q23",
+          "type": "Conceptual MCQ",
+          "difficulty": "Medium",
+          "question": "The approximate forward voltage drop of a conducting germanium diode is:",
+          "choices": [
+            "0.3 V",
+            "0.7 V",
+            "1.2 V",
+            "2.0 V"
+          ],
+          "answer": "A",
+          "explanation": "The correct answer is A.",
+          "source": "Solid-State Electronics - NED BSCS Admission Test 2027 practice set"
+        },
+        {
+          "id": "physics-u22-q24",
+          "type": "Conceptual MCQ",
+          "difficulty": "Medium",
+          "question": "A bipolar junction transistor (BJT) is made from:",
+          "choices": [
+            "Two metal layers",
+            "Three regions of doped semiconductor material",
+            "Three insulating layers",
+            "One intrinsic semiconductor only"
+          ],
+          "answer": "B",
+          "explanation": "The correct answer is B.",
+          "source": "Solid-State Electronics - NED BSCS Admission Test 2027 practice set"
+        },
+        {
+          "id": "physics-u22-q25",
+          "type": "Conceptual MCQ",
+          "difficulty": "Medium",
+          "question": "A transistor has:",
+          "choices": [
+            "Two terminals",
+            "Three terminals",
+            "Four terminals",
+            "One terminal"
+          ],
+          "answer": "B",
+          "explanation": "The correct answer is B.",
+          "source": "Solid-State Electronics - NED BSCS Admission Test 2027 practice set"
+        },
+        {
+          "id": "physics-u22-q26",
+          "type": "Conceptual MCQ",
+          "difficulty": "Medium",
+          "question": "The three regions of a transistor are:",
+          "choices": [
+            "Anode, cathode, and gate",
+            "Emitter, base, and collector",
+            "Source, drain, and gate",
+            "Input, output, and ground"
+          ],
+          "answer": "B",
+          "explanation": "The correct answer is B.",
+          "source": "Solid-State Electronics - NED BSCS Admission Test 2027 practice set"
+        },
+        {
+          "id": "physics-u22-q27",
+          "type": "Conceptual MCQ",
+          "difficulty": "Medium",
+          "question": "In a typical transistor, the most heavily doped region is the:",
+          "choices": [
+            "Base",
+            "Emitter",
+            "Collector",
+            "Entire transistor equally"
+          ],
+          "answer": "B",
+          "explanation": "The correct answer is B.",
+          "source": "Solid-State Electronics - NED BSCS Admission Test 2027 practice set"
+        },
+        {
+          "id": "physics-u22-q28",
+          "type": "Conceptual MCQ",
+          "difficulty": "Medium",
+          "question": "The base of a transistor is made:",
+          "choices": [
+            "Thick and heavily doped",
+            "Thin and lightly doped",
+            "Thick and lightly doped",
+            "Thin and more heavily doped than the emitter"
+          ],
+          "answer": "B",
+          "explanation": "The correct answer is B.",
+          "source": "Solid-State Electronics - NED BSCS Admission Test 2027 practice set"
+        },
+        {
+          "id": "physics-u22-q29",
+          "type": "Conceptual MCQ",
+          "difficulty": "Medium",
+          "question": "The main purpose of making the base thin and lightly doped is to:",
+          "choices": [
+            "Allow most carriers injected by the emitter to reach the collector",
+            "Stop all carriers from reaching the collector",
+            "Make the transistor behave like an insulator",
+            "Increase the base current as much as possible"
+          ],
+          "answer": "A",
+          "explanation": "The correct answer is A.",
+          "source": "Solid-State Electronics - NED BSCS Admission Test 2027 practice set"
+        },
+        {
+          "id": "physics-u22-q30",
+          "type": "Conceptual MCQ",
+          "difficulty": "Medium",
+          "question": "In the active region of an NPN transistor, the emitter-base junction is ______ and the collector-base junction is ______.",
+          "choices": [
+            "Reverse biased; forward biased",
+            "Forward biased; reverse biased",
+            "Forward biased; forward biased",
+            "Reverse biased; reverse biased"
+          ],
+          "answer": "B",
+          "explanation": "The correct answer is B.",
+          "source": "Solid-State Electronics - NED BSCS Admission Test 2027 practice set"
+        },
+        {
+          "id": "physics-u22-q31",
+          "type": "Conceptual MCQ",
+          "difficulty": "Medium",
+          "question": "The correct relationship among the currents in a transistor is:",
+          "choices": [
+            "(I_E = I_C - I_B)",
+            "(I_C = I_E + I_B)",
+            "(I_E = I_C + I_B)",
+            "(I_B = I_E + I_C)"
+          ],
+          "answer": "C",
+          "explanation": "The correct answer is C.",
+          "source": "Solid-State Electronics - NED BSCS Admission Test 2027 practice set"
+        },
+        {
+          "id": "physics-u22-q32",
+          "type": "Conceptual MCQ",
+          "difficulty": "Medium",
+          "question": "The common-emitter current gain (beta) is:",
+          "choices": [
+            "(I_B/I_C)",
+            "(I_C/I_B)",
+            "(I_E/I_C)",
+            "(I_B/I_E)"
+          ],
+          "answer": "B",
+          "explanation": "The correct answer is B.",
+          "source": "Solid-State Electronics - NED BSCS Admission Test 2027 practice set"
+        },
+        {
+          "id": "physics-u22-q33",
+          "type": "Numerical MCQ",
+          "difficulty": "Medium",
+          "question": "If the collector current is 6 mA and the base current is 0.2 mA, the current gain (beta) is:",
+          "choices": [
+            "12",
+            "20",
+            "30",
+            "60"
+          ],
+          "answer": "C",
+          "explanation": "The correct answer is C.",
+          "source": "Solid-State Electronics - NED BSCS Admission Test 2027 practice set"
+        },
+        {
+          "id": "physics-u22-q34",
+          "type": "Numerical MCQ",
+          "difficulty": "Medium",
+          "question": "If (I_E = 1.00text{ mA}) and (I_C = 0.96text{ mA}), the base current is:",
+          "choices": [
+            "0.04 mA",
+            "0.96 mA",
+            "1.96 mA",
+            "0.10 mA"
+          ],
+          "answer": "A",
+          "explanation": "The correct answer is A.",
+          "source": "Solid-State Electronics - NED BSCS Admission Test 2027 practice set"
+        },
+        {
+          "id": "physics-u22-q35",
+          "type": "Conceptual MCQ",
+          "difficulty": "Medium",
+          "question": "The arrow in the circuit symbol of a transistor is located on the:",
+          "choices": [
+            "Base",
+            "Collector",
+            "Emitter",
+            "Both base and collector"
+          ],
+          "answer": "C",
+          "explanation": "The correct answer is C.",
+          "source": "Solid-State Electronics - NED BSCS Admission Test 2027 practice set"
+        },
+        {
+          "id": "physics-u22-q36",
+          "type": "Conceptual MCQ",
+          "difficulty": "Medium",
+          "question": "For a transistor to operate as an amplifier in the active region, its emitter-base junction must be:",
+          "choices": [
+            "Forward biased",
+            "Reverse biased",
+            "Unbiased",
+            "Permanently short-circuited"
+          ],
+          "answer": "A",
+          "explanation": "The correct answer is A.",
+          "source": "Solid-State Electronics - NED BSCS Admission Test 2027 practice set"
+        },
+        {
+          "id": "physics-u22-q37",
+          "type": "Conceptual MCQ",
+          "difficulty": "Medium",
+          "question": "In a common-emitter amplifier, the output signal is ideally:",
+          "choices": [
+            "In phase with the input",
+            "90° ahead of the input",
+            "180° out of phase with the input",
+            "Always zero"
+          ],
+          "answer": "C",
+          "explanation": "The correct answer is C.",
+          "source": "Solid-State Electronics - NED BSCS Admission Test 2027 practice set"
+        },
+        {
+          "id": "physics-u22-q38",
+          "type": "Numerical MCQ",
+          "difficulty": "Medium",
+          "question": "A common-emitter amplifier has (beta=50), load resistance (R_L=5,000,Omega), and input resistance (R_{in}=1,000,Omega). Its approximate voltage gain magnitude is:",
+          "choices": [
+            "10",
+            "25",
+            "50",
+            "250"
+          ],
+          "answer": "D",
+          "explanation": "The correct answer is D.",
+          "source": "Solid-State Electronics - NED BSCS Admission Test 2027 practice set"
+        },
+        {
+          "id": "physics-u22-q39",
+          "type": "Numerical MCQ",
+          "difficulty": "Medium",
+          "question": "Using the values in Question 38, if the input signal has a peak voltage of 10 mV, the peak output voltage is approximately:",
+          "choices": [
+            "0.25 V",
+            "0.50 V",
+            "2.50 V",
+            "25.0 V"
+          ],
+          "answer": "C",
+          "explanation": "The correct answer is C.",
+          "source": "Solid-State Electronics - NED BSCS Admission Test 2027 practice set"
+        },
+        {
+          "id": "physics-u22-q40",
+          "type": "Numerical MCQ",
+          "difficulty": "Medium",
+          "question": "A common-emitter amplifier has current gain 40, load resistance (4,000,Omega), and input resistance (2,000,Omega). Its approximate voltage gain magnitude is:",
+          "choices": [
+            "20",
+            "40",
+            "80",
+            "160"
+          ],
+          "answer": "C",
+          "explanation": "The correct answer is C.",
+          "source": "Solid-State Electronics - NED BSCS Admission Test 2027 practice set"
+        },
+        {
+          "id": "physics-u22-q41",
+          "type": "Numerical MCQ",
+          "difficulty": "Medium",
+          "question": "If the voltage gain of an amplifier is 100 and its current gain is 20, its power gain (using the usual gain-product approximation) is:",
+          "choices": [
+            "5",
+            "80",
+            "120",
+            "2,000"
+          ],
+          "answer": "D",
+          "explanation": "The correct answer is D.",
+          "source": "Solid-State Electronics - NED BSCS Admission Test 2027 practice set"
+        },
+        {
+          "id": "physics-u22-q42",
+          "type": "Conceptual MCQ",
+          "difficulty": "Medium",
+          "question": "An operational amplifier ideally has:",
+          "choices": [
+            "Very low input resistance",
+            "Very high input resistance",
+            "Very low open-loop gain",
+            "Very high output resistance"
+          ],
+          "answer": "B",
+          "explanation": "The correct answer is B.",
+          "source": "Solid-State Electronics - NED BSCS Admission Test 2027 practice set"
+        },
+        {
+          "id": "physics-u22-q43",
+          "type": "Conceptual MCQ",
+          "difficulty": "Medium",
+          "question": "The ideal input current of an operational amplifier is:",
+          "choices": [
+            "Infinite",
+            "Very large",
+            "Zero",
+            "Equal to its output current"
+          ],
+          "answer": "C",
+          "explanation": "The correct answer is C.",
+          "source": "Solid-State Electronics - NED BSCS Admission Test 2027 practice set"
+        },
+        {
+          "id": "physics-u22-q44",
+          "type": "Conceptual MCQ",
+          "difficulty": "Medium",
+          "question": "An operational amplifier used as a comparator produces a positive saturation output when:",
+          "choices": [
+            "(V_+ > V_-)",
+            "(V_+ < V_-)",
+            "(V_+ = V_-) in every practical case",
+            "Both inputs are disconnected"
+          ],
+          "answer": "A",
+          "explanation": "The correct answer is A.",
+          "source": "Solid-State Electronics - NED BSCS Admission Test 2027 practice set"
+        },
+        {
+          "id": "physics-u22-q45",
+          "type": "Conceptual MCQ",
+          "difficulty": "Medium",
+          "question": "The open-loop voltage gain of a practical op-amp is generally:",
+          "choices": [
+            "Very small",
+            "Approximately one",
+            "Very high",
+            "Always zero"
+          ],
+          "answer": "C",
+          "explanation": "The correct answer is C.",
+          "source": "Solid-State Electronics - NED BSCS Admission Test 2027 practice set"
+        },
+        {
+          "id": "physics-u22-q46",
+          "type": "Conceptual MCQ",
+          "difficulty": "Medium",
+          "question": "The output of an inverting op-amp amplifier is:",
+          "choices": [
+            "In phase with the input",
+            "180° out of phase with the input",
+            "Always equal to the input",
+            "Independent of the input"
+          ],
+          "answer": "B",
+          "explanation": "The correct answer is B.",
+          "source": "Solid-State Electronics - NED BSCS Admission Test 2027 practice set"
+        },
+        {
+          "id": "physics-u22-q47",
+          "type": "Conceptual MCQ",
+          "difficulty": "Medium",
+          "question": "The voltage gain of a non-inverting op-amp amplifier with feedback resistors (R_f) and (R_1) is:",
+          "choices": [
+            "(-R_f/R_1)",
+            "(1+R_f/R_1)",
+            "(R_1/R_f)",
+            "(1-R_f/R_1)"
+          ],
+          "answer": "B",
+          "explanation": "The correct answer is B.",
+          "source": "Solid-State Electronics - NED BSCS Admission Test 2027 practice set"
+        },
+        {
+          "id": "physics-u22-q48",
+          "type": "Conceptual MCQ",
+          "difficulty": "Medium",
+          "question": "LDR stands for:",
+          "choices": [
+            "Light-dependent resistor",
+            "Low-direction rectifier",
+            "Light-driven relay",
+            "Linear diode regulator"
+          ],
+          "answer": "A",
+          "explanation": "The correct answer is A.",
+          "source": "Solid-State Electronics - NED BSCS Admission Test 2027 practice set"
+        },
+        {
+          "id": "physics-u22-q49",
+          "type": "Conceptual MCQ",
+          "difficulty": "Medium",
+          "question": "When the light intensity falling on a typical LDR increases, its resistance generally:",
+          "choices": [
+            "Increases",
+            "Decreases",
+            "Remains constant",
+            "Becomes infinite"
+          ],
+          "answer": "B",
+          "explanation": "The correct answer is B.",
+          "source": "Solid-State Electronics - NED BSCS Admission Test 2027 practice set"
+        },
+        {
+          "id": "physics-u22-q50",
+          "type": "Conceptual MCQ",
+          "difficulty": "Medium",
+          "question": "A transistor can be used as:",
+          "choices": [
+            "An amplifier",
+            "An electronic switch",
+            "Both an amplifier and a switch",
+            "Neither an amplifier nor a switch"
+          ],
+          "answer": "C",
+          "explanation": "The correct answer is C.",
+          "source": "Solid-State Electronics - NED BSCS Admission Test 2027 practice set"
         }
       ]
     },

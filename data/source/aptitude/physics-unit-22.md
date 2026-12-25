@@ -2,4 +2,4 @@
 
 - Unit: 22
 
-The 20 Chapter 22 MCQs are maintained in `data/physics/class-12.json`.
+The 50 Chapter 22 MCQs are maintained in `data/physics/class-12.json`.
