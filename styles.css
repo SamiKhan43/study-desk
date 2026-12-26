@@ -675,3 +675,36 @@ body{font-size:14.5px}h1,h2,h3{letter-spacing:-.03em}
   .english-schedule-grid article:nth-child(2n){border-right:0}
   .english-test-section .section-heading{align-items:stretch;flex-direction:column}
 }
+
+/* Electronics formula sheet dialog */
+.aptitude-card-actions{display:flex;flex-wrap:wrap;gap:8px}
+.formula-dialog{width:min(860px,calc(100% - 28px));max-width:860px;max-height:min(88vh,900px);padding:0;border:1px solid var(--line-2);border-radius:12px;background:var(--surface);color:var(--text);box-shadow:var(--shadow-lg)}
+.formula-dialog::backdrop{background:#080a09b8;backdrop-filter:blur(3px)}
+.formula-dialog-head{position:sticky;top:0;z-index:1;display:flex;justify-content:space-between;align-items:flex-start;gap:16px;padding:22px 24px 16px;border-bottom:1px solid var(--line);background:var(--surface)}
+.formula-dialog-head h2{margin:3px 0 5px;font-size:clamp(21px,3vw,27px)}
+.formula-dialog-head .muted{margin:0;font-size:12px}
+.formula-dialog-close{width:34px;height:34px;flex:none;border:1px solid var(--line);border-radius:6px;background:var(--surface-2);color:var(--text);font-size:23px;line-height:1;cursor:pointer}
+.formula-sheet-content{display:grid;gap:22px;padding:20px 24px 26px;overflow:auto}
+.formula-sheet-content section{min-width:0}
+.formula-sheet-content h3{margin:0 0 10px;padding-bottom:7px;border-bottom:1px solid var(--line);font-size:15px}
+.formula-row{display:grid;grid-template-columns:minmax(145px,1fr) minmax(180px,1.2fr);gap:5px 16px;padding:10px 0;border-bottom:1px solid var(--line)}
+.formula-row:last-child{border-bottom:0}
+.formula-row>strong{font-size:12.5px;font-weight:600}
+.formula-row>code{color:var(--accent-text);font:500 13px/1.6 var(--mono);white-space:normal}
+.formula-row>small{grid-column:1/-1;color:var(--muted);font-size:11.5px;line-height:1.55}
+.formula-note{margin:9px 0 0;color:var(--muted);font-size:11.5px;line-height:1.65}
+.formula-constants{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px 18px}
+.formula-constants span{color:var(--muted);font-size:12px}
+.formula-constants b{color:var(--text);font-weight:600}
+.formula-dialog-footer{position:sticky;bottom:0;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 24px;border-top:1px solid var(--line);background:var(--surface)}
+.formula-dialog-footer>span{color:var(--faint);font-size:11px}
+@media(max-width:600px){
+  .aptitude-card-actions{display:grid;grid-template-columns:1fr 1fr}
+  .aptitude-card-actions .button{justify-content:center;padding-inline:8px;font-size:11px}
+  .formula-dialog-head{padding:18px 16px 13px}
+  .formula-sheet-content{gap:18px;padding:16px}
+  .formula-row{grid-template-columns:1fr;gap:4px}
+  .formula-row>small{grid-column:auto}
+  .formula-constants{grid-template-columns:1fr}
+  .formula-dialog-footer{padding:11px 16px}
+}
