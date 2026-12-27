@@ -70,3 +70,197 @@ Logic 0 and 1 are interpreted voltage ranges. AND requires all inputs high; OR r
 - Universal gates are NAND and NOR.
 - XOR is 1 for an odd number of 1 inputs; XNOR is 1 for an even number.
 - An AND switch circuit uses series switches; an OR circuit uses parallel switches.
+
+
+## Revision notes: concepts beyond basic gate definitions
+
+### Series and parallel switch circuits
+
+A series connection has one path for current. The switches are placed one after another, so the path is complete only when every switch is closed. This models AND: both inputs must be 1.
+
+A parallel connection provides separate paths. Closing either switch can complete a path through the lamp. This models OR: at least one input must be 1.
+
+| Connection | Current path | Lamp turns on when | Logic represented |
+| --- | --- | --- | --- |
+| Series | One path | Every switch is closed | AND |
+| Parallel | Separate branches | At least one switch is closed | OR |
+
+This is a simplified switch-and-lamp model used to explain logic. Real electronic gates use semiconductor circuits.
+
+### Voltage swing
+
+Voltage swing is the difference between the HIGH and LOW signal voltages.
+
+\[
+V_{swing}=V_H-V_L
+\]
+
+Example: if HIGH is 5 V and LOW is 0.5 V, the swing is 4.5 V. The voltage values are examples; actual logic levels depend on the logic family.
+
+### Logic thresholds and noise margin
+
+A digital input is interpreted as LOW or HIGH using specified voltage ranges. The region between the guaranteed LOW and HIGH ranges is not a valid logic level.
+
+Noise margin describes how much unwanted voltage disturbance can be tolerated while preserving the correct logic interpretation.
+
+\[
+NM_H=V_{OH(min)}-V_{IH(min)}
+\]
+
+\[
+NM_L=V_{IL(max)}-V_{OL(max)}
+\]
+
+- \(V_{OH(min)}\): minimum guaranteed HIGH output voltage.
+- \(V_{IH(min)}\): minimum input voltage guaranteed to be read as HIGH.
+- \(V_{IL(max)}\): maximum input voltage guaranteed to be read as LOW.
+- \(V_{OL(max)}\): maximum guaranteed LOW output voltage.
+
+Example: if \(V_{OH(min)}=4.4\,V\) and \(V_{IH(min)}=3.4\,V\), then \(NM_H=1.0\,V\).
+
+### Positive and negative logic
+
+These terms describe how voltage levels are assigned binary meanings.
+
+- Positive logic: the HIGH voltage level represents 1 and LOW represents 0.
+- Negative logic: the LOW voltage level represents 1 and HIGH represents 0.
+
+Do not assume that HIGH always means 5 V. The actual voltage limits depend on the circuit family and its specifications.
+
+### De Morgan's theorems
+
+These identities are useful for rewriting Boolean expressions and understanding NAND/NOR implementations.
+
+\[
+\overline{A+B}=\overline A\cdot\overline B
+\]
+
+\[
+\overline{A\cdot B}=\overline A+\overline B
+\]
+
+When a complement covers a whole expression, interchange AND and OR and complement each variable.
+
+### XOR, half adders and parity
+
+For two inputs, XOR gives 1 when the inputs differ. XNOR gives 1 when they match.
+
+A half adder adds two binary bits:
+
+\[
+Sum=A\oplus B
+\]
+\[
+Carry=A\cdot B
+\]
+
+Parity is a simple error-detection method. An XOR network can generate an even- or odd-parity bit. A parity check can detect some transmission errors, but it cannot identify or correct every error.
+
+### Integrated circuits
+
+An integrated circuit (IC) contains interconnected electronic components fabricated on a semiconductor chip. Integration categories are commonly listed in increasing order:
+
+\[
+SSI < MSI < LSI < VLSI
+\]
+
+| Category | Full form | General meaning |
+| --- | --- | --- |
+| SSI | Small-Scale Integration | A small number of logic functions |
+| MSI | Medium-Scale Integration | More complex functions, such as adders or decoders |
+| LSI | Large-Scale Integration | Large numbers of components |
+| VLSI | Very-Large-Scale Integration | Very high component density; used in complex chips |
+
+The exact component-count boundaries vary between references, so learn the order and full forms rather than memorising a universal numerical boundary.
+
+### Additional digital-circuit terms
+
+These are useful extension concepts; check the prescribed textbook before treating them as examinable chapter requirements.
+
+- **Propagation delay:** time between an input transition and the corresponding output transition. It is commonly measured in nanoseconds (ns).
+- **Fan-in:** number of inputs a logic gate is designed to accept.
+- **Fan-out:** number of standard logic inputs that a gate output can drive reliably under specified conditions.
+
+For a gate with \(n\) independent binary inputs, the number of possible input combinations is:
+
+\[
+N=2^n
+\]
+
+Example: a 4-input gate has \(2^4=16\) possible input combinations.
+
+## Chapter 23 quick revision table
+
+| Concept | Remember |
+| --- | --- |
+| Analog signal | Continuous-valued |
+| Digital signal | Uses distinct levels |
+| Logic HIGH / LOW | Logical states; voltage limits depend on the logic family |
+| AND | Output 1 only when all inputs are 1 |
+| OR | Output 1 when at least one input is 1 |
+| NOT | Reverses the input |
+| NAND / NOR | Universal gates |
+| XOR / XNOR | Different / same |
+| Series switches | AND demonstration |
+| Parallel switches | OR demonstration |
+| Positive logic | HIGH = 1 |
+| Negative logic | LOW = 1 |
+| Voltage swing | HIGH voltage minus LOW voltage |
+| Noise margin | Tolerance to unwanted signal disturbance |
+| IC integration order | SSI, MSI, LSI, VLSI |
+| Input combinations | \(2^n\) |
+
+## Formula sheet: revision
+
+| Quantity | Formula |
+| --- | --- |
+| Input combinations | \(N=2^n\) |
+| Voltage swing | \(V_H-V_L\) |
+| HIGH noise margin | \(V_{OH(min)}-V_{IH(min)}\) |
+| LOW noise margin | \(V_{IL(max)}-V_{OL(max)}\) |
+| Propagation delay | Output transition time − input transition time |
+| Half-adder sum | \(A\oplus B\) |
+| Half-adder carry | \(A\cdot B\) |
+
+## Worked numerical examples
+
+### 1. Voltage swing
+
+Given \(V_H=3.3\,V\) and \(V_L=0.3\,V\):
+
+\[
+V_{swing}=3.3-0.3=3.0\,V
+\]
+
+### 2. HIGH noise margin
+
+Given \(V_{OH(min)}=4.5\,V\) and \(V_{IH(min)}=3.5\,V\):
+
+\[
+NM_H=4.5-3.5=1.0\,V
+\]
+
+### 3. LOW noise margin
+
+Given \(V_{IL(max)}=1.5\,V\) and \(V_{OL(max)}=0.5\,V\):
+
+\[
+NM_L=1.5-0.5=1.0\,V
+\]
+
+### 4. Number of truth-table rows
+
+For 5 independent inputs:
+
+\[
+N=2^5=32
+\]
+
+### 5. Propagation delay
+
+If the input changes at 12 ns and the output responds at 19 ns:
+
+\[
+t_p=19-12=7\,ns
+\]
+
