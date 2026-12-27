@@ -3439,6 +3439,366 @@
           "answer": "C",
           "explanation": "A XOR B = (A OR B) AND (A NAND B). It is built from an OR gate and a NAND gate, whose outputs are combined by an AND gate.",
           "source": "Textbook exercise"
+        },
+        {
+          "id": "physics-u23-q1",
+          "type": "Concept",
+          "difficulty": "Foundation",
+          "question": "For a two-input AND gate, when is the output 1?",
+          "choices": [
+            "Only when both inputs are 1",
+            "When either input is 1",
+            "Only when both inputs are 0",
+            "Whenever the inputs differ"
+          ],
+          "answer": "A",
+          "explanation": "An AND gate outputs 1 only for the input combination 1,1.",
+          "source": "NED BSCS Admission Test 2027 practice set"
+        },
+        {
+          "id": "physics-u23-q2",
+          "type": "Concept",
+          "difficulty": "Standard",
+          "question": "A NAND gate is equivalent to which operation?",
+          "choices": [
+            "AND followed by NOT",
+            "OR followed by NOT",
+            "XOR followed by NOT",
+            "NOT followed by OR"
+          ],
+          "answer": "A",
+          "explanation": "NAND means NOT-AND: it is the complement of the AND output.",
+          "source": "NED BSCS Admission Test 2027 practice set"
+        },
+        {
+          "id": "physics-u23-q3",
+          "type": "Application",
+          "difficulty": "Standard",
+          "question": "What is the output of a two-input XOR gate when both inputs are 1?",
+          "choices": [
+            "0",
+            "1",
+            "Undefined",
+            "It alternates between 0 and 1"
+          ],
+          "answer": "A",
+          "explanation": "XOR is 1 only when its inputs differ. Equal inputs 1,1 produce 0.",
+          "source": "NED BSCS Admission Test 2027 practice set"
+        },
+        {
+          "id": "physics-u23-q4",
+          "type": "Numerical",
+          "difficulty": "Standard",
+          "question": "How many input combinations are in a truth table for a four-input logic gate?",
+          "choices": [
+            "4",
+            "8",
+            "16",
+            "32"
+          ],
+          "answer": "C",
+          "explanation": "Four binary inputs have 2^4 = 16 possible combinations.",
+          "source": "NED BSCS Admission Test 2027 practice set"
+        },
+        {
+          "id": "physics-u23-q5",
+          "type": "Concept",
+          "difficulty": "Standard",
+          "question": "When is a two-input XOR output HIGH?",
+          "choices": [
+            "When both inputs are LOW",
+            "When both inputs are HIGH",
+            "When exactly one input is HIGH",
+            "For every input combination"
+          ],
+          "answer": "C",
+          "explanation": "XOR outputs 1 when the input values differ; for two inputs, exactly one must be HIGH.",
+          "source": "NED BSCS Admission Test 2027 practice set"
+        },
+        {
+          "id": "physics-u23-q6",
+          "type": "Concept",
+          "difficulty": "Standard",
+          "question": "Two switches are connected in series with a lamp. In the ideal switch model, when does the lamp turn on?",
+          "choices": [
+            "When either switch is closed",
+            "Only when both switches are closed",
+            "Only when both switches are open",
+            "When exactly one switch is open"
+          ],
+          "answer": "B",
+          "explanation": "A series arrangement has one path. Both switches must close to complete that path, which models AND logic.",
+          "source": "NED BSCS Admission Test 2027 practice set"
+        },
+        {
+          "id": "physics-u23-q7",
+          "type": "Concept",
+          "difficulty": "Standard",
+          "question": "Two switches are connected in parallel with a lamp. When can the lamp turn on?",
+          "choices": [
+            "Only when both switches are closed",
+            "Only when both switches are open",
+            "When at least one switch is closed",
+            "Only when the switches are connected in series"
+          ],
+          "answer": "C",
+          "explanation": "Parallel branches provide alternative paths, so either closed switch can complete a path. This models OR logic.",
+          "source": "NED BSCS Admission Test 2027 practice set"
+        },
+        {
+          "id": "physics-u23-q8",
+          "type": "Numerical",
+          "difficulty": "Standard",
+          "question": "A digital signal has a HIGH level of 3.3 V and a LOW level of 0.3 V. What is its voltage swing?",
+          "choices": [
+            "2.7 V",
+            "3.0 V",
+            "3.3 V",
+            "3.6 V"
+          ],
+          "answer": "B",
+          "explanation": "Voltage swing = HIGH − LOW = 3.3 − 0.3 = 3.0 V.",
+          "source": "NED BSCS Admission Test 2027 practice set"
+        },
+        {
+          "id": "physics-u23-q9",
+          "type": "Numerical",
+          "difficulty": "Standard",
+          "question": "A gate has V_OH(min) = 4.6 V and V_IH(min) = 3.4 V. Find its HIGH noise margin.",
+          "choices": [
+            "1.0 V",
+            "1.2 V",
+            "3.4 V",
+            "8.0 V"
+          ],
+          "answer": "B",
+          "explanation": "NM_H = V_OH(min) − V_IH(min) = 4.6 − 3.4 = 1.2 V.",
+          "source": "NED BSCS Admission Test 2027 practice set"
+        },
+        {
+          "id": "physics-u23-q10",
+          "type": "Numerical",
+          "difficulty": "Standard",
+          "question": "If V_IL(max) = 1.6 V and V_OL(max) = 0.4 V, what is the LOW noise margin?",
+          "choices": [
+            "0.4 V",
+            "1.0 V",
+            "1.2 V",
+            "2.0 V"
+          ],
+          "answer": "C",
+          "explanation": "NM_L = V_IL(max) − V_OL(max) = 1.6 − 0.4 = 1.2 V.",
+          "source": "NED BSCS Admission Test 2027 practice set"
+        },
+        {
+          "id": "physics-u23-q11",
+          "type": "Concept",
+          "difficulty": "Standard",
+          "question": "In positive logic, which assignment is used?",
+          "choices": [
+            "HIGH = 0 and LOW = 1",
+            "HIGH = 1 and LOW = 0",
+            "Both HIGH and LOW = 1",
+            "Both HIGH and LOW = 0"
+          ],
+          "answer": "B",
+          "explanation": "Positive logic assigns binary 1 to the HIGH level and binary 0 to the LOW level.",
+          "source": "NED BSCS Admission Test 2027 practice set"
+        },
+        {
+          "id": "physics-u23-q12",
+          "type": "Concept",
+          "difficulty": "Standard",
+          "question": "In negative logic, which voltage level represents binary 1?",
+          "choices": [
+            "HIGH",
+            "LOW",
+            "Both levels",
+            "Neither level"
+          ],
+          "answer": "B",
+          "explanation": "Negative logic reverses the usual assignment: LOW represents 1 and HIGH represents 0.",
+          "source": "NED BSCS Admission Test 2027 practice set"
+        },
+        {
+          "id": "physics-u23-q13",
+          "type": "Concept",
+          "difficulty": "Standard",
+          "question": "Which statement about digital HIGH voltage is correct?",
+          "choices": [
+            "It is always exactly 5 V",
+            "It is always exactly 3.3 V",
+            "Its accepted range depends on the logic family",
+            "It must be negative"
+          ],
+          "answer": "C",
+          "explanation": "HIGH is a logical state defined by voltage limits. Different logic families use different voltage ranges.",
+          "source": "NED BSCS Admission Test 2027 practice set"
+        },
+        {
+          "id": "physics-u23-q14",
+          "type": "Application",
+          "difficulty": "Standard",
+          "question": "Which gate is commonly used to produce the SUM output of a half adder?",
+          "choices": [
+            "AND",
+            "OR",
+            "XOR",
+            "NOR"
+          ],
+          "answer": "C",
+          "explanation": "A half adder has Sum = A XOR B and Carry = A AND B.",
+          "source": "NED BSCS Admission Test 2027 practice set"
+        },
+        {
+          "id": "physics-u23-q15",
+          "type": "Concept",
+          "difficulty": "Standard",
+          "question": "An XNOR gate produces output 1 when:",
+          "choices": [
+            "Its inputs differ",
+            "Its inputs are equal",
+            "Both inputs are changing",
+            "Exactly one input is 1"
+          ],
+          "answer": "B",
+          "explanation": "XNOR is an equality detector: 00 and 11 both produce output 1.",
+          "source": "NED BSCS Admission Test 2027 practice set"
+        },
+        {
+          "id": "physics-u23-q16",
+          "type": "Concept",
+          "difficulty": "Standard",
+          "question": "Which sequence shows increasing integration level?",
+          "choices": [
+            "VLSI, LSI, MSI, SSI",
+            "SSI, MSI, LSI, VLSI",
+            "MSI, SSI, VLSI, LSI",
+            "LSI, SSI, MSI, VLSI"
+          ],
+          "answer": "B",
+          "explanation": "The usual order from lower to higher integration is SSI, MSI, LSI, VLSI.",
+          "source": "NED BSCS Admission Test 2027 practice set"
+        },
+        {
+          "id": "physics-u23-q17",
+          "type": "Numerical",
+          "difficulty": "Standard",
+          "question": "A logic circuit has 6 independent binary inputs. How many possible input combinations are there?",
+          "choices": [
+            "12",
+            "32",
+            "36",
+            "64"
+          ],
+          "answer": "D",
+          "explanation": "N = 2^n = 2^6 = 64.",
+          "source": "NED BSCS Admission Test 2027 practice set"
+        },
+        {
+          "id": "physics-u23-q18",
+          "type": "Numerical",
+          "difficulty": "Standard",
+          "question": "An input changes at 14 ns and the corresponding output changes at 21 ns. What is the propagation delay?",
+          "choices": [
+            "7 ns",
+            "14 ns",
+            "21 ns",
+            "35 ns"
+          ],
+          "answer": "A",
+          "explanation": "Propagation delay = output transition time − input transition time = 21 − 14 = 7 ns.",
+          "source": "NED BSCS Admission Test 2027 practice set"
+        },
+        {
+          "id": "physics-u23-q19",
+          "type": "Concept",
+          "difficulty": "Standard",
+          "question": "What does fan-in describe? (Extension)",
+          "choices": [
+            "Number of inputs a gate is designed to accept",
+            "Number of gates a power supply contains",
+            "Time taken for an output transition",
+            "Power consumed by a circuit"
+          ],
+          "answer": "A",
+          "explanation": "Fan-in is the number of input signals a logic gate is designed to accept.",
+          "source": "NED BSCS Admission Test 2027 practice set"
+        },
+        {
+          "id": "physics-u23-q20",
+          "type": "Concept",
+          "difficulty": "Standard",
+          "question": "What does fan-out describe? (Extension)",
+          "choices": [
+            "Number of inputs a gate has",
+            "Number of standard logic inputs an output can drive reliably",
+            "Number of truth-table rows",
+            "Difference between HIGH and LOW voltage"
+          ],
+          "answer": "B",
+          "explanation": "Fan-out is the maximum number of compatible standard logic inputs that one gate output can drive under specified conditions.",
+          "source": "NED BSCS Admission Test 2027 practice set"
+        },
+        {
+          "id": "physics-u23-q21",
+          "type": "Concept",
+          "difficulty": "Standard",
+          "question": "What is propagation delay?",
+          "choices": [
+            "The voltage difference between HIGH and LOW",
+            "The time between an input change and the corresponding output change",
+            "The number of inputs on a gate",
+            "The amount of current in a parallel circuit"
+          ],
+          "answer": "B",
+          "explanation": "Propagation delay measures how long a gate takes to respond to an input transition.",
+          "source": "NED BSCS Admission Test 2027 practice set"
+        },
+        {
+          "id": "physics-u23-q22",
+          "type": "Application",
+          "difficulty": "Standard",
+          "question": "Which statement correctly describes a parity bit?",
+          "choices": [
+            "It guarantees correction of every transmission error",
+            "It is added to data to make the number of 1s even or odd",
+            "It converts analog data directly into voltage",
+            "It increases the number of data bits without any checking purpose"
+          ],
+          "answer": "B",
+          "explanation": "A parity bit supports simple error detection by setting the total number of 1s to an even or odd count. It cannot detect every possible error or correct errors.",
+          "source": "NED BSCS Admission Test 2027 practice set"
+        },
+        {
+          "id": "physics-u23-q23",
+          "type": "Application",
+          "difficulty": "Standard",
+          "question": "Which statement about NAND and NOR is correct?",
+          "choices": [
+            "Only NAND is universal",
+            "Only NOR is universal",
+            "Both NAND and NOR are universal gates",
+            "Neither can be used to build other gates"
+          ],
+          "answer": "C",
+          "explanation": "Either NAND gates alone or NOR gates alone can be combined to build NOT, AND and OR operations.",
+          "source": "NED BSCS Admission Test 2027 practice set"
+        },
+        {
+          "id": "physics-u23-q24",
+          "type": "Concept",
+          "difficulty": "Standard",
+          "question": "Which expression is the second De Morgan's theorem?",
+          "choices": [
+            "NOT(A OR B) = NOT A OR NOT B",
+            "NOT(A AND B) = NOT A OR NOT B",
+            "NOT(A AND B) = A AND B",
+            "NOT(A OR B) = A OR B"
+          ],
+          "answer": "B",
+          "explanation": "The complement of an AND expression equals the OR of the individual complements.",
+          "source": "NED BSCS Admission Test 2027 practice set"
         }
       ]
     },
